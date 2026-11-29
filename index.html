@@ -1145,7 +1145,7 @@
         </div>
       </div>
 
-      <!-- TAB 0: SUPER ADMIN MASTER NETWORK (50+ VILLAGES, 100+ SHOPS, ₹5 WALLET) -->
+      <!-- TAB 0: SUPER ADMIN MASTER NETWORK (UNLIMITED VILLAGES & SHOPS) -->
       <section id="adminTabNetwork" class="hidden space-y-4">
         <!-- Platform Revenue & Scale KPIs -->
         <div id="superKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
@@ -1161,7 +1161,7 @@
 
           <!-- Filter Shops (Right at top for zero scrolling) -->
           <div class="flex flex-wrap gap-2">
-            <input id="superShopSearchInput" type="search" class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" placeholder="🔍 दुकान, गाँव या मोबाइल नंबर खोजें..." />
+            <input id="superShopSearchInput" type="search" class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" placeholder="🔍 दुकान, गाँव, जिला, पिनकोड या मोबाइल नंबर खोजें..." />
             <select id="superShopVillageFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold">
               <option value="ALL">🌐 सभी गाँव</option>
             </select>
@@ -1208,7 +1208,7 @@
         <details class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
           <summary class="cursor-pointer select-none flex items-center justify-between gap-2">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ गाँव मैनेजर (50+ गाँव जोड़ें / देखें)</h3>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ गाँव मैनेजर (असीमित गाँव जोड़ें / देखें)</h3>
               <p class="text-[11px] text-slate-500">नया गाँव जोड़ने या गाँव सूची देखने के लिए यहाँ टैप करें ▾</p>
             </div>
           </summary>
@@ -1325,7 +1325,7 @@
               <div id="itemPhotoUploaderBox" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3 flex flex-col sm:flex-row sm:items-center gap-3">
                 <div class="flex items-center gap-3 min-w-0">
                   <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
-                    <img id="itemPhotoPreviewImg" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+                    <img id="itemPhotoPreviewImg" src="" alt="Preview" class="hidden w-full h-full object-cover" onerror="this.classList.add('hidden');document.getElementById('itemPhotoEmptyIcon')?.classList.remove('hidden');" />
                     <span id="itemPhotoEmptyIcon" class="text-2xl text-slate-300">📷</span>
                   </div>
                   <div class="min-w-0 flex-1 space-y-1">
@@ -2915,6 +2915,9 @@
       recordedSeenForSeed: null,
       detailItemId: null,
       pendingItemPhoto: null,
+      uploadedUnattachedPhotoUrl: "",
+      mpVisibleLimit: 40,
+      superShopVisibleLimit: 30,
       cart: safeStorageJson("gr_cart", {}),
       appliedCoupon: null,
       gps: null,
@@ -4337,7 +4340,7 @@
       ["1l", "1 l", "1 litre", "1 liter", "1ltr", "1 ltr"],
       ["1.25l", "1.25 l", "1.25 litre", "1.25 liter", "1.25ltr", "1.25 ltr"],
       ["litre", "liter", "ltr", "लीटर"],
-      // Multi-shop rural marketplace foods (for 100+ partner village shops)
+      // Multi-shop rural marketplace foods (scalable across partner village shops)
       ["chai", "chay", "tea", "kulhad", "चाय", "कुल्हड़"],
       ["coffee", "koffee", "cofi", "kafi", "कॉफी", "कॉफ़ी", "काफी"],
       ["jalebi", "jlebi", "jaleebi", "जलेबी"],
@@ -4566,7 +4569,7 @@
 
     function getItemSearchIndex(item) {
       const cat = item.category || "Snacks";
-      const cacheKey = `${state.lang}|${item.updatedAt || ""}|${item.nameHi}|${item.nameEn}|${cat}`;
+      const cacheKey = `${state.lang}|${item.updatedAt || ""}|${item.nameHi}|${item.nameEn}|${item.descHi || ""}|${item.descEn || ""}|${cat}`;
       const cached = _itemSearchIdxCache.get(item);
       if (cached && cached.cacheKey === cacheKey) return cached;
 
@@ -7710,6 +7713,8 @@
 
     function logoutAdmin() {
       stopAdminAutoRefresh();
+      clearPendingItemPhoto();
+      cleanupUploadedUnattachedPhoto();
       state.adminToken = "";
       state.adminRole = "SUPER_ADMIN";
       state.adminScopedShopId = "";
@@ -8665,6 +8670,7 @@
           const item = state.adminMenu.find((m) => m._id === btn.dataset.editItem);
           if (!item) return;
           clearPendingItemPhoto();
+          cleanupUploadedUnattachedPhoto();
           document.getElementById("editItemId").value = item._id;
           document.getElementById("itemNameHi").value = item.nameHi;
           document.getElementById("itemNameEn").value = item.nameEn;
@@ -8735,6 +8741,26 @@
       if (galIn) galIn.value = "";
     }
 
+    function cleanupUploadedUnattachedPhoto() {
+      const url = state.uploadedUnattachedPhotoUrl;
+      if (!url) return;
+      state.uploadedUnattachedPhotoUrl = "";
+      if (!state.adminToken) return;
+      try {
+        apiFetch("/api/admin/media/cleanup-orphan", {
+          method: "POST",
+          body: JSON.stringify({ imageUrl: url }),
+        }, true).catch(() => {});
+      } catch (_) {}
+    }
+
+    function closeMenuItemFormSafely() {
+      clearPendingItemPhoto();
+      cleanupUploadedUnattachedPhoto();
+      const card = document.getElementById("menuItemFormCard");
+      if (card) card.classList.add("hidden");
+    }
+
     function updateItemPhotoPreview(srcUrl, metaText) {
       const imgEl = document.getElementById("itemPhotoPreviewImg");
       const iconEl = document.getElementById("itemPhotoEmptyIcon");
@@ -8756,8 +8782,11 @@
     }
 
     async function compressImageForMenu(file) {
-      if (!file || !file.type || !file.type.startsWith("image/")) {
+      if (!file || (file.type && !file.type.startsWith("image/"))) {
         throw new Error(state.lang === "hi" ? "कृपया केवल फोटो (Image) चुनें" : "Please select a valid image file.");
+      }
+      if (file.size && file.size > 30 * 1024 * 1024) {
+        throw new Error(state.lang === "hi" ? "फोटो 30 MB से छोटी होनी चाहिए" : "Image must be smaller than 30 MB.");
       }
       const maxDim = 640;
       let bitmap = null;
@@ -8893,14 +8922,17 @@
     });
     document.getElementById("itemCameraInput").addEventListener("change", (e) => {
       const f = e.target.files && e.target.files[0];
+      e.target.value = "";
       if (f) handleSelectedMenuPhoto(f);
     });
     document.getElementById("itemGalleryInput").addEventListener("change", (e) => {
       const f = e.target.files && e.target.files[0];
+      e.target.value = "";
       if (f) handleSelectedMenuPhoto(f);
     });
     document.getElementById("btnClearItemPhoto").addEventListener("click", () => {
       clearPendingItemPhoto();
+      cleanupUploadedUnattachedPhoto();
       document.getElementById("itemImageUrl").value = "";
       updateItemPhotoPreview("", t("photoDefaultHint"));
     });
@@ -8915,6 +8947,7 @@
 
     document.getElementById("openAddItemBtn").addEventListener("click", () => {
       clearPendingItemPhoto();
+      cleanupUploadedUnattachedPhoto();
       document.getElementById("adminMenuForm").reset();
       document.getElementById("editItemId").value = "";
       document.getElementById("itemCategory").value = "Snacks";
@@ -8926,8 +8959,7 @@
       document.getElementById("menuItemFormCard").classList.remove("hidden");
     });
     document.getElementById("cancelMenuFormBtn").addEventListener("click", () => {
-      clearPendingItemPhoto();
-      document.getElementById("menuItemFormCard").classList.add("hidden");
+      closeMenuItemFormSafely();
     });
 
     document.getElementById("adminMenuForm").addEventListener("submit", async (e) => {
@@ -8968,7 +9000,9 @@
       try {
         if (state.pendingItemPhoto) {
           if (saveBtnText) saveBtnText.textContent = t("uploadingPhoto");
+          cleanupUploadedUnattachedPhoto();
           const uploadedUrl = await uploadPendingPhotoToCloudinary(state.pendingItemPhoto);
+          state.uploadedUnattachedPhotoUrl = uploadedUrl;
           payload.imageUrl = uploadedUrl;
           document.getElementById("itemImageUrl").value = uploadedUrl;
           clearPendingItemPhoto();
@@ -8976,6 +9010,7 @@
         if (saveBtnText) saveBtnText.textContent = t("save");
         if (editId) await apiFetch(`/api/admin/menu/${editId}`, { method: "PUT", body: JSON.stringify(payload) }, true);
         else await apiFetch("/api/admin/menu", { method: "POST", body: JSON.stringify(payload) }, true);
+        state.uploadedUnattachedPhotoUrl = "";
         document.getElementById("menuItemFormCard").classList.add("hidden");
         await refreshAdminData();
         await loadStoreData();
@@ -10806,6 +10841,7 @@
       pills.querySelectorAll("[data-mp-v]").forEach((b) =>
         b.addEventListener("click", () => {
           state.mpVillageFilter = b.dataset.mpV;
+          state.mpVisibleLimit = 40;
           renderMarketplaceModal();
         })
       );
@@ -10851,39 +10887,54 @@
       }
 
       const activeId = state.settings?.shopId || state.selectedShopId;
-      grid.innerHTML = filtered
-        .map((s) => {
-          const isCurrent = s._id === activeId;
-          const sName = isHi ? s.nameHi : s.nameEn;
-          const vName = isHi ? s.villageNameHi : s.villageNameEn;
-          const tagline = (isHi ? s.taglineHi : s.taglineEn) || s.taglineHi || s.taglineEn || "";
-          const statusBadge = s.isOpen
-            ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">🟢 ${isHi ? "खुला है" : "Open"}</span>`
-            : `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold">🔴 ${isHi ? "बंद" : "Closed"}</span>`;
-          return `<div class="rounded-2xl p-3.5 border ${
-            isCurrent ? "border-orange-500 bg-orange-50/40 ring-2 ring-orange-200" : "border-slate-200 bg-white hover:border-orange-300"
-          } shadow-sm flex flex-col justify-between gap-2.5 transition">
-            <div class="space-y-1">
-              <div class="flex items-start justify-between gap-2">
-                <div class="font-extrabold text-sm text-slate-900 leading-snug">🏪 ${escapeHtml(sName)}</div>
-                ${statusBadge}
+      const visibleLimit = Math.max(40, state.mpVisibleLimit || 40);
+      const visibleShops = filtered.slice(0, visibleLimit);
+      const remainingMp = filtered.length - visibleShops.length;
+      grid.innerHTML =
+        visibleShops
+          .map((s) => {
+            const isCurrent = s._id === activeId;
+            const sName = isHi ? s.nameHi : s.nameEn;
+            const vName = isHi ? s.villageNameHi : s.villageNameEn;
+            const tagline = (isHi ? s.taglineHi : s.taglineEn) || s.taglineHi || s.taglineEn || "";
+            const statusBadge = s.isOpen
+              ? `<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">🟢 ${isHi ? "खुला है" : "Open"}</span>`
+              : `<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-extrabold">🔴 ${isHi ? "बंद" : "Closed"}</span>`;
+            return `<div class="rounded-2xl p-3.5 border ${
+              isCurrent ? "border-orange-500 bg-orange-50/40 ring-2 ring-orange-200" : "border-slate-200 bg-white hover:border-orange-300"
+            } shadow-sm flex flex-col justify-between gap-2.5 transition">
+              <div class="space-y-1">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="font-extrabold text-sm text-slate-900 leading-snug">🏪 ${escapeHtml(sName)}</div>
+                  ${statusBadge}
+                </div>
+                <div class="text-[11px] font-bold text-orange-700">📍 ${escapeHtml(vName)} • ⏱️ ${escapeHtml(s.deliveryEtaText || "20–35 min")}</div>
+                ${tagline ? `<p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(tagline)}</p>` : ""}
+                <div class="text-[10px] font-semibold text-slate-500 pt-0.5">
+                  🛵 ₹${Number(s.deliveryCharge || 0)} ${s.freeDeliveryAbove > 0 ? (isHi ? `(₹${s.freeDeliveryAbove}+ फ्री)` : `(Free ₹${s.freeDeliveryAbove}+)`) : ""} • ${isHi ? "न्यूनतम" : "Min"} ₹${Number(s.minOrderAmount || 0)}
+                </div>
               </div>
-              <div class="text-[11px] font-bold text-orange-700">📍 ${escapeHtml(vName)} • ⏱️ ${escapeHtml(s.deliveryEtaText || "20–35 min")}</div>
-              ${tagline ? `<p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(tagline)}</p>` : ""}
-              <div class="text-[10px] font-semibold text-slate-500 pt-0.5">
-                🛵 ₹${Number(s.deliveryCharge || 0)} ${s.freeDeliveryAbove > 0 ? (isHi ? `(₹${s.freeDeliveryAbove}+ फ्री)` : `(Free ₹${s.freeDeliveryAbove}+)`) : ""} • ${isHi ? "न्यूनतम" : "Min"} ₹${Number(s.minOrderAmount || 0)}
-              </div>
-            </div>
-            <button type="button" data-select-shop="${escapeHtml(s._id)}" class="w-full py-2 rounded-xl text-xs font-extrabold transition ${
-              isCurrent
-                ? "bg-slate-900 text-white"
-                : "bg-orange-600 hover:bg-orange-700 text-white shadow-sm"
-            }">
-              ${isCurrent ? (isHi ? "✓ अभी यही दुकान खुली है" : "✓ Currently Selected") : (isHi ? "मेनू देखें →" : "View Menu →")}
-            </button>
-          </div>`;
-        })
-        .join("");
+              <button type="button" data-select-shop="${escapeHtml(s._id)}" class="w-full py-2 rounded-xl text-xs font-extrabold transition ${
+                isCurrent
+                  ? "bg-slate-900 text-white"
+                  : "bg-orange-600 hover:bg-orange-700 text-white shadow-sm"
+              }">
+                ${isCurrent ? (isHi ? "✓ अभी यही दुकान खुली है" : "✓ Currently Selected") : (isHi ? "मेनू देखें →" : "View Menu →")}
+              </button>
+            </div>`;
+          })
+          .join("") +
+        (remainingMp > 0
+          ? `<div class="col-span-full pt-1 text-center"><button id="mpLoadMoreBtn" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow">➕ ${isHi ? `और दुकानें दिखाएँ (${remainingMp} बाकी)` : `Show More Shops (${remainingMp} left)`}</button></div>`
+          : "");
+
+      const mpLoadMoreBtn = document.getElementById("mpLoadMoreBtn");
+      if (mpLoadMoreBtn) {
+        mpLoadMoreBtn.addEventListener("click", () => {
+          state.mpVisibleLimit = (state.mpVisibleLimit || 40) + 40;
+          renderMarketplaceModal();
+        });
+      }
 
       grid.querySelectorAll("[data-select-shop]").forEach((btn) =>
         btn.addEventListener("click", async () => {
@@ -10949,6 +11000,7 @@
     });
     document.getElementById("mpSearchInput").addEventListener("input", (e) => {
       state.mpSearch = e.target.value;
+      state.mpVisibleLimit = 40;
       renderMarketplaceModal();
     });
 
@@ -11147,22 +11199,39 @@
         );
       }
 
-      // 5. Shops List (Filtered)
+      // 5. Shops List (Filtered + Scalable Pagination + Fuzzy Search)
       const sList = document.getElementById("superShopsList");
       if (sList) {
         const q = normalizeSearchText(state.superShopSearch || "");
         const vf = state.superShopVillageFilter || "ALL";
+        const villageById = new Map(villages.map((v) => [v._id, v]));
         const filteredShops = shops.filter((s) => {
           if (vf !== "ALL" && s.villageId !== vf) return false;
           if (!q) return true;
+          const vObj = villageById.get(s.villageId);
           const hay = normalizeSearchText(
-            [s.nameHi, s.nameEn, s.slug, s.villageNameHi, s.villageNameEn, s.ownerName, s.ownerPhone].filter(Boolean).join(" ")
+            [s.nameHi, s.nameEn, s.slug, s.villageNameHi, s.villageNameEn, s.ownerName, s.ownerPhone, vObj?.district, vObj?.pincode]
+              .filter(Boolean)
+              .join(" ")
           );
-          return q.split(/\s+/).every((tok) => !tok || hay.includes(tok));
+          const hayWords = hay.split(/\s+/).filter(Boolean);
+          return q.split(/\s+/).every((tok) => {
+            if (!tok) return true;
+            if (hay.includes(tok)) return true;
+            if (tok.length >= 5) {
+              const maxDist = tok.length >= 8 ? 2 : 1;
+              return hayWords.some((w) => w.length >= 4 && Math.abs(w.length - tok.length) <= maxDist && damerauLevenshtein(tok, w, maxDist) <= maxDist);
+            }
+            return false;
+          });
         });
 
+        const superVisLim = Math.max(30, state.superShopVisibleLimit || 30);
+        const visibleSuperShops = filteredShops.slice(0, superVisLim);
+        const remainingSuperShops = filteredShops.length - visibleSuperShops.length;
+
         sList.innerHTML = filteredShops.length
-          ? filteredShops
+          ? visibleSuperShops
               .map((s) => {
                 const walletColor = s.isWalletPaused
                   ? "bg-red-100 text-red-800 border-red-300"
@@ -11229,8 +11298,19 @@
                   </div>
                 </div>`;
               })
-              .join("")
+              .join("") +
+            (remainingSuperShops > 0
+              ? `<div class="pt-1 text-center"><button id="superLoadMoreShopsBtn" type="button" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow">➕ और दुकानें दिखाएँ (${remainingSuperShops} बाकी)</button></div>`
+              : "")
           : `<div class="py-8 text-center text-xs font-bold text-slate-400">कोई दुकान नहीं मिली।</div>`;
+
+        const superLoadMoreBtn = document.getElementById("superLoadMoreShopsBtn");
+        if (superLoadMoreBtn) {
+          superLoadMoreBtn.addEventListener("click", () => {
+            state.superShopVisibleLimit = (state.superShopVisibleLimit || 30) + 30;
+            renderSuperAdminNetwork(true);
+          });
+        }
 
         sList.querySelectorAll("[data-sw-open]").forEach((btn) =>
           btn.addEventListener("click", () => openSuperWalletModal(btn.dataset.swOpen))
@@ -11489,10 +11569,12 @@
 
     document.getElementById("superShopSearchInput").addEventListener("input", (e) => {
       state.superShopSearch = e.target.value;
+      state.superShopVisibleLimit = 30;
       renderSuperAdminNetwork(false);
     });
     document.getElementById("superShopVillageFilter").addEventListener("change", (e) => {
       state.superShopVillageFilter = e.target.value;
+      state.superShopVisibleLimit = 30;
       renderSuperAdminNetwork(false);
     });
 
@@ -11979,9 +12061,10 @@
         const adminDash = document.getElementById("adminDashboard");
         if (adminDash && !adminDash.classList.contains("hidden")) {
           if (menuFormCard && !menuFormCard.classList.contains("hidden")) {
-            menuFormCard.classList.add("hidden");
+            closeMenuItemFormSafely();
             return "HANDLED";
           }
+          closeMenuItemFormSafely();
           stopAdminAutoRefresh();
           adminDash.classList.add("hidden");
           loadStoreData(0, true);
@@ -12154,6 +12237,5 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a620bbabcc60d40b',t:'MTc5NTk0NjA4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a620bbabcc60d40b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
