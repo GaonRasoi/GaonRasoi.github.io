@@ -3876,7 +3876,10 @@
         else if (state.selectedShopId) qs.set("shopId", state.selectedShopId);
         const storeUrl = qs.toString() ? `/api/store?${qs.toString()}` : "/api/store";
         const fetchOpts = { captureEtag: true };
-        if (silent && hadCachedMenu && state._storeEtag && state._storeEtagUrl === storeUrl) {
+        const etagShopMatches =
+          (state.selectedShopId && state._storeEtagShopId === state.selectedShopId) ||
+          state._storeEtagUrl === storeUrl;
+        if (silent && hadCachedMenu && state._storeEtag && etagShopMatches) {
           fetchOpts.headers = { "If-None-Match": state._storeEtag };
         }
         const data = await apiFetch(storeUrl, fetchOpts);
@@ -3890,6 +3893,7 @@
         if (data && data.__etag) {
           state._storeEtag = data.__etag;
           state._storeEtagUrl = storeUrl;
+          state._storeEtagShopId = data.settings?.shopId || state.selectedShopId || "";
         }
         if (data.serverNow) {
           state.clockOffsetMs = Date.now() - new Date(data.serverNow).getTime();
@@ -4345,8 +4349,7 @@
         .replace(/\baluburger\b/g, "veg burger")
         .replace(/\balooburger\b/g, "veg burger")
         .replace(/\bvegchowmein\b/g, "veg chowmein")
-        .replace(/\bchow\s+mein\b/g, "chowmein")
-        .replace(/\bcha[uw]\s*m[ei]{1,2}n\b/g, "chowmein")
+        .replace(/\bch(?:a[uw]|ow|ao|o)\s*m[ei]{1,2}n\b/g, "chowmein")
         .replace(/\bmo\s+mo[sz]?\b/g, "momos")
         .replace(/\beggchowmein\b/g, "egg chowmein")
         .replace(/\bandachowmein\b/g, "egg chowmein")
@@ -4569,18 +4572,19 @@
       return entry;
     }
 
-    function fastWordMatch(words, wordSet, tok, allowFuzzy = true) {
+    function fastWordMatch(words, wordSet, tok, allowFuzzy = true, minPrefixLen = 3) {
       if (!tok) return false;
       if (wordSet && wordSet.has(tok)) return true;
       if (/^\d/.test(tok)) return false;
       const isDeva = HAS_DEVANAGARI_RE.test(tok);
-      const canPrefix = tok.length >= 3;
+      const canPrefix = tok.length >= minPrefixLen;
       // Strict fuzzy rules: prevent false positives like ठंडा<->अंडा, fries<->fried, party<->patty, dosa<->dost
       const canFuzzy = allowFuzzy && !isDeva && tok.length >= 6;
       for (let i = 0; i < words.length; i++) {
         const w = words[i];
         if (w === tok) return true;
         if (/^\d/.test(w)) continue;
+        if (tok === "egg" && w.startsWith("eggless")) continue;
         if (canPrefix && w.startsWith(tok)) return true;
         if (canFuzzy && w.length >= 6 && !HAS_DEVANAGARI_RE.test(w) && tok[0] === w[0]) {
           const maxDist = tok.length >= 8 && w.length >= 8 ? 2 : 1;
@@ -4791,10 +4795,10 @@
         return intent.maxPrice !== null || intent.requireVeg || intent.requireNonVeg || intent.requireFreeDelivery;
       }
 
-      const { haystack, hayWords, hayWordSet } = idx;
+      const { titleWords, titleWordSet, haystack, hayWords, hayWordSet } = idx;
       if (tokens.length > 1) {
         return tokenPlans.every(({ tok, expanded }) => {
-          if (fastWordMatch(hayWords, hayWordSet, tok, true)) return true;
+          if (fastWordMatch(titleWords, titleWordSet, tok, true, 2) || fastWordMatch(hayWords, hayWordSet, tok, true, 3)) return true;
           if (hasDrinkBrand && SMALL_BOTTLE_HINTS.has(tok)) {
             if (["400ml", "500ml", "250ml", "185ml"].some((sz) => hayWordSet.has(sz))) return true;
           }
@@ -4802,13 +4806,13 @@
             if (["1l", "1.25l", "litre", "family"].some((sz) => hayWordSet.has(sz))) return true;
           }
           return expanded.some(({ term, isPhrase }) =>
-            isPhrase ? haystack.includes(term) : fastWordMatch(hayWords, hayWordSet, term, false)
+            isPhrase ? haystack.includes(term) : fastWordMatch(hayWords, hayWordSet, term, false, 3)
           );
         });
       }
 
-      if (fastWordMatch(hayWords, hayWordSet, q, true)) return true;
-      return fullExpanded.some((term) => (term.includes(" ") ? haystack.includes(term) : fastWordMatch(hayWords, hayWordSet, term, false)));
+      if (fastWordMatch(titleWords, titleWordSet, q, true, 2) || fastWordMatch(hayWords, hayWordSet, q, true, 3)) return true;
+      return fullExpanded.some((term) => (term.includes(" ") ? haystack.includes(term) : fastWordMatch(hayWords, hayWordSet, term, false, 3)));
     }
 
     function getCategoryLabel(cat) {
@@ -6001,18 +6005,22 @@
       }
 
       const q = (state.customerOrderSearch || "").trim().toLowerCase();
+      const qNoHash = q.replace(/^#/, "");
       const filtered = orders.filter((ord) => {
         const st = ord.status || "Pending";
         const isActive = ["Pending", "Cooking", "Out for Delivery"].includes(st);
         if (state.customerOrderFilter === "Active" && !isActive) return false;
         if (state.customerOrderFilter === "Delivered" && st !== "Delivered") return false;
         if (state.customerOrderFilter === "Cancelled" && st !== "Cancelled") return false;
-        if (!q) return true;
+        if (!qNoHash) return true;
         const itemText = (ord.items || []).map((i) => `${i.nameHi || ""} ${i.nameEn || ""}`).join(" ").toLowerCase();
         return (
-          (ord.orderNumber || "").toLowerCase().includes(q) ||
-          (ord.customerName || "").toLowerCase().includes(q) ||
-          itemText.includes(q)
+          (ord.orderNumber || "").toLowerCase().includes(qNoHash) ||
+          (ord.customerName || "").toLowerCase().includes(qNoHash) ||
+          (ord.shopNameHi || "").toLowerCase().includes(qNoHash) ||
+          (ord.shopNameEn || "").toLowerCase().includes(qNoHash) ||
+          itemText.includes(qNoHash) ||
+          (ord.items || []).some((it) => itemMatchesSearch(it, q))
         );
       });
 
@@ -7430,10 +7438,10 @@
       stopAdminAutoRefresh();
       if (!state.autoRefreshEnabled) return;
       state.autoRefreshTimer = setInterval(() => {
-        if (!document.getElementById("adminDashboard").classList.contains("hidden")) {
+        if (!document.hidden && !document.getElementById("adminDashboard").classList.contains("hidden")) {
           refreshAdminData(true);
         }
-      }, 15000);
+      }, 30000);
     }
 
     function stopAdminAutoRefresh() {
@@ -7541,6 +7549,48 @@
 
     async function refreshAdminData(isBackground = false) {
       try {
+        if (isBackground) {
+          // Lightweight background sync: fetch ONLY orders & shop wallet status (saves ~85% data & DB load)
+          const [ordersRes, verifyRes] = await Promise.all([
+            apiFetch("/api/admin/orders", {}, true),
+            apiFetch("/api/admin/verify", {}, true),
+          ]);
+          if (verifyRes && verifyRes.shop) {
+            state.adminShopInfo = verifyRes.shop;
+            state.adminRole = verifyRes.role || state.adminRole;
+            state.adminScopedShopId = verifyRes.shopId || state.adminScopedShopId;
+            if (state.superOverview && Array.isArray(state.superOverview.shops)) {
+              const idx = state.superOverview.shops.findIndex((s) => s._id === verifyRes.shop._id);
+              if (idx >= 0) {
+                state.superOverview.shops[idx] = {
+                  ...state.superOverview.shops[idx],
+                  walletBalance: Number(verifyRes.shop.walletBalance ?? state.superOverview.shops[idx].walletBalance),
+                  isWalletPaused: Boolean(verifyRes.shop.isWalletPaused),
+                  platformFeePerOrder: Number(verifyRes.shop.platformFeePerOrder ?? state.superOverview.shops[idx].platformFeePerOrder),
+                  isOpen: Boolean(verifyRes.shop.isOpen),
+                  isApproved: Boolean(verifyRes.shop.isApproved),
+                };
+              }
+            }
+          }
+          updateAdminRoleChrome();
+          const newOrders = ordersRes.orders || [];
+          const newPendingCount = newOrders.filter((o) => o.status === "Pending").length;
+          if (state.lastPendingCount !== null && newPendingCount > state.lastPendingCount) {
+            playNewOrderChime();
+          }
+          state.lastPendingCount = newPendingCount;
+          state.adminOrders = newOrders;
+          state.adminBlockedSet = new Set(ordersRes.blockedNumbers || []);
+          const ordersListEl = document.getElementById("adminOrdersList");
+          const activeInsideOrders =
+            ordersListEl && document.activeElement && ordersListEl.contains(document.activeElement);
+          if (!activeInsideOrders) {
+            renderAdminOrders();
+          }
+          return true;
+        }
+
         const calls = [
           apiFetch("/api/admin/orders", {}, true),
           apiFetch("/api/admin/menu", {}, true),
@@ -7570,11 +7620,7 @@
         updateAdminRoleChrome();
 
         const newOrders = ordersRes.orders || [];
-        const newPendingCount = newOrders.filter((o) => o.status === "Pending").length;
-        if (isBackground && state.lastPendingCount !== null && newPendingCount > state.lastPendingCount) {
-          playNewOrderChime();
-        }
-        state.lastPendingCount = newPendingCount;
+        state.lastPendingCount = newOrders.filter((o) => o.status === "Pending").length;
 
         state.adminOrders = newOrders;
         state.adminBlockedSet = new Set(ordersRes.blockedNumbers || []);
@@ -7591,12 +7637,7 @@
           state.settings = settingsRes.settings;
           updateLiveTimerUI();
         }
-        const ordersListEl = document.getElementById("adminOrdersList");
-        const activeInsideOrders =
-          isBackground && ordersListEl && document.activeElement && ordersListEl.contains(document.activeElement);
-        if (!activeInsideOrders) {
-          renderAdminOrders();
-        }
+        renderAdminOrders();
         renderAdminMenu();
         renderAdminAnalytics();
         renderAdminExpenses();
@@ -7604,11 +7645,9 @@
         renderAdminCustomers();
         renderAdminCoupons();
         if (state.adminRole === "SUPER_ADMIN" && state.superOverview) {
-          renderSuperAdminNetwork(!isBackground);
+          renderSuperAdminNetwork(true);
         }
-        if (!isBackground) {
-          renderAdminSettings();
-        }
+        renderAdminSettings();
         return true;
       } catch (err) {
         if (err.status === 401 || err.status === 403) {
@@ -7688,18 +7727,19 @@
       );
 
       const q = state.adminOrderSearch.trim().toLowerCase();
+      const qNoHash = q.replace(/^#/, "");
       const rawDigitsQ = q.replace(/\D/g, "");
       const digitsQ = normalizeIndianPhone(q) || (rawDigitsQ.length === 12 && rawDigitsQ.startsWith("91") ? rawDigitsQ.slice(2) : rawDigitsQ.length === 11 && rawDigitsQ.startsWith("0") ? rawDigitsQ.slice(1) : rawDigitsQ);
       const filtered = state.adminOrders.filter((o) => {
         const stOk = state.adminOrderFilter === "All" || o.status === state.adminOrderFilter;
         if (!stOk) return false;
-        if (!q) return true;
+        if (!qNoHash) return true;
         return (
-          (o.orderNumber || "").toLowerCase().includes(q) ||
-          (o.customerName || "").toLowerCase().includes(q) ||
-          (o.phone || "").includes(q) ||
+          (o.orderNumber || "").toLowerCase().includes(qNoHash) ||
+          (o.customerName || "").toLowerCase().includes(qNoHash) ||
+          (o.phone || "").includes(qNoHash) ||
           (digitsQ.length >= 4 && (o.phone || "").includes(digitsQ)) ||
-          (o.address || "").toLowerCase().includes(q) ||
+          (o.address || "").toLowerCase().includes(qNoHash) ||
           (o.items || []).some((it) => itemMatchesSearch(it, q))
         );
       });
@@ -10532,7 +10572,7 @@
           if (hay.includes(tok)) return true;
           if (tok.length >= 4) {
             const maxDist = tok.length >= 9 ? 3 : tok.length >= 7 ? 2 : 1;
-            return hayWords.some((w) => w.length >= 3 && Math.abs(w.length - tok.length) <= maxDist && damerauLevenshtein(tok, w) <= maxDist);
+            return hayWords.some((w) => w.length >= 3 && Math.abs(w.length - tok.length) <= maxDist && damerauLevenshtein(tok, w, maxDist) <= maxDist);
           }
           return false;
         });
@@ -10845,19 +10885,15 @@
       // 5. Shops List (Filtered)
       const sList = document.getElementById("superShopsList");
       if (sList) {
-        const q = (state.superShopSearch || "").trim().toLowerCase();
+        const q = normalizeSearchText(state.superShopSearch || "");
         const vf = state.superShopVillageFilter || "ALL";
         const filteredShops = shops.filter((s) => {
           if (vf !== "ALL" && s.villageId !== vf) return false;
           if (!q) return true;
-          return (
-            (s.nameHi || "").toLowerCase().includes(q) ||
-            (s.nameEn || "").toLowerCase().includes(q) ||
-            (s.villageNameHi || "").toLowerCase().includes(q) ||
-            (s.villageNameEn || "").toLowerCase().includes(q) ||
-            (s.ownerName || "").toLowerCase().includes(q) ||
-            (s.ownerPhone || "").includes(q)
+          const hay = normalizeSearchText(
+            [s.nameHi, s.nameEn, s.slug, s.villageNameHi, s.villageNameEn, s.ownerName, s.ownerPhone].filter(Boolean).join(" ")
           );
+          return q.split(/\s+/).every((tok) => !tok || hay.includes(tok));
         });
 
         sList.innerHTML = filteredShops.length
@@ -10944,6 +10980,7 @@
             state.adminScopedShopId = btn.dataset.scopeShop;
             state.lastPendingCount = null;
             sessionStorage.setItem("gr_admin_shop_id", state.adminScopedShopId);
+            try { localStorage.setItem("gr_admin_shop_id", state.adminScopedShopId); } catch (_) {}
             switchAdminTab("orders");
             await refreshAdminData(false);
             showToast("🏪 चयनित दुकान का पैनल खुल गया", "info");
@@ -11090,6 +11127,7 @@
       state.adminScopedShopId = e.target.value;
       state.lastPendingCount = null;
       sessionStorage.setItem("gr_admin_shop_id", state.adminScopedShopId);
+      try { localStorage.setItem("gr_admin_shop_id", state.adminScopedShopId); } catch (_) {}
       await refreshAdminData(false);
       showToast("🏪 सक्रिय दुकान बदल दी गई", "info");
     });
@@ -11271,8 +11309,8 @@
         await apiFetch(`/api/super/shops/${sid}/wallet`, {
           method: "POST",
           body: JSON.stringify({
-            type: "ADJUSTMENT",
-            amount: delta,
+            type: "SET_BALANCE",
+            targetBalance: 0,
             utrReference: document.getElementById("swUtr").value.trim(),
             note: document.getElementById("swNote").value.trim() || `Wallet reset to ₹0 by Super Admin (was ₹${curBal})`,
           }),
@@ -11299,6 +11337,7 @@
 
       let signedAmt = 0;
       let apiType = "RECHARGE";
+      let targetBalanceVal = null;
       let newBal = curBal;
       let dialogTitle = "";
       let confirmBtnText = "";
@@ -11311,7 +11350,8 @@
           showToast(`इस दुकान का वॉलेट पहले से ₹${curBal} है!`, "info");
           return;
         }
-        apiType = "ADJUSTMENT";
+        apiType = "SET_BALANCE";
+        targetBalanceVal = targetBal;
         newBal = targetBal;
         dialogTitle = `वॉलेट बैलेंस सीधा ₹${targetBal} करें?`;
         confirmBtnText = `हाँ, ₹${targetBal} सेट करें`;
@@ -11343,18 +11383,24 @@
       if (!ok) return;
 
       try {
-        await apiFetch(`/api/super/shops/${sid}/wallet`, {
+        const reqBody = {
+          type: apiType,
+          utrReference: document.getElementById("swUtr").value.trim(),
+          note: document.getElementById("swNote").value.trim() || defaultNote,
+        };
+        if (apiType === "SET_BALANCE") {
+          reqBody.targetBalance = targetBalanceVal;
+        } else {
+          reqBody.amount = signedAmt;
+        }
+        const walletRes = await apiFetch(`/api/super/shops/${sid}/wallet`, {
           method: "POST",
-          body: JSON.stringify({
-            type: apiType,
-            amount: signedAmt,
-            utrReference: document.getElementById("swUtr").value.trim(),
-            note: document.getElementById("swNote").value.trim() || defaultNote,
-          }),
+          body: JSON.stringify(reqBody),
         }, true);
+        const confirmedBal = walletRes?.shop?.walletBalance ?? newBal;
         document.getElementById("superWalletModal").classList.add("hidden");
         await refreshAdminData(false);
-        showToast(`✅ वॉलेट अपडेट हो गया! नया बैलेंस: ₹${newBal}`, "info");
+        showToast(`✅ वॉलेट अपडेट हो गया! नया बैलेंस: ₹${confirmedBal}`, "info");
       } catch (err) {
         showToast(err.message, true);
       }
@@ -11481,6 +11527,7 @@
       const ids = [
         "adminDashboard",
         "adminLoginModal",
+        "adminPinResetModal",
         "checkoutModal",
         "gpsPinMapModal",
         "orderSuccessModal",
@@ -11626,6 +11673,7 @@
         const priorityModals = [
           "gpsPinMapModal",
           "appInstallPopupModal",
+          "adminPinResetModal",
           "superWalletModal",
           "superEditShopModal",
           "walletLedgerModal",
@@ -11644,6 +11692,8 @@
           if (el && !el.classList.contains("hidden")) {
             if (id === "legalPageModal") {
               closeLegalPage();
+            } else if (id === "adminPinResetModal") {
+              closeAdminPinResetModal();
             } else if (id === "appInstallPopupModal") {
               dismissAppInstallPopup();
             } else {
@@ -11705,6 +11755,7 @@
           "orderSuccessModal",
           "adminDashboard",
           "adminLoginModal",
+          "adminPinResetModal",
           "manualOrderModal",
           "superWalletModal",
           "superEditShopModal",
@@ -11758,7 +11809,8 @@
           cache: "no-cache"
         });
         if (!res.ok) return;
-        const etag = res.headers.get("etag") || res.headers.get("last-modified") || "";
+        const rawEtag = res.headers.get("etag") || res.headers.get("last-modified") || "";
+        const etag = rawEtag.trim().replace(/^[Ww]\//, "");
         if (!etag) return;
         if (__initialPageEtag === null) {
           __initialPageEtag = etag;
@@ -11820,6 +11872,7 @@
     setInterval(() => {
       if (!document.hidden && document.getElementById("adminDashboard").classList.contains("hidden") && !state.isPlacingOrder) {
         loadStoreData(0, true);
+        checkBrowserHtmlVersionSync(false);
       }
     }, 180000);
 
@@ -11836,5 +11889,6 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61fb9093a6a8e74',t:'MTc5NTkzNTQ5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61fb9093a6a8e74',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6203cb90eea214e',t:'MTc5NTk0MDg4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6203cb90eea214e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
