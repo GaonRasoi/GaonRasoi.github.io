@@ -1106,10 +1106,12 @@
         </div>
       </div>
 
-      <!-- Super Admin Active Shop Switcher -->
+      <!-- Super Admin Active Shop Switcher + 1-Tap Wallet Update -->
       <div id="superShopSwitcherBar" class="hidden max-w-6xl mx-auto mt-2.5 flex items-center gap-2 flex-wrap bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5">
         <span class="text-[11px] font-bold text-amber-300 shrink-0">🏪 सक्रिय दुकान:</span>
-        <select id="superActiveShopSelect" class="flex-1 min-w-[200px] bg-slate-900 text-white text-xs font-bold rounded-lg border border-slate-600 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+        <select id="superActiveShopSelect" class="flex-1 min-w-[180px] bg-slate-900 text-white text-xs font-bold rounded-lg border border-slate-600 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+        <button id="superQuickWalletBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm shrink-0 transition active:scale-95">💰 वॉलेट अपडेट</button>
+        <button id="superQuickLedgerBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-slate-100 shrink-0">📜 खाता</button>
         <button id="superCopyActiveShopLinkBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-slate-100 shrink-0">🔗 लिंक कॉपी</button>
       </div>
 
@@ -1137,72 +1139,27 @@
           </div>
           <p id="vendorWalletSubText" class="text-[11px] text-slate-300">हर डिलीवर्ड ऑर्डर पर ₹5 प्लेटफॉर्म फ़ीस अपने-आप कटती है।</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="bannerQuickWalletBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition active:scale-95">💰 वॉलेट अपडेट करें</button>
           <button id="openVendorWalletLedgerBtn" type="button" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-extrabold border border-white/20 transition">📜 वॉलेट खाता देखें</button>
         </div>
       </div>
 
       <!-- TAB 0: SUPER ADMIN MASTER NETWORK (50+ VILLAGES, 100+ SHOPS, ₹5 WALLET) -->
-      <section id="adminTabNetwork" class="hidden space-y-5">
+      <section id="adminTabNetwork" class="hidden space-y-4">
         <!-- Platform Revenue & Scale KPIs -->
         <div id="superKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
 
-        <!-- Village Manager -->
+        <!-- Shop & Prepaid Wallet Manager (Zero-Scroll Priority View) -->
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ गाँव मैनेजर (50+ गाँव जोड़ें)</h3>
-              <p class="text-[11px] text-slate-500">हर गाँव में 2 या जितनी चाहें दुकानें जोड़ें — ग्राहकों को अपने गाँव की दुकानें दिखेंगी।</p>
-            </div>
-          </div>
-          <form id="superAddVillageForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-            <input id="svNameHi" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="गाँव का नाम (हिंदी) जैसे: कामां" />
-            <input id="svNameEn" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="Village Name (English) e.g. Kaman" />
-            <input id="svDistrict" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="ज़िला (जैसे: डीग)" />
-            <input id="svPincode" type="text" maxlength="10" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="पिनकोड (वैकल्पिक)" />
-            <button type="submit" class="py-2 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow transition">➕ गाँव जोड़ें</button>
-          </form>
-          <div id="superVillagesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-        </div>
-
-        <!-- Shop & Prepaid Wallet Manager -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-4">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏪 दुकान व ₹5 प्रीपेड वॉलेट मैनेजर (100+ दुकानें)</h3>
-              <p class="text-[11px] text-slate-500">हर दुकान का अलग लॉगिन, अलग मेनू व ऑर्डर, और हर Delivered ऑर्डर पर तय फ़ीस (जैसे ₹5) ऑटो-वॉलेट से कटती है।</p>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏪 दुकान व ₹5 प्रीपेड वॉलेट मैनेजर (सीधा रीचार्ज)</h3>
+              <p class="text-[11px] text-slate-500">हर दुकान के वॉलेट बैलेंस को तुरंत रीचार्ज/अपडेट करें — हर Delivered ऑर्डर पर तय फ़ीस ऑटो-वॉलेट से कटती है।</p>
             </div>
           </div>
 
-          <form id="superAddShopForm" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-3">
-            <div class="text-xs font-extrabold text-slate-800">➕ नई पार्टनर दुकान जोड़ें</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <select id="ssVillageId" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"></select>
-              <input id="ssNameHi" type="text" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकान नाम (हिंदी) जैसे: शर्मा समोसा सेंटर" />
-              <input id="ssNameEn" type="text" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="Shop Name (English) e.g. Sharma Samosa" />
-              <input id="ssOwnerName" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकानदार का नाम" />
-              <input id="ssOwnerPhone" type="tel" required maxlength="13" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="लॉगिन मोबाइल (10 अंक)*" />
-              <input id="ssPassword" type="text" required minlength="4" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकानदार पासवर्ड (कम से कम 4 अक्षर)*" />
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">प्लेटफ़ॉर्म फ़ीस (₹ / ऑर्डर)</label>
-                <input id="ssPlatformFee" type="number" min="0" value="5" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">शुरुआती वॉलेट बैलेंस</label>
-                <div class="w-full rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-extrabold text-emerald-800">₹0 (केवल असली रीचार्ज पर जोड़ें)</div>
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ लिमिट ₹ (0 = असली प्रीपेड)</label>
-                <input id="ssWalletMinLimit" type="number" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
-              </div>
-              <input id="ssDeliveryCharge" type="number" min="0" value="15" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="डिलीवरी चार्ज ₹ (15)" />
-              <input id="ssMinOrder" type="number" min="0" value="60" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="न्यूनतम ऑर्डर ₹ (60)" />
-              <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
-            </div>
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">🏪 दुकान बनाएँ और चालू करें</button>
-          </form>
-
-          <!-- Filter Shops -->
+          <!-- Filter Shops (Right at top for zero scrolling) -->
           <div class="flex flex-wrap gap-2">
             <input id="superShopSearchInput" type="search" class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" placeholder="🔍 दुकान, गाँव या मोबाइल नंबर खोजें..." />
             <select id="superShopVillageFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold">
@@ -1211,7 +1168,61 @@
           </div>
 
           <div id="superShopsList" class="space-y-3"></div>
+
+          <!-- Collapsible Add Shop Form (keeps wallet list at top!) -->
+          <details class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+            <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-slate-800 flex items-center justify-between">
+              <span>➕ नई पार्टनर दुकान जोड़ें</span>
+              <span class="text-[11px] font-bold text-emerald-700">खोलने के लिए टैप करें ▾</span>
+            </summary>
+            <form id="superAddShopForm" class="mt-3 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <select id="ssVillageId" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold"></select>
+                <input id="ssNameHi" type="text" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकान नाम (हिंदी) जैसे: शर्मा समोसा सेंटर" />
+                <input id="ssNameEn" type="text" required class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="Shop Name (English) e.g. Sharma Samosa" />
+                <input id="ssOwnerName" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकानदार का नाम" />
+                <input id="ssOwnerPhone" type="tel" required maxlength="13" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="लॉगिन मोबाइल (10 अंक)*" />
+                <input id="ssPassword" type="text" required minlength="4" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकानदार पासवर्ड (कम से कम 4 अक्षर)*" />
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">प्लेटफ़ॉर्म फ़ीस (₹ / ऑर्डर)</label>
+                  <input id="ssPlatformFee" type="number" min="0" value="5" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">शुरुआती वॉलेट बैलेंस</label>
+                  <div class="w-full rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-extrabold text-emerald-800">₹0 (केवल असली रीचार्ज पर जोड़ें)</div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ लिमिट ₹ (0 = असली प्रीपेड)</label>
+                  <input id="ssWalletMinLimit" type="number" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
+                </div>
+                <input id="ssDeliveryCharge" type="number" min="0" value="15" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="डिलीवरी चार्ज ₹ (15)" />
+                <input id="ssMinOrder" type="number" min="0" value="60" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="न्यूनतम ऑर्डर ₹ (60)" />
+                <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
+              </div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">🏪 दुकान बनाएँ और चालू करें</button>
+            </form>
+          </details>
         </div>
+
+        <!-- Collapsible Village Manager -->
+        <details class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+          <summary class="cursor-pointer select-none flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ गाँव मैनेजर (50+ गाँव जोड़ें / देखें)</h3>
+              <p class="text-[11px] text-slate-500">नया गाँव जोड़ने या गाँव सूची देखने के लिए यहाँ टैप करें ▾</p>
+            </div>
+          </summary>
+          <div class="mt-3.5 space-y-3.5">
+            <form id="superAddVillageForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              <input id="svNameHi" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="गाँव का नाम (हिंदी) जैसे: कामां" />
+              <input id="svNameEn" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="Village Name (English) e.g. Kaman" />
+              <input id="svDistrict" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="ज़िला (जैसे: डीग)" />
+              <input id="svPincode" type="text" maxlength="10" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="पिनकोड (वैकल्पिक)" />
+              <button type="submit" class="py-2 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow transition">➕ गाँव जोड़ें</button>
+            </form>
+            <div id="superVillagesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+          </div>
+        </details>
 
         <!-- Recent Network Wallet Ledger -->
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
@@ -1700,10 +1711,14 @@
 
   <!-- SUPER ADMIN WALLET RECHARGE / DEDUCT / ZERO RESET MODAL -->
   <div id="superWalletModal" class="hidden fixed inset-0 z-[72] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3.5 shadow-2xl animate-slide-up">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">💰 वॉलेट रीचार्ज / कटौती / ₹0 रीसेट</h3>
         <button id="closeSuperWalletModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <div id="swShopPickerWrap" class="hidden">
+        <label class="block text-[10px] font-bold text-slate-500 mb-1">🏪 दुकानदार चुनें (बिना बंद किए बदलें)</label>
+        <select id="swShopPicker" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-extrabold text-slate-900"></select>
       </div>
       <div id="swShopInfoBox" class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-xs space-y-0.5"></div>
       <form id="superWalletForm" class="space-y-2.5">
@@ -1723,6 +1738,12 @@
             <label id="swAmountLabel" class="block text-[11px] font-bold text-slate-600 mb-0.5">असली राशि (₹)</label>
             <input id="swAmount" type="number" min="1" step="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold" placeholder="राशि लिखें" />
           </div>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" data-sw-quick="100" class="py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">+₹100</button>
+          <button type="button" data-sw-quick="250" class="py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">+₹250</button>
+          <button type="button" data-sw-quick="500" class="py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">+₹500</button>
+          <button type="button" data-sw-quick="1000" class="py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">+₹1000</button>
         </div>
         <div id="swPreviewBox" class="hidden rounded-xl px-3 py-2 text-xs font-bold border"></div>
         <input id="swUtr" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="UPI UTR / रसीद नंबर (वैकल्पिक)" />
@@ -7450,8 +7471,10 @@
       }
 
       if (walletBanner && s) {
-        const showWallet = !isSuper || Number(s.platformFeePerOrder || 0) > 0 || Number(s.walletBalance || 0) !== 0;
+        const showWallet = isSuper || Number(s.platformFeePerOrder || 0) > 0 || Number(s.walletBalance || 0) !== 0;
         walletBanner.classList.toggle("hidden", !showWallet);
+        const bannerQuickBtn = document.getElementById("bannerQuickWalletBtn");
+        if (bannerQuickBtn) bannerQuickBtn.classList.toggle("hidden", !isSuper);
         if (showWallet) {
           const bal = Number(s.walletBalance || 0);
           const fee = Number(s.platformFeePerOrder || 0);
@@ -10909,31 +10932,7 @@
           : `<div class="py-8 text-center text-xs font-bold text-slate-400">कोई दुकान नहीं मिली।</div>`;
 
         sList.querySelectorAll("[data-sw-open]").forEach((btn) =>
-          btn.addEventListener("click", () => {
-            const shopObj = shops.find((x) => x._id === btn.dataset.swOpen);
-            if (!shopObj) return;
-            const curBalNum = Number(shopObj.walletBalance || 0);
-            document.getElementById("swShopId").value = shopObj._id;
-            document.getElementById("swCurrentBal").value = String(curBalNum);
-            document.getElementById("swShopNameHidden").value = shopObj.nameHi || shopObj.nameEn || "";
-            const amtEl = document.getElementById("swAmount");
-            amtEl.value = "";
-            amtEl.min = "1";
-            document.getElementById("swType").value = "RECHARGE";
-            const amtLbl = document.getElementById("swAmountLabel");
-            if (amtLbl) amtLbl.textContent = "असली राशि (₹)";
-            document.getElementById("swUtr").value = "";
-            document.getElementById("swNote").value = "";
-            const prevBox = document.getElementById("swPreviewBox");
-            if (prevBox) prevBox.classList.add("hidden");
-            const resetBtn = document.getElementById("swResetZeroBtn");
-            if (resetBtn) resetBtn.classList.toggle("hidden", curBalNum === 0);
-            document.getElementById("swShopInfoBox").innerHTML = `
-              <div class="font-extrabold text-slate-900">🏪 ${escapeHtml(shopObj.nameHi)} (${escapeHtml(shopObj.villageNameHi || shopObj.villageNameEn)})</div>
-              <div class="text-slate-600">वर्तमान बैलेंस: <b class="text-emerald-700">₹${curBalNum}</b> • फ़ीस: <b>₹${Number(shopObj.platformFeePerOrder || 0)}/ऑर्डर</b></div>
-            `;
-            document.getElementById("superWalletModal").classList.remove("hidden");
-          })
+          btn.addEventListener("click", () => openSuperWalletModal(btn.dataset.swOpen))
         );
 
         sList.querySelectorAll("[data-wl-open]").forEach((btn) =>
@@ -11021,6 +11020,71 @@
       }
     }
 
+    function populateSuperWalletModalForShop(shopObj) {
+      if (!shopObj) return;
+      const curBalNum = Number(shopObj.walletBalance || 0);
+      const shopId = shopObj._id || shopObj.shopId || "";
+      document.getElementById("swShopId").value = shopId;
+      document.getElementById("swCurrentBal").value = String(curBalNum);
+      document.getElementById("swShopNameHidden").value = shopObj.nameHi || shopObj.nameEn || "";
+      const amtEl = document.getElementById("swAmount");
+      amtEl.value = "";
+      amtEl.min = "1";
+      document.getElementById("swType").value = "RECHARGE";
+      const amtLbl = document.getElementById("swAmountLabel");
+      if (amtLbl) amtLbl.textContent = "असली राशि (₹)";
+      document.getElementById("swUtr").value = "";
+      document.getElementById("swNote").value = "";
+      const prevBox = document.getElementById("swPreviewBox");
+      if (prevBox) prevBox.classList.add("hidden");
+      const resetBtn = document.getElementById("swResetZeroBtn");
+      if (resetBtn) resetBtn.classList.toggle("hidden", curBalNum === 0);
+      const villageTxt = shopObj.villageNameHi || shopObj.villageNameEn || "";
+      document.getElementById("swShopInfoBox").innerHTML = `
+        <div class="font-extrabold text-slate-900">🏪 ${escapeHtml(shopObj.nameHi || shopObj.nameEn || "Shop")}${villageTxt ? ` (${escapeHtml(villageTxt)})` : ""}</div>
+        <div class="text-slate-600">वर्तमान बैलेंस: <b class="text-emerald-700">₹${curBalNum}</b> • फ़ीस: <b>₹${Number(shopObj.platformFeePerOrder || 0)}/ऑर्डर</b></div>
+      `;
+    }
+
+    function openSuperWalletModal(preferredShopId = "") {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      const shops = state.superOverview?.shops || [];
+      const targetId = preferredShopId || state.adminScopedShopId || state.adminShopInfo?.shopId || shops[0]?._id || "";
+      let shopObj = shops.find((x) => x._id === targetId);
+      if (!shopObj && state.adminShopInfo && (state.adminShopInfo.shopId === targetId || !shops.length)) {
+        shopObj = {
+          _id: state.adminShopInfo.shopId || targetId,
+          nameHi: state.adminShopInfo.nameHi,
+          nameEn: state.adminShopInfo.nameEn,
+          villageNameHi: state.adminShopInfo.villageNameHi,
+          villageNameEn: state.adminShopInfo.villageNameEn,
+          walletBalance: state.adminShopInfo.walletBalance || 0,
+          platformFeePerOrder: state.adminShopInfo.platformFeePerOrder || 0,
+        };
+      }
+      if (!shopObj && shops.length) shopObj = shops[0];
+      if (!shopObj || !(shopObj._id || shopObj.shopId)) {
+        showToast("कृपया पहले नेटवर्क डेटा लोड होने दें।", true);
+        return;
+      }
+
+      const pickerWrap = document.getElementById("swShopPickerWrap");
+      const picker = document.getElementById("swShopPicker");
+      if (pickerWrap && picker) {
+        if (shops.length > 0) {
+          picker.innerHTML = shops
+            .map((s) => `<option value="${escapeHtml(s._id)}" ${s._id === shopObj._id ? "selected" : ""}>📍 ${escapeHtml(s.villageNameHi || s.villageNameEn)} — ${escapeHtml(s.nameHi)} (₹${Number(s.walletBalance || 0)})</option>`)
+            .join("");
+          pickerWrap.classList.remove("hidden");
+        } else {
+          pickerWrap.classList.add("hidden");
+        }
+      }
+
+      populateSuperWalletModalForShop(shopObj);
+      document.getElementById("superWalletModal").classList.remove("hidden");
+    }
+
     // Super Admin Form & Switcher Handlers
     document.getElementById("superActiveShopSelect").addEventListener("change", async (e) => {
       state.adminScopedShopId = e.target.value;
@@ -11028,6 +11092,39 @@
       sessionStorage.setItem("gr_admin_shop_id", state.adminScopedShopId);
       await refreshAdminData(false);
       showToast("🏪 सक्रिय दुकान बदल दी गई", "info");
+    });
+
+    document.getElementById("superQuickWalletBtn").addEventListener("click", () => {
+      const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
+      openSuperWalletModal(activeId);
+    });
+
+    document.getElementById("bannerQuickWalletBtn").addEventListener("click", () => {
+      const activeId = state.adminScopedShopId || document.getElementById("superActiveShopSelect")?.value || "";
+      openSuperWalletModal(activeId);
+    });
+
+    document.getElementById("superQuickLedgerBtn").addEventListener("click", () => {
+      const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
+      if (activeId) openWalletLedgerModal(activeId);
+    });
+
+    document.getElementById("swShopPicker").addEventListener("change", (e) => {
+      const shops = state.superOverview?.shops || [];
+      const chosen = shops.find((x) => x._id === e.target.value);
+      if (chosen) populateSuperWalletModalForShop(chosen);
+    });
+
+    document.querySelectorAll("[data-sw-quick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const typeEl = document.getElementById("swType");
+        const amtEl = document.getElementById("swAmount");
+        if (typeEl && typeEl.value === "SET_EXACT") typeEl.value = "RECHARGE";
+        if (amtEl) {
+          amtEl.value = String(Number(btn.dataset.swQuick || 0));
+          updateSuperWalletPreview();
+        }
+      });
     });
 
     document.getElementById("superCopyActiveShopLinkBtn").addEventListener("click", () => {
@@ -11739,6 +11836,5 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61fb9093a6a8e74',t:'MTc5NTkzNTQ5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61fb9093a6a8e74',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
