@@ -7692,6 +7692,12 @@
               )
               .join("");
 
+          const isMaskedPending = state.adminRole !== "SUPER_ADMIN" && (ord.contactMasked || (ord.source === "Website" && ord.status === "Pending"));
+          const isVendorFeeSettledActive = state.adminRole !== "SUPER_ADMIN" && ord.platformFeeDeducted && ord.status !== "Delivered";
+          const allowedStatusOpts = isVendorFeeSettledActive
+            ? ["Cooking", "Out for Delivery", "Delivered"]
+            : ["Pending", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
+
           return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <div class="flex items-start justify-between gap-2 flex-wrap">
               <div>
@@ -7701,6 +7707,7 @@
                     TRANSLATIONS[state.lang].statuses[ord.status] || ord.status
                   )}</span>
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">${escapeHtml(ord.source || "Website")}</span>
+                  ${ord.platformFeeDeducted ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">✅ Fee Paid</span>` : ""}
                   ${isActive ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${timerClass}">⏱️ ${mins}m</span>` : ""}
                   ${cancelWindowBadge}
                 </div>
@@ -7715,24 +7722,30 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm bg-slate-50 rounded-xl p-3 border border-slate-100">
               <div class="space-y-1">
                 <div class="font-bold text-slate-900">👤 ${escapeHtml(ord.customerName)}</div>
-                <div class="text-slate-600">🏠 ${escapeHtml(ord.address)}</div>
+                <div class="${isMaskedPending ? "text-amber-800 font-bold" : "text-slate-600"}">🏠 ${escapeHtml(ord.address)}</div>
                 ${ord.customerNote ? `<div class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">📝 ${escapeHtml(ord.customerNote)}</div>` : ""}
               </div>
               <div class="flex flex-wrap sm:justify-end items-center gap-1.5">
-                <a href="tel:${escapeHtml(ord.phone)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-                  📞 ${escapeHtml(ord.phone)}
-                </a>
-                <a href="https://wa.me/91${escapeHtml(ord.phone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
-                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold">
-                  💬 ${escapeHtml(t("whatsappCustomer"))}
-                </a>
                 ${
-                  hasGps
-                    ? `<a href="${escapeHtml(ord.gpsLocation.mapLink)}" target="_blank" rel="noopener noreferrer"
-                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
-                        📍 ${escapeHtml(t("openMap"))}${ord.gpsLocation.accuracy ? ` (±${Math.round(ord.gpsLocation.accuracy)}m)` : ""}${ord.gpsLocation.pinAdjusted ? " 📌" : ""}
-                      </a>`
-                    : ""
+                  isMaskedPending
+                    ? `<button type="button" data-accept-ord="${ord._id}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
+                        👨‍🍳 ${escapeHtml(state.lang === "hi" ? "ऑर्डर स्वीकार करें (फ़ोन/GPS खोलें)" : "Accept Order (Unlock Contact)")}
+                      </button>`
+                    : `<a href="tel:${escapeHtml(ord.phone)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
+                        📞 ${escapeHtml(ord.phone)}
+                      </a>
+                      <a href="https://wa.me/91${escapeHtml(ord.phone)}?text=${waMsg}" target="_blank" rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-xs font-bold">
+                        💬 ${escapeHtml(t("whatsappCustomer"))}
+                      </a>
+                      ${
+                        hasGps
+                          ? `<a href="${escapeHtml(ord.gpsLocation.mapLink)}" target="_blank" rel="noopener noreferrer"
+                              class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
+                              📍 ${escapeHtml(t("openMap"))}${ord.gpsLocation.accuracy ? ` (±${Math.round(ord.gpsLocation.accuracy)}m)` : ""}${ord.gpsLocation.pinAdjusted ? " 📌" : ""}
+                            </a>`
+                          : ""
+                      }`
                 }
               </div>
             </div>
@@ -7742,12 +7755,12 @@
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${(() => {
-                  const isVendorLockedDelivered = state.adminRole !== "SUPER_ADMIN" && (ord.status === "Delivered" || ord.platformFeeDeducted);
+                  const isVendorLockedDelivered = state.adminRole !== "SUPER_ADMIN" && ord.status === "Delivered";
                   if (isVendorLockedDelivered) {
                     return `<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-extrabold" title="${escapeHtml(state.lang === "hi" ? "डिलीवर्ड ऑर्डर लॉक है — बदला नहीं जा सकता" : "Delivered order is locked")}">🔒 ${escapeHtml(TRANSLATIONS[state.lang].statuses[ord.status] || ord.status)}</span>`;
                   }
                   return `<select data-ord-status="${ord._id}" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800">
-                    ${["Pending", "Cooking", "Out for Delivery", "Delivered", "Cancelled"]
+                    ${allowedStatusOpts
                       .map(
                         (st) =>
                           `<option value="${st}" ${ord.status === st ? "selected" : ""}>${escapeHtml(
@@ -7771,19 +7784,23 @@
               </div>
 
               <div class="flex items-center gap-1.5 flex-wrap">
-                <button type="button" data-print-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-extrabold">
-                  🧾 ${escapeHtml(t("billBtn"))}
-                </button>
-                <button type="button" data-block-phone="${escapeHtml(ord.phone)}" ${isBlocked ? "disabled" : ""}
-                  class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${
-                    isBlocked
-                      ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
-                      : "bg-red-50 hover:bg-red-100 text-red-700 border-red-200"
-                  }">
-                  🚫 ${escapeHtml(isBlocked ? t("alreadyBlocked") : t("blockNumber"))}
-                </button>
                 ${
-                  state.adminRole === "SUPER_ADMIN" || (ord.status !== "Delivered" && !ord.platformFeeDeducted && !(ord.source === "Website" && ord.status !== "Cancelled"))
+                  isMaskedPending
+                    ? ""
+                    : `<button type="button" data-print-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-extrabold">
+                        🧾 ${escapeHtml(t("billBtn"))}
+                      </button>
+                      <button type="button" data-block-phone="${escapeHtml(ord.phone)}" ${isBlocked ? "disabled" : ""}
+                        class="px-2.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                          isBlocked
+                            ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                            : "bg-red-50 hover:bg-red-100 text-red-700 border-red-200"
+                        }">
+                        🚫 ${escapeHtml(isBlocked ? t("alreadyBlocked") : t("blockNumber"))}
+                      </button>`
+                }
+                ${
+                  state.adminRole === "SUPER_ADMIN" || (ord.status !== "Delivered" && !ord.platformFeeDeducted && ord.source !== "Website")
                     ? `<button type="button" data-del-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-red-50 text-slate-500 hover:text-red-700 border border-slate-200 text-xs font-bold">🗑️</button>`
                     : ""
                 }
@@ -7925,6 +7942,24 @@
             await refreshAdminData();
           } catch (err) {
             showToast(err.message, true);
+          }
+        });
+      });
+
+      list.querySelectorAll("[data-accept-ord]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try {
+            await apiFetch(
+              `/api/admin/orders/${btn.dataset.acceptOrd}/status`,
+              { method: "PATCH", body: JSON.stringify({ status: "Cooking" }) },
+              true
+            );
+            showToast(state.lang === "hi" ? "✅ ऑर्डर स्वीकार! फ़ोन व GPS खुल गया" : "✅ Order accepted! Contact unlocked");
+            await refreshAdminData();
+          } catch (err) {
+            showToast(err.message, true);
+            btn.disabled = false;
           }
         });
       });
@@ -10749,6 +10784,15 @@
                   s.isWalletPaused
                     ? `<span class="px-1.5 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold">🔴 वॉलेट पॉज़</span>`
                     : "",
+                  (s.stats?.fraudReportCount || 0) > 0
+                    ? `<span class="px-1.5 py-0.5 rounded bg-red-100 text-red-800 border border-red-300 text-[10px] font-extrabold">🚨 रिपोर्ट: ${s.stats.fraudReportCount}</span>`
+                    : "",
+                  (s.stats?.websiteCancelledCount || 0) >= 3
+                    ? `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-extrabold">⚠️ कैंसल: ${s.stats.websiteCancelledCount}</span>`
+                    : "",
+                  (s.stats?.staleAcceptedCount || 0) > 0
+                    ? `<span class="px-1.5 py-0.5 rounded bg-orange-100 text-orange-900 border border-orange-300 text-[10px] font-extrabold">⏳ 2h+ पेंडिंग: ${s.stats.staleAcceptedCount}</span>`
+                    : "",
                 ]
                   .filter(Boolean)
                   .join(" ");
@@ -11609,5 +11653,5 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61efe342b150c66',t:'MTc5NTkyNzg0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61efe342b150c66',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
