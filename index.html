@@ -1320,9 +1320,33 @@
               <label id="lblItemStockCount" class="block text-xs font-bold text-slate-700 mb-1">दैनिक स्टॉक संख्या (खाली = असीमित)</label>
               <input id="itemStockCount" type="number" min="0" placeholder="असीमित (या जैसे 30)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             </div>
-            <div class="sm:col-span-2">
-              <label id="lblItemImage" class="block text-xs font-bold text-slate-700 mb-1">Image URL</label>
-              <input id="itemImageUrl" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="https://... (कॉम्बो के लिए: URL1 + URL2)" />
+            <div class="sm:col-span-2 space-y-2">
+              <label id="lblItemImage" class="block text-xs font-bold text-slate-700">प्रोडक्ट फोटो (कैमरा / गैलरी या लिंक)</label>
+              <div id="itemPhotoUploaderBox" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3 flex flex-col sm:flex-row sm:items-center gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-16 h-16 rounded-xl bg-white border border-slate-200 overflow-hidden shrink-0 flex items-center justify-center">
+                    <img id="itemPhotoPreviewImg" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+                    <span id="itemPhotoEmptyIcon" class="text-2xl text-slate-300">📷</span>
+                  </div>
+                  <div class="min-w-0 flex-1 space-y-1">
+                    <div id="itemPhotoMeta" class="text-[11px] font-bold text-slate-600 leading-snug">फोटो ऑटो-कंप्रेस होकर ~40 KB WebP में सेव होगी</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      <button id="btnTakeItemPhoto" type="button" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm active:scale-95 transition">
+                        📷 <span id="btnTakePhotoText">फोटो खींचें</span>
+                      </button>
+                      <button id="btnPickGalleryPhoto" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm active:scale-95 transition">
+                        🖼️ <span id="btnPickGalleryText">गैलरी से चुनें</span>
+                      </button>
+                      <button id="btnClearItemPhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
+                        ✕ <span id="btnClearPhotoText">हटाएँ</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <input id="itemCameraInput" type="file" accept="image/*" capture="environment" class="hidden" />
+                <input id="itemGalleryInput" type="file" accept="image/*" class="hidden" />
+              </div>
+              <input id="itemImageUrl" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="या Image URL पेस्ट करें: https://... (कॉम्बो: URL1 + URL2)" />
             </div>
             <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-1">
               <div class="flex flex-wrap items-center gap-4">
@@ -1339,7 +1363,7 @@
                   <span id="lblItemIsPopular">⭐ लोकप्रिय (Popular)</span>
                 </label>
               </div>
-              <button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">
+              <button id="saveMenuItemBtn" type="submit" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:bg-slate-400 text-white text-sm font-bold">
                 <span id="saveItemBtnText">सेव करें</span>
               </button>
             </div>
@@ -2366,7 +2390,13 @@
         lblItemCost: "बनाने की लागत (₹) *",
         lblItemCategory: "कैटेगरी",
         lblItemStockCount: "दैनिक स्टॉक संख्या (खाली = असीमित)",
-        lblItemImage: "Image URL",
+        lblItemImage: "प्रोडक्ट फोटो (कैमरा / गैलरी या लिंक)",
+        btnTakePhotoText: "फोटो खींचें",
+        btnPickGalleryText: "गैलरी से चुनें",
+        btnClearPhotoText: "हटाएँ",
+        photoDefaultHint: "फोटो ऑटो-कंप्रेस होकर ~40 KB WebP में सेव होगी",
+        compressingPhoto: "फोटो कंप्रेस हो रही है...",
+        uploadingPhoto: "फोटो अपलोड हो रही है...",
         lblItemInStock: "स्टॉक में (In Stock)",
         lblItemIsVeg: "🟢 शुद्ध शाकाहारी (Veg)",
         lblItemIsPopular: "⭐ लोकप्रिय (Popular)",
@@ -2750,7 +2780,13 @@
         lblItemCost: "Making Cost (₹) *",
         lblItemCategory: "Category",
         lblItemStockCount: "Daily Stock Qty (Blank = Unlimited)",
-        lblItemImage: "Image URL",
+        lblItemImage: "Product Photo (Camera / Gallery or URL)",
+        btnTakePhotoText: "Take Photo",
+        btnPickGalleryText: "Pick from Gallery",
+        btnClearPhotoText: "Remove",
+        photoDefaultHint: "Auto-compresses photo to ~40 KB WebP before upload",
+        compressingPhoto: "Compressing photo...",
+        uploadingPhoto: "Uploading photo...",
         lblItemInStock: "In Stock",
         lblItemIsVeg: "🟢 Pure Veg",
         lblItemIsPopular: "⭐ Popular",
@@ -2878,6 +2914,7 @@
       })(),
       recordedSeenForSeed: null,
       detailItemId: null,
+      pendingItemPhoto: null,
       cart: safeStorageJson("gr_cart", {}),
       appliedCoupon: null,
       gps: null,
@@ -4183,6 +4220,12 @@
       document.getElementById("lblItemCategory").textContent = t("lblItemCategory");
       document.getElementById("lblItemStockCount").textContent = t("lblItemStockCount");
       document.getElementById("lblItemImage").textContent = t("lblItemImage");
+      document.getElementById("btnTakePhotoText").textContent = t("btnTakePhotoText");
+      document.getElementById("btnPickGalleryText").textContent = t("btnPickGalleryText");
+      document.getElementById("btnClearPhotoText").textContent = t("btnClearPhotoText");
+      if (!state.pendingItemPhoto && !document.getElementById("itemImageUrl").value.trim()) {
+        document.getElementById("itemPhotoMeta").textContent = t("photoDefaultHint");
+      }
       document.getElementById("lblItemInStock").textContent = t("lblItemInStock");
       document.getElementById("lblItemIsVeg").textContent = t("lblItemIsVeg");
       document.getElementById("lblItemIsPopular").textContent = t("lblItemIsPopular");
@@ -8621,6 +8664,7 @@
         btn.addEventListener("click", () => {
           const item = state.adminMenu.find((m) => m._id === btn.dataset.editItem);
           if (!item) return;
+          clearPendingItemPhoto();
           document.getElementById("editItemId").value = item._id;
           document.getElementById("itemNameHi").value = item.nameHi;
           document.getElementById("itemNameEn").value = item.nameEn;
@@ -8632,7 +8676,12 @@
           catEl.value = item.category || "Snacks";
           if (!catEl.value) catEl.value = "Snacks";
           document.getElementById("itemStockCount").value = item.stockCount !== null && item.stockCount !== undefined ? item.stockCount : "";
-          document.getElementById("itemImageUrl").value = upgradeLegacyMenuImageUrl(item.imageUrl || "");
+          const upgradedUrl = upgradeLegacyMenuImageUrl(item.imageUrl || "");
+          document.getElementById("itemImageUrl").value = upgradedUrl;
+          updateItemPhotoPreview(
+            upgradedUrl ? parseImageUrls(upgradedUrl, true)[0] : "",
+            upgradedUrl ? (state.lang === "hi" ? "मौजूदा फोटो सेव है" : "Current saved photo") : t("photoDefaultHint")
+          );
           document.getElementById("itemInStock").checked = item.inStock;
           document.getElementById("itemIsVeg").checked = item.isVeg !== false;
           document.getElementById("itemIsPopular").checked = Boolean(item.isPopular);
@@ -8667,17 +8716,217 @@
       });
     }
 
+    function formatPhotoBytes(bytes) {
+      const n = Number(bytes || 0);
+      if (n >= 1024 * 1024) return `${(n / (1024 * 1024)).toFixed(1)} MB`;
+      return `${Math.max(1, Math.round(n / 1024))} KB`;
+    }
+
+    function clearPendingItemPhoto() {
+      if (state.pendingItemPhoto && state.pendingItemPhoto.previewUrl) {
+        try {
+          URL.revokeObjectURL(state.pendingItemPhoto.previewUrl);
+        } catch (_) {}
+      }
+      state.pendingItemPhoto = null;
+      const camIn = document.getElementById("itemCameraInput");
+      const galIn = document.getElementById("itemGalleryInput");
+      if (camIn) camIn.value = "";
+      if (galIn) galIn.value = "";
+    }
+
+    function updateItemPhotoPreview(srcUrl, metaText) {
+      const imgEl = document.getElementById("itemPhotoPreviewImg");
+      const iconEl = document.getElementById("itemPhotoEmptyIcon");
+      const metaEl = document.getElementById("itemPhotoMeta");
+      const clearBtn = document.getElementById("btnClearItemPhoto");
+      const hasUrl = Boolean(srcUrl && String(srcUrl).trim());
+      if (hasUrl) {
+        imgEl.src = srcUrl;
+        imgEl.classList.remove("hidden");
+        iconEl.classList.add("hidden");
+        clearBtn.classList.remove("hidden");
+      } else {
+        imgEl.removeAttribute("src");
+        imgEl.classList.add("hidden");
+        iconEl.classList.remove("hidden");
+        clearBtn.classList.add("hidden");
+      }
+      metaEl.textContent = metaText || t("photoDefaultHint");
+    }
+
+    async function compressImageForMenu(file) {
+      if (!file || !file.type || !file.type.startsWith("image/")) {
+        throw new Error(state.lang === "hi" ? "कृपया केवल फोटो (Image) चुनें" : "Please select a valid image file.");
+      }
+      const maxDim = 640;
+      let bitmap = null;
+      let fallbackImg = null;
+      let objUrl = "";
+      let srcW = 0;
+      let srcH = 0;
+      try {
+        if (typeof createImageBitmap === "function") {
+          try {
+            bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+          } catch (_) {
+            bitmap = await createImageBitmap(file);
+          }
+          srcW = bitmap.width;
+          srcH = bitmap.height;
+        } else {
+          objUrl = URL.createObjectURL(file);
+          fallbackImg = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error("Image load failed"));
+            img.src = objUrl;
+          });
+          srcW = fallbackImg.naturalWidth || fallbackImg.width;
+          srcH = fallbackImg.naturalHeight || fallbackImg.height;
+        }
+        if (!srcW || !srcH) {
+          throw new Error(state.lang === "hi" ? "फोटो पढ़ी नहीं जा सकी" : "Could not read image dimensions.");
+        }
+        const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
+        const targetW = Math.max(1, Math.round(srcW * scale));
+        const targetH = Math.max(1, Math.round(srcH * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) throw new Error("Canvas unavailable");
+        ctx.clearRect(0, 0, targetW, targetH);
+        ctx.drawImage(bitmap || fallbackImg, 0, 0, targetW, targetH);
+
+        const canvasToBlob = (mime, quality) =>
+          new Promise((resolve) => {
+            canvas.toBlob((b) => resolve(b), mime, quality);
+          });
+
+        let mime = "image/webp";
+        let blob = await canvasToBlob("image/webp", 0.8);
+        if (!blob || blob.type !== "image/webp") {
+          mime = "image/jpeg";
+          blob = await canvasToBlob("image/jpeg", 0.82);
+        } else if (blob.size > 90 * 1024) {
+          const smaller = await canvasToBlob("image/webp", 0.65);
+          if (smaller && smaller.size < blob.size) blob = smaller;
+        }
+        if (!blob) throw new Error("Compression failed");
+        const ext = mime === "image/webp" ? "webp" : "jpg";
+        const previewUrl = URL.createObjectURL(blob);
+        return {
+          blob,
+          mime,
+          ext,
+          previewUrl,
+          originalBytes: file.size || blob.size,
+          compressedBytes: blob.size,
+          width: targetW,
+          height: targetH,
+        };
+      } finally {
+        if (bitmap && typeof bitmap.close === "function") {
+          try {
+            bitmap.close();
+          } catch (_) {}
+        }
+        if (objUrl) {
+          try {
+            URL.revokeObjectURL(objUrl);
+          } catch (_) {}
+        }
+      }
+    }
+
+    async function handleSelectedMenuPhoto(file) {
+      if (!file) return;
+      const metaEl = document.getElementById("itemPhotoMeta");
+      const prevMeta = metaEl.textContent;
+      metaEl.textContent = t("compressingPhoto");
+      try {
+        const compressed = await compressImageForMenu(file);
+        clearPendingItemPhoto();
+        state.pendingItemPhoto = compressed;
+        const savedPct = compressed.originalBytes > compressed.compressedBytes
+          ? Math.max(1, Math.round((1 - compressed.compressedBytes / compressed.originalBytes) * 100))
+          : 0;
+        const fmtLabel = compressed.mime === "image/webp" ? "WebP" : "JPEG";
+        const badge = state.lang === "hi"
+          ? `✅ तैयार: ${formatPhotoBytes(compressed.originalBytes)} → ${formatPhotoBytes(compressed.compressedBytes)} ${fmtLabel}${savedPct ? ` (${savedPct}% कम)` : ""}`
+          : `✅ Ready: ${formatPhotoBytes(compressed.originalBytes)} → ${formatPhotoBytes(compressed.compressedBytes)} ${fmtLabel}${savedPct ? ` (${savedPct}% smaller)` : ""}`;
+        updateItemPhotoPreview(compressed.previewUrl, badge);
+      } catch (err) {
+        metaEl.textContent = prevMeta;
+        showToast(err.message || "Photo error", true);
+      }
+    }
+
+    async function uploadPendingPhotoToCloudinary(photoObj) {
+      const signData = await apiFetch("/api/admin/media/sign-upload", { method: "POST" }, true);
+      const fd = new FormData();
+      fd.append("file", photoObj.blob, `${signData.publicId}.${photoObj.ext || "webp"}`);
+      fd.append("api_key", String(signData.apiKey));
+      fd.append("timestamp", String(signData.timestamp));
+      fd.append("signature", String(signData.signature));
+      fd.append("folder", String(signData.folder));
+      fd.append("public_id", String(signData.publicId));
+
+      const uploadRes = await fetch(signData.uploadUrl, {
+        method: "POST",
+        body: fd,
+      });
+      const uploadJson = await uploadRes.json().catch(() => ({}));
+      if (!uploadRes.ok || !uploadJson.secure_url) {
+        const msg = uploadJson?.error?.message || "Cloudinary upload failed";
+        throw new Error(msg);
+      }
+      return uploadJson.secure_url;
+    }
+
+    document.getElementById("btnTakeItemPhoto").addEventListener("click", () => {
+      document.getElementById("itemCameraInput").click();
+    });
+    document.getElementById("btnPickGalleryPhoto").addEventListener("click", () => {
+      document.getElementById("itemGalleryInput").click();
+    });
+    document.getElementById("itemCameraInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleSelectedMenuPhoto(f);
+    });
+    document.getElementById("itemGalleryInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleSelectedMenuPhoto(f);
+    });
+    document.getElementById("btnClearItemPhoto").addEventListener("click", () => {
+      clearPendingItemPhoto();
+      document.getElementById("itemImageUrl").value = "";
+      updateItemPhotoPreview("", t("photoDefaultHint"));
+    });
+    document.getElementById("itemImageUrl").addEventListener("input", (e) => {
+      if (state.pendingItemPhoto) clearPendingItemPhoto();
+      const val = e.target.value.trim();
+      updateItemPhotoPreview(
+        val ? parseImageUrls(val, true)[0] : "",
+        val ? (state.lang === "hi" ? "कस्टम फोटो लिंक" : "Custom photo URL") : t("photoDefaultHint")
+      );
+    });
+
     document.getElementById("openAddItemBtn").addEventListener("click", () => {
+      clearPendingItemPhoto();
       document.getElementById("adminMenuForm").reset();
       document.getElementById("editItemId").value = "";
       document.getElementById("itemCategory").value = "Snacks";
       document.getElementById("itemInStock").checked = true;
       document.getElementById("itemIsVeg").checked = true;
       document.getElementById("itemIsPopular").checked = false;
+      updateItemPhotoPreview("", t("photoDefaultHint"));
       document.getElementById("menuFormTitle").textContent = t("addNewItem");
       document.getElementById("menuItemFormCard").classList.remove("hidden");
     });
     document.getElementById("cancelMenuFormBtn").addEventListener("click", () => {
+      clearPendingItemPhoto();
       document.getElementById("menuItemFormCard").classList.add("hidden");
     });
 
@@ -8712,14 +8961,30 @@
         }
         payload.sortOrder = CATEGORY_DEFAULT_SORT[selectedCat] || 100;
       }
+
+      const saveBtn = document.getElementById("saveMenuItemBtn");
+      const saveBtnText = document.getElementById("saveItemBtnText");
+      if (saveBtn) saveBtn.disabled = true;
       try {
+        if (state.pendingItemPhoto) {
+          if (saveBtnText) saveBtnText.textContent = t("uploadingPhoto");
+          const uploadedUrl = await uploadPendingPhotoToCloudinary(state.pendingItemPhoto);
+          payload.imageUrl = uploadedUrl;
+          document.getElementById("itemImageUrl").value = uploadedUrl;
+          clearPendingItemPhoto();
+        }
+        if (saveBtnText) saveBtnText.textContent = t("save");
         if (editId) await apiFetch(`/api/admin/menu/${editId}`, { method: "PUT", body: JSON.stringify(payload) }, true);
         else await apiFetch("/api/admin/menu", { method: "POST", body: JSON.stringify(payload) }, true);
         document.getElementById("menuItemFormCard").classList.add("hidden");
         await refreshAdminData();
         await loadStoreData();
+        showToast(state.lang === "hi" ? "✅ आइटम और फोटो सेव हो गई" : "✅ Item saved", "info");
       } catch (err) {
         showToast(err.message, true);
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+        if (saveBtnText) saveBtnText.textContent = t("save");
       }
     });
 
@@ -11890,5 +12155,5 @@
     }
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6203cb90eea214e',t:'MTc5NTk0MDg4OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6203cb90eea214e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
