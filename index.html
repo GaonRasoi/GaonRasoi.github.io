@@ -40,7 +40,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
@@ -2954,16 +2954,50 @@
       return FALLBACK_FOOD_IMG;
     }
 
-    function parseImageUrls(rawUrl) {
+    function optimizeCdnImageUrl(url, isModal = false) {
+      if (typeof url !== "string" || !url.startsWith("http")) return url;
+      try {
+        const u = new URL(url);
+        const host = u.hostname.toLowerCase();
+        // Grid cards are 96x96px (w-24 h-24); 240-280px is crisp 2x+ retina while saving 70-85% mobile data
+        if (host.includes("images.unsplash.com")) {
+          u.searchParams.set("auto", "format");
+          u.searchParams.set("fit", "crop");
+          u.searchParams.set("w", isModal ? "560" : "260");
+          u.searchParams.set("q", isModal ? "75" : "60");
+          return u.toString();
+        }
+        if (host.includes("images.pexels.com")) {
+          u.searchParams.set("auto", "compress");
+          u.searchParams.set("cs", "tinysrgb");
+          u.searchParams.set("w", isModal ? "560" : "280");
+          return u.toString();
+        }
+        if (host.includes("cdn.zeptonow.com")) {
+          const targetW = isModal ? "440" : "220";
+          const targetQ = isModal ? "70" : "45";
+          u.pathname = u.pathname.replace(/\/tr:[^/]+\//i, `/tr:w-${targetW},ar-1-1,pr-true,f-auto,q-${targetQ},dpr-1/`);
+          return u.toString();
+        }
+        if (host.includes("res.cloudinary.com") && u.pathname.includes("/image/upload/") && !/\/w_\d+/i.test(u.pathname)) {
+          const targetW = isModal ? "600" : "280";
+          u.pathname = u.pathname.replace("/image/upload/", `/image/upload/f_auto,q_auto:eco,w_${targetW},c_limit/`);
+          return u.toString();
+        }
+      } catch {}
+      return url;
+    }
+
+    function parseImageUrls(rawUrl, isModal = false) {
       const upgraded = upgradeLegacyMenuImageUrl(rawUrl);
-      if (typeof upgraded !== "string" || !upgraded.trim()) return [FALLBACK_FOOD_IMG];
+      if (typeof upgraded !== "string" || !upgraded.trim()) return [optimizeCdnImageUrl(FALLBACK_FOOD_IMG, isModal)];
       const parts = upgraded
         .split(/\s+\+\s+|\s*\|\s*|,(?=\s*https?:\/\/)|\s+(?=https?:\/\/)/i)
         .map((s) => s.trim())
         .filter(Boolean)
-        .map((s) => safeImageUrl(s))
+        .map((s) => optimizeCdnImageUrl(safeImageUrl(s), isModal))
         .filter((s, idx, arr) => s && (s !== FALLBACK_FOOD_IMG || arr.length === 1));
-      return parts.length ? parts.slice(0, 4) : [FALLBACK_FOOD_IMG];
+      return parts.length ? parts.slice(0, 4) : [optimizeCdnImageUrl(FALLBACK_FOOD_IMG, isModal)];
     }
 
     function isPackagedProductImg(url) {
@@ -3008,11 +3042,12 @@
     window.fitProductMediaImg = fitProductMediaImg;
 
     function renderItemMediaHtml(rawUrl, altText, opts = {}) {
-      const urls = parseImageUrls(rawUrl);
-      const lazyAttr = opts.lazy ? ' loading="lazy"' : "";
+      const isModal = Boolean(opts.isModal);
+      const urls = parseImageUrls(rawUrl, isModal);
+      const lazyAttr = opts.lazy ? ' loading="lazy" fetchpriority="low"' : "";
+      const imgAttrs = `${lazyAttr} decoding="async"`;
       const imgIdAttr = opts.singleId ? ` id="${escapeHtml(opts.singleId)}"` : "";
       const safeAlt = escapeHtml(altText || "GaonRasoi");
-      const isModal = Boolean(opts.isModal);
       const imgCls = (u) => {
         if (isPackagedProductImg(u)) {
           return isModal ? "w-full h-full object-contain p-2 bg-white" : "w-full h-full object-contain p-1 bg-white";
@@ -3024,25 +3059,25 @@
         : '<span data-combo-plus="1" class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-orange-600 text-white border-2 border-white font-black text-xs sm:text-sm leading-none shadow-md flex items-center justify-center pointer-events-none">+</span>';
 
       if (urls.length === 1) {
-        return `<img${imgIdAttr} src="${escapeHtml(urls[0])}" alt="${safeAlt}"${lazyAttr} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[0])}" />`;
+        return `<img${imgIdAttr} src="${escapeHtml(urls[0])}" alt="${safeAlt}"${imgAttrs} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[0])}" />`;
       }
       if (urls.length === 2) {
         return `<div class="w-full h-full grid grid-cols-2 gap-[2px] bg-white relative">
-          <img src="${escapeHtml(urls[0])}" alt="${safeAlt}"${lazyAttr} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[0])}" />
-          <img src="${escapeHtml(urls[1])}" alt="${safeAlt}"${lazyAttr} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[1])}" />
+          <img src="${escapeHtml(urls[0])}" alt="${safeAlt}"${imgAttrs} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[0])}" />
+          <img src="${escapeHtml(urls[1])}" alt="${safeAlt}"${imgAttrs} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[1])}" />
           ${plusBadge}
         </div>`;
       }
       if (urls.length === 3) {
         return `<div class="w-full h-full grid grid-cols-2 grid-rows-2 gap-[2px] bg-white relative">
-          <img src="${escapeHtml(urls[0])}" alt="${safeAlt}"${lazyAttr} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[0])} row-span-2" />
-          <img src="${escapeHtml(urls[1])}" alt="${safeAlt}"${lazyAttr} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[1])}" />
-          <img src="${escapeHtml(urls[2])}" alt="${safeAlt}"${lazyAttr} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[2])}" />
+          <img src="${escapeHtml(urls[0])}" alt="${safeAlt}"${imgAttrs} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[0])} row-span-2" />
+          <img src="${escapeHtml(urls[1])}" alt="${safeAlt}"${imgAttrs} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[1])}" />
+          <img src="${escapeHtml(urls[2])}" alt="${safeAlt}"${imgAttrs} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(urls[2])}" />
           ${plusBadge}
         </div>`;
       }
       return `<div class="w-full h-full grid grid-cols-2 grid-rows-2 gap-[2px] bg-white relative">
-        ${urls.map((u) => `<img src="${escapeHtml(u)}" alt="${safeAlt}"${lazyAttr} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(u)}" />`).join("")}
+        ${urls.map((u) => `<img src="${escapeHtml(u)}" alt="${safeAlt}"${imgAttrs} onload="fitProductMediaImg(this)" onerror="this.onerror=null;this.src='${FALLBACK_FOOD_IMG}'" class="${imgCls(u)}" />`).join("")}
         ${plusBadge}
       </div>`;
     }
@@ -3388,7 +3423,11 @@
     }
 
     async function apiFetch(path, options = {}, useAdminAuth = false) {
-      const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+      const method = String(options.method || "GET").toUpperCase();
+      const headers = { ...(options.headers || {}) };
+      if (options.body !== undefined || !["GET", "HEAD"].includes(method)) {
+        headers["Content-Type"] = headers["Content-Type"] || "application/json";
+      }
       if (useAdminAuth && state.adminToken) {
         headers["Authorization"] = `Bearer ${state.adminToken}`;
         if (state.adminRole === "SUPER_ADMIN" && state.adminScopedShopId) {
@@ -3408,12 +3447,19 @@
           headers,
           signal: controller.signal,
         });
+        if (res.status === 304) {
+          return { __notModified: true, __etag: res.headers.get("etag") || "" };
+        }
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           const err = new Error(data.error || `Request failed (${res.status})`);
           err.status = res.status;
           err.code = data.code;
           throw err;
+        }
+        if (options.captureEtag && data && typeof data === "object") {
+          const etagVal = res.headers.get("etag") || "";
+          if (etagVal) Object.defineProperty(data, "__etag", { value: etagVal, enumerable: false });
         }
         return data;
       } finally {
@@ -3808,11 +3854,22 @@
         if (state.selectedShopSlug) qs.set("shop", state.selectedShopSlug);
         else if (state.selectedShopId) qs.set("shopId", state.selectedShopId);
         const storeUrl = qs.toString() ? `/api/store?${qs.toString()}` : "/api/store";
-        const data = await apiFetch(storeUrl);
+        const fetchOpts = { captureEtag: true };
+        if (silent && hadCachedMenu && state._storeEtag && state._storeEtagUrl === storeUrl) {
+          fetchOpts.headers = { "If-None-Match": state._storeEtag };
+        }
+        const data = await apiFetch(storeUrl, fetchOpts);
         if (slowTimer) clearTimeout(slowTimer);
         banner.classList.add("hidden");
         state.isInitialStoreLoading = false;
         state.isLiveServerSynced = true;
+        if (data && data.__notModified) {
+          return;
+        }
+        if (data && data.__etag) {
+          state._storeEtag = data.__etag;
+          state._storeEtagUrl = storeUrl;
+        }
         if (data.serverNow) {
           state.clockOffsetMs = Date.now() - new Date(data.serverNow).getTime();
         }
@@ -10305,7 +10362,7 @@
       if (!document.hidden && hasActive) {
         syncCustomerOrderHistory(state.customerPhone, false);
       }
-    }, 30000);
+    }, 45000);
 
     document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
@@ -10369,7 +10426,19 @@
       modal.classList.remove("hidden");
       grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs font-bold text-slate-500">⏳ ${isHi ? "गाँव और दुकानें लोड हो रही हैं..." : "Loading villages & shops..."}</div>`;
       try {
-        const data = await apiFetch("/api/marketplace");
+        const mpOpts = { captureEtag: true };
+        if (state.marketplace && state.marketplace.loaded && state._mpEtag) {
+          mpOpts.headers = { "If-None-Match": state._mpEtag };
+        }
+        const data = await apiFetch("/api/marketplace", mpOpts);
+        if (data && data.__notModified && state.marketplace && state.marketplace.loaded) {
+          renderMarketplaceTopBar();
+          renderMarketplaceModal();
+          return;
+        }
+        if (data && data.__etag) {
+          state._mpEtag = data.__etag;
+        }
         state.marketplace = {
           villages: data.villages || [],
           shops: data.shops || [],
@@ -11576,15 +11645,20 @@
       }
     }, 3000);
 
-    // Browser-side ETag watcher so open Chrome tabs also auto-sync website HTML updates
+    // Browser-side ETag watcher (throttled to >= 5 min to preserve mobile data)
     let __initialPageEtag = null;
-    async function checkBrowserHtmlVersionSync() {
+    let __lastHtmlEtagCheckTs = 0;
+    async function checkBrowserHtmlVersionSync(force = false) {
       if (isInsideGaonRasoiApp()) return; // Native APK handles HTML ETag/SHA-256 sync directly in Java
       if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      const nowTs = Date.now();
+      if (!force && nowTs - __lastHtmlEtagCheckTs < 300000) return;
+      __lastHtmlEtagCheckTs = nowTs;
       try {
-        const res = await fetch(`${window.location.origin}${window.location.pathname}?_gr_etag=${Date.now()}`, {
+        const res = await fetch(`${window.location.origin}${window.location.pathname}`, {
           method: "HEAD",
-          cache: "no-store"
+          cache: "no-cache"
         });
         if (!res.ok) return;
         const etag = res.headers.get("etag") || res.headers.get("last-modified") || "";
@@ -11601,16 +11675,20 @@
         }
       } catch (_) {}
     }
-    setTimeout(checkBrowserHtmlVersionSync, 4000);
+    setTimeout(() => checkBrowserHtmlVersionSync(true), 8000);
 
+    let __lastInstantLiveSyncTs = 0;
     function triggerInstantLiveSync() {
+      const nowTs = Date.now();
+      if (nowTs - __lastInstantLiveSyncTs < 60000) return; // 60s cooldown prevents mobile data drain on rapid tab/app switches
+      __lastInstantLiveSyncTs = nowTs;
       try {
         if (!document.getElementById("adminDashboard").classList.contains("hidden")) {
           refreshAdminData(true);
         } else if (!state.isPlacingOrder) {
           loadStoreData(0, true);
         }
-        checkBrowserHtmlVersionSync();
+        checkBrowserHtmlVersionSync(false);
       } catch (_) {}
     }
 
@@ -11624,21 +11702,29 @@
       }
     });
 
+    let __lastNativeOnlineSyncTs = 0;
     window.addEventListener("online", () => {
+      __lastInstantLiveSyncTs = 0; // Allow immediate store ETag check once back online
       triggerInstantLiveSync();
       try {
-        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.checkLiveUpdateNow === "function") {
+        const nowTs = Date.now();
+        if (
+          nowTs - __lastNativeOnlineSyncTs >= 300000 &&
+          window.GaonRasoiNative &&
+          typeof window.GaonRasoiNative.checkLiveUpdateNow === "function"
+        ) {
+          __lastNativeOnlineSyncTs = nowTs;
           window.GaonRasoiNative.checkLiveUpdateNow();
         }
       } catch (_) {}
     });
 
-    // Silent background store data sync every 45s while visible (updates menu, stock, timer & shop status automatically)
+    // Silent background store data sync every 3 minutes while visible (uses ETag/304 + Gzip for ~0 KB idle overhead)
     setInterval(() => {
       if (!document.hidden && document.getElementById("adminDashboard").classList.contains("hidden") && !state.isPlacingOrder) {
         loadStoreData(0, true);
       }
-    }, 45000);
+    }, 180000);
 
     window.__notifyAppReady = function () {
       try {
@@ -11653,5 +11739,6 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61efe342b150c66',t:'MTc5NTkyNzg0MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61efe342b150c66',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
