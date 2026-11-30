@@ -753,8 +753,14 @@
           </div>
 
           <div>
-            <label for="custPhone" id="lblCustPhone" class="block text-xs font-bold text-slate-700 mb-1">10 अंकों का मोबाइल नंबर *</label>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="custPhone" id="lblCustPhone" class="block text-xs font-bold text-slate-700">10 अंकों का मोबाइल नंबर *</label>
+              <button id="detectSimPhoneBtn" type="button" class="hidden px-2 py-0.5 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-700 text-[11px] font-extrabold transition active:scale-95">📱 SIM से नंबर भरें</button>
+            </div>
             <input id="custPhone" type="tel" inputmode="numeric" required maxlength="14" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: 9876543210" />
+            <div id="simPhoneSuggestions" class="hidden flex flex-wrap gap-1.5 mt-1.5"></div>
+            <p id="simDetectHint" class="hidden text-[11px] text-slate-500 mt-1"></p>
+            <p id="deviceTrustStatusBadge" class="hidden text-[11px] font-semibold text-slate-500 mt-1"></p>
             <p id="phoneErrorMsg" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
           </div>
 
@@ -2091,6 +2097,8 @@
         closed: "बंद है",
         tagline: "ताज़ा खाना • ₹199+ पर फ़्री डिलीवरी • न्यूनतम ₹60",
         shopClosedBanner: "दुकान अभी बंद है। कृपया खुलने के समय पर ऑर्डर करें।",
+        busyStatus: "⏳ व्यस्त",
+        shopPendingBusyBanner: "⏳ दुकान में अभी बहुत सारे पेंडिंग ऑर्डर हैं, कृपया कुछ मिनट बाद प्रयास करें।",
         themeSwitched: (m) => `🎨 थीम बदली गई: ${m}`,
         themeNames: { light: "लाइट", dark: "डार्क", warm: "वॉर्म" },
         freeDeliveryBanner: (amt) => `🎉 ₹${amt} या उससे ऊपर के ऑर्डर पर डिलीवरी बिल्कुल फ़्री!`,
@@ -2253,6 +2261,13 @@
         errInvalidAddress: "कृपया अपना पूरा मोहल्ला / गली / पास की पहचान लिखें।",
         errShopClosed: "दुकान अभी बंद है, इसलिए ऑर्डर नहीं लिया जा सकता।",
         errBlocked: "इस मोबाइल नंबर को ऑर्डर करने से ब्लॉक किया गया है।",
+        detectSimBtn: "📱 SIM से नंबर भरें",
+        simFilledHint: (slot) => `✅ SIM ${slot} से आपका नंबर भर दिया गया है`,
+        simChooseHint: "📱 फ़ोन में लगे SIM से नंबर चुनें:",
+        simUnavailableHint: "SIM में नंबर सेव नहीं मिला — कृपया अपना 10 अंकों का नंबर टाइप करें।",
+        simPermDeniedHint: "SIM अनुमति नहीं मिली — कृपया अपना 10 अंकों का नंबर टाइप करें।",
+        deviceTrustUsage: (used, max, masked) => `🛡️ डिवाइस सुरक्षा: इस फ़ोन से ${used}/${max} नंबर इस्तेमाल हुए${masked ? ` (${masked})` : ""}`,
+        deviceLimitReachedErr: (max, masked) => `🚫 सुरक्षा नियम: इस मोबाइल डिवाइस से जीवनभर में अधिकतम ${max} अलग-अलग नंबरों${masked ? ` (${masked})` : ""} से ही ऑर्डर हो सकता है।`,
         lblCustPin: "4-अंकों का गुप्त पिन 🔑 *",
         custPinHintNew: "पहली बार? अपना 4-अंकों का गुप्त पिन बनाएँ — यही पिन आपकी हिस्ट्री की सुरक्षा करेगा।",
         custPinHintVerify: "इस नंबर के लिए पिन पहले से सेट है — वही 4-अंकों का पिन डालें।",
@@ -2482,6 +2497,8 @@
         closed: "CLOSED",
         tagline: "Fresh Food • Free Delivery ₹199+ • Min Order ₹60",
         shopClosedBanner: "Shop is currently closed. Please order during open hours.",
+        busyStatus: "⏳ Busy",
+        shopPendingBusyBanner: "⏳ This shop currently has too many pending orders. Please try again in a few minutes.",
         themeSwitched: (m) => `🎨 Theme switched: ${m}`,
         themeNames: { light: "Light", dark: "Dark", warm: "Warm" },
         freeDeliveryBanner: (amt) => `🎉 FREE Delivery on orders ₹${amt} & above!`,
@@ -2644,6 +2661,13 @@
         errInvalidAddress: "Please enter your Mohalla / Gali / Landmark address.",
         errShopClosed: "Shop is currently closed. Orders cannot be placed right now.",
         errBlocked: "This phone number has been blocked from placing orders.",
+        detectSimBtn: "📱 Fill from SIM",
+        simFilledHint: (slot) => `✅ Auto-filled from SIM ${slot}`,
+        simChooseHint: "📱 Pick number from phone SIM:",
+        simUnavailableHint: "SIM number is not stored on this SIM — please type your 10-digit number.",
+        simPermDeniedHint: "SIM permission not granted — please type your 10-digit number.",
+        deviceTrustUsage: (used, max, masked) => `🛡️ Device guard: ${used}/${max} numbers used on this phone${masked ? ` (${masked})` : ""}`,
+        deviceLimitReachedErr: (max, masked) => `🚫 Security rule: Maximum ${max} distinct phone numbers${masked ? ` (${masked})` : ""} allowed per device lifetime.`,
         lblCustPin: "4-Digit Secret PIN 🔑 *",
         custPinHintNew: "First time? Create your 4-digit secret PIN — it protects your order history.",
         custPinHintVerify: "PIN is already set for this number — enter the same 4-digit PIN.",
@@ -3487,6 +3511,108 @@
       }
     }
 
+    const DEVICE_ID_STORAGE_KEY = "gr_device_id_v1";
+    let _cachedClientDeviceId = "";
+
+    function readDeviceIdCookie() {
+      try {
+        const m = document.cookie.match(/(?:^|;\s*)gr_device_id_v1=([^;]+)/);
+        return m ? decodeURIComponent(m[1]) : "";
+      } catch {
+        return "";
+      }
+    }
+
+    function persistClientDeviceIdEverywhere(id) {
+      if (!id || !/^(apk|web)_[a-zA-Z0-9_-]{12,100}$/.test(id)) return;
+      _cachedClientDeviceId = id;
+      try { localStorage.setItem(DEVICE_ID_STORAGE_KEY, id); } catch {}
+      try {
+        document.cookie = `${DEVICE_ID_STORAGE_KEY}=${encodeURIComponent(id)}; path=/; max-age=315360000; SameSite=Lax`;
+      } catch {}
+      try {
+        if (window.indexedDB) {
+          const req = window.indexedDB.open("gr_device_db_v1", 1);
+          req.onupgradeneeded = () => {
+            try { req.result.createObjectStore("meta"); } catch {}
+          };
+          req.onsuccess = () => {
+            try {
+              const db = req.result;
+              const tx = db.transaction("meta", "readwrite");
+              tx.objectStore("meta").put(id, DEVICE_ID_STORAGE_KEY);
+            } catch {}
+          };
+        }
+      } catch {}
+    }
+
+    function getClientDeviceIdSync() {
+      try {
+        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.getDeviceId === "function") {
+          const nativeId = String(window.GaonRasoiNative.getDeviceId() || "").trim();
+          if (/^apk_[a-zA-Z0-9_-]{12,100}$/.test(nativeId)) {
+            if (_cachedClientDeviceId !== nativeId) persistClientDeviceIdEverywhere(nativeId);
+            return nativeId;
+          }
+        }
+      } catch {}
+      if (_cachedClientDeviceId && /^(apk|web)_[a-zA-Z0-9_-]{12,100}$/.test(_cachedClientDeviceId)) {
+        return _cachedClientDeviceId;
+      }
+      let existing = "";
+      try { existing = String(localStorage.getItem(DEVICE_ID_STORAGE_KEY) || "").trim(); } catch {}
+      if (!/^(apk|web)_[a-zA-Z0-9_-]{12,100}$/.test(existing)) {
+        existing = readDeviceIdCookie();
+      }
+      if (/^(apk|web)_[a-zA-Z0-9_-]{12,100}$/.test(existing)) {
+        persistClientDeviceIdEverywhere(existing);
+        return existing;
+      }
+      const bytes = new Uint8Array(16);
+      if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+        window.crypto.getRandomValues(bytes);
+      } else {
+        for (let i = 0; i < 16; i++) bytes[i] = Math.floor(Math.random() * 256);
+      }
+      const hex = Array.from(bytes).map((b) => b.toString(16).padStart(2, "0")).join("");
+      const created = `web_${hex}`;
+      persistClientDeviceIdEverywhere(created);
+      return created;
+    }
+
+    // Hydrate from IndexedDB on boot if localStorage & cookies were cleared on browser
+    (function hydrateDeviceIdFromIndexedDb() {
+      try {
+        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.getDeviceId === "function") {
+          getClientDeviceIdSync();
+          return;
+        }
+        if (!window.indexedDB) return;
+        const req = window.indexedDB.open("gr_device_db_v1", 1);
+        req.onupgradeneeded = () => {
+          try { req.result.createObjectStore("meta"); } catch {}
+        };
+        req.onsuccess = () => {
+          try {
+            const db = req.result;
+            const tx = db.transaction("meta", "readonly");
+            const getReq = tx.objectStore("meta").get(DEVICE_ID_STORAGE_KEY);
+            getReq.onsuccess = () => {
+              const idbVal = String(getReq.result || "").trim();
+              if (/^web_[a-zA-Z0-9_-]{12,100}$/.test(idbVal)) {
+                let lsVal = "";
+                try { lsVal = String(localStorage.getItem(DEVICE_ID_STORAGE_KEY) || "").trim(); } catch {}
+                if (!/^(apk|web)_[a-zA-Z0-9_-]{12,100}$/.test(lsVal)) {
+                  persistClientDeviceIdEverywhere(idbVal);
+                }
+              }
+            };
+          } catch {}
+        };
+      } catch {}
+    })();
+
     async function apiFetch(path, options = {}, useAdminAuth = false) {
       const method = String(options.method || "GET").toUpperCase();
       const headers = { ...(options.headers || {}) };
@@ -3498,11 +3624,13 @@
         if (state.adminRole === "SUPER_ADMIN" && state.adminScopedShopId) {
           headers["X-Shop-Id"] = state.adminScopedShopId;
         }
-      } else if (!useAdminAuth && (path.startsWith("/api/orders") || path.startsWith("/api/customers"))) {
+      } else if (!useAdminAuth && (path.startsWith("/api/orders") || path.startsWith("/api/customers") || path.startsWith("/api/devices"))) {
         const tokVal = getOrderTokensHeaderValue();
         if (tokVal) headers["X-Order-Token"] = tokVal;
         const pinTok = getCustomerPinSessionToken();
         if (pinTok) headers["X-Customer-Pin-Token"] = pinTok;
+        const devId = getClientDeviceIdSync();
+        if (devId) headers["X-Device-Id"] = devId;
       }
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 55000);
@@ -4087,6 +4215,12 @@
         statusBadge.querySelector("span").className = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse";
         statusText.textContent = t("open");
         document.getElementById("shopClosedBanner").classList.add("hidden");
+      } else if (s.isPendingQueueFull) {
+        statusBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800";
+        statusBadge.querySelector("span").className = "w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse";
+        statusText.textContent = t("busyStatus");
+        document.getElementById("shopClosedBannerText").textContent = t("shopPendingBusyBanner");
+        document.getElementById("shopClosedBanner").classList.remove("hidden");
       } else {
         statusBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800";
         statusBadge.querySelector("span").className = "w-1.5 h-1.5 rounded-full bg-red-500";
@@ -7222,6 +7356,7 @@
             shopId: state.settings.shopId || state.selectedShopId || "",
             shopSlug: state.settings.shopSlug || state.selectedShopSlug || "",
             clientOrderId: state.checkoutClientOrderId,
+            deviceId: getClientDeviceIdSync(),
             customerName: name,
             phone: cleanPhone,
             address,
@@ -7321,7 +7456,13 @@
           pinErrCatch.classList.remove("hidden");
           errBox.textContent = t("errPinRequired");
         } else if (err.code === "PHONE_BLOCKED") errBox.textContent = t("errBlocked");
-        else if (err.code === "SHOP_CLOSED") {
+        else if (err.code === "DEVICE_PHONE_LIMIT" || err.code === "DEVICE_BLOCKED" || err.code === "IP_DEVICE_LIMIT") {
+          errBox.textContent = err.message || t("deviceLimitReachedErr", 2, "");
+          refreshCheckoutDeviceStatusBadge();
+        } else if (err.code === "PENDING_ORDERS_LIMIT") {
+          errBox.textContent = err.message || t("shopPendingBusyBanner");
+          loadStoreData();
+        } else if (err.code === "SHOP_CLOSED") {
           errBox.textContent = t("errShopClosed");
           loadStoreData();
         } else if (err.code === "OUT_OF_STOCK" || err.code === "INSUFFICIENT_STOCK") {
@@ -9864,6 +10005,7 @@
       renderCheckoutDrawer();
       updateCheckoutPinUI();
       syncConfirmedGpsUI();
+      initCheckoutSimAndDeviceHelpers();
       document.getElementById("checkoutModal").classList.remove("hidden");
       const { totalItems } = getCartSummary();
       if (totalItems > 0 && state.pendingCouponCode && !state.appliedCoupon) {
@@ -9871,6 +10013,138 @@
         applyCouponCode(state.pendingCouponCode);
       }
     }
+
+    function renderSimPhoneSuggestions(simList, granted, isManualTrigger) {
+      const chipsWrap = document.getElementById("simPhoneSuggestions");
+      const hintEl = document.getElementById("simDetectHint");
+      const phoneEl = document.getElementById("custPhone");
+      if (!chipsWrap || !hintEl || !phoneEl) return;
+
+      const list = Array.isArray(simList)
+        ? simList.filter((s) => s && normalizeIndianPhone(s.phone))
+        : [];
+
+      if (list.length === 0) {
+        chipsWrap.innerHTML = "";
+        chipsWrap.classList.add("hidden");
+        if (isManualTrigger) {
+          hintEl.textContent = granted === false ? t("simPermDeniedHint") : t("simUnavailableHint");
+          hintEl.classList.remove("hidden");
+        } else {
+          hintEl.classList.add("hidden");
+        }
+        return;
+      }
+
+      if (list.length === 1 && (!phoneEl.value.trim() || isManualTrigger)) {
+        const chosen = normalizeIndianPhone(list[0].phone);
+        phoneEl.value = chosen;
+        updateCheckoutPinUI();
+        hintEl.textContent = t("simFilledHint", list[0].slot || 1);
+        hintEl.classList.remove("hidden");
+      } else {
+        hintEl.textContent = t("simChooseHint");
+        hintEl.classList.remove("hidden");
+      }
+
+      chipsWrap.innerHTML = list
+        .map((item) => {
+          const clean = normalizeIndianPhone(item.phone);
+          const carrier = item.carrier ? ` (${escapeHtml(item.carrier)})` : "";
+          return `<button type="button" data-sim-pick="${escapeHtml(clean)}" class="px-2.5 py-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-extrabold transition active:scale-95">📱 SIM ${Number(item.slot || 1)}${carrier}: ${escapeHtml(clean)}</button>`;
+        })
+        .join("");
+      chipsWrap.classList.remove("hidden");
+    }
+
+    window.__onNativeSimNumbers = function (simList, granted) {
+      const btn = document.getElementById("detectSimPhoneBtn");
+      if (btn) btn.disabled = false;
+      renderSimPhoneSuggestions(simList, granted, true);
+    };
+
+    async function refreshCheckoutDeviceStatusBadge() {
+      const badge = document.getElementById("deviceTrustStatusBadge");
+      if (!badge) return;
+      try {
+        const res = await apiFetch("/api/devices/status");
+        if (res && (res.usedCount > 0 || res.isBlocked)) {
+          const maskedStr = Array.isArray(res.maskedPhones) ? res.maskedPhones.join(", ") : "";
+          if (res.isBlocked) {
+            badge.textContent = "🚫 यह डिवाइस एडमिन द्वारा ब्लॉक है।";
+            badge.className = "text-[11px] font-bold text-red-600 mt-1";
+          } else {
+            badge.textContent = t("deviceTrustUsage", res.usedCount, res.maxAllowed || 2, maskedStr);
+            badge.className = res.usedCount >= (res.maxAllowed || 2)
+              ? "text-[11px] font-bold text-amber-700 mt-1"
+              : "text-[11px] font-semibold text-slate-500 mt-1";
+          }
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      } catch {
+        badge.classList.add("hidden");
+      }
+    }
+
+    function initCheckoutSimAndDeviceHelpers() {
+      const btn = document.getElementById("detectSimPhoneBtn");
+      const chipsWrap = document.getElementById("simPhoneSuggestions");
+      const hintEl = document.getElementById("simDetectHint");
+      const phoneEl = document.getElementById("custPhone");
+      if (hintEl) hintEl.classList.add("hidden");
+      if (chipsWrap) {
+        chipsWrap.innerHTML = "";
+        chipsWrap.classList.add("hidden");
+      }
+      const hasNativeSim = Boolean(
+        window.GaonRasoiNative &&
+        typeof window.GaonRasoiNative.requestSimNumbers === "function" &&
+        typeof window.GaonRasoiNative.getSimNumbersJson === "function"
+      );
+      if (btn) {
+        btn.textContent = t("detectSimBtn");
+        btn.classList.toggle("hidden", !hasNativeSim);
+      }
+      if (hasNativeSim && phoneEl && !phoneEl.value.trim()) {
+        try {
+          const alreadyAllowed = typeof window.GaonRasoiNative.hasSimPermission === "function"
+            ? Boolean(window.GaonRasoiNative.hasSimPermission())
+            : false;
+          if (alreadyAllowed) {
+            const parsed = JSON.parse(window.GaonRasoiNative.getSimNumbersJson() || "[]");
+            renderSimPhoneSuggestions(parsed, true, false);
+          }
+        } catch {}
+      }
+      refreshCheckoutDeviceStatusBadge();
+    }
+
+    document.getElementById("detectSimPhoneBtn").addEventListener("click", () => {
+      if (window.GaonRasoiNative && typeof window.GaonRasoiNative.requestSimNumbers === "function") {
+        const btn = document.getElementById("detectSimPhoneBtn");
+        if (btn) btn.disabled = true;
+        try {
+          window.GaonRasoiNative.requestSimNumbers();
+        } catch {
+          if (btn) btn.disabled = false;
+        }
+      }
+    });
+
+    document.getElementById("simPhoneSuggestions").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-sim-pick]");
+      if (!chip) return;
+      const picked = normalizeIndianPhone(chip.dataset.simPick);
+      const phoneEl = document.getElementById("custPhone");
+      if (picked && phoneEl) {
+        phoneEl.value = picked;
+        const phoneErr = document.getElementById("phoneErrorMsg");
+        if (phoneErr) phoneErr.classList.add("hidden");
+        updateCheckoutPinUI();
+      }
+    });
 
     document.getElementById("langToggleBtn").addEventListener("click", toggleLanguage);
     document.getElementById("adminLangBtn").addEventListener("click", toggleLanguage);
@@ -11805,8 +12079,19 @@
       try {
         const ua = String(navigator.userAgent || "");
         if (/GaonRasoiApp/i.test(ua)) return true;
+        // Android WebView standard markers (; wv), wv token, or Version/x.x Chrome/...)
+        if (/;\s*wv\)/i.test(ua) || /\bwv\b/i.test(ua)) return true;
+        if (/Version\/\d+\.\d+\s+Chrome\//i.test(ua)) return true;
         if (typeof window.GaonRasoiNative !== "undefined") return true;
-        if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+        if (String(document.referrer || "").startsWith("android-app://")) return true;
+        if (window.navigator && window.navigator.standalone === true) return true;
+        if (
+          window.matchMedia &&
+          (window.matchMedia("(display-mode: standalone)").matches ||
+            window.matchMedia("(display-mode: fullscreen)").matches)
+        ) {
+          return true;
+        }
       } catch {}
       return false;
     }
@@ -11966,7 +12251,19 @@
 
     function initSmartAppDownloadUI() {
       updateAppDownloadLabels();
-      if (!isAndroidMobileBrowser()) return;
+      const bannerEl = document.getElementById("appDownloadBanner");
+      const popupEl = document.getElementById("appInstallPopupModal");
+      if (!isAndroidMobileBrowser()) {
+        if (bannerEl) {
+          bannerEl.classList.add("hidden");
+          bannerEl.style.display = "none";
+        }
+        if (popupEl) {
+          popupEl.classList.add("hidden");
+          popupEl.style.display = "none";
+        }
+        return;
+      }
 
       const now = Date.now();
       const today = getLocalDateKey();
@@ -12253,6 +12550,5 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6275a15fe30cd8c',t:'MTc5NjAxNTQ5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6275a15fe30cd8c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
