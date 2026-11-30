@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ea580c" />
   <meta name="author" content="Pawan Verma" />
-  <meta name="copyright" content="© 2026 Khoh Gaon Rasoi — Developed by Pawan Verma" />
-  <meta name="description" content="Khoh गाँव रसोई (Gaon Rasoi) — खोह और आसपास के गाँवों में ताज़ा समोसा, बर्गर, चाउमीन, मोमोज़, कचौड़ी सब्ज़ी, कॉम्बो व कोल्ड ड्रिंक्स की तेज़ होम डिलीवरी (COD / UPI)।" />
-  <meta name="keywords" content="Gaon Rasoi, Khoh Gaon Rasoi, village food delivery, samosa delivery, burger, chowmein, momos, kachori sabzi, Khoh food order online" />
+  <meta name="copyright" content="© 2026 Gaon Rasoi — Developed by Pawan Verma" />
+  <meta name="description" content="गाँव रसोई (Gaon Rasoi) — आपके गाँव और आसपास के क्षेत्रों में ताज़ा समोसा, बर्गर, चाउमीन, मोमोज़, कचौड़ी सब्ज़ी, कॉम्बो व कोल्ड ड्रिंक्स की तेज़ होम डिलीवरी (COD / UPI)।" />
+  <meta name="keywords" content="Gaon Rasoi, गाँव रसोई, village food delivery, samosa delivery, burger, chowmein, momos, kachori sabzi, village food order online" />
   <link rel="canonical" href="https://gaonrasoi.github.io/" />
-  <meta property="og:title" content="गाँव रसोई | Khoh Gaon Rasoi - Fresh Village Food Delivery" />
+  <meta property="og:title" content="गाँव रसोई | Gaon Rasoi - Fresh Village Food Delivery" />
   <meta property="og:description" content="ताज़ा और गरमागरम नाश्ता, बर्गर, चाउमीन, मोमोज़ व कॉम्बो सीधे आपके घर पर। आसान COD / UPI ऑर्डर।" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80" />
   <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "name": "Khoh गाँव रसोई (Gaon Rasoi)",
+    "name": "गाँव रसोई (Gaon Rasoi)",
     "founder": {
       "@type": "Person",
       "name": "Pawan Verma"
@@ -32,7 +32,6 @@
     "paymentAccepted": "Cash, UPI",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Khoh",
       "addressCountry": "IN"
     }
   }
@@ -357,10 +356,6 @@
       background-color: #1e293b !important;
       border-color: #475569 !important;
     }
-    html[data-theme="dark"] #gpsPinMapModal .bg-slate-900 {
-      background-color: #ea580c !important;
-      border-color: #ea580c !important;
-    }
 
     html[data-theme="warm"] body {
       background-color: #fdf6e9 !important;
@@ -434,9 +429,9 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <h1 id="headerShopName" class="text-[13px] sm:text-lg font-extrabold text-slate-900 leading-tight">गाँव रसोई</h1>
-            <span id="headerStatusBadge" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span id="headerStatusText">खुला है</span>
+            <span id="headerStatusBadge" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-slate-100 text-slate-600 shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse"></span>
+              <span id="headerStatusText">लोड हो रहा है...</span>
             </span>
           </div>
           <p id="headerTagline" class="text-[10px] sm:text-xs text-slate-500 leading-snug line-clamp-2 sm:line-clamp-1">ताज़ा खाना • ₹199+ पर फ़्री डिलीवरी • न्यूनतम ₹60</p>
@@ -494,7 +489,7 @@
     <div id="marketplaceTopBar" class="rounded-2xl bg-white border border-orange-100 px-3 py-2 shadow-sm flex items-center justify-between gap-2">
       <div class="min-w-0 flex items-center gap-1.5 text-xs font-bold text-slate-700 truncate">
         <span class="shrink-0">📍</span>
-        <span id="currentVillageBadge" class="text-orange-700 font-extrabold truncate">खोह</span>
+        <span id="currentVillageBadge" class="text-orange-700 font-extrabold truncate">गाँव चुनें</span>
         <span class="text-slate-300 shrink-0">•</span>
         <span id="currentShopBadge" class="truncate text-slate-800">गाँव रसोई</span>
       </div>
@@ -521,7 +516,7 @@
 
     <div id="shopClosedBanner" class="hidden rounded-2xl bg-red-50 border border-red-200 p-3.5 text-red-800 text-sm font-semibold flex items-center gap-2.5">
       <span class="text-xl">🛑</span>
-      <span id="shopClosedBannerText">दुकान अभी बंद है। कृपया खुलने के समय ऑर्डर करें।</span>
+      <span id="shopClosedBannerText">लोड हो रहा है...</span>
     </div>
 
     <div id="freeDeliveryHintBanner" class="hidden rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-center text-xs font-extrabold text-emerald-800"></div>
@@ -614,10 +609,10 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-100 pb-3">
         <div class="space-y-0.5">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="footerBrandTitle" class="text-sm sm:text-base font-extrabold text-slate-900">🍛 Khoh गाँव रसोई</span>
+            <span id="footerBrandTitle" class="text-sm sm:text-base font-extrabold text-slate-900">🍛 गाँव रसोई</span>
             <span id="footerFreshBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">🌿 ताज़ा व साफ़-सुथरा खाना</span>
           </div>
-          <p id="footerBrandSub" class="text-[11px] text-slate-500 font-medium">खोह और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।</p>
+          <p id="footerBrandSub" class="text-[11px] text-slate-500 font-medium">आपके गाँव और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <a id="footerCallLink" href="#" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold transition">
@@ -645,7 +640,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[10px] text-slate-400 font-semibold">
-        <span id="footerCopyrightText">© 2026 Khoh गाँव रसोई (Gaon Rasoi) • सर्वाधिकार सुरक्षित • Developed by Pawan Verma</span>
+        <span id="footerCopyrightText">© 2026 गाँव रसोई (Gaon Rasoi) • सर्वाधिकार सुरक्षित • Developed by Pawan Verma</span>
         <span id="footerPaymentText">💵 कैश (COD) एवं 📲 UPI उपलब्ध</span>
       </div>
     </footer>
@@ -783,17 +778,17 @@
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
-            <button id="shareGpsBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
-              <span id="shareGpsBtnText">📍 लाइव GPS लोकेशन साझा करें</span>
+            <button id="shareGpsBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border-2 border-emerald-400 text-emerald-700 font-extrabold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+              <span id="shareGpsBtnText">📍 लाइव GPS लोकेशन साझा करें *</span>
             </button>
-            <p id="gpsStatusText" class="text-[11px] text-slate-500 text-center">वैकल्पिक: डिलीवरी बॉय सीधे आपके दरवाज़े तक पहुँच सके (5–10m सटीक GPS)</p>
+            <p id="gpsStatusText" class="text-[11px] font-semibold text-orange-700 text-center">* अनिवार्य: ऑर्डर करने के लिए पहले लाइव GPS लोकेशन साझा करें</p>
 
-            <!-- Live GPS Refining / Accuracy Meter (stays visible until real <= 10m fix locks) -->
+            <!-- Live GPS Refining / Accuracy Meter (stays visible until real 0-10m fix locks) -->
             <div id="gpsLiveAccuracyBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 space-y-2 text-xs">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 space-y-0.5">
                   <div id="gpsLiveWaitMsg" class="font-extrabold text-amber-900 animate-pulse">📡 आपकी लाइव लोकेशन जाँची जा रही है, कृपया प्रतीक्षा करें...</div>
-                  <div id="gpsLiveTargetMsg" class="text-[11px] font-semibold text-amber-800">🎯 5 से 10 मीटर की पक्की लोकेशन मिलने पर ही लॉक होगी</div>
+                  <div id="gpsLiveTargetMsg" class="text-[11px] font-semibold text-amber-800">🎯 ऑर्डर के लिए 0 से 10 मीटर की सटीक लोकेशन मिलने पर ही लॉक होगी</div>
                 </div>
                 <button id="stopGpsWatchBtn" type="button" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-amber-300 text-red-700 text-[11px] font-extrabold">✖️ रोकें</button>
               </div>
@@ -804,10 +799,10 @@
               <div class="w-full h-1.5 rounded-full bg-amber-200/80 overflow-hidden">
                 <div id="gpsLiveAccBar" class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width: 15%"></div>
               </div>
-              <p id="gpsSkyTipText" class="hidden text-[11px] font-semibold text-amber-900 bg-white/80 border border-amber-200 rounded-lg px-2 py-1.5 leading-snug"></p>
+              <p id="gpsSkyTipText" class="hidden text-[11px] font-bold text-orange-950 bg-orange-100/90 border border-orange-300 rounded-lg px-2.5 py-2 leading-snug"></p>
             </div>
 
-            <!-- Locked Exact GPS Box (only shown once accuracy <= 10m) -->
+            <!-- Locked Exact GPS Box (only shown once accuracy 0-10m) -->
             <div id="gpsConfirmedBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-800 space-y-2">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 space-y-1">
@@ -817,14 +812,10 @@
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <a id="gpsPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold truncate">Google Maps</a>
-                    <span id="gpsPinAdjustedBadge" class="hidden px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 border border-orange-300 text-[10px] font-extrabold"></span>
                   </div>
                 </div>
                 <button id="clearGpsBtn" type="button" class="text-red-600 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-red-50">✕</button>
               </div>
-              <button id="openGpsPinMapBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-orange-50 border border-orange-300 text-orange-800 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition active:scale-[0.98]">
-                <span id="openGpsPinMapBtnText">📌 मैप पर पिन खिसकाकर ठीक करें (दरवाज़े पर सेट)</span>
-              </button>
             </div>
           </div>
 
@@ -1019,7 +1010,7 @@
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="bg-slate-50 border border-slate-100 rounded-xl p-2.5 flex items-center gap-2">
             <span>🛵</span>
-            <span id="pdDeliveryNote" class="font-semibold text-slate-700">1–2 किमी गाँव डिलीवरी</span>
+            <span id="pdDeliveryNote" class="font-semibold text-slate-700">गाँव व आसपास डिलीवरी</span>
           </div>
           <div class="bg-slate-50 border border-slate-100 rounded-xl p-2.5 flex items-center gap-2">
             <span>💵</span>
@@ -1045,7 +1036,7 @@
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
             <h3 id="legalModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">गाँव रसोई — जानकारी</h3>
-            <p id="legalModalSubtitle" class="text-[11px] text-slate-500 font-medium">Khoh गाँव रसोई • आधिकारिक जानकारी व नीतियाँ</p>
+            <p id="legalModalSubtitle" class="text-[11px] text-slate-500 font-medium">गाँव रसोई (Gaon Rasoi) • आधिकारिक जानकारी व नीतियाँ</p>
           </div>
           <button id="closeLegalPageBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
         </div>
@@ -1161,7 +1152,7 @@
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏪 दुकान व ₹5 प्रीपेड वॉलेट मैनेजर (सीधा रीचार्ज)</h3>
-              <p class="text-[11px] text-slate-500">हर दुकान के वॉलेट बैलेंस को तुरंत रीचार्ज/अपडेट करें — हर Delivered ऑर्डर पर तय फ़ीस ऑटो-वॉलेट से कटती है।</p>
+              <p class="text-[11px] text-slate-500">हर दुकान के वॉलेट बैलेंस को तुरंत रीचार्ज/अपडेट करें — हर Delivered ऑर्डर पर ₹5 ऑटो-वॉलेट से कटते हैं।</p>
             </div>
           </div>
 
@@ -1234,6 +1225,19 @@
         <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
           <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">📜 हाल के प्लेटफ़ॉर्म वॉलेट ट्रांज़ैक्शन (सभी दुकानें)</h3>
           <div id="superRecentTxList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+
+        <!-- Super Admin Only: Global Customer 4-Digit PIN Directory (All Shops) -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-indigo-200 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🔑 सभी ग्राहकों के गुप्त PIN (सिर्फ़ Super Admin के लिए)</h3>
+              <p class="text-[11px] text-slate-500">दुकानदार किसी ग्राहक का पुराना PIN नहीं देख सकते, लेकिन Super Admin यहाँ सभी गाँवों व दुकानों के हर ग्राहक का 4-अंकों का PIN देख या रीसेट कर सकता है।</p>
+            </div>
+            <button id="superCustPinRefreshBtn" type="button" class="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-extrabold">↻ रिफ्रेश</button>
+          </div>
+          <input id="superCustPinSearchInput" type="search" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" placeholder="🔍 ग्राहक का नाम या मोबाइल नंबर (पूरा या अंतिम 4 अंक) लिखें..." />
+          <div id="superCustPinList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto"></div>
         </div>
       </section>
 
@@ -1732,7 +1736,10 @@
         <button id="closeMarketplaceModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
       </div>
       <div class="px-5 pt-3 pb-2 space-y-2.5 border-b border-slate-100">
-        <input id="mpSearchInput" type="search" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="🔍 गाँव या दुकान का नाम खोजें..." />
+        <div class="relative">
+          <input id="mpSearchInput" type="search" class="w-full rounded-xl border border-slate-300 pl-3.5 pr-9 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="🔍 गाँव या दुकान का नाम खोजें..." />
+          <button id="clearMpSearchBtn" type="button" aria-label="Clear shop search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-extrabold flex items-center justify-center">✕</button>
+        </div>
         <div id="mpVillagePills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
       <div id="mpShopsGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
@@ -1831,7 +1838,43 @@
           <label class="block text-[10px] font-bold text-slate-500 mb-0.5">नया पासवर्ड (खाली छोड़ें अगर नहीं बदलना)</label>
           <input id="esNewPassword" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="नया पासवर्ड (कम से कम 4 अक्षर)" />
         </div>
+        <label class="flex items-center gap-2 rounded-xl bg-orange-50 border border-orange-200 px-3 py-2 cursor-pointer">
+          <input id="esIsDefault" type="checkbox" class="w-4 h-4 accent-orange-600 rounded" />
+          <span class="text-xs font-extrabold text-orange-900">⭐ इसे मुख्य/डिफ़ॉल्ट दुकान बनाएँ (जब ग्राहक बिना लिंक खोले तो यही खुलेगी)</span>
+        </label>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow">💾 बदलाव सेव करें</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUPER ADMIN EDIT VILLAGE MODAL -->
+  <div id="superEditVillageModal" class="hidden fixed inset-0 z-[73] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-900">✏️ गाँव की जानकारी बदलें</h3>
+        <button id="closeSuperEditVillageModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <form id="superEditVillageForm" class="space-y-2.5">
+        <input id="evVillageId" type="hidden" />
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 mb-0.5">गाँव का नाम (हिंदी)</label>
+          <input id="evNameHi" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Village Name (English)</label>
+          <input id="evNameEn" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">जिला / तहसील</label>
+            <input id="evDistrict" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">पिनकोड</label>
+            <input id="evPincode" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow">💾 गाँव अपडेट करें</button>
       </form>
     </div>
   </div>
@@ -1919,76 +1962,6 @@
           type="button"
           class="mt-3 px-4 py-1 text-sm font-bold text-slate-700 hover:text-slate-900 transition"
         >अभी नहीं</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- INTERACTIVE DRAGGABLE MAP PIN MODAL (Pin Khiskana — Satellite + Street + Blue GPS Radius) -->
-  <div id="gpsPinMapModal" class="hidden fixed inset-0 z-[75] bg-slate-900/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="gpsPinMapTitle">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
-      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
-        <div class="min-w-0">
-          <h3 id="gpsPinMapTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">📌 मैप खिसकाकर पिन अपने दरवाज़े पर रखें</h3>
-          <p id="gpsPinMapHint" class="text-[11px] text-slate-500 truncate">मैप को उंगली से खिसकाएँ या टैप करें — लाल पिन आपके दरवाज़े पर रहना चाहिए</p>
-        </div>
-        <button id="closeGpsPinMapBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold shrink-0">✕</button>
-      </div>
-
-      <!-- Map Viewport -->
-      <div id="gpsPinViewport" class="relative w-full h-[330px] sm:h-[380px] bg-slate-900 overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing">
-        <!-- Subtle coordinate grid fallback when tiles are loading/offline -->
-        <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 32px 32px;"></div>
-        <div id="gpsPinTilesLayer" class="absolute inset-0 pointer-events-none"></div>
-
-        <!-- Original Locked GPS Blue Dot & Real Accuracy Circle -->
-        <div id="gpsOriginMarker" class="hidden absolute pointer-events-none" style="transform: translate(-50%, -50%);">
-          <div id="gpsOriginRadius" class="rounded-full bg-blue-500/20 border-2 border-blue-400/80 flex items-center justify-center">
-            <div class="w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shadow-md"></div>
-          </div>
-        </div>
-
-        <!-- Fixed Center Delivery Pin -->
-        <div id="gpsCenterPin" class="pointer-events-none absolute left-1/2 top-1/2 z-20 transition-transform duration-100" style="transform: translate(-50%, -94%);">
-          <div class="flex flex-col items-center">
-            <div class="px-2 py-0.5 mb-1 rounded-full bg-slate-900/90 text-white text-[10px] font-extrabold shadow whitespace-nowrap">📍 डिलीवरी पिन</div>
-            <svg class="w-9 h-9 drop-shadow-lg" viewBox="0 0 36 44" fill="none">
-              <path d="M18 2C9.716 2 3 8.716 3 17c0 10.5 15 25 15 25s15-14.5 15-25C33 8.716 26.284 2 18 2z" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/>
-              <circle cx="18" cy="17" r="5.5" fill="#ffffff"/>
-            </svg>
-          </div>
-        </div>
-        <!-- Exact ground target dot under pin tip -->
-        <div class="pointer-events-none absolute left-1/2 top-1/2 w-2.5 h-2.5 rounded-full bg-orange-600/80 ring-2 ring-white/90 z-10" style="transform: translate(-50%, -50%);"></div>
-
-        <!-- Top Controls: Satellite / Street Toggle -->
-        <div class="absolute top-2.5 left-2.5 z-30 flex items-center gap-1 bg-white/95 backdrop-blur rounded-xl p-1 shadow-md border border-slate-200">
-          <button id="gpsLayerSatBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold transition">🛰️ सैटेलाइट</button>
-          <button id="gpsLayerOsmBtn" type="button" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-[11px] font-extrabold transition">🗺️ मैप</button>
-        </div>
-
-        <!-- Right Controls: Zoom +/- & Re-center -->
-        <div class="absolute top-2.5 right-2.5 z-30 flex flex-col gap-1.5">
-          <button id="gpsPinZoomInBtn" type="button" aria-label="Zoom In" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-slate-900 font-black text-lg shadow-md border border-slate-200 flex items-center justify-center">+</button>
-          <button id="gpsPinZoomOutBtn" type="button" aria-label="Zoom Out" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-slate-900 font-black text-lg shadow-md border border-slate-200 flex items-center justify-center">−</button>
-          <button id="gpsPinRecenterBtn" type="button" title="Re-center to live GPS" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-base shadow-md flex items-center justify-center">🎯</button>
-        </div>
-
-        <!-- Live Offset Pill -->
-        <div class="absolute bottom-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between gap-2 pointer-events-none">
-          <span id="gpsPinOffsetBadge" class="px-2.5 py-1 rounded-full bg-slate-900/85 text-white text-[11px] font-bold shadow">🎯 5–10m GPS</span>
-          <span id="gpsPinAccTag" class="px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-extrabold shadow">±5m</span>
-        </div>
-      </div>
-
-      <div class="p-4 border-t border-slate-100 space-y-2.5 shrink-0">
-        <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
-          <span id="gpsPinLiveCoords">0.000000, 0.000000</span>
-          <span id="gpsPinZoomLabel">Zoom: 18</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="gpsPinUseGpsBtn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold border border-slate-200 transition shrink-0">🎯 मेरी GPS पर जाएं</button>
-          <button id="gpsPinConfirmBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-extrabold shadow-md transition active:scale-[0.98]">✅ यह पिन पक्का करें</button>
-        </div>
       </div>
     </div>
   </div>
@@ -2093,6 +2066,7 @@
     const TRANSLATIONS = {
       hi: {
         langBtn: "EN",
+        statusLoading: "लोड हो रहा है...",
         open: "खुला है",
         closed: "बंद है",
         tagline: "ताज़ा खाना • ₹199+ पर फ़्री डिलीवरी • न्यूनतम ₹60",
@@ -2190,12 +2164,12 @@
         addBtn: "+ जोड़ें",
         addToCartBtn: "+ कार्ट में जोड़ें",
         footerFreshBadge: "🌿 ताज़ा व साफ़-सुथरा खाना",
-        footerBrandSub: "खोह और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।",
+        footerBrandSub: "आपके गाँव और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।",
         footerCallLabel: "कॉल करें",
         footerLinksTitle: "महत्वपूर्ण जानकारी व नीतियाँ",
-        footerCopyrightText: "© 2026 Khoh गाँव रसोई (Gaon Rasoi) • सर्वाधिकार सुरक्षित • Developed by Pawan Verma",
+        footerCopyrightText: "© 2026 गाँव रसोई (Gaon Rasoi) • सर्वाधिकार सुरक्षित • Developed by Pawan Verma",
         footerPaymentText: "💵 कैश (COD) एवं 📲 UPI उपलब्ध",
-        legalModalSubtitle: "Khoh गाँव रसोई • आधिकारिक जानकारी व नीतियाँ",
+        legalModalSubtitle: "गाँव रसोई (Gaon Rasoi) • आधिकारिक जानकारी व नीतियाँ",
         legalDoneBtnText: "बंद करें",
         legalTabAbout: "🏠 हमारे बारे में",
         legalTabContact: "📞 संपर्क करें",
@@ -2209,7 +2183,7 @@
         pdVegLabel: "🟢 शुद्ध शाकाहारी (Veg)",
         pdNonVegLabel: "🔴 नॉन-वेज (Non-Veg)",
         pdAvailable: "✅ अभी उपलब्ध",
-        pdDeliveryNote: "1–2 किमी गाँव डिलीवरी",
+        pdDeliveryNote: "गाँव व आसपास डिलीवरी",
         pdCodNote: "COD / डिलीवरी पर UPI",
         pdLineTotal: (amt) => `कुल मूल्य: ₹${amt}`,
         scrollMoreHint: (rem) => `👇 नीचे स्क्रॉल करें — ${rem} और आइटम हैं`,
@@ -2293,32 +2267,22 @@
         adminPinPrompt: "ग्राहक के लिए नया रैंडम 4-अंकों का पिन बनाया जाएगा:",
         adminPinUpdated: (pin) => `✅ नया रैंडम पिन बना: ${pin}`,
         copyPinBtn: "कॉपी",
-        shareGps: "📍 लाइव GPS लोकेशन साझा करें",
+        shareGps: "📍 लाइव GPS लोकेशन साझा करें *",
         gpsFetching: "📡 आपकी लाइव लोकेशन जाँची जा रही है, कृपया प्रतीक्षा करें...",
-        gpsHint: "वैकल्पिक: डिलीवरी बॉय सीधे आपके दरवाज़े तक पहुँच सके (5–10m सटीक GPS)",
+        gpsHint: "* अनिवार्य: ऑर्डर करने के लिए पहले लाइव GPS लोकेशन साझा करें",
+        errGpsRequired: "📍 ऑर्डर करने के लिए कृपया पहले 'लाइव GPS लोकेशन साझा करें' बटन दबाकर 0–10m सटीक लोकेशन लॉक करें।",
         gpsSuccess: "✅ पक्की लोकेशन लॉक:",
         gpsUnsupported: "आपके ब्राउज़र में GPS लोकेशन उपलब्ध नहीं है।",
-        gpsDenied: "GPS अनुमति नहीं मिली। कृपया ब्राउज़र/ऐप सेटिंग में Location Allow करें या ऊपर पूरा पता लिखें।",
-        gpsTargetHint: "🎯 5 से 10 मीटर की पक्की लोकेशन मिलने पर ही लॉक होगी",
+        gpsDenied: "GPS अनुमति नहीं मिली। ऑर्डर करने के लिए कृपया ब्राउज़र/ऐप सेटिंग में Location Allow करके दोबारा कोशिश करें।",
+        gpsTargetHint: "🎯 ऑर्डर के लिए 0 से 10 मीटर की सटीक लोकेशन मिलने पर ही लॉक होगी",
         gpsStopWatch: "✖️ रोकें",
         gpsAccuracyReading: (m) => `🎯 सटीकता: ±${m} मीटर`,
         gpsAccuracySearching: "🎯 सटीकता: जाँच हो रही है...",
         gpsLockedExact: (m) => `🎯 ±${m}m सटीक`,
-        gpsSkyTip: "💡 5–10 मीटर की सटीक लोकेशन के लिए कृपया खुले आसमान, आँगन या खिड़की के पास खड़े हों और मोबाइल High-Accuracy GPS चालू रखें।",
-        gpsTimeoutTip: "⏳ GPS सिग्नल लेने में समय लग रहा है (Timeout) — कृपया खुले आसमान या आँगन में आएं, खोज जारी है।",
-        gpsUnavailableTip: "📡 GPS सिग्नल उपलब्ध नहीं है — कृपया मोबाइल की Location (High Accuracy) चालू करें।",
-        gpsFallbackTooWide: (m) => `अभी सटीकता ±${m}m मिली है (5–10m से कम चाहिए)। कृपया खुले आसमान के नीचे आकर फिर से प्रयास करें।`,
-        gpsPinAdjustBtn: "📌 मैप पर पिन खिसकाकर ठीक करें (दरवाज़े पर सेट)",
-        gpsPinAdjustedPill: (m) => `📌 दरवाज़े पर सेट (${m}m खिसकाया)`,
-        gpsPinMapTitle: "📌 मैप खिसकाकर पिन अपने दरवाज़े पर रखें",
-        gpsPinMapHint: "मैप को उंगली से खिसकाएँ या टैप करें — लाल पिन आपके दरवाज़े पर रहना चाहिए",
-        gpsPinSatBtn: "🛰️ सैटेलाइट",
-        gpsPinStreetBtn: "🗺️ मैप",
-        gpsPinRecenterBtn: "🎯 मेरी GPS पर जाएं",
-        gpsPinConfirmBtn: "✅ यह पिन पक्का करें",
-        gpsPinAtExact: "🎯 5–10m मूल GPS बिंदु पर",
-        gpsPinOffsetDist: (m) => `📌 GPS बिंदु से ${m} मीटर दूर`,
-        gpsPinConfirmedToast: "✅ मैप पिन आपके दरवाज़े पर सेट हो गया!",
+        gpsSkyTip: "☀️ 0–10 मीटर की सटीक लोकेशन के लिए कृपया खुले आसमान के नीचे (आँगन, छत या बाहर) आएं और मोबाइल High-Accuracy Location चालू रखें।",
+        gpsNeedsOpenSky: (m) => `⚠️ अभी सटीकता ±${m} मीटर है (ऑर्डर के लिए 0–10m ज़रूरी है)। कृपया खुले आसमान के नीचे आएं — सटीक लोकेशन मिलने तक खोज जारी है...`,
+        gpsTimeoutTip: "⏳ GPS सिग्नल मिलने में समय लग रहा है — कृपया खुले आसमान के नीचे आएं, खोज लगातार जारी है...",
+        gpsUnavailableTip: "📡 GPS सिग्नल कमज़ोर है — कृपया खुले आसमान के नीचे आएं और मोबाइल Location (High Accuracy) चालू रखें।",
         codOnly: "भुगतान का तरीका: कैश ऑन डिलीवरी (Cash / UPI at Door)",
         placeOrderBtn: "ऑर्डर कन्फर्म करें (COD)",
         placingOrderBtn: "ऑर्डर कन्फर्म हो रहा है, कृपया प्रतीक्षा करें...",
@@ -2493,6 +2457,7 @@
       },
       en: {
         langBtn: "HI",
+        statusLoading: "Loading...",
         open: "OPEN",
         closed: "CLOSED",
         tagline: "Fresh Food • Free Delivery ₹199+ • Min Order ₹60",
@@ -2590,12 +2555,12 @@
         addBtn: "+ Add",
         addToCartBtn: "+ Add to Cart",
         footerFreshBadge: "🌿 Fresh & Hygienic Kitchen",
-        footerBrandSub: "Fast, reliable & affordable home food delivery in Khoh and nearby areas.",
+        footerBrandSub: "Fast, reliable & affordable home food delivery in your village and nearby areas.",
         footerCallLabel: "Call Us",
         footerLinksTitle: "Essential Pages & Policies",
-        footerCopyrightText: "© 2026 Khoh Gaon Rasoi • All Rights Reserved • Developed by Pawan Verma",
+        footerCopyrightText: "© 2026 Gaon Rasoi • All Rights Reserved • Developed by Pawan Verma",
         footerPaymentText: "💵 Cash on Delivery (COD) & 📲 UPI",
-        legalModalSubtitle: "Khoh Gaon Rasoi • Official Information & Policies",
+        legalModalSubtitle: "Gaon Rasoi • Official Information & Policies",
         legalDoneBtnText: "Close",
         legalTabAbout: "🏠 About Us",
         legalTabContact: "📞 Contact Us",
@@ -2609,7 +2574,7 @@
         pdVegLabel: "🟢 Pure Veg",
         pdNonVegLabel: "🔴 Non-Veg",
         pdAvailable: "✅ In Stock",
-        pdDeliveryNote: "1–2 km Village Delivery",
+        pdDeliveryNote: "Local Village Delivery",
         pdCodNote: "Cash / UPI on Delivery",
         pdLineTotal: (amt) => `Item total: ₹${amt}`,
         scrollMoreHint: (rem) => `👇 Scroll down — ${rem} more items`,
@@ -2693,32 +2658,22 @@
         adminPinPrompt: "A fresh random 4-digit PIN will be generated for this customer:",
         adminPinUpdated: (pin) => `✅ New random PIN generated: ${pin}`,
         copyPinBtn: "Copy",
-        shareGps: "📍 Share Live GPS Location",
+        shareGps: "📍 Share Live GPS Location *",
         gpsFetching: "📡 Checking your live GPS location, please wait...",
-        gpsHint: "Optional: Exact 5–10m GPS so delivery reaches your doorstep",
+        gpsHint: "* Required: Share your Live GPS location before placing an order",
+        errGpsRequired: "📍 Please tap 'Share Live GPS Location' and lock a 0–10m accurate location before placing an order.",
         gpsSuccess: "✅ Exact Location Locked:",
         gpsUnsupported: "GPS Geolocation is not supported in your browser.",
-        gpsDenied: "GPS permission denied. Please allow Location in settings or enter your landmark address above.",
-        gpsTargetHint: "🎯 Will only lock once real GPS accuracy reaches 5–10 meters",
+        gpsDenied: "GPS permission denied. Please allow Location in your browser/app settings to place an order.",
+        gpsTargetHint: "🎯 Will lock only once real GPS accuracy reaches 0–10 meters",
         gpsStopWatch: "✖️ Stop",
         gpsAccuracyReading: (m) => `🎯 Accuracy: ±${m} meters`,
         gpsAccuracySearching: "🎯 Accuracy: measuring...",
         gpsLockedExact: (m) => `🎯 ±${m}m Exact`,
-        gpsSkyTip: "💡 For 5–10m GPS precision, please step near a window or open sky and ensure High-Accuracy Location is turned ON.",
-        gpsTimeoutTip: "⏳ GPS signal timed out — please step under open sky or near a window, still searching.",
-        gpsUnavailableTip: "📡 GPS signal unavailable — please turn ON your device Location (High Accuracy).",
-        gpsFallbackTooWide: (m) => `Current accuracy is ±${m}m (needs 5–10m). Please step outdoors under open sky and try again.`,
-        gpsPinAdjustBtn: "📌 Move Pin on Map (Set at Doorstep)",
-        gpsPinAdjustedPill: (m) => `📌 Doorstep set (+${m}m moved)`,
-        gpsPinMapTitle: "📌 Slide Map to Place Pin at Your Doorstep",
-        gpsPinMapHint: "Drag or tap the map — keep the red pin right on your doorstep",
-        gpsPinSatBtn: "🛰️ Satellite",
-        gpsPinStreetBtn: "🗺️ Map",
-        gpsPinRecenterBtn: "🎯 Re-center GPS",
-        gpsPinConfirmBtn: "✅ Confirm This Pin",
-        gpsPinAtExact: "🎯 At 5–10m GPS point",
-        gpsPinOffsetDist: (m) => `📌 Moved ${m}m from GPS point`,
-        gpsPinConfirmedToast: "✅ Delivery pin confirmed at your doorstep!",
+        gpsSkyTip: "☀️ For 0–10m GPS accuracy, please step outdoors under open sky and ensure High-Accuracy Location is turned ON.",
+        gpsNeedsOpenSky: (m) => `⚠️ Current accuracy is ±${m}m (0–10m required for order). Please step under open sky — still searching for a 0–10m lock...`,
+        gpsTimeoutTip: "⏳ GPS signal timed out — please step under open sky, searching continuously...",
+        gpsUnavailableTip: "📡 GPS signal weak — please step under open sky and turn ON device Location (High Accuracy).",
         codOnly: "Payment Mode: Cash on Delivery (Cash / UPI at Door)",
         placeOrderBtn: "Confirm Order (COD)",
         placingOrderBtn: "Confirming your order, please wait...",
@@ -2912,7 +2867,7 @@
         deliveryCharge: 15,
         freeDeliveryAbove: 199,
         minOrderAmount: 60,
-        deliveryRadiusKm: 2,
+        deliveryRadiusKm: 0,
         openHoursHi: "सुबह 9:00 से रात 9:30 तक",
         openHoursEn: "9:00 AM – 9:30 PM",
         supportPhone: "",
@@ -2950,23 +2905,9 @@
       appliedCoupon: null,
       gps: null,
       gpsWatchId: null,
+      gpsRetryTimer: null,
       gpsWatchStartedAt: 0,
       gpsBestAcc: null,
-      gpsPinMap: {
-        lat: 27.4922,
-        lng: 77.2602,
-        rawLat: 27.4922,
-        rawLng: 77.2602,
-        zoom: 18,
-        layer: "sat",
-        accuracy: 8,
-        dragging: false,
-        dragMoved: false,
-        startX: 0,
-        startY: 0,
-        startCenterPxX: 0,
-        startCenterPxY: 0,
-      },
       isInitialStoreLoading: true,
       isLiveServerSynced: false,
       isPlacingOrder: false,
@@ -2996,6 +2937,8 @@
       adminScopedShopId: sessionStorage.getItem("gr_admin_shop_id") || localStorage.getItem("gr_admin_shop_id") || "",
       adminShopInfo: null,
       superOverview: null,
+      superCustomers: [],
+      superCustomerSearch: "",
       superShopSearch: "",
       superShopVillageFilter: "ALL",
       activeAdminTab: "orders",
@@ -4060,6 +4003,7 @@
         state.isInitialStoreLoading = false;
         state.isLiveServerSynced = true;
         if (data && data.__notModified) {
+          applyStaticTranslations();
           return;
         }
         if (data && data.__etag) {
@@ -4210,7 +4154,12 @@
 
       const statusBadge = document.getElementById("headerStatusBadge");
       const statusText = document.getElementById("headerStatusText");
-      if (s.isOpen) {
+      if (!state.isLiveServerSynced) {
+        statusBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600";
+        statusBadge.querySelector("span").className = "w-1.5 h-1.5 rounded-full bg-slate-400 animate-pulse";
+        statusText.textContent = t("statusLoading");
+        document.getElementById("shopClosedBanner").classList.add("hidden");
+      } else if (s.isOpen) {
         statusBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800";
         statusBadge.querySelector("span").className = "w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse";
         statusText.textContent = t("open");
@@ -4296,14 +4245,6 @@
       setOptTxt("gpsLiveWaitMsg", "gpsFetching");
       setOptTxt("gpsLiveTargetMsg", "gpsTargetHint");
       setOptTxt("stopGpsWatchBtn", "gpsStopWatch");
-      setOptTxt("gpsSkyTipText", "gpsSkyTip");
-      setOptTxt("openGpsPinMapBtnText", "gpsPinAdjustBtn");
-      setOptTxt("gpsPinMapTitle", "gpsPinMapTitle");
-      setOptTxt("gpsPinMapHint", "gpsPinMapHint");
-      setOptTxt("gpsLayerSatBtn", "gpsPinSatBtn");
-      setOptTxt("gpsLayerOsmBtn", "gpsPinStreetBtn");
-      setOptTxt("gpsPinUseGpsBtn", "gpsPinRecenterBtn");
-      setOptTxt("gpsPinConfirmBtn", "gpsPinConfirmBtn");
       if (state.gps && typeof syncConfirmedGpsUI === "function") syncConfirmedGpsUI();
       document.getElementById("codOnlyText").textContent = t("codOnly");
       document.getElementById("placeOrderBtnText").textContent = t("placeOrderBtn");
@@ -4439,17 +4380,17 @@
 
     const SEARCH_SYNONYM_GROUPS = [
       ["samosa", "samose", "samosas", "smosa", "smsa", "samosha", "samoosa", "samsa", "samoa", "samso", "समोसा", "समौसा", "समोसे", "समोशा"],
-      ["patties", "paties", "patis", "petis", "patiz", "petiz", "pattiz", "patty", "pattice", "patti", "pettij", "petij", "पफ", "पैटीज", "पेटीज", "पेटिज", "पैटी", "पैटिस"],
-      ["burger", "barger", "bargar", "burgar", "burgur", "burgr", "brgr", "tikki", "टिक्की", "बर्गर", "बरगर"],
-      ["chowmein", "chowmin", "chawmin", "chaumin", "chaumeen", "chomin", "chowmen", "chawmein", "noodles", "चाउमीन", "चाउमिन", "चाऊमीन", "चोमिन", "चौमीन", "नूडल्स"],
+      ["patties", "paties", "patis", "petis", "patiz", "petiz", "pattiz", "patty", "pattice", "patti", "pettij", "petij", "पफ", "पैटीज", "पेटीज", "पेटिज", "पैटी", "पैटिस", "पैटीस", "पेटीस"],
+      ["burger", "barger", "bargar", "burgar", "burgur", "burgr", "brgr", "tikki", "टिक्की", "टिकी", "बर्गर", "बरगर"],
+      ["chowmein", "chowmin", "chawmin", "chaumin", "chaumeen", "chomin", "chowmen", "chawmein", "noodles", "चाउमीन", "चाउमिन", "चाऊमीन", "चउमीन", "चऊमीन", "चावमीन", "चोमिन", "चौमीन", "चौमिन", "नूडल्स"],
       ["egg", "anda", "ande", "अंडा", "अन्डा", "अंडे", "एग"],
       ["momos", "momo", "momoz", "momoj", "momoje", "momose", "dumpling", "dumplings", "steamed", "मोमोज", "मोमो", "मोमोस", "मॉमोज", "मॉमो"],
       ["kachori", "kachodi", "kchori", "kchodi", "kachaudi", "kachauri", "sabzi", "sabji", "कचौड़ी", "कचौरी", "कचोरी", "कचोड़ी", "सब्जी"],
       ["bread", "bred", "pakora", "pakoda", "pakode", "pkoda", "pkora", "pakoura", "ब्रेड", "पकौड़ा", "पकोड़ा", "पकोडा", "पकौड़े", "पकोड़े"],
       ["aloo", "alu", "aalu", "aaloo", "आलू"],
-      ["cold drink", "colddrink", "coldrink", "coldrinks", "cold drinks", "soft drink", "softdrink", "thanda", "bottle", "botal", "कोल्ड ड्रिंक", "कोल्ड ड्रिंक्स", "कोल्ड्रिंक", "पेय", "ठंडा", "ठण्डा", "थंडा", "बोतल"],
+      ["cold drink", "colddrink", "coldrink", "coldrinks", "cold drinks", "soft drink", "softdrink", "thanda", "bottle", "botal", "कोल्ड ड्रिंक", "कोल्ड ड्रिंक्स", "कोल्ड्रिंक", "पेय", "ठंडा", "ठण्डा", "ठन्डा", "थंडा", "थन्डा", "बोतल"],
       ["pepsi", "papsi", "pepsy", "पेप्सी", "पेपसी"],
-      ["mountain dew", "dew", "due", "dyu", "mountan", "माउंटेन ड्यू", "माउंटेन", "ड्यू"],
+      ["mountain dew", "dew", "due", "dyu", "mountan", "माउंटेन ड्यू", "माउन्टेन ड्यू", "माउंटेन", "माउन्टेन", "ड्यू", "ड्यु"],
       ["campa", "kampa", "कैंपा", "कैम्पा", "कम्पा"],
       ["cola", "kola", "कोला"],
       ["orange", "santara", "santra", "orenge", "संतरा", "ऑरेंज", "ओरेंज"],
@@ -4496,12 +4437,12 @@
       ["paratha", "parantha", "parotha", "पराठा", "परांठा"],
       ["roti", "chapati", "naan", "tandoori", "रोटी", "चपाती", "नान"],
       ["thali", "thaali", "थाली"],
-      ["paneer", "panir", "पनीर"],
+      ["paneer", "panir", "पनीर", "पनिर"],
       ["dal", "daal", "दाल"],
       ["dosa", "dosha", "डोसा"],
       ["idli", "इडली"],
-      ["biryani", "biriyani", "pulao", "बिरयानी", "पुलाव"],
-      ["lassi", "lasi", "lsi", "chhachh", "chaas", "लस्सी", "छाछ"],
+      ["biryani", "biriyani", "pulao", "बिरयानी", "बिरियानी", "पुलाव"],
+      ["lassi", "lasi", "lsi", "chhachh", "chaas", "लस्सी", "लसी", "छाछ"],
       ["juice", "jus", "shake", "milkshake", "जूस", "शेक"],
       ["ice cream", "icecream", "kulfi", "आइसक्रीम", "कुल्फी"],
     ];
@@ -4730,7 +4671,8 @@
           TRANSLATIONS.en["cat" + cat.replace(/\s+/g, "")] || "",
         ].join(" ")
       );
-      const haystack = `${normalizeTitleForSearch(rawHay)} ${rawHay}`.trim();
+      const splitUnitHay = rawHay.replace(/(\d)(ml|l|ltr|g|kg|pcs)\b/gi, "$1 $2");
+      const haystack = `${normalizeTitleForSearch(rawHay)} ${splitUnitHay} ${rawHay}`.trim();
       const hayWords = [...new Set(haystack.split(/\s+/).filter(Boolean))];
       const hayWordSet = new Set(hayWords);
       const catWords = `${normalizeSearchText(cat)} ${normalizeSearchText(getCategoryLabel(cat))}`.split(/\s+/).filter(Boolean);
@@ -4964,8 +4906,17 @@
       if (intent.requireVeg && item.isVeg === false) return false;
       if (intent.requireNonVeg && item.isVeg !== false) return false;
       if (intent.requireFreeDelivery) {
-        const freeThreshold = Number(state.settings && state.settings.freeDeliveryAbove) || 199;
-        if ((item.sellingPrice || 0) < freeThreshold) return false;
+        const rawFreeAbove = Number(state.settings && state.settings.freeDeliveryAbove);
+        const rawDelCharge = Number(state.settings && state.settings.deliveryCharge);
+        if (rawDelCharge === 0) {
+          // Delivery is free on all items
+        } else if (rawFreeAbove > 0) {
+          if ((item.sellingPrice || 0) < rawFreeAbove) return false;
+        } else {
+          if (!/free[\s-]*delivery|फ्री\s*डिलीवरी/i.test(`${item.nameEn || ""} ${item.nameHi || ""} ${item.descEn || ""} ${item.descHi || ""}`)) {
+            return false;
+          }
+        }
       }
       const idx = getItemSearchIndex(item);
       if (intent.exactPrice !== null) {
@@ -4981,8 +4932,13 @@
 
       const { titleWords, titleWordSet, haystack, hayWords, hayWordSet } = idx;
       if (tokens.length > 1) {
+        const SIZE_OR_PACK_HINTS = new Set(["185", "250", "400", "500"]);
         return tokenPlans.every(({ tok, expanded }) => {
           if (fastWordMatch(titleWords, titleWordSet, tok, true, 2) || fastWordMatch(hayWords, hayWordSet, tok, true, 3)) return true;
+          if (/^\d{2,3}$/.test(tok) && !SIZE_OR_PACK_HINTS.has(tok)) {
+            const pNum = Number(tok);
+            if (pNum >= 10 && pNum <= 999 && (item.sellingPrice || 0) === pNum) return true;
+          }
           if (hasDrinkBrand && SMALL_BOTTLE_HINTS.has(tok)) {
             if (["400ml", "500ml", "250ml", "185ml"].some((sz) => hayWordSet.has(sz))) return true;
           }
@@ -5027,7 +4983,26 @@
       const container = document.getElementById("quickSearchChips");
       if (!container) return;
       const activeNorm = normalizeSearchQueryAliases(state.menuSearch || "");
-      container.innerHTML = QUICK_SEARCH_PRESETS.map((chip) => {
+      const menuList = Array.isArray(state.menu) ? state.menu : [];
+      let presets = QUICK_SEARCH_PRESETS;
+      if (menuList.length > 0) {
+        presets = QUICK_SEARCH_PRESETS.filter((chip) => menuList.some((m) => itemMatchesSearch(m, chip.query)));
+        if (presets.length < 4) {
+          const seenQ = new Set(presets.map((p) => normalizeSearchQueryAliases(p.query)));
+          for (const item of menuList) {
+            if (presets.length >= 6) break;
+            if (item.inStock === false || item.stockCount === 0) continue;
+            const rawEn = String(item.nameEn || "").split("(")[0].split("+")[0].trim();
+            const rawHi = String(item.nameHi || "").split("(")[0].split("+")[0].trim();
+            const qWord = rawEn || rawHi;
+            const normQ = normalizeSearchQueryAliases(qWord);
+            if (!normQ || seenQ.has(normQ)) continue;
+            seenQ.add(normQ);
+            presets.push({ query: qWord, labelHi: `🍽️ ${rawHi || qWord}`, labelEn: `🍽️ ${rawEn || qWord}` });
+          }
+        }
+      }
+      container.innerHTML = presets.map((chip) => {
         const isActive = activeNorm === normalizeSearchQueryAliases(chip.query);
         const label = state.lang === "hi" ? chip.labelHi : chip.labelEn;
         return `<button type="button" data-quick-search="${escapeHtml(chip.query)}"
@@ -6763,7 +6738,7 @@
       const btnText = document.getElementById("openMarketplaceBtnText");
       const countPill = document.getElementById("marketplaceCountPill");
       const vendorLoginLbl = document.getElementById("footerVendorLoginLabel");
-      if (vEl) vEl.textContent = (isHi ? s.villageNameHi : s.villageNameEn) || s.villageNameHi || s.villageNameEn || (isHi ? "खोह" : "Khoh");
+      if (vEl) vEl.textContent = (isHi ? s.villageNameHi : s.villageNameEn) || s.villageNameHi || s.villageNameEn || (isHi ? "गाँव चुनें" : "Select Village");
       if (shEl) shEl.textContent = (isHi ? s.shopNameHi : s.shopNameEn) || s.shopNameHi || s.shopNameEn || (isHi ? "गाँव रसोई" : "Gaon Rasoi");
       if (btnText) btnText.textContent = isHi ? "गाँव / दुकान बदलें" : "Change Village / Shop";
       if (vendorLoginLbl) vendorLoginLbl.textContent = isHi ? "दुकानदार लॉगिन" : "Vendor Login";
@@ -6818,22 +6793,15 @@
       renderCheckoutDrawer();
     });
 
-    // GPS & Checkout (Strict 5-10m Real Live GPS Lock + Draggable Satellite/Street Map Pin)
-    const GPS_TARGET_MAX_ACCURACY_M = 10.5;
-
-    function haversineMeters(lat1, lng1, lat2, lng2) {
-      const R = 6371000;
-      const toRad = (d) => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLng = toRad(lng2 - lng1);
-      const a =
-        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
+    // GPS & Checkout (Strict 0-10m Real Live GPS Lock Only)
+    const GPS_TARGET_MAX_ACCURACY_M = 10;
 
     function stopGpsWatch(keepStatusHint = false) {
-      if (state.gpsWatchId !== null && navigator.geolocation && typeof navigator.geolocation.clearWatch === "function") {
+      if (state.gpsRetryTimer) {
+        clearTimeout(state.gpsRetryTimer);
+        state.gpsRetryTimer = null;
+      }
+      if (state.gpsWatchId !== null && state.gpsWatchId !== -1 && navigator.geolocation && typeof navigator.geolocation.clearWatch === "function") {
         try {
           navigator.geolocation.clearWatch(state.gpsWatchId);
         } catch {}
@@ -6865,7 +6833,6 @@
       if (statusEl) statusEl.classList.add("hidden");
       const link = document.getElementById("gpsPreviewLink");
       const accBadge = document.getElementById("gpsConfirmedAccBadge");
-      const adjBadge = document.getElementById("gpsPinAdjustedBadge");
       if (link) {
         link.href = state.gps.mapLink;
         link.textContent = `${state.gps.lat}, ${state.gps.lng}`;
@@ -6874,153 +6841,7 @@
         const accVal = state.gps.accuracy !== null && state.gps.accuracy !== undefined ? state.gps.accuracy : 10;
         accBadge.textContent = t("gpsLockedExact", accVal);
       }
-      if (adjBadge) {
-        if (state.gps.pinAdjusted && (state.gps.offsetMeters || 0) >= 1) {
-          adjBadge.textContent = t("gpsPinAdjustedPill", state.gps.offsetMeters);
-          adjBadge.classList.remove("hidden");
-        } else {
-          adjBadge.classList.add("hidden");
-        }
-      }
       confBox.classList.remove("hidden");
-    }
-
-    function latLngToWorldPx(lat, lng, zoom) {
-      const scale = 256 * Math.pow(2, zoom);
-      const clampedLat = Math.max(-85.05112878, Math.min(85.05112878, lat));
-      const sinLat = Math.sin((clampedLat * Math.PI) / 180);
-      const x = ((lng + 180) / 360) * scale;
-      const y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
-      return { x, y };
-    }
-
-    function worldPxToLatLng(px, py, zoom) {
-      const scale = 256 * Math.pow(2, zoom);
-      const lng = (px / scale) * 360 - 180;
-      const n = Math.PI - (2 * Math.PI * py) / scale;
-      const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-      return {
-        lat: Math.max(-85.05, Math.min(85.05, lat)),
-        lng: ((lng + 540) % 360) - 180,
-      };
-    }
-
-    function renderGpsPinMap() {
-      const viewport = document.getElementById("gpsPinViewport");
-      const tilesLayer = document.getElementById("gpsPinTilesLayer");
-      if (!viewport || !tilesLayer) return;
-      const m = state.gpsPinMap;
-      const vw = viewport.clientWidth || 340;
-      const vh = viewport.clientHeight || 340;
-      const centerPx = latLngToWorldPx(m.lat, m.lng, m.zoom);
-      const topLeftPxX = centerPx.x - vw / 2;
-      const topLeftPxY = centerPx.y - vh / 2;
-
-      // Cap Esri World Imagery native tile fetch at zoom 18 (upscaled cleanly at zoom 19 for rural villages)
-      const tileZoom = m.layer === "sat" ? Math.min(18, m.zoom) : m.zoom;
-      const scaleFactor = Math.pow(2, m.zoom - tileZoom);
-      const tileSizePx = 256 * scaleFactor;
-      const maxTile = Math.pow(2, tileZoom);
-
-      const minTx = Math.floor(topLeftPxX / tileSizePx);
-      const maxTx = Math.floor((topLeftPxX + vw) / tileSizePx);
-      const minTy = Math.max(0, Math.floor(topLeftPxY / tileSizePx));
-      const maxTy = Math.min(maxTile - 1, Math.floor((topLeftPxY + vh) / tileSizePx));
-
-      const existingByKey = new Map();
-      if (tilesLayer.children && tilesLayer.children.length) {
-        Array.from(tilesLayer.children).forEach((node) => {
-          const k = node && node.dataset ? node.dataset.tileKey : "";
-          if (k) existingByKey.set(k, node);
-        });
-      }
-      const activeKeys = new Set();
-
-      for (let ty = minTy; ty <= maxTy; ty++) {
-        for (let tx = minTx; tx <= maxTx; tx++) {
-          const wrapTx = ((tx % maxTile) + maxTile) % maxTile;
-          const left = Math.round(tx * tileSizePx - topLeftPxX);
-          const top = Math.round(ty * tileSizePx - topLeftPxY);
-          const tileKey = `${m.layer}_${tileZoom}_${ty}_${wrapTx}_${tx}`;
-          activeKeys.add(tileKey);
-
-          let img = existingByKey.get(tileKey);
-          if (!img) {
-            img = document.createElement("img");
-            img.alt = "";
-            img.draggable = false;
-            img.dataset.tileKey = tileKey;
-            img.src =
-              m.layer === "sat"
-                ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${tileZoom}/${ty}/${wrapTx}`
-                : `https://tile.openstreetmap.org/${tileZoom}/${wrapTx}/${ty}.png`;
-            img.onerror = function () { this.style.opacity = "0"; };
-            img.style.position = "absolute";
-            img.style.maxWidth = "none";
-            img.style.userSelect = "none";
-            tilesLayer.appendChild(img);
-          }
-          img.style.left = `${left}px`;
-          img.style.top = `${top}px`;
-          img.style.width = `${tileSizePx}px`;
-          img.style.height = `${tileSizePx}px`;
-        }
-      }
-
-      for (const [k, node] of existingByKey.entries()) {
-        if (!activeKeys.has(k) && node.parentNode === tilesLayer) {
-          tilesLayer.removeChild(node);
-        }
-      }
-
-      // Draw original locked GPS blue dot & real accuracy radius circle
-      const originEl = document.getElementById("gpsOriginMarker");
-      const radiusEl = document.getElementById("gpsOriginRadius");
-      if (originEl && radiusEl) {
-        const origPx = latLngToWorldPx(m.rawLat, m.rawLng, m.zoom);
-        const ox = origPx.x - topLeftPxX;
-        const oy = origPx.y - topLeftPxY;
-        const metersPerPx = (156543.03392 * Math.cos((m.rawLat * Math.PI) / 180)) / Math.pow(2, m.zoom);
-        const radPx = Math.max(14, Math.min(180, Math.round(((m.accuracy || 8) / Math.max(0.1, metersPerPx)) * 2)));
-        originEl.style.left = `${ox}px`;
-        originEl.style.top = `${oy}px`;
-        radiusEl.style.width = `${radPx}px`;
-        radiusEl.style.height = `${radPx}px`;
-        originEl.classList.remove("hidden");
-      }
-
-      const distM = Math.round(haversineMeters(m.rawLat, m.rawLng, m.lat, m.lng));
-      const coordsEl = document.getElementById("gpsPinLiveCoords");
-      const zoomEl = document.getElementById("gpsPinZoomLabel");
-      const offsetEl = document.getElementById("gpsPinOffsetBadge");
-      const accEl = document.getElementById("gpsPinAccTag");
-      if (coordsEl) coordsEl.textContent = `${m.lat.toFixed(6)}, ${m.lng.toFixed(6)}`;
-      if (zoomEl) zoomEl.textContent = `Zoom: ${m.zoom}`;
-      if (offsetEl) offsetEl.textContent = distM >= 1 ? t("gpsPinOffsetDist", distM) : t("gpsPinAtExact");
-      if (accEl) accEl.textContent = `±${m.accuracy}m`;
-
-      const satBtn = document.getElementById("gpsLayerSatBtn");
-      const osmBtn = document.getElementById("gpsLayerOsmBtn");
-      if (satBtn && osmBtn) {
-        satBtn.className = m.layer === "sat"
-          ? "px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold transition"
-          : "px-2.5 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-[11px] font-extrabold transition";
-        osmBtn.className = m.layer === "osm"
-          ? "px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold transition"
-          : "px-2.5 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-[11px] font-extrabold transition";
-      }
-    }
-
-    function openGpsPinMapModal() {
-      if (!state.gps) return;
-      state.gpsPinMap.lat = state.gps.lat;
-      state.gpsPinMap.lng = state.gps.lng;
-      state.gpsPinMap.rawLat = state.gps.rawLat ?? state.gps.lat;
-      state.gpsPinMap.rawLng = state.gps.rawLng ?? state.gps.lng;
-      state.gpsPinMap.accuracy = state.gps.accuracy ?? 8;
-      state.gpsPinMap.zoom = 18;
-      document.getElementById("gpsPinMapModal").classList.remove("hidden");
-      setTimeout(renderGpsPinMap, 25);
     }
 
     document.getElementById("shareGpsBtn").addEventListener("click", () => {
@@ -7040,10 +6861,14 @@
       stopGpsWatch(false);
       state.gps = null;
       state.gpsBestAcc = null;
+      state.gpsBestPos = null;
       state.gpsWatchStartedAt = Date.now();
       document.getElementById("gpsConfirmedBox").classList.add("hidden");
       statusEl.classList.add("hidden");
-      if (skyTip) skyTip.classList.add("hidden");
+      if (skyTip) {
+        skyTip.textContent = t("gpsSkyTip");
+        skyTip.classList.add("hidden");
+      }
       if (accPill) {
         accPill.textContent = t("gpsAccuracySearching");
         accPill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 text-[11px] font-black";
@@ -7060,66 +6885,67 @@
         const lat = Number(pos.coords.latitude.toFixed(6));
         const lng = Number(pos.coords.longitude.toFixed(6));
         const acc = Number(pos.coords.accuracy);
-        const accRounded = Number.isFinite(acc) ? Math.max(1, Math.round(acc * 10) / 10) : 999;
+        const accValid = Number.isFinite(acc) && acc >= 0;
+        const accDisplay = accValid ? Math.max(0, Math.round(acc * 10) / 10) : 999;
 
-        if (state.gpsBestAcc === null || accRounded < state.gpsBestAcc) {
-          state.gpsBestAcc = accRounded;
+        if (state.gpsBestAcc === null || accDisplay < state.gpsBestAcc) {
+          state.gpsBestAcc = accDisplay;
+          state.gpsBestPos = { lat, lng, accRounded: accDisplay };
         }
 
         if (accPill) {
-          accPill.textContent = t("gpsAccuracyReading", Math.round(accRounded));
+          accPill.textContent = t("gpsAccuracyReading", Math.round(accDisplay));
           accPill.className =
-            accRounded <= GPS_TARGET_MAX_ACCURACY_M
+            accValid && acc <= GPS_TARGET_MAX_ACCURACY_M
               ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black"
-              : accRounded <= 25
+              : accDisplay <= 25
               ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-black"
               : "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black";
         }
         if (accBar) {
-          const pct = Math.max(12, Math.min(100, Math.round((GPS_TARGET_MAX_ACCURACY_M / Math.max(GPS_TARGET_MAX_ACCURACY_M, accRounded)) * 100)));
+          const pct = Math.max(12, Math.min(100, Math.round((GPS_TARGET_MAX_ACCURACY_M / Math.max(GPS_TARGET_MAX_ACCURACY_M, accDisplay)) * 100)));
           accBar.style.width = `${pct}%`;
           accBar.className =
-            accRounded <= GPS_TARGET_MAX_ACCURACY_M
+            accValid && acc <= GPS_TARGET_MAX_ACCURACY_M
               ? "h-full rounded-full bg-emerald-500 transition-all duration-300"
-              : accRounded <= 25
+              : accDisplay <= 25
               ? "h-full rounded-full bg-blue-500 transition-all duration-300"
               : "h-full rounded-full bg-amber-500 transition-all duration-300";
         }
         if (bestEl) bestEl.textContent = `${lat}, ${lng}`;
 
-        // Strictly do NOT lock until real GPS accuracy reaches 5-10 meters (<= 10m)
-        if (!Number.isFinite(acc) || acc > GPS_TARGET_MAX_ACCURACY_M) {
-          if (state.gpsWatchId === -1) {
-            stopGpsWatch(false);
-            statusEl.className = "text-xs text-amber-700 font-semibold text-center";
-            statusEl.textContent = t("gpsFallbackTooWide", Math.round(accRounded));
-            statusEl.classList.remove("hidden");
-            return;
-          }
-          if (skyTip && Date.now() - state.gpsWatchStartedAt >= 9000) {
-            skyTip.textContent = t("gpsSkyTip");
+        // Strictly require 0–10m accuracy; NEVER lock > 10m regardless of wait time
+        if (!accValid || acc > GPS_TARGET_MAX_ACCURACY_M) {
+          if (skyTip) {
+            skyTip.textContent = t("gpsNeedsOpenSky", Math.round(accDisplay));
             skyTip.classList.remove("hidden");
+          }
+          if (state.gpsWatchId === -1) {
+            state.gpsRetryTimer = setTimeout(() => {
+              if (state.gpsWatchId === -1) startGeoRequest();
+            }, 2000);
           }
           return;
         }
 
+        const lockedAcc = Math.min(10, Math.max(0, Math.round(acc * 10) / 10));
         const mapLink = `https://maps.google.com/?q=${lat},${lng}`;
         state.gps = {
           lat,
           lng,
           rawLat: lat,
           rawLng: lng,
-          accuracy: accRounded,
+          accuracy: lockedAcc,
           pinAdjusted: false,
-          offsetMeters: 0,
           mapLink,
         };
         stopGpsWatch(false);
         syncConfirmedGpsUI();
-        showToast(t("gpsLockedExact", accRounded));
+        showToast(t("gpsLockedExact", lockedAcc));
       };
 
       const handleErr = (err) => {
+        if (state.gpsWatchId === null) return;
         if (err && err.code === 1) {
           stopGpsWatch(false);
           statusEl.className = "text-xs text-red-600 font-semibold text-center";
@@ -7133,139 +6959,45 @@
             : err && err.code === 2
             ? t("gpsUnavailableTip")
             : t("gpsSkyTip");
-        if (state.gpsWatchId === -1) {
-          stopGpsWatch(false);
-          statusEl.className = "text-xs text-amber-700 font-semibold text-center";
-          statusEl.textContent = tipText;
-          statusEl.classList.remove("hidden");
-        } else if (skyTip) {
+        if (skyTip) {
           skyTip.textContent = tipText;
           skyTip.classList.remove("hidden");
         }
+        // Keep searching indefinitely across timeouts/weak signal until 0-10m locks or user stops
+        if (state.gpsWatchId !== null) {
+          if (state.gpsWatchId !== -1 && navigator.geolocation && typeof navigator.geolocation.clearWatch === "function") {
+            try { navigator.geolocation.clearWatch(state.gpsWatchId); } catch {}
+          }
+          if (state.gpsRetryTimer) clearTimeout(state.gpsRetryTimer);
+          state.gpsRetryTimer = setTimeout(() => {
+            if (state.gpsWatchId !== null) startGeoRequest();
+          }, 1200);
+        }
       };
 
-      if (typeof navigator.geolocation.watchPosition === "function") {
-        state.gpsWatchId = navigator.geolocation.watchPosition(handlePos, handleErr, {
-          enableHighAccuracy: true,
-          timeout: 25000,
-          maximumAge: 0,
-        });
-      } else {
-        state.gpsWatchId = -1;
-        navigator.geolocation.getCurrentPosition(handlePos, handleErr, {
-          enableHighAccuracy: true,
-          timeout: 25000,
-          maximumAge: 0,
-        });
+      function startGeoRequest() {
+        if (typeof navigator.geolocation.watchPosition === "function") {
+          state.gpsWatchId = navigator.geolocation.watchPosition(handlePos, handleErr, {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 0,
+          });
+        } else {
+          state.gpsWatchId = -1;
+          navigator.geolocation.getCurrentPosition(handlePos, handleErr, {
+            enableHighAccuracy: true,
+            timeout: 20000,
+            maximumAge: 0,
+          });
+        }
       }
+
+      startGeoRequest();
     });
 
     document.getElementById("stopGpsWatchBtn").addEventListener("click", () => {
       stopGpsWatch(true);
     });
-
-    document.getElementById("openGpsPinMapBtn").addEventListener("click", openGpsPinMapModal);
-    document.getElementById("closeGpsPinMapBtn").addEventListener("click", () => {
-      document.getElementById("gpsPinMapModal").classList.add("hidden");
-    });
-    document.getElementById("gpsPinMapModal").addEventListener("click", (e) => {
-      if (e.target && e.target.id === "gpsPinMapModal") {
-        document.getElementById("gpsPinMapModal").classList.add("hidden");
-      }
-    });
-    document.getElementById("gpsLayerSatBtn").addEventListener("click", () => {
-      state.gpsPinMap.layer = "sat";
-      renderGpsPinMap();
-    });
-    document.getElementById("gpsLayerOsmBtn").addEventListener("click", () => {
-      state.gpsPinMap.layer = "osm";
-      renderGpsPinMap();
-    });
-    document.getElementById("gpsPinZoomInBtn").addEventListener("click", () => {
-      state.gpsPinMap.zoom = Math.min(19, state.gpsPinMap.zoom + 1);
-      renderGpsPinMap();
-    });
-    document.getElementById("gpsPinZoomOutBtn").addEventListener("click", () => {
-      state.gpsPinMap.zoom = Math.max(15, state.gpsPinMap.zoom - 1);
-      renderGpsPinMap();
-    });
-    const recenterPinMap = () => {
-      state.gpsPinMap.lat = state.gpsPinMap.rawLat;
-      state.gpsPinMap.lng = state.gpsPinMap.rawLng;
-      renderGpsPinMap();
-    };
-    document.getElementById("gpsPinRecenterBtn").addEventListener("click", recenterPinMap);
-    document.getElementById("gpsPinUseGpsBtn").addEventListener("click", recenterPinMap);
-    document.getElementById("gpsPinConfirmBtn").addEventListener("click", () => {
-      if (!state.gps) return;
-      const lat = Number(state.gpsPinMap.lat.toFixed(6));
-      const lng = Number(state.gpsPinMap.lng.toFixed(6));
-      const offsetMeters = Math.round(haversineMeters(state.gpsPinMap.rawLat, state.gpsPinMap.rawLng, lat, lng));
-      state.gps = {
-        ...state.gps,
-        lat,
-        lng,
-        pinAdjusted: offsetMeters >= 1,
-        offsetMeters,
-        mapLink: `https://maps.google.com/?q=${lat},${lng}`,
-      };
-      document.getElementById("gpsPinMapModal").classList.add("hidden");
-      syncConfirmedGpsUI();
-      showToast(t("gpsPinConfirmedToast"));
-    });
-
-    (function bindGpsPinViewportDrag() {
-      const vp = document.getElementById("gpsPinViewport");
-      if (!vp) return;
-      vp.addEventListener("pointerdown", (e) => {
-        if (e.target && e.target.closest && e.target.closest("button")) return;
-        const m = state.gpsPinMap;
-        const cpx = latLngToWorldPx(m.lat, m.lng, m.zoom);
-        m.dragging = true;
-        m.dragMoved = false;
-        m.startX = e.clientX;
-        m.startY = e.clientY;
-        m.startCenterPxX = cpx.x;
-        m.startCenterPxY = cpx.y;
-        const pin = document.getElementById("gpsCenterPin");
-        if (pin) pin.style.transform = "translate(-50%, -106%) scale(1.06)";
-        if (vp.setPointerCapture) {
-          try { vp.setPointerCapture(e.pointerId); } catch {}
-        }
-      });
-      vp.addEventListener("pointermove", (e) => {
-        const m = state.gpsPinMap;
-        if (!m.dragging) return;
-        const dx = e.clientX - m.startX;
-        const dy = e.clientY - m.startY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) m.dragMoved = true;
-        const next = worldPxToLatLng(m.startCenterPxX - dx, m.startCenterPxY - dy, m.zoom);
-        m.lat = next.lat;
-        m.lng = next.lng;
-        renderGpsPinMap();
-      });
-      const endDrag = (e) => {
-        const m = state.gpsPinMap;
-        if (!m.dragging) return;
-        m.dragging = false;
-        const pin = document.getElementById("gpsCenterPin");
-        if (pin) pin.style.transform = "translate(-50%, -94%)";
-        if (!m.dragMoved && e && typeof e.clientX === "number") {
-          const rect = vp.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            const tapDx = e.clientX - (rect.left + rect.width / 2);
-            const tapDy = e.clientY - (rect.top + rect.height / 2);
-            const cpx = latLngToWorldPx(m.lat, m.lng, m.zoom);
-            const tapped = worldPxToLatLng(cpx.x + tapDx, cpx.y + tapDy, m.zoom);
-            m.lat = tapped.lat;
-            m.lng = tapped.lng;
-            renderGpsPinMap();
-          }
-        }
-      };
-      vp.addEventListener("pointerup", endDrag);
-      vp.addEventListener("pointercancel", endDrag);
-    })();
 
     document.getElementById("clearGpsBtn").addEventListener("click", () => {
       stopGpsWatch(false);
@@ -7299,6 +7031,33 @@
       if (address.length < 4) {
         errBox.textContent = t("errInvalidAddress");
         errBox.classList.remove("hidden");
+        return;
+      }
+
+      const hasLockedGps = Boolean(
+        state.gps &&
+        Number.isFinite(Number(state.gps.lat)) &&
+        Number.isFinite(Number(state.gps.lng)) &&
+        !(Number(state.gps.lat) === 0 && Number(state.gps.lng) === 0) &&
+        Number.isFinite(Number(state.gps.accuracy)) &&
+        Number(state.gps.accuracy) >= 0 &&
+        Number(state.gps.accuracy) <= GPS_TARGET_MAX_ACCURACY_M
+      );
+      if (!hasLockedGps) {
+        errBox.textContent = t("errGpsRequired");
+        errBox.classList.remove("hidden");
+        const gpsBtn = document.getElementById("shareGpsBtn");
+        const gpsStat = document.getElementById("gpsStatusText");
+        if (gpsStat) {
+          gpsStat.textContent = t("errGpsRequired");
+          gpsStat.className = "text-xs font-extrabold text-red-600 text-center";
+          gpsStat.classList.remove("hidden");
+        }
+        if (gpsBtn) {
+          gpsBtn.classList.add("ring-2", "ring-red-500", "border-red-500");
+          gpsBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => gpsBtn.classList.remove("ring-2", "ring-red-500", "border-red-500"), 3500);
+        }
         return;
       }
 
@@ -7366,8 +7125,8 @@
                   lat: state.gps.lat,
                   lng: state.gps.lng,
                   mapLink: state.gps.mapLink,
-                  accuracy: state.gps.accuracy ?? null,
-                  pinAdjusted: Boolean(state.gps.pinAdjusted),
+                  accuracy: state.gps.accuracy,
+                  pinAdjusted: false,
                 }
               : null,
             customerPin: customerPinToSend,
@@ -7456,7 +7215,15 @@
           pinErrCatch.classList.remove("hidden");
           errBox.textContent = t("errPinRequired");
         } else if (err.code === "PHONE_BLOCKED") errBox.textContent = t("errBlocked");
-        else if (err.code === "DEVICE_PHONE_LIMIT" || err.code === "DEVICE_BLOCKED" || err.code === "IP_DEVICE_LIMIT") {
+        else if (err.code === "GPS_REQUIRED" || err.code === "GPS_ACCURACY_TOO_LOW") {
+          if (err.code === "GPS_ACCURACY_TOO_LOW") {
+            state.gps = null;
+            syncConfirmedGpsUI();
+          }
+          errBox.textContent = err.message || t("errGpsRequired");
+          const gpsBtn = document.getElementById("shareGpsBtn");
+          if (gpsBtn) gpsBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+        } else if (err.code === "DEVICE_PHONE_LIMIT" || err.code === "DEVICE_BLOCKED" || err.code === "IP_DEVICE_LIMIT") {
           errBox.textContent = err.message || t("deviceLimitReachedErr", 2, "");
           refreshCheckoutDeviceStatusBadge();
         } else if (err.code === "PENDING_ORDERS_LIMIT") {
@@ -7536,7 +7303,7 @@
       }
       if (desc) {
         desc.textContent = isVendor
-          ? (isHi ? "अपनी दुकान के ऑर्डर, मेनू और ₹5 वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।" : "Enter your registered shop mobile number and password to manage your shop & wallet.")
+          ? (isHi ? "अपनी दुकान के ऑर्डर, मेनू और प्रीपेड वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।" : "Enter your registered shop mobile number and password to manage your shop & wallet.")
           : (isHi ? "पूरे नेटवर्क (गाँव, दुकानें व वॉलेट) और एडमिन पैनल के लिए सुपर एडमिन पासवर्ड दर्ज करें।" : "Enter Super Admin password to manage all villages, shops, wallets & orders.");
       }
       const errEl = document.getElementById("adminLoginError");
@@ -7801,9 +7568,10 @@
         ];
         if (state.adminRole === "SUPER_ADMIN") {
           calls.push(apiFetch("/api/super/overview", {}, true));
+          calls.push(apiFetch("/api/super/customers", {}, true));
         }
 
-        const [ordersRes, menuRes, analyticsRes, expensesRes, ridersRes, customersRes, couponsRes, settingsRes, verifyRes, superRes] =
+        const [ordersRes, menuRes, analyticsRes, expensesRes, ridersRes, customersRes, couponsRes, settingsRes, verifyRes, superRes, superCustRes] =
           await Promise.all(calls);
 
         if (verifyRes && verifyRes.shop) {
@@ -7813,6 +7581,9 @@
         }
         if (superRes) {
           state.superOverview = superRes;
+        }
+        if (superCustRes && Array.isArray(superCustRes.customers)) {
+          state.superCustomers = superCustRes.customers;
         }
         updateAdminRoleChrome();
 
@@ -7871,6 +7642,8 @@
       state.adminScopedShopId = "";
       state.adminShopInfo = null;
       state.superOverview = null;
+      state.superCustomers = [];
+      state.superCustomerSearch = "";
       sessionStorage.removeItem("gr_admin_token");
       sessionStorage.removeItem("gr_admin_role");
       sessionStorage.removeItem("gr_admin_shop_id");
@@ -7927,6 +7700,7 @@
       );
 
       const q = state.adminOrderSearch.trim().toLowerCase();
+      const qNorm = normalizeSearchText(q);
       const qNoHash = q.replace(/^#/, "");
       const rawDigitsQ = q.replace(/\D/g, "");
       const digitsQ = normalizeIndianPhone(q) || (rawDigitsQ.length === 12 && rawDigitsQ.startsWith("91") ? rawDigitsQ.slice(2) : rawDigitsQ.length === 11 && rawDigitsQ.startsWith("0") ? rawDigitsQ.slice(1) : rawDigitsQ);
@@ -7936,10 +7710,10 @@
         if (!qNoHash) return true;
         return (
           (o.orderNumber || "").toLowerCase().includes(qNoHash) ||
-          (o.customerName || "").toLowerCase().includes(qNoHash) ||
+          normalizeSearchText(o.customerName || "").includes(qNorm) ||
           (o.phone || "").includes(qNoHash) ||
           (digitsQ.length >= 4 && (o.phone || "").includes(digitsQ)) ||
-          (o.address || "").toLowerCase().includes(qNoHash) ||
+          normalizeSearchText(o.address || "").includes(qNorm) ||
           (o.items || []).some((it) => itemMatchesSearch(it, q))
         );
       });
@@ -8062,7 +7836,7 @@
                         hasGps
                           ? `<a href="${escapeHtml(ord.gpsLocation.mapLink)}" target="_blank" rel="noopener noreferrer"
                               class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">
-                              📍 ${escapeHtml(t("openMap"))}${ord.gpsLocation.accuracy ? ` (±${Math.round(ord.gpsLocation.accuracy)}m)` : ""}${ord.gpsLocation.pinAdjusted ? " 📌" : ""}
+                              📍 ${escapeHtml(t("openMap"))}${ord.gpsLocation.accuracy !== null && ord.gpsLocation.accuracy !== undefined ? ` (±${Math.round(ord.gpsLocation.accuracy)}m)` : ""}
                             </a>`
                           : ""
                       }`
@@ -9436,15 +9210,16 @@
     // --- ADMIN TAB 5: CUSTOMERS CRM ---
     function renderAdminCustomers() {
       const q = state.adminCustomerSearch.trim().toLowerCase();
+      const qNorm = normalizeSearchText(q);
       const rawDigitsQ = q.replace(/\D/g, "");
       const digitsQ = normalizeIndianPhone(q) || (rawDigitsQ.length === 12 && rawDigitsQ.startsWith("91") ? rawDigitsQ.slice(2) : rawDigitsQ.length === 11 && rawDigitsQ.startsWith("0") ? rawDigitsQ.slice(1) : rawDigitsQ);
       const filtered = state.adminCustomers.filter(
         (c) =>
           !q ||
-          (c.customerName || "").toLowerCase().includes(q) ||
+          normalizeSearchText(c.customerName || "").includes(qNorm) ||
           (c.phone || "").includes(q) ||
           (digitsQ.length >= 4 && (c.phone || "").includes(digitsQ)) ||
-          (c.lastAddress || "").toLowerCase().includes(q)
+          normalizeSearchText(c.lastAddress || "").includes(qNorm)
       );
       const list = document.getElementById("adminCustomersList");
       if (filtered.length === 0) {
@@ -9453,6 +9228,7 @@
         )}</div>`;
         return;
       }
+      const isSuper = state.adminRole === "SUPER_ADMIN";
       list.innerHTML = filtered
         .map(
           (c) => `<div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
@@ -9463,8 +9239,19 @@
               </div>
               <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-extrabold">₹${c.totalSpent}</span>
             </div>
-            <div class="flex items-center justify-between text-xs border-t border-slate-100 pt-2">
-              <span class="font-bold ${c.hasPin ? "text-emerald-700" : "text-slate-400"}">🔑 ${escapeHtml(c.hasPin ? t("adminPinProtected") : t("adminPinNotSet"))}${c.pinLocked ? " 🔒" : ""}</span>
+            <div class="flex items-center justify-between gap-2 flex-wrap text-xs border-t border-slate-100 pt-2">
+              ${
+                isSuper && c.currentPin
+                  ? `<div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-800 font-mono font-extrabold">🔑 PIN: ${escapeHtml(c.currentPin)}${c.pinLocked ? " 🔒" : ""}</span>
+                      <button type="button" data-pin-copy="${escapeHtml(c.currentPin)}" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold">📋</button>
+                    </div>`
+                  : `<span class="font-bold ${c.hasPin ? "text-emerald-700" : "text-slate-400"}">🔑 ${escapeHtml(
+                      isSuper && c.hasPin
+                        ? (state.lang === "hi" ? "PIN सेट है (देखने हेतु Reset या लॉगिन पर दिखेगा)" : "PIN set (Reset or next login to reveal)")
+                        : (c.hasPin ? t("adminPinProtected") : t("adminPinNotSet"))
+                    )}${c.pinLocked ? " 🔒" : ""}</span>`
+              }
               <div class="flex gap-1.5">
                 <button type="button" data-pin-reset="${escapeHtml(c.phone)}" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold">${escapeHtml(t(c.hasPin ? "adminPinChangeBtn" : "adminPinSetBtn"))}</button>
               </div>
@@ -10340,7 +10127,19 @@
       state.adminCustomerSearch = e.target.value;
       renderAdminCustomers();
     });
-    document.getElementById("adminCustomersList").addEventListener("click", (e) => {
+    document.getElementById("adminCustomersList").addEventListener("click", async (e) => {
+      const copyBtn = e.target.closest("[data-pin-copy]");
+      if (copyBtn) {
+        const pinVal = copyBtn.dataset.pinCopy || "";
+        if (!pinVal) return;
+        try {
+          await navigator.clipboard.writeText(pinVal);
+          showToast(t("copiedToast"));
+        } catch {
+          showToast(pinVal, "info");
+        }
+        return;
+      }
       const resetBtn = e.target.closest("[data-pin-reset]");
       if (resetBtn) {
         const phone = resetBtn.dataset.pinReset;
@@ -10381,9 +10180,15 @@
       if (titleEl) titleEl.textContent = isHi ? "ग्राहक का PIN रीसेट करें" : "Reset Customer PIN";
       if (descEl) descEl.textContent = isHi ? "नया रैंडम 4-अंकों का PIN बनेगा" : "Generates a fresh random 4-digit PIN";
       if (privacyNote) {
-        privacyNote.textContent = isHi
-          ? "🔒 ग्राहक की प्राइवेसी के लिए पुराना PIN कभी नहीं दिखता। नीचे बटन दबाने पर नया रैंडम 4-अंकों का PIN बनेगा और पुराना PIN काम करना बंद कर देगा।"
-          : "🔒 For customer privacy, existing PINs are never visible. Clicking below generates a fresh random 4-digit PIN and invalidates the old one.";
+        if (state.adminRole === "SUPER_ADMIN" && cust && cust.currentPin) {
+          privacyNote.textContent = isHi
+            ? `🔑 Super Admin व्यू — इस ग्राहक का वर्तमान PIN: ${cust.currentPin} है। नया रैंडम PIN बनाना हो तो नीचे बटन दबाएँ।`
+            : `🔑 Super Admin View — Current PIN is ${cust.currentPin}. Click below only if you want to generate a new random PIN.`;
+        } else {
+          privacyNote.textContent = isHi
+            ? "🔒 ग्राहक की प्राइवेसी के लिए पुराना PIN कभी नहीं दिखता। नीचे बटन दबाने पर नया रैंडम 4-अंकों का PIN बनेगा और पुराना PIN काम करना बंद कर देगा।"
+            : "🔒 For customer privacy, existing PINs are never visible. Clicking below generates a fresh random 4-digit PIN and invalidates the old one.";
+        }
       }
       if (cancelBtn) cancelBtn.textContent = isHi ? "रद्द करें" : "Cancel";
       if (submitBtn) {
@@ -10604,11 +10409,15 @@
 
     function buildLegalPageContent(key) {
       const s = state.settings || {};
-      const shopName = state.lang === "hi" ? (s.shopNameHi || "Khoh गाँव रसोई") : (s.shopNameEn || "Khoh Gaon Rasoi");
+      const shopName = state.lang === "hi" ? (s.shopNameHi || "गाँव रसोई") : (s.shopNameEn || "Gaon Rasoi");
+      const vHi = s.villageNameHi || "आपके गाँव";
+      const vEn = s.villageNameEn || "your village";
       const minOrd = Number(s.minOrderAmount ?? 60);
       const delFee = Number(s.deliveryCharge ?? 15);
       const freeAbove = Number(s.freeDeliveryAbove ?? 199);
-      const radiusKm = Number(s.deliveryRadiusKm ?? 2);
+      const radiusKm = Number(s.deliveryRadiusKm || 0);
+      const areaHi = radiusKm > 0 ? `${escapeHtml(s.villageNameHi || "गाँव")} और ${radiusKm} किमी दायरे के नज़दीकी क्षेत्र` : `${escapeHtml(s.villageNameHi || "गाँव")} और आसपास के नज़दीकी मोहल्ले व क्षेत्र`;
+      const areaEn = radiusKm > 0 ? `${escapeHtml(s.villageNameEn || "Village")} & nearby areas within ~${radiusKm} km radius` : `${escapeHtml(s.villageNameEn || "Village")} & nearby local areas`;
       const hrs = (state.lang === "hi" ? s.openHoursHi : s.openHoursEn) || (state.lang === "hi" ? "सुबह 9:00 से रात 9:30 बजे तक" : "9:00 AM to 9:30 PM");
       const phone = normalizeIndianPhone(s.supportPhone || "");
       const phoneRow = phone ? `<a href="tel:${escapeHtml(phone)}" class="font-extrabold text-emerald-700 underline">+91 ${escapeHtml(phone)}</a>` : (state.lang === "hi" ? "वेबसाइट/ईमेल के माध्यम से उपलब्ध" : "Available via Email / Order Tracking");
@@ -10620,7 +10429,7 @@
           ? `<div class="space-y-3">
               <div class="rounded-2xl bg-orange-50/70 border border-orange-100 p-3.5 space-y-1.5">
                 <h4 class="font-extrabold text-orange-900 text-sm sm:text-base">🍛 ${escapeHtml(shopName)} — हमारा परिचय</h4>
-                <p><b>${escapeHtml(shopName)}</b> खोह और आसपास के गाँवों की अपनी स्थानीय, साफ़-सुथरी और भरोसेमंद रसोई सेवा है। हमारा उद्देश्य गाँव और कस्बे के परिवारों तक ताज़ा, गरमागरम और स्वादिष्ट नाश्ता, फास्ट फूड, चाइनीज़, खाना, कॉम्बो पैक और ठंडे पेय सही दाम पर सीधे घर पहुँचाना है।</p>
+                <p><b>${escapeHtml(shopName)}</b> ${escapeHtml(vHi)} और आसपास के गाँवों की अपनी स्थानीय, साफ़-सुथरी और भरोसेमंद रसोई सेवा है। हमारा उद्देश्य गाँव और कस्बे के परिवारों तक ताज़ा, गरमागरम और स्वादिष्ट नाश्ता, फास्ट फूड, चाइनीज़, खाना, कॉम्बो पैक और ठंडे पेय सही दाम पर सीधे घर पहुँचाना है।</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
@@ -10647,7 +10456,7 @@
           : `<div class="space-y-3">
               <div class="rounded-2xl bg-orange-50/70 border border-orange-100 p-3.5 space-y-1.5">
                 <h4 class="font-extrabold text-orange-900 text-sm sm:text-base">🍛 About ${escapeHtml(shopName)}</h4>
-                <p><b>${escapeHtml(shopName)}</b> is a local kitchen & doorstep food delivery service built for Khoh and nearby village neighborhoods. Our goal is to serve fresh, hygienic, and affordable snacks, fast food, Chinese dishes, homestyle meals, combo packs, and chilled beverages straight to your home.</p>
+                <p><b>${escapeHtml(shopName)}</b> is a local kitchen & doorstep food delivery service built for ${escapeHtml(vEn)} and nearby village neighborhoods. Our goal is to serve fresh, hygienic, and affordable snacks, fast food, Chinese dishes, homestyle meals, combo packs, and chilled beverages straight to your home.</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
@@ -10656,7 +10465,7 @@
                 </div>
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
                   <div class="font-extrabold text-slate-900">🛵 Fast Local Delivery</div>
-                  <p class="text-xs text-slate-600">Our local riders deliver accurately using your Mohalla, landmark, or optional live GPS pin.</p>
+                  <p class="text-xs text-slate-600">Our local riders deliver accurately using your Mohalla, landmark, and live GPS pin.</p>
                 </div>
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
                   <div class="font-extrabold text-slate-900">🧾 Transparent Pricing & Billing</div>
@@ -10685,7 +10494,7 @@
                 <div><span class="font-bold text-slate-900">✉️ आधिकारिक ईमेल:</span> ${emailSpan}</div>
                 <div><span class="font-bold text-slate-900">📞 सहायता फ़ोन:</span> ${phoneRow}</div>
                 <div><span class="font-bold text-slate-900">🕒 खुलने का समय:</span> ${escapeHtml(hrs)}</div>
-                <div><span class="font-bold text-slate-900">📍 सेवा क्षेत्र:</span> खोह (Khoh) और ${radiusKm} किमी दायरे के नज़दीकी क्षेत्र</div>
+                <div><span class="font-bold text-slate-900">📍 सेवा क्षेत्र:</span> ${areaHi}</div>
               </div>
               <p class="text-xs text-slate-500">टिप: किसी ऑर्डर से जुड़ी सहायता के लिए ईमेल में अपना <b>ऑर्डर नंबर (जैसे GR-...)</b> और <b>मोबाइल नंबर</b> ज़रूर लिखें।</p>
             </div>`
@@ -10699,7 +10508,7 @@
                 <div><span class="font-bold text-slate-900">✉️ Official Email:</span> ${emailSpan}</div>
                 <div><span class="font-bold text-slate-900">📞 Support Phone:</span> ${phoneRow}</div>
                 <div><span class="font-bold text-slate-900">🕒 Operating Hours:</span> ${escapeHtml(hrs)}</div>
-                <div><span class="font-bold text-slate-900">📍 Service Area:</span> Khoh & nearby areas within ~${radiusKm} km radius</div>
+                <div><span class="font-bold text-slate-900">📍 Service Area:</span> ${areaEn}</div>
               </div>
               <p class="text-xs text-slate-500">Tip: When emailing about an order, please mention your <b>Order Number (e.g., GR-...)</b> and registered mobile number for faster resolution.</p>
             </div>`;
@@ -10802,10 +10611,10 @@
                 <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 डिलीवरी नीति (Delivery Policy)</h4>
               </div>
               <div class="space-y-2">
-                <p><b>1. डिलीवरी क्षेत्र:</b> हम मुख्य रूप से खोह (Khoh) और लगभग <b>${radiusKm} किमी</b> के आसपास के मोहल्लों व क्षेत्रों में डिलीवरी करते हैं।</p>
+                <p><b>1. डिलीवरी क्षेत्र:</b> हम ${areaHi} में डिलीवरी करते हैं।</p>
                 <p><b>2. डिलीवरी शुल्क व फ़्री डिलीवरी:</b> ${freeRuleHi} फ़्री डिलीवरी कूपन लगाने पर भी डिलीवरी शुल्क माफ़ हो जाता है।</p>
                 <p><b>3. अनुमानित समय:</b> सामान्यतः ऑर्डर <b>20 से 35 मिनट</b> में पहुँचाया जाता है। भीड़, मौसम या बड़े पार्टी ऑर्डर में थोड़ा अतिरिक्त समय लग सकता है।</p>
-                <p><b>4. तेज़ डिलीवरी के लिए टिप:</b> चेकआउट में सही मोहल्ला/पास की पहचान लिखें या <b>📍 लाइव GPS लोकेशन</b> साझा करें ताकि राइडर बिना रुकावट सीधे घर पहुँच सके।</p>
+                <p><b>4. सटीक डिलीवरी के लिए लाइव GPS:</b> ऑर्डर करने से पहले सही मोहल्ला/पास की पहचान लिखें और <b>📍 लाइव GPS लोकेशन साझा करें</b> बटन से पिन लॉक करें ताकि राइडर सीधे आपके दरवाज़े तक पहुँच सके।</p>
               </div>
             </div>`
           : `<div class="space-y-3">
@@ -10813,10 +10622,10 @@
                 <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 Delivery &amp; Shipping Policy</h4>
               </div>
               <div class="space-y-2">
-                <p><b>1. Service Coverage:</b> We deliver across Khoh and nearby neighborhoods within approximately <b>${radiusKm} km</b>.</p>
+                <p><b>1. Service Coverage:</b> We deliver across ${areaEn}.</p>
                 <p><b>2. Delivery Charges &amp; Free Delivery:</b> ${freeRuleEn} Valid free-delivery promo coupons also waive the delivery fee.</p>
                 <p><b>3. Estimated Delivery Time:</b> Most orders arrive within <b>20 to 35 minutes</b>, depending on kitchen volume, distance, and weather conditions.</p>
-                <p><b>4. Smooth Handover:</b> Provide a clear landmark/Mohalla or share your <b>📍 Live GPS Location</b> at checkout so our rider reaches your doorstep quickly.</p>
+                <p><b>4. Smooth Handover:</b> Provide a clear landmark/Mohalla and lock your <b>📍 Live GPS Location</b> at checkout so our rider reaches your doorstep quickly.</p>
               </div>
             </div>`;
       }
@@ -10866,7 +10675,7 @@
     function renderFooterAndLegalSync() {
       const s = state.settings || {};
       const brandEl = document.getElementById("footerBrandTitle");
-      if (brandEl) brandEl.textContent = `🍛 ${state.lang === "hi" ? (s.shopNameHi || "Khoh गाँव रसोई") : (s.shopNameEn || "Khoh Gaon Rasoi")}`;
+      if (brandEl) brandEl.textContent = `🍛 ${state.lang === "hi" ? (s.shopNameHi || "गाँव रसोई") : (s.shopNameEn || "Gaon Rasoi")}`;
       const mapIds = {
         footerFreshBadge: "footerFreshBadge",
         footerBrandSub: "footerBrandSub",
@@ -10882,7 +10691,7 @@
         if (el) el.textContent = t(key);
       }
       const subEl = document.getElementById("footerBrandSub");
-      const vName = state.lang === "hi" ? (s.villageNameHi || "खोह") : (s.villageNameEn || "Khoh");
+      const vName = state.lang === "hi" ? (s.villageNameHi || "") : (s.villageNameEn || "");
       if (subEl && vName) {
         subEl.textContent = state.lang === "hi"
           ? `${vName} और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।`
@@ -10973,7 +10782,7 @@
       if (e.key !== "Escape") return;
       const cm = document.getElementById("customConfirmModal");
       if (cm && !cm.classList.contains("hidden")) { resolveCustomConfirm(false); return; }
-      for (const extraId of ["gpsPinMapModal", "appInstallPopupModal", "superWalletModal", "superEditShopModal", "walletLedgerModal", "marketplaceModal"]) {
+      for (const extraId of ["appInstallPopupModal", "superWalletModal", "superEditShopModal", "superEditVillageModal", "walletLedgerModal", "marketplaceModal"]) {
         const em = document.getElementById(extraId);
         if (em && !em.classList.contains("hidden")) { em.classList.add("hidden"); return; }
       }
@@ -11289,6 +11098,17 @@
     document.getElementById("mpSearchInput").addEventListener("input", (e) => {
       state.mpSearch = e.target.value;
       state.mpVisibleLimit = 40;
+      const clrBtn = document.getElementById("clearMpSearchBtn");
+      if (clrBtn) clrBtn.classList.toggle("hidden", !state.mpSearch.trim());
+      renderMarketplaceModal();
+    });
+    document.getElementById("clearMpSearchBtn")?.addEventListener("click", () => {
+      const inp = document.getElementById("mpSearchInput");
+      if (inp) { inp.value = ""; inp.focus(); }
+      state.mpSearch = "";
+      state.mpVisibleLimit = 40;
+      const clrBtn = document.getElementById("clearMpSearchBtn");
+      if (clrBtn) clrBtn.classList.add("hidden");
       renderMarketplaceModal();
     });
 
@@ -11439,6 +11259,7 @@
                 <button type="button" data-toggle-village="${escapeHtml(v._id)}" data-v-active="${v.isActive ? "1" : "0"}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${
                   v.isActive ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
                 }">${v.isActive ? "चालू" : "बंद"}</button>
+                <button type="button" data-edit-village="${escapeHtml(v._id)}" class="px-2 py-1 rounded-lg bg-blue-50 text-blue-700 text-[10px] font-extrabold">✏️</button>
                 ${
                   (v.shopCount || 0) === 0
                     ? `<button type="button" data-del-village="${escapeHtml(v._id)}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold">🗑️</button>`
@@ -11449,6 +11270,18 @@
           )
           .join("");
 
+        vList.querySelectorAll("[data-edit-village]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const vObj = villages.find((x) => x._id === btn.dataset.editVillage);
+            if (!vObj) return;
+            document.getElementById("evVillageId").value = vObj._id;
+            document.getElementById("evNameHi").value = vObj.nameHi || "";
+            document.getElementById("evNameEn").value = vObj.nameEn || "";
+            document.getElementById("evDistrict").value = vObj.district || "";
+            document.getElementById("evPincode").value = vObj.pincode || "";
+            document.getElementById("superEditVillageModal").classList.remove("hidden");
+          })
+        );
         vList.querySelectorAll("[data-toggle-village]").forEach((btn) =>
           btn.addEventListener("click", async () => {
             try {
@@ -11577,11 +11410,12 @@
                     <button type="button" data-copy-shop-slug="${escapeHtml(s.slug)}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold">🔗 लिंक</button>
                     ${
                       !s.isDefault
-                        ? `<button type="button" data-toggle-shop-app="${escapeHtml(s._id)}" data-s-app="${s.isApproved ? "1" : "0"}" class="px-2.5 py-1.5 rounded-xl ${
+                        ? `<button type="button" data-make-default-shop="${escapeHtml(s._id)}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 text-[11px] font-bold">⭐ डिफ़ॉल्ट बनाएँ</button>
+                           <button type="button" data-toggle-shop-app="${escapeHtml(s._id)}" data-s-app="${s.isApproved ? "1" : "0"}" class="px-2.5 py-1.5 rounded-xl ${
                             s.isApproved ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-800"
                           } text-[11px] font-bold">${s.isApproved ? "⏸️ सस्पेंड" : "✅ चालू करें"}</button>
                            <button type="button" data-del-shop="${escapeHtml(s._id)}" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold">🗑️</button>`
-                        : ""
+                        : (shops.length > 1 ? `<button type="button" data-del-shop="${escapeHtml(s._id)}" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold">🗑️</button>` : "")
                     }
                   </div>
                 </div>`;
@@ -11634,7 +11468,24 @@
             document.getElementById("esOwnerName").value = s.ownerName || "";
             document.getElementById("esFssai").value = s.fssaiNumber || "";
             document.getElementById("esNewPassword").value = "";
+            const esDef = document.getElementById("esIsDefault");
+            if (esDef) esDef.checked = Boolean(s.isDefault);
             document.getElementById("superEditShopModal").classList.remove("hidden");
+          })
+        );
+
+        sList.querySelectorAll("[data-make-default-shop]").forEach((btn) =>
+          btn.addEventListener("click", async () => {
+            try {
+              await apiFetch(`/api/super/shops/${btn.dataset.makeDefaultShop}`, {
+                method: "PUT",
+                body: JSON.stringify({ isDefault: true }),
+              }, true);
+              await refreshAdminData(false);
+              showToast("⭐ डिफ़ॉल्ट मुख्य दुकान बदल दी गई!", "info");
+            } catch (err) {
+              showToast(err.message, true);
+            }
           })
         );
 
@@ -11688,7 +11539,87 @@
           ? recentTx.map((tx) => formatWalletTxRow(tx, true)).join("")
           : `<div class="py-6 text-center text-xs font-semibold text-slate-400">अभी कोई वॉलेट ट्रांज़ैक्शन नहीं है।</div>`;
       }
+
+      // 7. Super Admin Only Global Customer PIN Directory
+      renderSuperCustomerPins();
     }
+
+    function renderSuperCustomerPins() {
+      const listEl = document.getElementById("superCustPinList");
+      if (!listEl || state.adminRole !== "SUPER_ADMIN") return;
+      const q = String(state.superCustomerSearch || "").trim().toLowerCase();
+      const digitsQ = q.replace(/\D/g, "");
+      const rows = (state.superCustomers || []).filter((c) => {
+        if (!q) return true;
+        return (
+          (c.customerName || "").toLowerCase().includes(q) ||
+          (c.phone || "").includes(q) ||
+          (digitsQ.length >= 2 && (c.phone || "").includes(digitsQ)) ||
+          (c.lastShopName || "").toLowerCase().includes(q)
+        );
+      });
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="col-span-2 py-5 text-center text-xs font-semibold text-slate-400">कोई ग्राहक PIN रिकॉर्ड नहीं मिला।</div>`;
+        return;
+      }
+      listEl.innerHTML = rows
+        .map(
+          (c) => `<div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 flex items-center justify-between gap-2 flex-wrap">
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-900 truncate">👤 ${escapeHtml(c.customerName || "ग्राहक")} • 📞 <span class="font-mono">${escapeHtml(c.phone)}</span></div>
+              <div class="text-[11px] text-slate-500 truncate">${c.lastShopName ? `🏪 ${escapeHtml(c.lastShopName)} • ` : ""}ऑर्डर: ${Number(c.totalOrders || 0)}${c.pinLocked ? " • 🔒 लॉक्ड" : ""}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${
+                c.currentPin
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-indigo-100 border border-indigo-200 text-indigo-900 font-mono text-xs font-black">🔑 ${escapeHtml(c.currentPin)}</span>
+                     <button type="button" data-super-pin-copy="${escapeHtml(c.currentPin)}" class="px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold">📋</button>`
+                  : `<span class="px-2 py-1 rounded-lg bg-slate-200 text-slate-700 text-[11px] font-bold">${c.hasPin ? "पुराना PIN (Reset करें)" : "PIN नहीं है"}</span>`
+              }
+              <button type="button" data-super-pin-reset="${escapeHtml(c.phone)}" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">🔄 Reset</button>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    document.getElementById("superCustPinSearchInput")?.addEventListener("input", (e) => {
+      state.superCustomerSearch = e.target.value;
+      renderSuperCustomerPins();
+    });
+
+    document.getElementById("superCustPinRefreshBtn")?.addEventListener("click", async () => {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      try {
+        const res = await apiFetch(`/api/super/customers?q=${encodeURIComponent(state.superCustomerSearch || "")}`, {}, true);
+        state.superCustomers = (res && res.customers) || [];
+        renderSuperCustomerPins();
+        showToast("✅ सभी ग्राहकों के PIN अपडेट हो गए", "info");
+      } catch (err) {
+        showToast(err.message || t("serverError"), true);
+      }
+    });
+
+    document.getElementById("superCustPinList")?.addEventListener("click", async (e) => {
+      const copyBtn = e.target.closest("[data-super-pin-copy]");
+      if (copyBtn) {
+        const pinVal = copyBtn.dataset.superPinCopy || "";
+        if (!pinVal) return;
+        try {
+          await navigator.clipboard.writeText(pinVal);
+          showToast(t("copiedToast"));
+        } catch {
+          showToast(pinVal, "info");
+        }
+        return;
+      }
+      const resetBtn = e.target.closest("[data-super-pin-reset]");
+      if (resetBtn) {
+        const phone = resetBtn.dataset.superPinReset;
+        const cust = (state.superCustomers || []).find((c) => c.phone === phone);
+        openAdminPinResetModal(phone, cust, resetBtn);
+      }
+    });
 
     function populateSuperWalletModalForShop(shopObj) {
       if (!shopObj) return;
@@ -12044,6 +11975,34 @@
     document.getElementById("closeSuperEditShopModalBtn").addEventListener("click", () => {
       document.getElementById("superEditShopModal").classList.add("hidden");
     });
+    document.getElementById("superEditVillageModal")?.addEventListener("click", (e) => {
+      if (e.target && e.target.id === "superEditVillageModal") {
+        document.getElementById("superEditVillageModal").classList.add("hidden");
+      }
+    });
+    document.getElementById("closeSuperEditVillageModalBtn")?.addEventListener("click", () => {
+      document.getElementById("superEditVillageModal").classList.add("hidden");
+    });
+    document.getElementById("superEditVillageForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const vid = document.getElementById("evVillageId").value;
+      try {
+        await apiFetch(`/api/super/villages/${vid}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            nameHi: document.getElementById("evNameHi").value.trim(),
+            nameEn: document.getElementById("evNameEn").value.trim(),
+            district: document.getElementById("evDistrict").value.trim(),
+            pincode: document.getElementById("evPincode").value.trim(),
+          }),
+        }, true);
+        document.getElementById("superEditVillageModal").classList.add("hidden");
+        await refreshAdminData(false);
+        showToast("✅ गाँव की जानकारी अपडेट हो गई!", "info");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
     document.getElementById("superEditShopForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const sid = document.getElementById("esShopId").value;
@@ -12056,6 +12015,7 @@
         walletMinLimit: Number(document.getElementById("esWalletMinLimit").value),
         ownerName: document.getElementById("esOwnerName").value.trim(),
         fssaiNumber: document.getElementById("esFssai").value.trim(),
+        isDefault: Boolean(document.getElementById("esIsDefault")?.checked),
       };
       const newPwd = document.getElementById("esNewPassword").value.trim();
       if (newPwd) payload.newPassword = newPwd;
@@ -12175,7 +12135,6 @@
         "adminLoginModal",
         "adminPinResetModal",
         "checkoutModal",
-        "gpsPinMapModal",
         "orderSuccessModal",
         "orderTrackModal",
         "productDetailModal",
@@ -12185,6 +12144,7 @@
         "customConfirmModal",
         "superWalletModal",
         "superEditShopModal",
+        "superEditVillageModal",
         "walletLedgerModal",
         "receiptModal",
         "appInstallPopupModal",
@@ -12329,11 +12289,11 @@
           return "HANDLED";
         }
         const priorityModals = [
-          "gpsPinMapModal",
           "appInstallPopupModal",
           "adminPinResetModal",
           "superWalletModal",
           "superEditShopModal",
+          "superEditVillageModal",
           "walletLedgerModal",
           "receiptModal",
           "manualOrderModal",
@@ -12550,5 +12510,5 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6275a15fe30cd8c',t:'MTc5NjAxNTQ5MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6275a15fe30cd8c',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62852f15d8a09a7',t:'MTc5NjAyNTY4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62852f15d8a09a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
