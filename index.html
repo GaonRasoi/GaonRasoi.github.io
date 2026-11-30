@@ -2026,31 +2026,33 @@
 
         <div id="adminPinResetCustInfo" class="rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-700 flex items-center justify-between gap-2"></div>
 
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <label id="adminPinResetLabel" for="adminPinResetInput" class="text-xs font-extrabold text-slate-700">नया 4-अंकों का PIN (वैकल्पिक)</label>
-            <button id="adminPinRandomFillBtn" type="button" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-[11px] font-extrabold transition">🎲 रैंडम पिन</button>
+        <div id="adminPinResetConfirmBox" class="space-y-2.5">
+          <div id="adminPinResetPrivacyNote" class="rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-[11px] sm:text-xs font-semibold text-amber-900 leading-relaxed">
+            🔒 ग्राहक की प्राइवेसी के लिए पुराना PIN कभी नहीं दिखता। नीचे बटन दबाने पर नया रैंडम 4-अंकों का PIN बनेगा और पुराना PIN काम करना बंद कर देगा।
           </div>
-          <input
-            id="adminPinResetInput"
-            type="tel"
-            inputmode="numeric"
-            maxlength="4"
-            autocomplete="off"
-            placeholder="••••"
-            class="w-full rounded-2xl border-2 border-slate-300 focus:border-orange-500 focus:outline-none px-4 py-3 text-center text-2xl font-mono font-black tracking-[0.45em] text-slate-900 bg-white"
-          />
           <p id="adminPinResetError" class="hidden text-xs font-bold text-red-600 text-center"></p>
         </div>
 
-        <div class="flex items-center gap-2.5 pt-1">
+        <div id="adminPinResetResultBox" class="hidden space-y-2.5 text-center">
+          <p id="adminPinResultLabel" class="text-xs font-extrabold text-emerald-700">✅ नया रैंडम PIN तैयार है (सिर्फ़ अभी दिखेगा):</p>
+          <div class="flex items-center justify-center gap-2">
+            <div id="adminPinGeneratedValue" class="px-5 py-3 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-3xl font-mono font-black tracking-[0.35em] text-emerald-900 select-all">••••</div>
+            <button id="adminPinResultCopyBtn" type="button" class="px-3.5 py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold transition active:scale-95">📋 कॉपी</button>
+          </div>
+          <p id="adminPinResultWarn" class="text-[11px] font-semibold text-slate-500">यह PIN ग्राहक को बता दें — बंद करने के बाद दोबारा नहीं दिखेगा।</p>
+        </div>
+
+        <div id="adminPinResetActionRow" class="flex items-center gap-2.5 pt-1">
           <button id="adminPinResetCancelBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm border border-slate-200 transition active:scale-95">
             रद्द करें
           </button>
           <button id="adminPinResetSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
-            ✅ पिन सेव करें
+            🔄 नया रैंडम PIN बनाएँ
           </button>
         </div>
+        <button id="adminPinResetDoneBtn" type="button" class="hidden w-full py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition active:scale-95">
+          ✅ ठीक है, बंद करें
+        </button>
       </form>
     </div>
   </div>
@@ -2261,7 +2263,7 @@
         errPinRequired: "🔑 इस नंबर की सुरक्षा के लिए 4-अंकों का पिन ज़रूरी है।",
         trackPinPh: "अपना 4-अंकों का पिन डालें",
         trackPinNewPh: "नया 4-अंकों का पिन बनाएँ 🔑",
-        pinForgotHint: "पिन भूल गए? दुकानदार से रीसेट कराएँ — Admin > ग्राहक में पिन देखा/बदला जा सकता है।",
+        pinForgotHint: "पिन भूल गए? दुकानदार से नया रैंडम पिन रीसेट कराएँ — Admin > ग्राहक में सिर्फ़ Reset PIN उपलब्ध है।",
         pinNeededMsg: "🔒 इस नंबर की हिस्ट्री देखने के लिए पिन डालें। बिना पिन के किसी का नाम/पता नहीं दिखाया जाएगा।",
         changePinBtn: "पिन बदलें",
         oldPinPh: "पुराना पिन",
@@ -2270,10 +2272,11 @@
         pinChangedToast: "✅ पिन बदल दिया गया!",
         pinVerifiedToast: "✅ पिन वेरिफाइड!",
         adminPinNotSet: "पिन सेट नहीं",
-        adminPinChangeBtn: "पिन बदलें",
-        adminPinSetBtn: "पिन बनाएँ",
-        adminPinPrompt: "इस ग्राहक के लिए नया 4-अंकों का पिन डालें (खाली छोड़ने पर रैंडम पिन बनेगा):",
-        adminPinUpdated: (pin) => `✅ ग्राहक पिन सेट: ${pin}`,
+        adminPinProtected: "PIN: •••• (सुरक्षित)",
+        adminPinChangeBtn: "🔄 Reset PIN",
+        adminPinSetBtn: "🔄 Reset PIN",
+        adminPinPrompt: "ग्राहक के लिए नया रैंडम 4-अंकों का पिन बनाया जाएगा:",
+        adminPinUpdated: (pin) => `✅ नया रैंडम पिन बना: ${pin}`,
         copyPinBtn: "कॉपी",
         shareGps: "📍 लाइव GPS लोकेशन साझा करें",
         gpsFetching: "📡 आपकी लाइव लोकेशन जाँची जा रही है, कृपया प्रतीक्षा करें...",
@@ -2651,7 +2654,7 @@
         errPinRequired: "🔑 A 4-digit PIN is required to protect this number.",
         trackPinPh: "Enter your 4-digit PIN",
         trackPinNewPh: "Create new 4-digit PIN 🔑",
-        pinForgotHint: "Forgot PIN? Ask the shopkeeper to reset it — Admin > Customers can view/change PIN.",
+        pinForgotHint: "Forgot PIN? Ask the shopkeeper to reset a new random PIN — Admin > Customers only allows Reset PIN.",
         pinNeededMsg: "🔒 Enter PIN to view this number's history. Without PIN, no name/address is shown.",
         changePinBtn: "Change PIN",
         oldPinPh: "Old PIN",
@@ -2660,10 +2663,11 @@
         pinChangedToast: "✅ PIN changed!",
         pinVerifiedToast: "✅ PIN verified!",
         adminPinNotSet: "PIN not set",
-        adminPinChangeBtn: "Change PIN",
-        adminPinSetBtn: "Set PIN",
-        adminPinPrompt: "Enter new 4-digit PIN for this customer (leave blank for random PIN):",
-        adminPinUpdated: (pin) => `✅ Customer PIN set: ${pin}`,
+        adminPinProtected: "PIN: •••• (Protected)",
+        adminPinChangeBtn: "🔄 Reset PIN",
+        adminPinSetBtn: "🔄 Reset PIN",
+        adminPinPrompt: "A fresh random 4-digit PIN will be generated for this customer:",
+        adminPinUpdated: (pin) => `✅ New random PIN generated: ${pin}`,
         copyPinBtn: "Copy",
         shareGps: "📍 Share Live GPS Location",
         gpsFetching: "📡 Checking your live GPS location, please wait...",
@@ -7553,9 +7557,15 @@
               : "px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
           }
           if (subEl) {
+            const minLim = Number(s.walletMinLimit ?? 0);
+            const minNeeded = fee > 0 ? minLim + fee : minLim;
             subEl.textContent = isHi
-              ? `प्लेटफ़ॉर्म फ़ीस: ₹${fee}/डिलीवर्ड ऑर्डर • कुल डिलीवर्ड: ${s.totalOrdersDelivered || 0} • ऑटो-पॉज़ लिमिट: ₹${s.walletMinLimit ?? 0}`
-              : `Platform Fee: ₹${fee}/delivered order • Delivered: ${s.totalOrdersDelivered || 0} • Auto-Pause Limit: ₹${s.walletMinLimit ?? 0}`;
+              ? paused
+                ? `⚠️ वॉलेट कम होने से दुकान पॉज़ है! नया ऑर्डर लेने हेतु कम से कम ₹${minNeeded} बैलेंस ज़रूरी (बैलेंस - ₹${fee} फ़ीस ≥ ₹${minLim})`
+                : `प्लेटफ़ॉर्म फ़ीस: ₹${fee}/ऑर्डर • कुल डिलीवर्ड: ${s.totalOrdersDelivered || 0} • ऑटो-पॉज़: ₹${minNeeded} से कम पर (लिमिट: ₹${minLim})`
+              : paused
+              ? `⚠️ Shop paused! Need at least ₹${minNeeded} balance for next order (Balance - ₹${fee} fee ≥ ₹${minLim})`
+              : `Platform Fee: ₹${fee}/order • Delivered: ${s.totalOrdersDelivered || 0} • Auto-Pause below ₹${minNeeded} (Limit: ₹${minLim})`;
           }
         }
       }
@@ -9313,10 +9323,9 @@
               <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-extrabold">₹${c.totalSpent}</span>
             </div>
             <div class="flex items-center justify-between text-xs border-t border-slate-100 pt-2">
-              <span class="font-bold ${c.hasPin ? "text-emerald-700" : "text-slate-400"}">${c.hasPin ? `🔑 PIN: <b>${escapeHtml(c.pin || "••••")}</b>` : `🔑 ${escapeHtml(t("adminPinNotSet"))}`}${c.pinLocked ? " 🔒" : ""}</span>
+              <span class="font-bold ${c.hasPin ? "text-emerald-700" : "text-slate-400"}">🔑 ${escapeHtml(c.hasPin ? t("adminPinProtected") : t("adminPinNotSet"))}${c.pinLocked ? " 🔒" : ""}</span>
               <div class="flex gap-1.5">
-                ${c.hasPin ? `<button type="button" data-copy-pin="${escapeHtml(c.phone)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">📋 ${escapeHtml(t("copyPinBtn"))}</button>` : ""}
-                <button type="button" data-pin-reset="${escapeHtml(c.phone)}" class="px-2 py-1 rounded-lg bg-amber-500 text-white font-bold">${escapeHtml(t(c.hasPin ? "adminPinChangeBtn" : "adminPinSetBtn"))}</button>
+                <button type="button" data-pin-reset="${escapeHtml(c.phone)}" class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold">${escapeHtml(t(c.hasPin ? "adminPinChangeBtn" : "adminPinSetBtn"))}</button>
               </div>
             </div>
             <div class="flex items-center justify-between text-xs text-slate-500">
@@ -10057,20 +10066,7 @@
       state.adminCustomerSearch = e.target.value;
       renderAdminCustomers();
     });
-    document.getElementById("adminCustomersList").addEventListener("click", async (e) => {
-      const copyBtn = e.target.closest("[data-copy-pin]");
-      if (copyBtn) {
-        const cust = state.adminCustomers.find((c) => c.phone === copyBtn.dataset.copyPin);
-        if (cust && cust.pin) {
-          try {
-            await navigator.clipboard.writeText(cust.pin);
-            showToast(t("copiedToast"));
-          } catch {
-            showToast(cust.pin, "info");
-          }
-        }
-        return;
-      }
+    document.getElementById("adminCustomersList").addEventListener("click", (e) => {
       const resetBtn = e.target.closest("[data-pin-reset]");
       if (resetBtn) {
         const phone = resetBtn.dataset.pinReset;
@@ -10080,9 +10076,13 @@
     });
 
     let _adminPinResetTarget = null;
+    let _adminPinGeneratedLatest = "";
     function closeAdminPinResetModal() {
       const modal = document.getElementById("adminPinResetModal");
       if (modal) modal.classList.add("hidden");
+      const valEl = document.getElementById("adminPinGeneratedValue");
+      if (valEl) valEl.textContent = "••••";
+      _adminPinGeneratedLatest = "";
       _adminPinResetTarget = null;
     }
 
@@ -10092,54 +10092,56 @@
       const titleEl = document.getElementById("adminPinResetTitle");
       const descEl = document.getElementById("adminPinResetDesc");
       const custBox = document.getElementById("adminPinResetCustInfo");
-      const labelEl = document.getElementById("adminPinResetLabel");
-      const randomBtn = document.getElementById("adminPinRandomFillBtn");
-      const inputEl = document.getElementById("adminPinResetInput");
+      const confirmBox = document.getElementById("adminPinResetConfirmBox");
+      const privacyNote = document.getElementById("adminPinResetPrivacyNote");
+      const resultBox = document.getElementById("adminPinResetResultBox");
+      const actionRow = document.getElementById("adminPinResetActionRow");
+      const doneBtn = document.getElementById("adminPinResetDoneBtn");
       const errEl = document.getElementById("adminPinResetError");
       const cancelBtn = document.getElementById("adminPinResetCancelBtn");
       const submitBtn = document.getElementById("adminPinResetSubmitBtn");
-      if (!modal || !inputEl) return;
+      if (!modal) return;
 
       _adminPinResetTarget = { phone, triggerBtn };
-      if (titleEl) titleEl.textContent = isHi ? "ग्राहक का नया 4-अंकों का पिन" : "Reset Customer 4-Digit PIN";
-      if (descEl) descEl.textContent = isHi ? "खाली छोड़ने पर नया रैंडम पिन अपने आप बन जाएगा" : "Leave empty to auto-generate a random 4-digit PIN";
-      if (labelEl) labelEl.textContent = isHi ? "नया 4-अंकों का PIN (वैकल्पिक)" : "New 4-Digit PIN (Optional)";
-      if (randomBtn) randomBtn.textContent = isHi ? "🎲 रैंडम पिन" : "🎲 Random";
+      _adminPinGeneratedLatest = "";
+      if (titleEl) titleEl.textContent = isHi ? "ग्राहक का PIN रीसेट करें" : "Reset Customer PIN";
+      if (descEl) descEl.textContent = isHi ? "नया रैंडम 4-अंकों का PIN बनेगा" : "Generates a fresh random 4-digit PIN";
+      if (privacyNote) {
+        privacyNote.textContent = isHi
+          ? "🔒 ग्राहक की प्राइवेसी के लिए पुराना PIN कभी नहीं दिखता। नीचे बटन दबाने पर नया रैंडम 4-अंकों का PIN बनेगा और पुराना PIN काम करना बंद कर देगा।"
+          : "🔒 For customer privacy, existing PINs are never visible. Clicking below generates a fresh random 4-digit PIN and invalidates the old one.";
+      }
       if (cancelBtn) cancelBtn.textContent = isHi ? "रद्द करें" : "Cancel";
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = isHi ? "✅ पिन सेव करें" : "✅ Save PIN";
+        submitBtn.textContent = isHi ? "🔄 नया रैंडम PIN बनाएँ" : "🔄 Generate New PIN";
       }
+      if (confirmBox) confirmBox.classList.remove("hidden");
+      if (resultBox) resultBox.classList.add("hidden");
+      if (actionRow) actionRow.classList.remove("hidden");
+      if (doneBtn) doneBtn.classList.add("hidden");
       if (custBox) {
-        const custName = (cust && cust.name) ? cust.name : (isHi ? "ग्राहक" : "Customer");
+        const custName = (cust && (cust.customerName || cust.name)) ? (cust.customerName || cust.name) : (isHi ? "ग्राहक" : "Customer");
         custBox.innerHTML = `<span class="truncate">👤 ${escapeHtml(custName)}</span><span class="font-mono font-extrabold text-slate-900 shrink-0">📞 ${escapeHtml(phone)}</span>`;
       }
       if (errEl) {
         errEl.textContent = "";
         errEl.classList.add("hidden");
       }
-      inputEl.value = "";
       modal.classList.remove("hidden");
-      setTimeout(() => inputEl.focus(), 60);
     }
 
-    document.getElementById("adminPinResetInput").addEventListener("input", (e) => {
-      e.target.value = String(e.target.value || "").replace(/\D/g, "").slice(0, 4);
-      const errEl = document.getElementById("adminPinResetError");
-      if (errEl) errEl.classList.add("hidden");
-    });
-
-    document.getElementById("adminPinRandomFillBtn").addEventListener("click", () => {
-      const randPin = String(Math.floor(1000 + Math.random() * 9000));
-      const inp = document.getElementById("adminPinResetInput");
-      const errEl = document.getElementById("adminPinResetError");
-      if (inp) {
-        inp.value = randPin;
-        inp.focus();
+    document.getElementById("adminPinResultCopyBtn").addEventListener("click", async () => {
+      if (!_adminPinGeneratedLatest) return;
+      try {
+        await navigator.clipboard.writeText(_adminPinGeneratedLatest);
+        showToast(t("copiedToast"));
+      } catch {
+        showToast(_adminPinGeneratedLatest, "info");
       }
-      if (errEl) errEl.classList.add("hidden");
     });
 
+    document.getElementById("adminPinResetDoneBtn").addEventListener("click", closeAdminPinResetModal);
     document.getElementById("adminPinResetCloseBtn").addEventListener("click", closeAdminPinResetModal);
     document.getElementById("adminPinResetCancelBtn").addEventListener("click", closeAdminPinResetModal);
     document.getElementById("adminPinResetModal").addEventListener("click", (e) => {
@@ -10160,29 +10162,39 @@
       if (!_adminPinResetTarget) return;
       const { phone, triggerBtn } = _adminPinResetTarget;
       const isHi = state.lang === "hi";
-      const inputEl = document.getElementById("adminPinResetInput");
       const errEl = document.getElementById("adminPinResetError");
       const submitBtn = document.getElementById("adminPinResetSubmitBtn");
-      const trimmed = String((inputEl && inputEl.value) || "").replace(/\D/g, "");
-      if (trimmed && !/^\d{4}$/.test(trimmed)) {
-        if (errEl) {
-          errEl.textContent = t("errInvalidPin");
-          errEl.classList.remove("hidden");
-        }
-        return;
-      }
+      const confirmBox = document.getElementById("adminPinResetConfirmBox");
+      const resultBox = document.getElementById("adminPinResetResultBox");
+      const actionRow = document.getElementById("adminPinResetActionRow");
+      const doneBtn = document.getElementById("adminPinResetDoneBtn");
+      const valEl = document.getElementById("adminPinGeneratedValue");
+      const resLbl = document.getElementById("adminPinResultLabel");
+      const resWarn = document.getElementById("adminPinResultWarn");
+      const copyBtn = document.getElementById("adminPinResultCopyBtn");
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = isHi ? "सेव हो रहा है..." : "Saving...";
+        submitBtn.textContent = isHi ? "बन रहा है..." : "Generating...";
       }
       if (triggerBtn) triggerBtn.disabled = true;
       try {
         const res = await apiFetch(`/api/admin/customers/${encodeURIComponent(phone)}/pin`, {
           method: "POST",
-          body: JSON.stringify({ pin: trimmed || undefined }),
+          body: JSON.stringify({}),
         }, true);
-        closeAdminPinResetModal();
-        showToast(t("adminPinUpdated", res.pin));
+        _adminPinGeneratedLatest = String(res.pin || "");
+        if (valEl) valEl.textContent = _adminPinGeneratedLatest || "••••";
+        if (resLbl) resLbl.textContent = isHi ? "✅ नया रैंडम PIN तैयार है (सिर्फ़ अभी दिखेगा):" : "✅ New Random PIN Ready (One-Time View):";
+        if (resWarn) resWarn.textContent = isHi ? "यह PIN ग्राहक को बता दें — बंद करने के बाद दोबारा नहीं दिखेगा।" : "Share this PIN with the customer — it cannot be viewed again after closing.";
+        if (copyBtn) copyBtn.textContent = isHi ? `📋 ${t("copyPinBtn")}` : `📋 ${t("copyPinBtn")}`;
+        if (doneBtn) {
+          doneBtn.textContent = isHi ? "✅ ठीक है, बंद करें" : "✅ Done, Close";
+          doneBtn.classList.remove("hidden");
+        }
+        if (confirmBox) confirmBox.classList.add("hidden");
+        if (actionRow) actionRow.classList.add("hidden");
+        if (resultBox) resultBox.classList.remove("hidden");
+        showToast(t("adminPinUpdated", _adminPinGeneratedLatest));
         await refreshAdminData(false);
       } catch (err) {
         if (errEl) {
@@ -10194,7 +10206,7 @@
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.textContent = isHi ? "✅ पिन सेव करें" : "✅ Save PIN";
+          submitBtn.textContent = isHi ? "🔄 नया रैंडम PIN बनाएँ" : "🔄 Generate New PIN";
         }
         if (triggerBtn) triggerBtn.disabled = false;
       }
@@ -12241,6 +12253,6 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a620fc366e641043',t:'MTc5NTk0ODczMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a620fc366e641043',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
