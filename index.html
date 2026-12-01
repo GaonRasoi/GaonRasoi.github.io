@@ -623,6 +623,10 @@
             <span>🏪</span>
             <span id="footerVendorLoginLabel">दुकानदार लॉगिन</span>
           </button>
+          <button id="footerRiderLoginBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-teal-50 border border-slate-200 hover:border-teal-200 text-slate-700 hover:text-teal-800 text-[11px] font-bold transition">
+            <span>🛵</span>
+            <span id="footerRiderLoginLabel">राइडर लॉगिन</span>
+          </button>
         </div>
       </div>
 
@@ -870,7 +874,21 @@
             <span id="successAddrVal" class="font-semibold text-slate-700 text-right line-clamp-2"></span>
           </div>
           <div id="successItemsSummary" class="text-[11px] text-slate-600 pt-1 border-t border-slate-200/80"></div>
-          <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/80">
+        </div>
+
+        <!-- DELIVERY PIN — shown only on the customer's own screen (no SMS, no cost) -->
+        <div id="successDeliveryPinBox" class="hidden rounded-2xl border-2 border-dashed border-orange-300 bg-orange-50 p-3.5 text-left space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-[11px] font-extrabold text-orange-800 uppercase tracking-wide">🔐 डिलीवरी पिन</div>
+            <button type="button" id="successDeliveryPinToggle" class="px-2.5 py-1 rounded-lg bg-white border border-orange-300 text-orange-800 text-[11px] font-extrabold">देखें</button>
+          </div>
+          <div id="successDeliveryPinVal" class="text-center text-3xl font-black tracking-[0.3em] text-slate-900" style="font-variant-numeric:tabular-nums">••••</div>
+          <p id="successDeliveryPinHint" class="text-[11px] font-semibold text-orange-900 leading-snug text-center">यह पिन डिलीवरी बॉय को तभी बताएँ जब सामान आपके हाथ में हो। पिन मिलते ही यह खत्म हो जाता है।</p>
+          <p id="successDeliveryPinMsg" class="hidden text-[11px] font-bold text-slate-600 text-center"></p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-left text-xs sm:text-sm space-y-1.5">
+          <div class="flex items-center justify-between gap-2 pt-1">
             <span class="text-slate-500 font-semibold" id="successTotalLabel">कुल भुगतान</span>
             <span id="successTotalVal" class="text-sm font-extrabold text-slate-900">₹0 (COD)</span>
           </div>
@@ -1060,14 +1078,15 @@
         <h3 id="adminLoginTitle" class="text-lg font-extrabold text-slate-900">🔐 पैनल लॉगिन</h3>
         <button id="closeAdminLoginBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
       </div>
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
-        <button id="loginModeSuperBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition">👑 सुपर एडमिन</button>
-        <button id="loginModeVendorBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🏪 दुकानदार</button>
+      <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-slate-100 border border-slate-200">
+        <button id="loginModeSuperBtn" type="button" class="py-2 rounded-xl text-[11px] sm:text-xs font-extrabold bg-slate-900 text-white shadow-sm transition">👑 सुपर</button>
+        <button id="loginModeVendorBtn" type="button" class="py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🏪 दुकानदार</button>
+        <button id="loginModeRiderBtn" type="button" class="py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🛵 राइडर</button>
       </div>
       <p id="adminLoginDesc" class="text-xs text-slate-500">डैशबोर्ड खोलने के लिए सुपर एडमिन पासवर्ड दर्ज करें।</p>
       <form id="adminLoginForm" class="space-y-3">
         <div id="vendorPhoneWrap" class="hidden">
-          <label class="block text-[11px] font-bold text-slate-600 mb-1">दुकानदार मोबाइल नंबर (10 अंक)</label>
+          <label id="vendorPhoneLabel" class="block text-[11px] font-bold text-slate-600 mb-1">दुकानदार मोबाइल नंबर (10 अंक)</label>
           <input id="vendorPhoneInput" type="tel" inputmode="numeric" maxlength="13" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="9876543210" />
         </div>
         <div>
@@ -1079,6 +1098,41 @@
           <span id="adminLoginSubmitText">लॉगिन करें</span>
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 6C. FULL-SCREEN DELIVERY RIDER DASHBOARD (?rider=1 / footer / login)   -->
+  <!--     Same file as the customer + vendor panels — one index.html only.   -->
+  <!-- ===================================================================== -->
+  <div id="riderDashboard" class="hidden fixed inset-0 z-50 bg-slate-100 overflow-y-auto">
+    <div class="sticky top-0 z-20 bg-teal-700 text-white px-4 py-3 shadow-md">
+      <div class="max-w-2xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="px-2 py-0.5 rounded-md bg-teal-500 text-xs font-extrabold shrink-0">🛵 राइडर</span>
+          <div class="min-w-0">
+            <h2 id="riderHeaderName" class="font-extrabold text-sm sm:text-base truncate leading-tight">—</h2>
+            <p id="riderHeaderShop" class="text-[11px] font-bold text-teal-100 truncate">—</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="riderOnlineBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-900 text-xs font-extrabold border border-teal-500">● ऑनलाइन</button>
+          <button id="riderRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-800 hover:bg-teal-900 text-xs font-bold border border-teal-500">↻ रिफ्रेश</button>
+          <button id="riderLogoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">🚪 लॉगआउट</button>
+          <button id="riderCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-teal-800 text-xs font-extrabold">✕ बंद</button>
+        </div>
+      </div>
+      <div class="max-w-2xl mx-auto mt-2.5 grid grid-cols-4 gap-1">
+        <button data-rider-tab="new" class="rider-tab-btn relative py-2 rounded-xl text-[11px] font-extrabold bg-teal-800 text-teal-100 whitespace-nowrap">🔔 नए<span id="riderBadgeNew" class="hidden absolute -top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center">0</span></button>
+        <button data-rider-tab="active" class="rider-tab-btn relative py-2 rounded-xl text-[11px] font-extrabold bg-teal-800 text-teal-100 whitespace-nowrap">🛵 चालू<span id="riderBadgeActive" class="hidden absolute -top-1 right-1 min-w-[16px] h-4 px-1 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center">0</span></button>
+        <button data-rider-tab="done" class="rider-tab-btn py-2 rounded-xl text-[11px] font-extrabold bg-teal-800 text-teal-100 whitespace-nowrap">✅ पूरे</button>
+        <button data-rider-tab="money" class="rider-tab-btn py-2 rounded-xl text-[11px] font-extrabold bg-teal-800 text-teal-100 whitespace-nowrap">💰 हिसाब</button>
+      </div>
+    </div>
+
+    <div class="max-w-2xl mx-auto p-3.5 sm:p-5 pb-24 space-y-3">
+      <p id="riderOfflineHint" class="hidden rounded-2xl bg-slate-800 text-white text-xs font-bold px-3.5 py-2.5">○ आप अभी ऑफ़लाइन हैं — नए ऑर्डर नहीं आएँगे। ऊपर “ऑनलाइन” दबाएँ।</p>
+      <div id="riderOrdersBox" class="space-y-3"></div>
     </div>
   </div>
 
@@ -1415,10 +1469,12 @@
       <section id="adminTabRiders" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
           <h3 id="riderFormTitle" class="font-extrabold text-slate-900 text-base">🛵 डिलीवरी बॉय / राइडर जोड़ें</h3>
-          <form id="adminRiderForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+          <form id="adminRiderForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <input id="riderName" type="text" required placeholder="राइडर का नाम (जैसे: राजू)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <input id="riderPhone" type="tel" required maxlength="10" placeholder="10 अंकों का मोबाइल *" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <input id="riderVehicle" type="text" placeholder="बाइक / साइकिल" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="riderPassword" type="text" required minlength="4" placeholder="राइडर का पासवर्ड (4+ अक्षर) *" autocomplete="off" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="riderFee" type="number" min="0" step="1" placeholder="प्रति डिलीवरी ₹ (जैसे 20)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <button type="submit" class="rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold py-2 px-4">
               + <span id="addRiderBtnText">राइडर जोड़ें</span>
             </button>
@@ -2047,10 +2103,13 @@
     // =========================================================================
     const RENDER_BACKEND_URL = "https://gaonrasoi-github-io.onrender.com";
 
+    // window.__GR_API_BASE__ lets you point a build at a staging backend
+    // without editing the file (also used by the automated UI tests).
     const API_BASE_URL =
-      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+      window.__GR_API_BASE__ ||
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
         ? "http://localhost:5000"
-        : RENDER_BACKEND_URL;
+        : RENDER_BACKEND_URL);
 
     const FALLBACK_FOOD_IMG =
       "data:image/svg+xml;utf8," +
@@ -2357,6 +2416,14 @@
         kotBtn: "बिल + KOT",
         billBtn: "बिल + KOT",
         assignRiderOpt: "-- राइडर चुनें --",
+        deliveryPinTitle: "🔐 डिलीवरी पिन",
+        deliveryPinShow: "देखें",
+        deliveryPinHide: "छिपाएँ",
+        deliveryPinHint: "यह पिन डिलीवरी बॉय को तभी बताएँ जब सामान आपके हाथ में हो। पिन मिलते ही यह खत्म हो जाता है।",
+        deliveryPinGone: "यह ऑर्डर पहुँच चुका है — डिलीवरी पिन अब खत्म हो गई।",
+        deliveryPinLoading: "पिन लाया जा रहा है…",
+        deliveryPinError: "पिन नहीं मिल पाया। कृपया दोबारा कोशिश करें।",
+        riderOnTheWay: "🛵 {r} आपका खाना लेकर रास्ते में हैं", 
         blockNumber: "ब्लॉक",
         alreadyBlocked: "ब्लॉक है",
         confirmBlock: (ph) => `क्या आप ${ph} को ब्लॉक करना चाहते हैं?`,
@@ -2748,6 +2815,14 @@
         kotBtn: "Bill + KOT",
         billBtn: "Bill + KOT",
         assignRiderOpt: "-- Assign Rider --",
+        deliveryPinTitle: "🔐 Delivery PIN",
+        deliveryPinShow: "Show",
+        deliveryPinHide: "Hide",
+        deliveryPinHint: "Share this PIN with the delivery partner only after you have the food in hand. It expires the moment it is used.",
+        deliveryPinGone: "This order is delivered — the delivery PIN no longer exists.",
+        deliveryPinLoading: "Fetching PIN…",
+        deliveryPinError: "Could not load the PIN. Please try again.",
+        riderOnTheWay: "🛵 {r} is on the way with your order", 
         blockNumber: "Block",
         alreadyBlocked: "Blocked",
         confirmBlock: (ph) => `Block ${ph} from placing future orders?`,
@@ -2932,6 +3007,15 @@
       mpVillageFilter: "ALL",
       mpSearch: "",
       loginMode: "SUPER_ADMIN",
+      riderToken: "",
+      riderName: "",
+      riderShopName: "",
+      riderShopId: "",
+      riderMe: null,
+      riderOrders: [],
+      riderTab: "new",
+      riderOnline: true,
+      riderRefreshTimer: null,
       adminToken: sessionStorage.getItem("gr_admin_token") || localStorage.getItem("gr_admin_token") || "",
       adminRole: sessionStorage.getItem("gr_admin_role") || localStorage.getItem("gr_admin_role") || "SUPER_ADMIN",
       adminScopedShopId: sessionStorage.getItem("gr_admin_shop_id") || localStorage.getItem("gr_admin_shop_id") || "",
@@ -5869,6 +5953,125 @@
       });
     }
 
+    // =====================================================================
+    // DELIVERY PIN (customer side) — screen-only, no SMS, one-time use
+    // =====================================================================
+    function getDeliveryPinStore() {
+      try {
+        return JSON.parse(localStorage.getItem("gr_delivery_pins_v1") || "{}") || {};
+      } catch (_) {
+        return {};
+      }
+    }
+    function setDeliveryPinInStore(orderNumber, pin) {
+      if (!orderNumber || !/^\d{4}$/.test(String(pin || ""))) return;
+      try {
+        const store = getDeliveryPinStore();
+        store[orderNumber] = String(pin);
+        // keep the store small — 12 most recent orders is plenty
+        const keys = Object.keys(store);
+        if (keys.length > 12) keys.slice(0, keys.length - 12).forEach((k) => delete store[k]);
+        localStorage.setItem("gr_delivery_pins_v1", JSON.stringify(store));
+      } catch (_) {}
+    }
+    function forgetDeliveryPin(orderNumber) {
+      try {
+        const store = getDeliveryPinStore();
+        delete store[orderNumber];
+        localStorage.setItem("gr_delivery_pins_v1", JSON.stringify(store));
+      } catch (_) {}
+    }
+    function pinSessionToken() {
+      // state.customerPinSession is { phone, token, savedAt } — use the helper
+      try {
+        const viaHelper = getCustomerPinSessionToken();
+        if (viaHelper) return String(viaHelper).trim();
+      } catch (_) {}
+      try {
+        const raw = JSON.parse(localStorage.getItem("gr_customer_pin_session_v1") || "null");
+        return raw && raw.token ? String(raw.token).trim() : "";
+      } catch (_) {
+        return "";
+      }
+    }
+
+    // Fetch the PIN for one live order. Server verifies the caller owns the order.
+    async function fetchDeliveryPin(orderNumber, phone) {
+      const headers = {};
+      const tok = pinSessionToken();
+      if (tok) headers["X-Customer-Pin-Token"] = tok;
+      const ot = state.orderTokens && state.orderTokens[orderNumber];
+      if (ot) headers["X-Order-Token"] = ot;
+      const res = await apiFetch(
+        `/api/orders/${encodeURIComponent(orderNumber)}/delivery-pin?phone=${encodeURIComponent(phone || state.customerPhone || "")}`,
+        { headers, captureEtag: false }
+      );
+      return res || {};
+    }
+
+    // One reusable card the customer can put on screen for the delivery rider.
+    function deliveryPinCardHtml(ord, opts) {
+      opts = opts || {};
+      const st = ord.status || "Pending";
+      const live = ["Pending", "Cooking", "Out for Delivery"].includes(st);
+      if (!live) {
+        return `<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] font-bold text-slate-500">🔐 ${escapeHtml(t("deliveryPinGone"))}</div>`;
+      }
+      const num = escapeHtml(ord.orderNumber);
+      return `<div data-dp-box="${num}" class="rounded-xl border-2 border-dashed border-orange-300 bg-orange-50 px-3 py-2.5 space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-extrabold text-orange-800">${escapeHtml(t("deliveryPinTitle"))}</span>
+          <button type="button" data-dp-toggle="${num}" class="px-2 py-0.5 rounded-lg bg-white border border-orange-300 text-orange-800 text-[11px] font-extrabold">${escapeHtml(t("deliveryPinShow"))}</button>
+        </div>
+        <div data-dp-val="${num}" class="text-center text-2xl font-black tracking-[0.3em] text-slate-900" style="font-variant-numeric:tabular-nums">••••</div>
+        ${opts.compact ? "" : `<p class="text-[10px] font-semibold text-orange-900 leading-snug text-center">${escapeHtml(t("deliveryPinHint"))}</p>`}
+      </div>`;
+    }
+
+    async function handleDeliveryPinToggle(btn, orderNumber) {
+      const box = document.querySelector(`[data-dp-box="${CSS.escape(orderNumber)}"]`);
+      const valEl = box && box.querySelector(`[data-dp-val="${CSS.escape(orderNumber)}"]`);
+      if (!box || !valEl) return;
+      const showing = btn.dataset.shown === "1";
+      if (showing) {
+        valEl.textContent = "••••";
+        btn.dataset.shown = "0";
+        btn.textContent = t("deliveryPinShow");
+        btn.disabled = false;
+        return;
+      }
+      btn.disabled = true;
+      valEl.textContent = t("deliveryPinLoading");
+      const ord = (state.customerOrders || []).find((o) => o.orderNumber === orderNumber) || state.recentOrder || {};
+      try {
+        const data = await fetchDeliveryPin(orderNumber, ord.phone);
+        if (data && data.available && data.deliveryPin) {
+          valEl.textContent = String(data.deliveryPin);
+          setDeliveryPinInStore(orderNumber, data.deliveryPin);
+          btn.dataset.shown = "1";
+          btn.textContent = t("deliveryPinHide");
+          btn.disabled = false;
+          // auto-hide after 60s of being visible on screen
+          clearTimeout(btn._dpTimer);
+          btn._dpTimer = setTimeout(() => {
+            if (btn.dataset.shown === "1") handleDeliveryPinToggle(btn, orderNumber);
+          }, 60000);
+          return;
+        }
+        if (data && data.available === false) {
+          valEl.textContent = "—";
+          box.innerHTML = `<div class="text-[11px] font-bold text-slate-600 text-center">${escapeHtml(data.message || t("deliveryPinGone"))}</div>`;
+          forgetDeliveryPin(orderNumber);
+          return;
+        }
+        valEl.textContent = "—";
+      } catch (err) {
+        valEl.textContent = "—";
+        valEl.insertAdjacentHTML("afterend", `<p class="text-[10px] font-bold text-red-700 text-center">${escapeHtml(t("deliveryPinError"))}</p>`);
+      }
+      btn.disabled = false;
+    }
+
     function renderOrderSuccessModal() {
       const ord =
         (state.lastPlacedOrderNumber &&
@@ -5907,6 +6110,85 @@
           : "";
         itemsEl.classList.toggle("hidden", !list.length);
       }
+
+      // --- Delivery PIN box on the success screen ---
+      (function renderSuccessDeliveryPinBox() {
+        const pinBox = document.getElementById("successDeliveryPinBox");
+        const pinVal = document.getElementById("successDeliveryPinVal");
+        const pinToggle = document.getElementById("successDeliveryPinToggle");
+        const pinHint = document.getElementById("successDeliveryPinHint");
+        const pinMsg = document.getElementById("successDeliveryPinMsg");
+        if (!pinBox || !pinVal || !pinToggle) return;
+        pinHint.textContent = t("deliveryPinHint");
+        pinMsg.classList.add("hidden");
+        pinMsg.textContent = "";
+        const live = ["Pending", "Cooking", "Out for Delivery"].includes(ord.status || "Pending");
+        if (!live) {
+          pinBox.classList.add("hidden");
+          return;
+        }
+        pinBox.classList.remove("hidden");
+        pinToggle.dataset.shown = "0";
+        pinToggle.textContent = t("deliveryPinShow");
+        pinToggle.disabled = false;
+        const remembered = getDeliveryPinStore()[ord.orderNumber];
+        pinVal.textContent = "••••";
+        const unlock = async (force) => {
+          let pin = force ? "" : getDeliveryPinStore()[ord.orderNumber];
+          if (!pin) {
+            pinToggle.disabled = true;
+            pinVal.textContent = t("deliveryPinLoading");
+            try {
+              const data = await fetchDeliveryPin(ord.orderNumber, ord.phone);
+              if (data && data.available && data.deliveryPin) {
+                pin = String(data.deliveryPin);
+                setDeliveryPinInStore(ord.orderNumber, pin);
+              } else if (data && data.available === false) {
+                pinBox.classList.add("hidden");
+                forgetDeliveryPin(ord.orderNumber);
+                return;
+              }
+            } catch (_) {
+              pinVal.textContent = "••••";
+              pinMsg.textContent = t("deliveryPinError");
+              pinMsg.classList.remove("hidden");
+              pinToggle.disabled = false;
+              return;
+            }
+          }
+          if (!pin) {
+            pinVal.textContent = "••••";
+            pinToggle.disabled = false;
+            return;
+          }
+          pinVal.textContent = pin;
+          pinToggle.dataset.shown = "1";
+          pinToggle.textContent = t("deliveryPinHide");
+          pinToggle.disabled = false;
+          clearTimeout(pinToggle._dpTimer);
+          pinToggle._dpTimer = setTimeout(() => {
+            if (pinToggle.dataset.shown === "1") {
+              pinVal.textContent = "••••";
+              pinToggle.dataset.shown = "0";
+              pinToggle.textContent = t("deliveryPinShow");
+            }
+          }, 60000);
+        };
+        // If the order was created moments ago we already hold the PIN locally.
+        if (remembered && Date.now() - (state.lastOrderPlacedAt || 0) < 10 * 60 * 1000) {
+          pinVal.textContent = "••••";
+        }
+        pinToggle.onclick = () => {
+          if (pinToggle.dataset.shown === "1") {
+            pinVal.textContent = "••••";
+            pinToggle.dataset.shown = "0";
+            pinToggle.textContent = t("deliveryPinShow");
+            clearTimeout(pinToggle._dpTimer);
+            return;
+          }
+          unlock(false);
+        };
+      })();
 
       document.getElementById("successCancelConfirmText").textContent = t("cancelConfirmAsk");
       document.getElementById("confirmSuccessCancelBtn").textContent = t("cancelConfirmYes");
@@ -6331,10 +6613,17 @@
                 : ""
             }
 
+            ${deliveryPinCardHtml(ord, { compact: true })}
+
             ${stepperHtml}
           </section>`;
         })
         .join("");
+
+      // Bind delivery-PIN "Show" buttons inside every live order card
+      listEl.querySelectorAll("[data-dp-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => handleDeliveryPinToggle(btn, btn.dataset.dpToggle));
+      });
 
       // Bind inline cancel & delete actions cleanly per order
       listEl.querySelectorAll("[data-co-cancel-trigger]").forEach((btn) => {
@@ -7078,6 +7367,7 @@
 
       const { detailedItems, couponWarning } = getCartSummary();
       if (detailedItems.length === 0) return;
+      let newSavedRiderFlow = "Unassigned";
       if (state.appliedCoupon && couponWarning) {
         errBox.textContent = couponWarning;
         errBox.classList.remove("hidden");
@@ -7145,6 +7435,15 @@
         if (res.order && res.order.accessToken) {
           saveOrderToken(res.order.orderNumber, res.order.accessToken);
         }
+        // Delivery PIN lives on the customer's screen only — remember it locally
+        // so the success modal and order history can show it instantly.
+        if (res.order && res.order.deliveryPin) {
+          setDeliveryPinInStore(res.order.orderNumber, res.order.deliveryPin);
+          state.lastOrderPlacedAt = Date.now();
+        }
+        if (res.order && res.order.riderFlowState) {
+          newSavedRiderFlow = res.order.riderFlowState;
+        }
         if (res.customerPinSession) {
           saveCustomerPinSession(cleanPhone, res.customerPinSession);
         }
@@ -7173,6 +7472,7 @@
           createdAt: res.order.createdAt || new Date().toISOString(),
           assignedRider: null,
           statusSchedule: null,
+          riderFlow: { state: (typeof newSavedRiderFlow === "string" ? newSavedRiderFlow : "Unassigned") },
         };
         state.lastPlacedOrderNumber = newSavedOrder.orderNumber;
         upsertCustomerOrder(newSavedOrder);
@@ -7275,36 +7575,61 @@
     });
 
     function setLoginMode(mode) {
-      state.loginMode = mode === "VENDOR" ? "VENDOR" : "SUPER_ADMIN";
-      const isVendor = state.loginMode === "VENDOR";
+      const clean = ["SUPER_ADMIN", "VENDOR", "RIDER"].includes(mode) ? mode : "SUPER_ADMIN";
+      state.loginMode = clean;
+      const isVendor = clean === "VENDOR";
+      const isRider = clean === "RIDER";
       const isHi = state.lang === "hi";
       const superBtn = document.getElementById("loginModeSuperBtn");
       const vendorBtn = document.getElementById("loginModeVendorBtn");
+      const riderBtn = document.getElementById("loginModeRiderBtn");
       const phoneWrap = document.getElementById("vendorPhoneWrap");
+      const phoneLabel = document.getElementById("vendorPhoneLabel");
       const phoneInput = document.getElementById("vendorPhoneInput");
       const desc = document.getElementById("adminLoginDesc");
       const title = document.getElementById("adminLoginTitle");
-      if (superBtn) {
-        superBtn.className = isVendor
-          ? "py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition"
-          : "py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition";
+      const pwdLabel = document.getElementById("adminPasswordLabel");
+      const pwdInput = document.getElementById("adminPasswordInput");
+      const onCls = "py-2 rounded-xl text-[11px] sm:text-xs font-extrabold shadow-sm transition text-white";
+      const offCls = "py-2 rounded-xl text-[11px] sm:text-xs font-extrabold text-slate-600 hover:text-slate-900 transition";
+      if (superBtn) superBtn.className = clean === "SUPER_ADMIN" ? onCls + " bg-slate-900" : offCls;
+      if (vendorBtn) vendorBtn.className = isVendor ? onCls + " bg-orange-600" : offCls;
+      if (riderBtn) riderBtn.className = isRider ? onCls + " bg-teal-600" : offCls;
+      if (phoneWrap) phoneWrap.classList.toggle("hidden", !(isVendor || isRider));
+      if (phoneLabel) {
+        phoneLabel.textContent = isRider
+          ? (isHi ? "राइडर मोबाइल नंबर (10 अंक)" : "Rider mobile number (10 digits)")
+          : (isHi ? "दुकानदार मोबाइल नंबर (10 अंक)" : "Vendor mobile number (10 digits)");
       }
-      if (vendorBtn) {
-        vendorBtn.className = isVendor
-          ? "py-2 rounded-xl text-xs font-extrabold bg-orange-600 text-white shadow-sm transition"
-          : "py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition";
+      if (phoneInput) phoneInput.required = isVendor || isRider;
+      if (pwdLabel) {
+        pwdLabel.textContent = isRider ? (isHi ? "राइडर पासवर्ड" : "Rider password") : (isHi ? "पासवर्ड" : "Password");
       }
-      if (phoneWrap) phoneWrap.classList.toggle("hidden", !isVendor);
-      if (phoneInput) phoneInput.required = isVendor;
+      if (pwdInput) {
+        pwdInput.autocomplete = isRider || isVendor ? "current-password" : "current-password";
+        pwdInput.className =
+          "w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 " +
+          (isRider ? "focus:ring-teal-600" : isVendor ? "focus:ring-orange-500" : "focus:ring-slate-900");
+      }
       if (title) {
-        title.textContent = isVendor
-          ? (isHi ? "🏪 दुकानदार लॉगिन" : "🏪 Shop Vendor Login")
-          : (isHi ? "👑 सुपर एडमिन लॉगिन" : "👑 Super Admin Login");
+        title.textContent = isRider
+          ? (isHi ? "🛵 राइडर लॉगिन" : "🛵 Delivery Rider Login")
+          : isVendor
+            ? (isHi ? "🏪 दुकानदार लॉगिन" : "🏪 Shop Vendor Login")
+            : (isHi ? "👑 सुपर एडमिन लॉगिन" : "👑 Super Admin Login");
       }
       if (desc) {
-        desc.textContent = isVendor
-          ? (isHi ? "अपनी दुकान के ऑर्डर, मेनू और प्रीपेड वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।" : "Enter your registered shop mobile number and password to manage your shop & wallet.")
-          : (isHi ? "पूरे नेटवर्क (गाँव, दुकानें व वॉलेट) और एडमिन पैनल के लिए सुपर एडमिन पासवर्ड दर्ज करें।" : "Enter Super Admin password to manage all villages, shops, wallets & orders.");
+        desc.textContent = isRider
+          ? (isHi
+              ? "दुकानदार ने जो मोबाइल नंबर और पासवर्ड दिया है, वही डालें।"
+              : "Enter the mobile number and password your shop owner gave you.")
+          : isVendor
+            ? (isHi
+                ? "अपनी दुकान के ऑर्डर, मेनू और प्रीपेड वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।"
+                : "Enter your registered shop mobile number and password to manage your shop & wallet.")
+            : (isHi
+                ? "पूरे नेटवर्क (गाँव, दुकानें व वॉलेट) और एडमिन पैनल के लिए सुपर एडमिन पासवर्ड दर्ज करें।"
+                : "Enter Super Admin password to manage all villages, shops, wallets & orders.");
       }
       const errEl = document.getElementById("adminLoginError");
       if (errEl) errEl.classList.add("hidden");
@@ -7315,7 +7640,7 @@
       document.getElementById("adminPasswordInput").value = "";
       document.getElementById("adminLoginModal").classList.remove("hidden");
       setTimeout(() => {
-        if (state.loginMode === "VENDOR") {
+        if (state.loginMode === "VENDOR" || state.loginMode === "RIDER") {
           document.getElementById("vendorPhoneInput").focus();
         } else {
           document.getElementById("adminPasswordInput").focus();
@@ -7325,6 +7650,7 @@
 
     document.getElementById("loginModeSuperBtn").addEventListener("click", () => setLoginMode("SUPER_ADMIN"));
     document.getElementById("loginModeVendorBtn").addEventListener("click", () => setLoginMode("VENDOR"));
+    document.getElementById("loginModeRiderBtn").addEventListener("click", () => setLoginMode("RIDER"));
     document.getElementById("footerVendorLoginBtn").addEventListener("click", () => {
       if (state.adminToken) {
         openAdminDashboard();
@@ -7351,6 +7677,27 @@
 
       try {
         let res;
+        if (state.loginMode === "RIDER") {
+          const phone = document.getElementById("vendorPhoneInput").value.trim();
+          res = await apiFetch("/api/rider/login", {
+            method: "POST",
+            body: JSON.stringify({ phone, password: pwd }),
+          });
+          // A rider may work for more than one shop — pick the first scoped session.
+          const session = res.multipleShops && res.sessions && res.sessions.length ? res.sessions[0] : res;
+          state.riderToken = session.token;
+          state.riderName = session.riderName || "राइडर";
+          state.riderShopName = session.shopNameHi || session.shopNameEn || "";
+          state.riderShopId = session.shopId || "";
+          saveRiderSession();
+          document.getElementById("adminPasswordInput").value = "";
+          document.getElementById("vendorPhoneInput").value = "";
+          document.getElementById("adminLoginModal").classList.add("hidden");
+          btn.disabled = false;
+          btnText.textContent = t("adminLoginBtn");
+          await openRiderDashboard();
+          return;
+        }
         if (state.loginMode === "VENDOR") {
           const phone = document.getElementById("vendorPhoneInput").value.trim();
           res = await apiFetch("/api/vendor/login", {
@@ -7388,6 +7735,555 @@
         btnText.textContent = t("adminLoginBtn");
       }
     });
+
+
+    // =========================================================================
+    // 6C. DELIVERY RIDER DASHBOARD  (third role, inside the same index.html)
+    //     Login tab -> 🛵 राइडर, or open the link with ?rider=1
+    // =========================================================================
+    function riderAuthHeaders() {
+      const h = {};
+      if (state.riderToken) h.Authorization = `Bearer ${state.riderToken}`;
+      return h;
+    }
+
+    async function riderApi(path, options = {}) {
+      const method = String(options.method || "GET").toUpperCase();
+      const headers = { ...riderAuthHeaders(), ...(options.headers || {}) };
+      if (options.body !== undefined || !["GET", "HEAD"].includes(method)) {
+        headers["Content-Type"] = headers["Content-Type"] || "application/json";
+      }
+      let res;
+      try {
+        res = await fetch(`${API_BASE_URL}${path}`, { ...options, headers });
+      } catch (_) {
+        throw new Error(state.lang === "hi" ? "इंटरनेट नहीं मिल रहा — नेट आने पर दोबारा कोशिश करें।" : "No internet — please try again when the network is back.");
+      }
+      let data = {};
+      try { data = await res.json(); } catch (_) {}
+      if (res.status === 401) {
+        logoutRider(true);
+        throw new Error(state.lang === "hi" ? "सेशन खत्म — दोबारा लॉगिन करें।" : "Session expired — please log in again.");
+      }
+      if (!res.ok) {
+        const err = new Error(data.error || (state.lang === "hi" ? "कुछ गड़बड़ हो गई" : "Something went wrong"));
+        err.status = res.status;
+        err.code = data.code;
+        err.data = data;
+        throw err;
+      }
+      return data;
+    }
+
+    function saveRiderSession() {
+      try {
+        if (state.riderToken) {
+          localStorage.setItem("gr_rider_session_v1", JSON.stringify({
+            token: state.riderToken,
+            name: state.riderName || "",
+            shopName: state.riderShopName || "",
+            shopId: state.riderShopId || "",
+          }));
+        } else {
+          localStorage.removeItem("gr_rider_session_v1");
+        }
+      } catch (_) {}
+    }
+
+    function loadRiderSession() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("gr_rider_session_v1") || "null");
+        if (raw && raw.token) {
+          state.riderToken = raw.token;
+          state.riderName = raw.name || "";
+          state.riderShopName = raw.shopName || "";
+          state.riderShopId = raw.shopId || "";
+          return true;
+        }
+      } catch (_) {}
+      return false;
+    }
+
+    async function openRiderDashboard(forceLogin = false) {
+      if (!state.riderToken && !forceLogin) loadRiderSession();
+      if (!state.riderToken) {
+        openLoginModal("RIDER");
+        return;
+      }
+      const adminDash = document.getElementById("adminDashboard");
+      if (adminDash) adminDash.classList.add("hidden");
+      document.getElementById("adminLoginModal").classList.add("hidden");
+      document.getElementById("riderDashboard").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      document.getElementById("riderHeaderName").textContent = "🛵 " + (state.riderName || "राइडर");
+      document.getElementById("riderHeaderShop").textContent = state.riderShopName || "";
+      setRiderTab("new");
+      try {
+        await loadRiderMe();
+        await loadRiderOrders();
+      } catch (_) {}
+      startRiderAutoRefresh();
+    }
+
+    function closeRiderDashboard() {
+      document.getElementById("riderDashboard").classList.add("hidden");
+      document.body.style.overflow = "";
+      stopRiderAutoRefresh();
+    }
+
+    function logoutRider(silent) {
+      state.riderToken = "";
+      state.riderName = "";
+      state.riderShopName = "";
+      state.riderShopId = "";
+      state.riderOrders = [];
+      saveRiderSession();
+      stopRiderAutoRefresh();
+      closeRiderDashboard();
+      if (!silent) showToast(state.lang === "hi" ? "लॉगआउट हो गया" : "Logged out");
+    }
+
+    function setRiderTab(tab) {
+      state.riderTab = tab;
+      document.querySelectorAll(".rider-tab-btn").forEach((b) => {
+        const on = b.dataset.riderTab === tab;
+        b.className =
+          "rider-tab-btn relative py-2 rounded-xl text-[11px] font-extrabold whitespace-nowrap " +
+          (on ? "bg-white text-teal-800 shadow-sm" : "bg-teal-800 text-teal-100");
+      });
+      const box = document.getElementById("riderOrdersBox");
+      if (tab === "money") {
+        renderRiderMoney();
+        return;
+      }
+      box.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-5 text-center text-xs font-bold text-slate-500 animate-pulse">${escapeHtml(
+        state.lang === "hi" ? "लोड हो रहा है…" : "Loading…"
+      )}</div>`;
+      loadRiderOrders();
+    }
+
+    async function loadRiderMe() {
+      const data = await riderApi("/api/rider/me");
+      state.riderMe = data;
+      if (data.rider) {
+        state.riderName = data.rider.name || state.riderName;
+        state.riderOnline = data.rider.isOnline !== false;
+        document.getElementById("riderHeaderName").textContent = "🛵 " + state.riderName;
+      }
+      if (data.shop) {
+        state.riderShopName = data.shop.nameHi || data.shop.nameEn || state.riderShopName;
+        state.riderShopId = data.shop._id || state.riderShopId;
+        document.getElementById("riderHeaderShop").textContent = state.riderShopName;
+      }
+      saveRiderSession();
+      renderRiderOnlineButton();
+      return data;
+    }
+
+    function renderRiderOnlineButton() {
+      const btn = document.getElementById("riderOnlineBtn");
+      const hint = document.getElementById("riderOfflineHint");
+      if (!btn) return;
+      if (state.riderOnline) {
+        btn.textContent = "● ऑनलाइन";
+        btn.className = "px-2.5 py-1.5 rounded-lg bg-white text-teal-800 text-xs font-extrabold border border-teal-300";
+        if (hint) hint.classList.add("hidden");
+      } else {
+        btn.textContent = "○ ऑफ़लाइन";
+        btn.className = "px-2.5 py-1.5 rounded-lg bg-teal-900/60 text-teal-200 text-xs font-extrabold border border-teal-600";
+        if (hint) hint.classList.remove("hidden");
+      }
+    }
+
+    async function loadRiderOrders() {
+      const tab = state.riderTab === "money" ? "new" : state.riderTab || "new";
+      const box = document.getElementById("riderOrdersBox");
+      try {
+        const data = await riderApi(`/api/rider/orders?box=${encodeURIComponent(tab)}`);
+        state.riderOrders = data.orders || [];
+        renderRiderOrders(tab);
+      } catch (err) {
+        box.innerHTML = `<div class="rounded-2xl bg-white border border-red-200 p-4 text-center">
+          <p class="text-xs font-bold text-red-700">${escapeHtml(err.message)}</p>
+          <button type="button" data-rider-retry class="mt-2.5 px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">${escapeHtml(
+            state.lang === "hi" ? "फिर कोशिश करें" : "Retry"
+          )}</button></div>`;
+        const rb = box.querySelector("[data-rider-retry]");
+        if (rb) rb.addEventListener("click", () => loadRiderOrders());
+      }
+      refreshRiderBadges();
+    }
+
+    async function refreshRiderBadges() {
+      try {
+        const [nw, ac] = await Promise.all([
+          riderApi("/api/rider/orders?box=new"),
+          riderApi("/api/rider/orders?box=active"),
+        ]);
+        const setBadge = (id, count) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.textContent = String(count);
+          el.classList.toggle("hidden", !count);
+        };
+        setBadge("riderBadgeNew", (nw.orders || []).length);
+        setBadge("riderBadgeActive", (ac.orders || []).length);
+      } catch (_) {}
+    }
+
+    function riderStatusChip(o) {
+      const map = {
+        Assigned: ["bg-amber-100 text-amber-800 border-amber-300", "जवाब देना है"],
+        Accepted: ["bg-blue-100 text-blue-800 border-blue-300", "दुकान से लेना है"],
+        PickedUp: ["bg-purple-100 text-purple-800 border-purple-300", "रास्ते में"],
+        Delivered: ["bg-emerald-100 text-emerald-800 border-emerald-300", "पहुँचा दिया"],
+        FailedDelivery: ["bg-red-100 text-red-800 border-red-300", "ग्राहक नहीं मिला"],
+      };
+      const c = map[o.riderFlowState] || ["bg-slate-100 text-slate-700 border-slate-300", o.riderFlowState || "—"];
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${c[0]}">${escapeHtml(c[1])}</span>`;
+    }
+
+    function renderRiderOrders(tab) {
+      const box = document.getElementById("riderOrdersBox");
+      const orders = state.riderOrders || [];
+      if (!orders.length) {
+        const msg =
+          tab === "new"
+            ? (state.lang === "hi" ? "अभी कोई नया ऑर्डर नहीं है।" : "No new orders right now.")
+            : tab === "active"
+              ? (state.lang === "hi" ? "अभी आपके हाथ में कोई ऑर्डर नहीं है।" : "No active orders in your hand.")
+              : (state.lang === "hi" ? "अभी कोई पुराना ऑर्डर नहीं है।" : "No past orders yet.");
+        box.innerHTML = `<div class="rounded-2xl bg-white border border-slate-200 p-7 text-center">
+          <div class="text-3xl">🛵</div>
+          <p class="mt-2 text-xs font-bold text-slate-500">${escapeHtml(msg)}</p></div>`;
+        return;
+      }
+      box.innerHTML = orders.map((o) => riderOrderCardHtml(o, tab)).join("");
+    }
+
+    function riderOrderCardHtml(o, tab) {
+      const items = (o.items || []).map((it) => `${state.lang === "hi" ? it.nameHi : it.nameEn} × ${it.quantity}`).join(", ");
+      const maps = o.gpsLocation && o.gpsLocation.mapLink ? o.gpsLocation.mapLink : "";
+      const codLine =
+        o.codToCollect > 0
+          ? `<div class="rounded-xl bg-orange-50 border border-orange-300 px-3 py-2 text-sm font-extrabold text-orange-900">💵 ${escapeHtml(
+              state.lang === "hi" ? "कैश लेना है" : "Collect cash"
+            )}: ₹${o.codToCollect}</div>`
+          : `<div class="rounded-xl bg-emerald-50 border border-emerald-300 px-3 py-2 text-[11px] font-extrabold text-emerald-800">💰 ${escapeHtml(
+              state.lang === "hi" ? "पैसा ऑनलाइन मिला — कुछ लेना नहीं है" : "Already paid online — nothing to collect"
+            )}</div>`;
+
+      let actions = "";
+      const id = escapeHtml(o._id);
+      if (tab === "new") {
+        actions = `<div class="grid grid-cols-2 gap-2">
+          <button type="button" data-rider-accept="${id}" class="py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold">✅ ${escapeHtml(
+            state.lang === "hi" ? "स्वीकार करें" : "Accept"
+          )}</button>
+          <button type="button" data-rider-reject="${id}" class="py-3 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-sm font-extrabold">✖ ${escapeHtml(
+            state.lang === "hi" ? "मना करें" : "Reject"
+          )}</button></div>`;
+      } else if (tab === "active" && o.riderFlowState === "Accepted") {
+        actions = `<button type="button" data-rider-picked="${id}" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-extrabold">📦 ${escapeHtml(
+          state.lang === "hi" ? "सामान ले लिया — निकलो" : "Picked up — hit the road"
+        )}</button>`;
+      } else if (tab === "active" && o.riderFlowState === "PickedUp") {
+        actions = `<div class="space-y-2">
+          <button type="button" data-rider-deliver="${id}" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">✅ ${escapeHtml(
+            state.lang === "hi" ? "पहुँचा दिया — पिन डालें" : "Delivered — enter PIN"
+          )}</button>
+          <button type="button" data-rider-failed="${id}" class="w-full py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-extrabold">⚠️ ${escapeHtml(
+            state.lang === "hi" ? "ग्राहक नहीं मिला" : "Customer not reachable"
+          )}</button></div>`;
+      }
+
+      return `<section class="rounded-2xl bg-white border ${
+        tab === "new" ? "border-amber-300" : "border-slate-200"
+      } p-3.5 space-y-2.5">
+        <div class="flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-slate-900">${escapeHtml(o.orderNumber)}</div>
+            <div class="text-xs font-bold text-slate-600">👤 ${escapeHtml(o.customerName)}</div>
+          </div>
+          ${riderStatusChip(o)}
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 leading-relaxed">📍 ${escapeHtml(o.address)}</div>
+        ${o.customerNote ? `<div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] font-bold text-amber-900">📝 ${escapeHtml(o.customerNote)}</div>` : ""}
+        <div class="text-xs font-semibold text-slate-600">🍽️ ${escapeHtml(items)}</div>
+        ${codLine}
+        <div class="grid grid-cols-2 gap-2">
+          <a href="tel:${escapeHtml(o.phone)}" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold text-center">📞 ${escapeHtml(
+            state.lang === "hi" ? "फ़ोन" : "Call"
+          )}</a>
+          ${
+            maps
+              ? `<a href="${escapeHtml(maps)}" target="_blank" rel="noopener" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold text-center">🗺️ ${escapeHtml(
+                  state.lang === "hi" ? "रास्ता" : "Map"
+                )}</a>`
+              : `<span class="py-2.5 rounded-xl bg-slate-50 text-slate-400 text-xs font-bold text-center">🗺️ —</span>`
+          }
+        </div>
+        ${actions}
+      </section>`;
+    }
+
+    // ----- reason sheet (reject / customer-not-found) -----
+    function openRiderReasonSheet(orderId, kind) {
+      const isReject = kind === "reject";
+      const preset = isReject
+        ? ["गाड़ी खराब है", "बहुत दूर है", "अभी व्यस्त हूँ", "दुकान से बाहर हूँ"]
+        : ["फ़ोन बंद है", "पता गलत है", "घर पर कोई नहीं", "सामान देने से मना किया"];
+      const wrap = document.createElement("div");
+      wrap.className = "fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center";
+      wrap.innerHTML = `<div class="bg-white w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl p-4 space-y-3 animate-slide-up">
+        <h3 class="text-base font-extrabold text-slate-900">${escapeHtml(
+          isReject ? "ऑर्डर क्यों नहीं ले रहे?" : "ग्राहक क्यों नहीं मिला?"
+        )}</h3>
+        <div class="flex flex-wrap gap-1.5">
+          ${preset.map((p) => `<button type="button" data-preset="${escapeHtml(p)}" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[11px] font-bold text-slate-700">${escapeHtml(p)}</button>`).join("")}
+        </div>
+        <input id="riderReasonInput" type="text" maxlength="120" placeholder="या अपने शब्दों में लिखें" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" />
+        <p id="riderReasonErr" class="hidden text-xs font-bold text-red-600"></p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-close class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">रद्द करें</button>
+          <button type="button" data-submit class="py-2.5 rounded-xl bg-teal-600 text-white text-sm font-extrabold">भेज दें</button>
+        </div>
+      </div>`;
+      document.body.appendChild(wrap);
+      const input = wrap.querySelector("#riderReasonInput");
+      wrap.querySelectorAll("[data-preset]").forEach((b) =>
+        b.addEventListener("click", () => { input.value = b.dataset.preset; input.focus(); })
+      );
+      wrap.querySelector("[data-close]").addEventListener("click", () => wrap.remove());
+      wrap.querySelector("[data-submit]").addEventListener("click", async () => {
+        const reason = (input.value || "").trim();
+        const errEl = wrap.querySelector("#riderReasonErr");
+        if (reason.length < 3) {
+          errEl.textContent = "कम से कम 3 अक्षर लिखें।";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        wrap.querySelector("[data-submit]").disabled = true;
+        try {
+          const url = isReject ? `/api/rider/orders/${orderId}/reject` : `/api/rider/orders/${orderId}/failed`;
+          await riderApi(url, { method: "PATCH", body: JSON.stringify({ reason }) });
+          wrap.remove();
+          showToast(isReject ? "दुकानदार को बता दिया गया" : "दुकानदार को बता दिया गया ⚠️");
+          await loadRiderOrders();
+          await loadRiderMe();
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+          wrap.querySelector("[data-submit]").disabled = false;
+        }
+      });
+    }
+
+    // ----- PIN entry sheet -----
+    function openRiderDeliverSheet(order) {
+      const codLine =
+        order.codToCollect > 0
+          ? `<div class="rounded-xl bg-orange-50 border border-orange-300 px-3 py-2 text-sm font-extrabold text-orange-900 mb-3">💵 ग्राहक से लेना है: ₹${order.codToCollect}</div>`
+          : "";
+      const wrap = document.createElement("div");
+      wrap.className = "fixed inset-0 z-[70] bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center";
+      wrap.innerHTML = `<div class="bg-white w-full sm:max-w-md sm:rounded-3xl rounded-t-3xl p-4 space-y-3 animate-slide-up">
+        <h3 class="text-base font-extrabold text-slate-900">ग्राहक से पिन पूछें</h3>
+        <p class="text-xs font-semibold text-slate-500">ग्राहक के फ़ोन पर 4 अंक दिख रहे हैं। वही डालें।</p>
+        ${codLine}
+        <div class="flex justify-center gap-2.5 py-1">
+          ${["r1", "r2", "r3", "r4"].map((id) => `<input id="${id}" inputmode="numeric" maxlength="1" type="tel" autocomplete="off" class="w-14 h-16 text-center text-3xl font-black rounded-xl border-2 border-slate-300 focus:border-teal-600 focus:outline-none" />`).join("")}
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-cod="Cash" class="py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">💵 कैश मिला</button>
+          <button type="button" data-cod="UPI" class="py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800">📲 यूपीआई</button>
+        </div>
+        <p id="riderPinErr" class="hidden text-xs font-bold text-red-600"></p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-close class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-bold">रद्द करें</button>
+          <button type="button" data-submit class="py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">पहुँचा दिया ✅</button>
+        </div>
+      </div>`;
+      document.body.appendChild(wrap);
+
+      let codMode = order.codToCollect > 0 ? "Cash" : "UPI";
+      const codBtns = wrap.querySelectorAll("[data-cod]");
+      const paint = () => codBtns.forEach((b) => {
+        const on = b.dataset.cod === codMode;
+        b.className = on
+          ? "py-2.5 rounded-xl bg-teal-50 border-2 border-teal-500 text-xs font-extrabold text-teal-800"
+          : "py-2.5 rounded-xl bg-slate-100 border border-slate-300 text-xs font-extrabold text-slate-800";
+      });
+      paint();
+      codBtns.forEach((b) => b.addEventListener("click", () => { codMode = b.dataset.cod; paint(); }));
+
+      const inputs = ["r1", "r2", "r3", "r4"].map((id) => wrap.querySelector("#" + id));
+      inputs.forEach((inp, i) => {
+        inp.addEventListener("input", () => {
+          inp.value = (inp.value || "").replace(/\D/g, "").slice(0, 1);
+          if (inp.value && i < 3) inputs[i + 1].focus();
+        });
+        inp.addEventListener("keydown", (ev) => {
+          if (ev.key === "Backspace" && !inp.value && i > 0) inputs[i - 1].focus();
+        });
+      });
+      setTimeout(() => inputs[0].focus(), 120);
+
+      wrap.querySelector("[data-close]").addEventListener("click", () => wrap.remove());
+      wrap.querySelector("[data-submit]").addEventListener("click", async () => {
+        const pin = inputs.map((i) => i.value || "").join("");
+        const errEl = wrap.querySelector("#riderPinErr");
+        errEl.classList.add("hidden");
+        if (!/^\d{4}$/.test(pin)) {
+          errEl.textContent = "चारों अंक डालें।";
+          errEl.classList.remove("hidden");
+          return;
+        }
+        const btn = wrap.querySelector("[data-submit]");
+        btn.disabled = true;
+        btn.textContent = "जाँच हो रही है…";
+        try {
+          await riderApi(`/api/rider/orders/${order._id}/deliver`, {
+            method: "PATCH",
+            body: JSON.stringify({ pin, codMode }),
+          });
+          wrap.remove();
+          showToast("डिलीवरी पूरी ✅");
+          await loadRiderOrders();
+          await loadRiderMe();
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = "पहुँचा दिया ✅";
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+          inputs.forEach((i) => { i.value = ""; });
+          inputs[0].focus();
+        }
+      });
+    }
+
+    async function renderRiderMoney() {
+      const box = document.getElementById("riderOrdersBox");
+      try {
+        const me = await loadRiderMe();
+        const st = (me && me.stats) || {};
+        box.innerHTML = `
+          <div class="rounded-2xl bg-white border border-slate-200 p-4">
+            <div class="text-xs font-bold text-slate-500">${escapeHtml(state.lang === "hi" ? "आज की कमाई" : "Today's earning")}</div>
+            <div class="text-3xl font-black text-teal-700">₹${st.todayEarning || 0}</div>
+            <div class="text-[11px] font-bold text-slate-500">${st.todayDelivered || 0} × ₹${st.perDeliveryFee || 0}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="rounded-2xl bg-white border border-slate-200 p-3"><div class="text-lg font-black">${st.todayTotal || 0}</div><div class="text-[11px] font-bold text-slate-500">आज के कुल ऑर्डर</div></div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-3"><div class="text-lg font-black">${st.activeOrders || 0}</div><div class="text-[11px] font-bold text-slate-500">अभी हाथ में</div></div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-3"><div class="text-lg font-black">₹${st.cashCollected || 0}</div><div class="text-[11px] font-bold text-slate-500">कैश उठाया (कुल)</div></div>
+            <div class="rounded-2xl bg-orange-50 border border-orange-300 p-3"><div class="text-lg font-black text-orange-800">₹${st.cashToDeposit || 0}</div><div class="text-[11px] font-bold text-orange-700">दुकान को जमा करना है</div></div>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-3.5 text-[11px] font-semibold text-slate-600 leading-relaxed">
+            ℹ️ कैश का हिसाब दुकानदार के पास रहता है। जब आप कैश जमा कर देंगे, दुकानदार “हिसाब बराबर” दबाएगा और यह बाक़ी शून्य हो जाएगी।
+          </div>`;
+      } catch (err) {
+        box.innerHTML = `<div class="rounded-2xl bg-white border border-red-200 p-4 text-center text-xs font-bold text-red-700">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function startRiderAutoRefresh() {
+      stopRiderAutoRefresh();
+      state.riderRefreshTimer = setInterval(async () => {
+        if (document.hidden) return;
+        if (document.getElementById("riderDashboard").classList.contains("hidden")) return;
+        try {
+          await riderApi("/api/rider/heartbeat", { method: "POST" });
+        } catch (_) {}
+        if (state.riderTab === "money") {
+          await renderRiderMoney();
+        } else {
+          await loadRiderOrders();
+        }
+      }, 20000);
+    }
+
+    function stopRiderAutoRefresh() {
+      if (state.riderRefreshTimer) clearInterval(state.riderRefreshTimer);
+      state.riderRefreshTimer = null;
+    }
+
+    // ----- rider dashboard event wiring -----
+    (function wireRiderDashboard() {
+      const dash = document.getElementById("riderDashboard");
+      if (!dash) return;
+
+      document.querySelectorAll(".rider-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setRiderTab(btn.dataset.riderTab));
+      });
+
+      dash.addEventListener("click", async (ev) => {
+        const t = ev.target.closest("[data-rider-accept],[data-rider-reject],[data-rider-picked],[data-rider-deliver],[data-rider-failed]");
+        if (!t) return;
+        const id = t.dataset.riderAccept || t.dataset.riderReject || t.dataset.riderPicked || t.dataset.riderDeliver || t.dataset.riderFailed;
+        try {
+          if (t.dataset.riderAccept) {
+            await riderApi(`/api/rider/orders/${id}/accept`, { method: "PATCH" });
+            showToast("ऑर्डर मान लिया ✅");
+          } else if (t.dataset.riderPicked) {
+            await riderApi(`/api/rider/orders/${id}/picked-up`, { method: "PATCH" });
+            showToast("निकल पड़े 🛵");
+          } else if (t.dataset.riderDeliver) {
+            const order = (state.riderOrders || []).find((o) => String(o._id) === String(id));
+            if (order) openRiderDeliverSheet(order);
+            return;
+          } else if (t.dataset.riderReject) {
+            openRiderReasonSheet(id, "reject");
+            return;
+          } else if (t.dataset.riderFailed) {
+            openRiderReasonSheet(id, "failed");
+            return;
+          }
+          await loadRiderOrders();
+          await loadRiderMe();
+        } catch (err) {
+          showToast(err.message, true);
+          await loadRiderOrders();
+        }
+      });
+
+      document.getElementById("riderOnlineBtn").addEventListener("click", async () => {
+        state.riderOnline = !state.riderOnline;
+        renderRiderOnlineButton();
+        try {
+          await riderApi("/api/rider/status", { method: "PATCH", body: JSON.stringify({ isOnline: state.riderOnline }) });
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      document.getElementById("riderRefreshBtn").addEventListener("click", () => {
+        if (state.riderTab === "money") renderRiderMoney();
+        else loadRiderOrders();
+        loadRiderMe().catch(() => {});
+      });
+
+      document.getElementById("riderLogoutBtn").addEventListener("click", () => {
+        if (confirm(state.lang === "hi" ? "लॉगआउट करना है?" : "Log out?")) logoutRider(false);
+      });
+
+      document.getElementById("riderCloseBtn").addEventListener("click", () => closeRiderDashboard());
+
+      document.getElementById("footerRiderLoginBtn").addEventListener("click", () => {
+        if (loadRiderSession()) openRiderDashboard();
+        else openLoginModal("RIDER");
+      });
+    })();
+
+    // Open the rider panel directly when the link carries ?rider=1
+    (function autoOpenRiderFromUrl() {
+      try {
+        const q = new URLSearchParams(location.search);
+        if (q.get("rider") === "1" || q.get("panel") === "rider") {
+          setTimeout(() => openRiderDashboard(), 400);
+        }
+      } catch (_) {}
+    })();
 
     // =========================================================================
     // ADMIN / VENDOR / SUPER-ADMIN DASHBOARD LOGIC
@@ -7480,6 +8376,9 @@
     }
 
     async function openAdminDashboard() {
+      // never let the vendor panel and the rider panel be open together
+      const rDash = document.getElementById("riderDashboard");
+      if (rDash) rDash.classList.add("hidden");
       document.getElementById("adminDashboard").classList.remove("hidden");
       try {
         const verifyRes = await apiFetch("/api/admin/verify", {}, true);
@@ -7778,12 +8677,18 @@
 
           const riderOptions = `<option value="">${escapeHtml(t("assignRiderOpt"))}</option>` +
             state.adminRiders
-              .map(
-                (r) =>
-                  `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>🛵 ${escapeHtml(
-                    r.name
-                  )}</option>`
-              )
+              .filter((r) => r.isActive !== false)
+              .map((r) => {
+                const load = Number(r.liveActiveCount || 0);
+                const cap = Number(r.maxActiveOrders || 3);
+                const flags = [];
+                if (r.hasLogin === false) flags.push(state.lang === "hi" ? "पासवर्ड नहीं" : "no login");
+                if (r.isOnline === false) flags.push(state.lang === "hi" ? "ऑफ़लाइन" : "offline");
+                const tail = flags.length ? ` — ${flags.join(", ")}` : ` — ${load}/${cap} ${state.lang === "hi" ? "ऑर्डर" : "orders"}`;
+                return `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>🛵 ${escapeHtml(
+                  r.name
+                )}${escapeHtml(tail)}</option>`;
+              })
               .join("");
 
           const isMaskedPending = state.adminRole !== "SUPER_ADMIN" && (ord.contactMasked || (ord.source === "Website" && ord.status === "Pending"));
@@ -8076,15 +8981,29 @@
 
       list.querySelectorAll("select[data-ord-rider]").forEach((sel) => {
         sel.addEventListener("change", async () => {
+          const riderId = sel.value || "";
           try {
-            await apiFetch(
-              `/api/admin/orders/${sel.dataset.ordRider}/status`,
-              { method: "PATCH", body: JSON.stringify({ riderId: sel.value }) },
-              true
-            );
+            if (!riderId) {
+              await apiFetch(`/api/admin/orders/${sel.dataset.ordRider}/unassign-rider`, { method: "PATCH" }, true);
+              showToast(state.lang === "hi" ? "राइडर हटा दिया गया" : "Rider removed");
+            } else {
+              const out = await apiFetch(
+                `/api/admin/orders/${sel.dataset.ordRider}/assign-rider`,
+                { method: "PATCH", body: JSON.stringify({ riderId, acceptSeconds: 180 }) },
+                true
+              );
+              showToast(
+                out && out.message
+                  ? out.message
+                  : state.lang === "hi"
+                    ? "राइडर को ऑर्डर भेज दिया — जवाब का इंतज़ार है"
+                    : "Order sent to the rider — waiting for a reply"
+              );
+            }
             await refreshAdminData();
           } catch (err) {
             showToast(err.message, true);
+            await refreshAdminData();
           }
         });
       });
@@ -9193,15 +10112,28 @@
       e.preventDefault();
       const phone = normalizeIndianPhone(document.getElementById("riderPhone").value);
       if (!phone) return showToast(t("errInvalidPhone"), true);
+      const password = (document.getElementById("riderPassword").value || "").trim();
+      const feeEl = document.getElementById("riderFee");
+      if (password.length < 4) {
+        return showToast(state.lang === "hi" ? "राइडर का पासवर्ड कम से कम 4 अक्षर का रखें।" : "Rider password must be at least 4 characters.", true);
+      }
       const payload = {
         name: document.getElementById("riderName").value.trim(),
         phone,
         vehicleNote: document.getElementById("riderVehicle").value.trim() || "Bike",
+        password,
+        perDeliveryFee: feeEl ? Math.max(0, Number(feeEl.value || 0)) : 0,
       };
       try {
-        await apiFetch("/api/admin/riders", { method: "POST", body: JSON.stringify(payload) }, true);
+        const out = await apiFetch("/api/admin/riders/with-login", { method: "POST", body: JSON.stringify(payload) }, true);
         document.getElementById("adminRiderForm").reset();
         await refreshAdminData();
+        showToast(
+          state.lang === "hi"
+            ? `✅ ${payload.name} जुड़ गया। अब वह इसी वेबसाइट पर 🛵 राइडर टैब से, या ${location.origin}${location.pathname}?rider=1 खोलकर लॉगिन करे।`
+            : `✅ ${payload.name} added. They can log in from the 🛵 Rider tab here, or by opening ${location.origin}${location.pathname}?rider=1`
+        );
+        if (out && out.riderPortalPath) state.lastRiderPortalPath = out.riderPortalPath;
       } catch (err) {
         showToast(err.message, true);
       }
@@ -12510,5 +13442,6 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62852f15d8a09a7',t:'MTc5NjAyNTY4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62852f15d8a09a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62852f15d8a09a7',t:'MTc5NjAyNTY4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62852f15d8a09a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a63303a17bd92faa',t:'MTc5NjEzNzc3OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a63303a17bd92faa',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
