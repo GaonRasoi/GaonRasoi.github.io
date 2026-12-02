@@ -1189,6 +1189,7 @@
             <span id="vendorWalletStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✅ सक्रिय</span>
           </div>
           <p id="vendorWalletSubText" class="text-[11px] text-slate-300">हर डिलीवर्ड ऑर्डर पर ₹5 प्लेटफॉर्म फ़ीस अपने-आप कटती है।</p>
+          <p id="vendorWalletPendingText" class="hidden text-[11px] font-extrabold text-red-300 bg-red-500/15 border border-red-400/40 rounded-lg px-2 py-1 leading-snug"></p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button id="bannerQuickWalletBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition active:scale-95">💰 वॉलेट अपडेट करें</button>
@@ -1309,6 +1310,11 @@
           </div>
         </div>
         <div id="orderFilterPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="riderTimeoutBanner" class="hidden rounded-2xl border-2 border-red-300 bg-red-50 px-4 py-3 flex items-start gap-2">
+          <span class="text-lg leading-none">⏰</span>
+          <p id="riderTimeoutBannerText" class="text-xs sm:text-sm font-bold text-red-800 leading-snug"></p>
+          <button id="riderTimeoutBannerClose" type="button" class="ml-auto text-red-700 hover:text-red-900 font-extrabold leading-none">✕</button>
+        </div>
         <div id="adminOrdersList" class="space-y-3"></div>
       </section>
 
@@ -1763,6 +1769,53 @@
           ✅ ऑर्डर सेव करें
         </button>
       </form>
+    </div>
+  </div>
+
+  <!-- CUSTOMER PIN GATE (cross-browser / cross-device proof before showing a PIN) -->
+  <div id="customerPinGateModal" class="hidden fixed inset-0 z-[69] bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden">
+      <div class="px-5 pt-4 pb-3 flex items-start justify-between gap-2 bg-gradient-to-br from-orange-50 to-white border-b border-orange-100">
+        <div>
+          <h3 id="pinGateTitle" class="font-black text-slate-900 text-base">🔑 अपना पिन डालें</h3>
+          <p id="pinGateSub" class="text-[11px] font-bold text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="pinGateClose" type="button" class="w-8 h-8 rounded-full bg-white border border-slate-200 font-bold text-slate-500 shrink-0">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <p id="pinGateHint" class="text-xs font-semibold text-slate-600 leading-relaxed"></p>
+        <input id="pinGateInput" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4-अंकों का पिन"
+          class="w-full rounded-xl border border-slate-300 px-3 py-3 text-center text-2xl font-black tracking-[0.4em] pl-[0.4em]" />
+        <p id="pinGateError" class="hidden text-xs font-bold text-red-600 text-center"></p>
+        <button id="pinGateSubmit" type="button" class="w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm">✅ पिन जाँचें</button>
+        <p class="text-[10px] text-slate-400 text-center leading-snug">यह वही 4-अंकों का पिन है जो आप ऑर्डर करते समय बनाते हैं। भूल गए हों तो दुकानदार से Admin &gt; ग्राहक में नया पिन रीसेट कराएँ।</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELIVERY PIN REVEAL (vendor -> customer handover code, screen only) -->
+  <div id="deliveryPinModal" class="hidden fixed inset-0 z-[68] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="bg-white rounded-3xl max-w-sm w-full shadow-2xl overflow-hidden">
+      <div class="px-5 pt-4 pb-3 flex items-start justify-between gap-2 bg-gradient-to-br from-emerald-50 to-white border-b border-emerald-100">
+        <div>
+          <h3 id="deliveryPinModalTitle" class="font-black text-slate-900 text-base">🔐 डिलीवरी पिन</h3>
+          <p id="deliveryPinModalOrder" class="text-[11px] font-bold text-slate-500 mt-0.5"></p>
+        </div>
+        <button id="deliveryPinModalClose" type="button" class="w-8 h-8 rounded-full bg-white border border-slate-200 font-bold text-slate-500 shrink-0">✕</button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="rounded-2xl bg-slate-900 text-white text-center py-4">
+          <div class="text-[11px] font-bold text-slate-300 tracking-wide uppercase">Delivery PIN</div>
+          <div id="deliveryPinModalValue" class="text-5xl font-black tracking-[0.3em] pl-[0.3em] mt-1">0000</div>
+        </div>
+        <p id="deliveryPinModalHint" class="text-xs font-semibold text-slate-600 leading-relaxed text-center"></p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="deliveryPinCopyBtn" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs">📋 कॉपी</button>
+          <button id="deliveryPinWaBtn" type="button" class="py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-extrabold text-xs">💬 WhatsApp</button>
+        </div>
+        <button id="deliveryPinRegenerateBtn" type="button" class="hidden w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-extrabold text-xs">🔄 नया पिन बनाएँ</button>
+        <p class="text-[10px] text-slate-400 text-center leading-snug">यह पिन डेटाबेस में सुरक्षित (हैश) है — ग्राहक को बताएँ, सामान मिलने पर वे राइडर को बताएँगे। ⚠️ यह पिन सिर्फ़ एक ही बार (one time) काम करता है — डिलीवरी होते ही पिन ख़त्म हो जाता है।</p>
+      </div>
     </div>
   </div>
 
@@ -2409,6 +2462,11 @@
         moDelPh: "डिलीवरी चार्ज (₹)",
         moPickItems: "आइटम चुनें:",
         moSaveBtn: "✅ ऑर्डर सेव करें",
+        manualOrderSavedToast: "ऑर्डर सेव हो गया",
+        viewPinBtn: "🔐 पिन देखें",
+        noPinBtn: "🔐 पिन बनाएँ",
+        walletShortFeeToast: "वॉलेट में फ़ीस के लिए बैलेंस नहीं — पहले रीचार्ज करें",
+        feePendingBanner: (n, amt) => `⚠️ ${n} ऑर्डर की ₹${amt} प्लेटफ़ॉर्म फ़ीस वॉलेट में बैलेंस न होने से बाक़ी है — रीचार्ज करते ही अपने आप कट जाएगी।`,
         noOrders: "कोई ऑर्डर नहीं मिला।",
         callCustomer: "कॉल",
         whatsappCustomer: "WhatsApp",
@@ -2467,6 +2525,12 @@
         deliveryCollected: "डिलीवरी संग्रह",
         extraExpenses: "दैनिक ख़र्च (Expenses)",
         netProfit: "शुद्ध मुनाफ़ा (Net Profit)",
+        grossProfit: "कुल मुनाफ़ा (Gross Profit)",
+        riderPayouts: "राइडर को दिया पैसा",
+        deliveryMargin: "डिलीवरी से बचा पैसा",
+        kitchenRevenueLbl: "रसोई की कमाई",
+        riderOfflineTitle: "राइडर ऑफ़लाइन है",
+        riderOfflineConfirm: "फिर भी भेजें (3 मिनट तक अटक सकता है)",
         topItemsTitle: "🏆 सबसे ज़्यादा बिकने वाले आइटम",
         noTopItems: "अभी कोई डिलीवर ऑर्डर डेटा नहीं है।",
         orderSummaryCounts: "ऑर्डर स्थिति सारांश",
@@ -2808,6 +2872,11 @@
         moDelPh: "Delivery Charge (₹)",
         moPickItems: "Select Items:",
         moSaveBtn: "✅ Save Order",
+        manualOrderSavedToast: "Order saved",
+        viewPinBtn: "🔐 View PIN",
+        noPinBtn: "🔐 Create PIN",
+        walletShortFeeToast: "Wallet is short for the order fee — please recharge first",
+        feePendingBanner: (n, amt) => `⚠️ ₹${amt} platform fee for ${n} order(s) is unpaid (empty wallet) — it will be deducted automatically on the next recharge.`,
         noOrders: "No orders found.",
         callCustomer: "Call",
         whatsappCustomer: "WhatsApp",
@@ -2866,6 +2935,12 @@
         deliveryCollected: "Delivery Fees",
         extraExpenses: "Shop Expenses",
         netProfit: "Net Profit",
+        grossProfit: "Gross Profit",
+        riderPayouts: "Paid to riders",
+        deliveryMargin: "Left after delivery",
+        kitchenRevenueLbl: "Kitchen revenue",
+        riderOfflineTitle: "Rider is offline",
+        riderOfflineConfirm: "Send anyway (may stall up to 3 min)",
         topItemsTitle: "🏆 Top Selling Items",
         noTopItems: "No delivered order data yet.",
         orderSummaryCounts: "Order Status Breakdown",
@@ -2994,6 +3069,10 @@
       customerPhone: localStorage.getItem("gr_customer_phone") || "",
       customerPinSession: safeStorageJson("gr_customer_pin_session_v1", null),
       needsPin: false,
+      pinActionHint: "",
+      pinActionLabel: "",
+      pinCanClaim: false,
+      pinNeedsReason: "",
       pinHasPin: false,
       pinLocked: false,
       checkoutPinStatus: null,
@@ -3020,6 +3099,8 @@
       adminRole: sessionStorage.getItem("gr_admin_role") || localStorage.getItem("gr_admin_role") || "SUPER_ADMIN",
       adminScopedShopId: sessionStorage.getItem("gr_admin_shop_id") || localStorage.getItem("gr_admin_shop_id") || "",
       adminShopInfo: null,
+      adminPendingFeeTotal: 0,
+      adminPendingFeeCount: 0,
       superOverview: null,
       superCustomers: [],
       superCustomerSearch: "",
@@ -3233,6 +3314,225 @@
       el.classList.remove("hidden");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    // ---------------------------------------------------------------------
+    // CUSTOMER PIN GATE
+    // Opening a link/bookmark in a different browser (or another family phone)
+    // has no PIN session and no device token, so the server refuses with 403
+    // PIN_REQUIRED. Instead of the useless "PIN नहीं मिला" toast, we ask for the
+    // PIN right there — and if the number has no PIN yet, we create the first
+    // one (exactly the flow the API supports).
+    // ---------------------------------------------------------------------
+    let _pinGateResolver = null;
+
+    function closeCustomerPinGate(result = false) {
+      const modal = document.getElementById("customerPinGateModal");
+      if (modal) modal.classList.add("hidden");
+      const resolver = _pinGateResolver;
+      _pinGateResolver = null;
+      if (resolver) resolver(Boolean(result));
+    }
+
+    function askCustomerPin({ phone, hasPin = true, reason = "", title = "" }) {
+      const modal = document.getElementById("customerPinGateModal");
+      if (!modal) return Promise.resolve(false);
+      if (_pinGateResolver) closeCustomerPinGate(false);
+      const cleanPhone = normalizeIndianPhone(phone || "");
+      // submitCustomerPinGate() verifies against this number — never a stale one
+      state.pinGatePhone = cleanPhone;
+      const isHi = state.lang === "hi";
+      const creating = !hasPin;
+      document.getElementById("pinGateTitle").textContent =
+        title || (creating ? (isHi ? "🔑 पहला पिन बनाएँ" : "🔑 Create your first PIN") : (isHi ? "🔑 अपना पिन डालें" : "🔑 Enter your PIN"));
+      document.getElementById("pinGateSub").textContent = cleanPhone ? `📱 ${cleanPhone}` : "";
+      document.getElementById("pinGateHint").textContent =
+        reason ||
+        (creating
+          ? isHi
+            ? "इस नंबर पर अभी कोई पिन नहीं है। नीचे अपना नया 4-अंकों का पिन बनाएँ — बनते ही यह जानकारी खुल जाएगी।"
+            : "There is no PIN on this number yet. Create your new 4-digit PIN below to continue."
+          : isHi
+          ? "सुरक्षा के लिए अपना 4-अंकों का पिन डालें — यह जानकारी सिर्फ़ आपके नंबर के लिए है।"
+          : "For your safety, enter your 4-digit PIN — this information is only for your number.");
+      document.getElementById("pinGateSubmit").textContent = creating
+        ? isHi
+          ? "✅ पिन बनाएँ और आगे बढ़ें"
+          : "✅ Create PIN & continue"
+        : isHi
+        ? "✅ पिन जाँचें"
+        : "✅ Verify PIN";
+      const inp = document.getElementById("pinGateInput");
+      inp.value = "";
+      document.getElementById("pinGateError").classList.add("hidden");
+      modal.classList.remove("hidden");
+      setTimeout(() => {
+        try { inp.focus(); } catch (_) {}
+      }, 60);
+
+      return new Promise((resolve) => {
+        _pinGateResolver = resolve;
+      });
+    }
+
+    async function submitCustomerPinGate() {
+      const inp = document.getElementById("pinGateInput");
+      const errEl = document.getElementById("pinGateError");
+      const btn = document.getElementById("pinGateSubmit");
+      const pin = String(inp.value || "").replace(/\D/g, "").slice(0, 4);
+      const phone = normalizeIndianPhone(state.pinGatePhone || state.customerPhone || "");
+      const showErr = (msg) => {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      };
+      if (!/^\d{4}$/.test(pin)) {
+        showErr(state.lang === "hi" ? "4 अंकों का पिन डालें" : "Enter a 4-digit PIN");
+        return;
+      }
+      btn.disabled = true;
+      errEl.classList.add("hidden");
+      try {
+        const out = await verifyOrSetPinForPhone(phone, pin);
+        if (out && out.ok) {
+          closeCustomerPinGate(true);
+          showToast(state.lang === "hi" ? "पिन सही ✅" : "PIN verified ✅");
+        } else {
+          showErr(state.lang === "hi" ? "पिन नहीं मिला" : "Could not verify the PIN");
+        }
+      } catch (e) {
+        showErr(e.message || (state.lang === "hi" ? "पिन ग़लत है" : "Wrong PIN"));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function wireCustomerPinGate() {
+      const modal = document.getElementById("customerPinGateModal");
+      if (!modal || modal.dataset.wired === "1") return;
+      modal.dataset.wired = "1";
+      document.getElementById("pinGateClose").addEventListener("click", () => closeCustomerPinGate(false));
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeCustomerPinGate(false);
+      });
+      document.getElementById("pinGateSubmit").addEventListener("click", submitCustomerPinGate);
+      document.getElementById("pinGateInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          submitCustomerPinGate();
+        }
+      });
+      document.getElementById("pinGateInput").addEventListener("input", (e) => {
+        e.target.value = String(e.target.value || "").replace(/\D/g, "").slice(0, 4);
+      });
+    }
+
+    // ---------------------------------------------------------------------
+    // DELIVERY PIN reveal (vendor side). The PIN is the customer's proof-of-
+    // handover, so the shopkeeper must be able to read it out / WhatsApp it.
+    // The server hands it over exactly once (order creation or regeneration);
+    // it is never stored in plain text anywhere.
+    // ---------------------------------------------------------------------
+    function openDeliveryPinModal({ pin, orderNumber, phone, allowRegenerate = false, orderId = "" }) {
+      const modal = document.getElementById("deliveryPinModal");
+      if (!modal) return;
+      const digits = String(pin || "");
+      document.getElementById("deliveryPinModalValue").textContent = digits;
+      document.getElementById("deliveryPinModalOrder").textContent = orderNumber
+        ? `${orderNumber}${phone ? " • " + phone : ""}`
+        : "";
+      document.getElementById("deliveryPinModalHint").textContent = state.lang === "hi"
+        ? "यह पिन ग्राहक को बताएँ — सामान मिलने पर वे राइडर को यही पिन बताएँगे। राइडर इसके बिना डिलीवरी पूरी नहीं कर सकता।"
+        : "Tell this PIN to the customer — they read it to the rider at handover. The rider cannot finish the delivery without it.";
+      const regenBtn = document.getElementById("deliveryPinRegenerateBtn");
+      regenBtn.classList.toggle("hidden", !allowRegenerate || !orderId);
+      regenBtn.dataset.orderId = orderId || "";
+      regenBtn.dataset.orderNumber = orderNumber || "";
+      const waBtn = document.getElementById("deliveryPinWaBtn");
+      waBtn.dataset.phone = phone || "";
+      waBtn.dataset.pin = digits;
+      waBtn.dataset.orderNumber = orderNumber || "";
+      modal.classList.remove("hidden");
+    }
+
+    function closeDeliveryPinModal() {
+      const modal = document.getElementById("deliveryPinModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function wireDeliveryPinModal() {
+      const modal = document.getElementById("deliveryPinModal");
+      if (!modal || modal.dataset.wired === "1") return;
+      modal.dataset.wired = "1";
+      document.getElementById("deliveryPinModalClose").addEventListener("click", closeDeliveryPinModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeDeliveryPinModal();
+      });
+      document.getElementById("deliveryPinCopyBtn").addEventListener("click", () => {
+        const pin = document.getElementById("deliveryPinModalValue").textContent.trim();
+        const done = () => showToast(state.lang === "hi" ? "पिन कॉपी हो गया" : "PIN copied");
+        try {
+          if (window.GaonRasoiNative && typeof window.GaonRasoiNative.copyToClipboard === "function") {
+            window.GaonRasoiNative.copyToClipboard(pin);
+            done();
+            return;
+          }
+        } catch (_) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(pin).then(done).catch(() => showToast(pin, "info"));
+        } else {
+          showToast(pin, "info");
+        }
+      });
+      document.getElementById("deliveryPinWaBtn").addEventListener("click", (e) => {
+        const btn = e.currentTarget;
+        const pin = btn.dataset.pin || "";
+        const phone = normalizeIndianPhone(btn.dataset.phone || "");
+        const orderNumber = btn.dataset.orderNumber || "";
+        const shopName = state.lang === "hi" ? state.settings.shopNameHi : state.settings.shopNameEn;
+        const msg = encodeURIComponent(
+          state.lang === "hi"
+            ? `नमस्ते! *${shopName}* से आपका ऑर्डर *${orderNumber}* रास्ते में है।\n\n🔐 डिलीवरी पिन: *${pin}*\n\nयह पिन सामान मिलने पर डिलीवरी बॉय को बताएँ। इसके बिना डिलीवरी पूरी नहीं होगी।`
+            : `Hello! Your order *${orderNumber}* from *${shopName}* is on the way.\n\n🔐 Delivery PIN: *${pin}*\n\nShare this PIN with the delivery partner only when you receive the food.`
+        );
+        const url = phone
+          ? `https://wa.me/91${phone}?text=${msg}`
+          : `https://wa.me/?text=${msg}`;
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+      document.getElementById("deliveryPinRegenerateBtn").addEventListener("click", async (e) => {
+        const btn = e.currentTarget;
+        const orderId = btn.dataset.orderId;
+        if (!orderId) return;
+        const ok = await showConfirmDialog({
+          icon: "🔄",
+          title: state.lang === "hi" ? "नया डिलीवरी पिन बनाएँ?" : "Issue a new delivery PIN?",
+          message:
+            state.lang === "hi"
+              ? "पुराना पिन तुरंत बेकार हो जाएगा। नया पिन ग्राहक को बताना होगा।"
+              : "The old PIN stops working immediately. You must share the new one with the customer.",
+          confirmText: state.lang === "hi" ? "हाँ, नया पिन बनाएँ" : "Yes, issue new PIN",
+          cancelText: state.lang === "hi" ? "रद्द करें" : "Cancel",
+          tone: "warning",
+        });
+        if (!ok) return;
+        try {
+          const out = await apiFetch(
+            `/api/admin/orders/${orderId}/regenerate-delivery-pin`,
+            { method: "POST" },
+            true
+          );
+          openDeliveryPinModal({
+            pin: out.deliveryPin,
+            orderNumber: out.orderNumber || btn.dataset.orderNumber || "",
+            phone: document.getElementById("deliveryPinWaBtn").dataset.phone || "",
+            allowRegenerate: true,
+            orderId,
+          });
+          showToast(state.lang === "hi" ? "नया पिन बन गया" : "New PIN issued");
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
     }
 
     let _activeConfirmResolver = null;
@@ -3675,6 +3975,8 @@
           const err = new Error(data.error || `Request failed (${res.status})`);
           err.status = res.status;
           err.code = data.code;
+          // the server explains what the customer should do (PIN_REQUIRED etc.)
+          err.payload = data;
           throw err;
         }
         if (options.captureEtag && data && typeof data === "object") {
@@ -3967,6 +4269,10 @@
           state.needsPin = true;
           state.pinHasPin = !!res.hasPin;
           state.pinLocked = !!res.pinLocked;
+          state.pinActionHint = res.pinActionHint || "";
+          state.pinActionLabel = res.pinActionLabel || "";
+          state.pinCanClaim = !!res.canClaimPin;
+          state.pinNeedsReason = res.needsPinReason || "";
           state.showPhoneLookup = true;
           renderRecentOrderCard();
           if (isManual) showToast(t("pinNeededMsg"), "info");
@@ -4037,8 +4343,14 @@
         }
       } catch (err) {
         if (err && err.code === "PIN_REQUIRED") {
+          // apiFetch puts the server body on err.payload (err.hasPin never existed)
+          const pinInfo = err.payload || {};
           state.needsPin = true;
-          state.pinHasPin = !!err.hasPin;
+          state.pinHasPin = !!pinInfo.hasPin;
+          state.pinCanClaim = !!pinInfo.canClaimPin;
+          state.pinLocked = !!pinInfo.pinLocked;
+          state.pinActionHint = pinInfo.pinActionHint || "";
+          state.pinActionLabel = pinInfo.pinActionLabel || "";
           state.showPhoneLookup = true;
           renderRecentOrderCard();
           if (isManual) showToast(t("pinNeededMsg"), "info");
@@ -6043,8 +6355,35 @@
       btn.disabled = true;
       valEl.textContent = t("deliveryPinLoading");
       const ord = (state.customerOrders || []).find((o) => o.orderNumber === orderNumber) || state.recentOrder || {};
+      const ordPhone = normalizeIndianPhone(ord.phone || state.customerPhone || "");
       try {
-        const data = await fetchDeliveryPin(orderNumber, ord.phone);
+        let data;
+        try {
+          data = await fetchDeliveryPin(orderNumber, ordPhone);
+        } catch (pinErr) {
+          // 403 PIN_REQUIRED: different browser / another phone / cleared storage.
+          // Ask for the PIN instead of showing a dead "could not load" message.
+          if (pinErr && pinErr.status === 403) {
+            const payload = pinErr.payload || {};
+            valEl.textContent = "••••";
+            btn.disabled = false;
+            state.pinGatePhone = ordPhone;
+            const ok = await askCustomerPin({
+              phone: ordPhone,
+              hasPin: payload.hasPin !== false,
+              reason: payload.error || "",
+            });
+            if (!ok) {
+              valEl.textContent = "••••";
+              return;
+            }
+            btn.disabled = true;
+            valEl.textContent = t("deliveryPinLoading");
+            data = await fetchDeliveryPin(orderNumber, ordPhone);
+          } else {
+            throw pinErr;
+          }
+        }
         if (data && data.available && data.deliveryPin) {
           valEl.textContent = String(data.deliveryPin);
           setDeliveryPinInStore(orderNumber, data.deliveryPin);
@@ -6133,22 +6472,26 @@
         pinToggle.disabled = false;
         const remembered = getDeliveryPinStore()[ord.orderNumber];
         pinVal.textContent = "••••";
-        const unlock = async (force) => {
-          let pin = force ? "" : getDeliveryPinStore()[ord.orderNumber];
-          if (!pin) {
-            pinToggle.disabled = true;
-            pinVal.textContent = t("deliveryPinLoading");
-            try {
-              const data = await fetchDeliveryPin(ord.orderNumber, ord.phone);
-              if (data && data.available && data.deliveryPin) {
-                pin = String(data.deliveryPin);
-                setDeliveryPinInStore(ord.orderNumber, pin);
-              } else if (data && data.available === false) {
-                pinBox.classList.add("hidden");
-                forgetDeliveryPin(ord.orderNumber);
-                return;
-              }
-            } catch (_) {
+        const unlock = async () => {
+          // The shop can issue a new PIN (reset / regenerate), so the server copy
+          // always wins — showing the remembered copy first could make the
+          // customer read out a dead PIN at the door. Local copy = offline fallback.
+          pinToggle.disabled = true;
+          pinVal.textContent = t("deliveryPinLoading");
+          let pin = "";
+          try {
+            const data = await fetchDeliveryPin(ord.orderNumber, ord.phone);
+            if (data && data.available && data.deliveryPin) {
+              pin = String(data.deliveryPin);
+              setDeliveryPinInStore(ord.orderNumber, pin);
+            } else if (data && data.available === false) {
+              pinBox.classList.add("hidden");
+              forgetDeliveryPin(ord.orderNumber);
+              return;
+            }
+          } catch (_) {
+            pin = getDeliveryPinStore()[ord.orderNumber] || "";
+            if (!pin) {
               pinVal.textContent = "••••";
               pinMsg.textContent = t("deliveryPinError");
               pinMsg.classList.remove("hidden");
@@ -6186,7 +6529,7 @@
             clearTimeout(pinToggle._dpTimer);
             return;
           }
-          unlock(false);
+          unlock();
         };
       })();
 
@@ -6386,10 +6729,26 @@
         const emptyHdr = document.getElementById("orderTrackEmptyHeader");
         if (emptyHdr) emptyHdr.classList.toggle("hidden", orders.length > 0);
         const pinNeededBox = document.getElementById("trackLookupPinNeeded");
-        if (pinNeededBox) pinNeededBox.classList.toggle("hidden", !state.needsPin);
+        if (pinNeededBox) {
+          pinNeededBox.classList.toggle("hidden", !state.needsPin);
+          if (state.needsPin) {
+            // the server explains exactly what to do (create first PIN / locked /
+            // wrong PIN) — show that instead of one generic sentence
+            pinNeededBox.textContent = state.pinActionHint || t("pinNeededMsg");
+            pinNeededBox.className = state.pinLocked
+              ? "text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-2.5 py-2"
+              : state.pinCanClaim
+              ? "text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-2"
+              : "text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-2";
+          }
+        }
         const trackPinInput = document.getElementById("trackLookupPin");
         if (trackPinInput) {
           trackPinInput.placeholder = state.pinHasPin ? t("trackPinPh") : t("trackPinNewPh");
+        }
+        const submitTextEl = document.getElementById("trackLookupSubmitText");
+        if (submitTextEl && state.needsPin && state.pinCanClaim && state.pinActionLabel) {
+          submitTextEl.textContent = state.pinActionLabel;
         }
         if (state.customerPhone) {
           const pInp = document.getElementById("trackLookupPhone");
@@ -7997,6 +8356,27 @@
           )}</button></div>`;
       }
 
+      // The rider must see the same 3-minute clock the shop sees; otherwise the
+      // order silently walks back to the shop while he is still reading it.
+      const acceptLeft =
+        tab === "new" && o.acceptDeadlineAt
+          ? Math.max(0, Math.floor((new Date(o.acceptDeadlineAt).getTime() - (Date.now() - state.clockOffsetMs)) / 1000))
+          : null;
+      const acceptLine =
+        acceptLeft === null
+          ? ""
+          : `<div data-rider-accept-timer="${id}" class="rounded-xl px-3 py-1.5 text-[11px] font-extrabold ${
+              acceptLeft <= 0 ? "bg-red-100 text-red-800" : acceptLeft <= 60 ? "bg-amber-100 text-amber-900" : "bg-blue-50 text-blue-800"
+            }">⏳ ${escapeHtml(
+              acceptLeft <= 0
+                ? state.lang === "hi"
+                  ? "समय ख़त्म हो गया — यह ऑर्डर दुकान पर वापस जा रहा है"
+                  : "Time is up — this order goes back to the shop"
+                : state.lang === "hi"
+                  ? `जवाब देने के लिए बचे: ${Math.floor(acceptLeft / 60)}:${String(acceptLeft % 60).padStart(2, "0")}`
+                  : `Respond within: ${Math.floor(acceptLeft / 60)}:${String(acceptLeft % 60).padStart(2, "0")}`
+            )}</div>`;
+
       return `<section class="rounded-2xl bg-white border ${
         tab === "new" ? "border-amber-300" : "border-slate-200"
       } p-3.5 space-y-2.5">
@@ -8011,7 +8391,21 @@
         ${o.customerNote ? `<div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-1.5 text-[11px] font-bold text-amber-900">📝 ${escapeHtml(o.customerNote)}</div>` : ""}
         <div class="text-xs font-semibold text-slate-600">🍽️ ${escapeHtml(items)}</div>
         ${codLine}
-        <div class="grid grid-cols-2 gap-2">
+        ${acceptLine}
+        ${
+          // masked contact (before Accept, or a finished order): a tel: link on
+          // "98••••12" can only fail, so explain instead of offering it
+          o.contactMasked
+            ? `<div class="rounded-xl bg-slate-50 border border-dashed border-slate-300 px-3 py-2 text-[11px] font-bold text-slate-500 text-center">🔒 ${escapeHtml(
+                o.contactHiddenUntilAccept
+                  ? state.lang === "hi"
+                    ? "ऑर्डर स्वीकार करते ही ग्राहक का पूरा पता, फ़ोन और मैप दिखेगा"
+                    : "Full address, phone and map appear as soon as you accept"
+                  : state.lang === "hi"
+                    ? "ऑर्डर पूरा हो चुका है — ग्राहक की जानकारी छिपा दी गई है"
+                    : "Order closed — customer details are hidden"
+              )}</div>`
+            : `<div class="grid grid-cols-2 gap-2">
           <a href="tel:${escapeHtml(o.phone)}" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold text-center">📞 ${escapeHtml(
             state.lang === "hi" ? "फ़ोन" : "Call"
           )}</a>
@@ -8022,7 +8416,8 @@
                 )}</a>`
               : `<span class="py-2.5 rounded-xl bg-slate-50 text-slate-400 text-xs font-bold text-center">🗺️ —</span>`
           }
-        </div>
+        </div>`
+        }
         ${actions}
       </section>`;
     }
@@ -8189,6 +8584,8 @@
 
     function startRiderAutoRefresh() {
       stopRiderAutoRefresh();
+      // heartbeat every 20s keeps "online" honest; a 1s ticker only repaints the
+      // countdown numbers so the rider sees his window shrinking in real time
       state.riderRefreshTimer = setInterval(async () => {
         if (document.hidden) return;
         if (document.getElementById("riderDashboard").classList.contains("hidden")) return;
@@ -8201,11 +8598,40 @@
           await loadRiderOrders();
         }
       }, 20000);
+      if (!state.riderClockTimer) {
+        state.riderClockTimer = setInterval(tickRiderAcceptClock, 1000);
+      }
+    }
+
+    function tickRiderAcceptClock() {
+      const dash = document.getElementById("riderDashboard");
+      if (!dash || dash.classList.contains("hidden")) return;
+      const nodes = document.querySelectorAll("[data-rider-accept-timer]");
+      if (!nodes.length) return;
+      const now = Date.now() - state.clockOffsetMs;
+      nodes.forEach((node) => {
+        const ord = (state.riderOrders || []).find((o) => String(o._id) === String(node.dataset.riderAcceptTimer));
+        if (!ord || !ord.acceptDeadlineAt) return;
+        const left = Math.max(0, Math.floor((new Date(ord.acceptDeadlineAt).getTime() - now) / 1000));
+        node.className = `rounded-xl px-3 py-1.5 text-[11px] font-extrabold ${
+          left <= 0 ? "bg-red-100 text-red-800" : left <= 60 ? "bg-amber-100 text-amber-900" : "bg-blue-50 text-blue-800"
+        }`;
+        node.textContent =
+          left <= 0
+            ? state.lang === "hi"
+              ? "⏳ समय ख़त्म हो गया — यह ऑर्डर दुकान पर वापस जा रहा है"
+              : "⏳ Time is up — this order goes back to the shop"
+            : state.lang === "hi"
+              ? `⏳ जवाब देने के लिए बचे: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`
+              : `⏳ Respond within: ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
+      });
     }
 
     function stopRiderAutoRefresh() {
       if (state.riderRefreshTimer) clearInterval(state.riderRefreshTimer);
       state.riderRefreshTimer = null;
+      if (state.riderClockTimer) clearInterval(state.riderClockTimer);
+      state.riderClockTimer = null;
     }
 
     // ----- rider dashboard event wiring -----
@@ -8296,6 +8722,12 @@
           refreshAdminData(true);
         }
       }, 30000);
+      // The 3-minute accept window has to be VISIBLE, not just enforced on the
+      // server: tick the countdown chips once a second without re-rendering the
+      // whole list (that would steal focus from the rider dropdown).
+      if (!state.adminAssignTick) {
+        state.adminAssignTick = setInterval(tickAssignCountdowns, 1000);
+      }
     }
 
     function stopAdminAutoRefresh() {
@@ -8303,6 +8735,106 @@
         clearInterval(state.autoRefreshTimer);
         state.autoRefreshTimer = null;
       }
+      if (state.adminAssignTick) {
+        clearInterval(state.adminAssignTick);
+        state.adminAssignTick = null;
+      }
+    }
+
+    function assignCountdownHtml(ord) {
+      const flow = (ord.riderFlow && ord.riderFlow.state) || "Unassigned";
+      if (ord.status === "Delivered" || ord.status === "Cancelled") return "";
+      const waiting = flow === "Assigned" && !ord.riderFlow.acceptedAt && ord.acceptDeadlineAt;
+      if (waiting) {
+        const secLeft = Math.max(
+          0,
+          Math.floor((new Date(ord.acceptDeadlineAt).getTime() - (Date.now() - state.clockOffsetMs)) / 1000)
+        );
+        const late = secLeft <= 0;
+        return `<span data-assign-countdown="${ord._id}" class="px-2 py-1 rounded-lg text-[11px] font-extrabold ${
+          late ? "bg-red-100 text-red-800" : "bg-blue-100 text-blue-800"
+        }">⏳ ${escapeHtml(
+          late
+            ? state.lang === "hi"
+              ? "समय ख़त्म — रीसेट हो रहा है"
+              : "time is up — resetting"
+            : (state.lang === "hi" ? "जवाब का इंतज़ार: " : "waiting: ") +
+              Math.floor(secLeft / 60) +
+              ":" +
+              String(secLeft % 60).padStart(2, "0")
+        )}</span>`;
+      }
+      const needsReset = ["FailedDelivery", "Rejected"].includes(flow);
+      if (!needsReset) return "";
+      return `<button type="button" data-reset-rider="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">♻️ ${escapeHtml(
+        state.lang === "hi" ? "रीसेट करें" : "Reset"
+      )}</button>`;
+    }
+
+    // When the 3-minute window runs out the server turns the order back into
+    // "unassigned". Enforced silently that is useless for a shopkeeper who is
+    // busy cooking — so the shop's screen says it out loud, once per order.
+    function maybeAlertExpiredAssignments(orders) {
+      if (!Array.isArray(orders) || !orders.length) return;
+      if (!state.assignAlertedSet) state.assignAlertedSet = new Set();
+      const worthTelling = orders.filter((o) => {
+        if (!o || ["Delivered", "Cancelled"].includes(o.status)) return false;
+        const flow = o.riderFlow || {};
+        if (flow.state !== "Rejected") return false;
+        if (!/auto-timeout/i.test(String(flow.rejectReason || ""))) return false;
+        const key = String(o._id) + "|" + String(flow.rejectedAt || flow.assignedAt || "");
+        return !state.assignAlertedSet.has(key);
+      });
+      if (worthTelling.length === 0) return;
+      worthTelling.forEach((o) => {
+        const flow = o.riderFlow || {};
+        state.assignAlertedSet.add(String(o._id) + "|" + String(flow.rejectedAt || flow.assignedAt || ""));
+      });
+
+      try {
+        playNewOrderChime();
+      } catch (_) {}
+
+      const line = worthTelling
+        .slice(0, 3)
+        .map((o) => `${o.orderNumber}${o.riderFlow && o.riderFlow.name ? " — " + o.riderFlow.name : ""}`)
+        .join(" | ");
+      const banner = document.getElementById("riderTimeoutBanner");
+      if (banner) {
+        const txt = document.getElementById("riderTimeoutBannerText");
+        if (txt) {
+          txt.textContent =
+            state.lang === "hi"
+              ? `⏰ ${worthTelling.length} ऑर्डर: राइडर ने 3 मिनट में जवाब नहीं दिया, ऑर्डर वापस दुकान पर — नया राइडर चुनें। (${line})`
+              : `⏰ ${worthTelling.length} order(s): rider did not answer in 3 minutes — back at the shop. Pick a rider again. (${line})`;
+        }
+        banner.classList.remove("hidden");
+        clearTimeout(state.riderTimeoutBannerTimer);
+        state.riderTimeoutBannerTimer = setTimeout(() => banner.classList.add("hidden"), 60000);
+      } else {
+        showToast(
+          state.lang === "hi"
+            ? `⏰ ${worthTelling.length} ऑर्डर का राइडर नहीं पहुँचा — ऑर्डर वापस दुकान पर`
+            : `⏰ Rider did not respond on ${worthTelling.length} order(s) — back at the shop`,
+          true
+        );
+      }
+    }
+
+    function tickAssignCountdowns() {
+      const list = document.getElementById("adminOrdersList");
+      if (!list || document.getElementById("adminDashboard")?.classList.contains("hidden")) return;
+      const box = list.querySelectorAll("[data-assign-slot]");
+      if (!box.length) return;
+      box.forEach((slot) => {
+        const ord = (state.adminOrders || []).find((o) => String(o._id) === String(slot.dataset.assignSlot));
+        if (!ord) return;
+        const html = assignCountdownHtml(ord);
+        if (slot.innerHTML.trim() !== html.trim()) {
+          slot.innerHTML = html;
+          if (html.indexOf("data-reset-rider") !== -1) bindResetRiderButtons(list);
+        }
+      });
     }
 
     function updateAdminRoleChrome() {
@@ -8359,6 +8891,14 @@
             pillEl.className = paused
               ? "px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-500/20 text-red-200 border border-red-400/50"
               : "px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+          }
+          const pendingFeeEl = document.getElementById("vendorWalletPendingText");
+          if (pendingFeeEl) {
+            const pTotal = Number(state.adminPendingFeeTotal || 0);
+            const pCount = Number(state.adminPendingFeeCount || 0);
+            pendingFeeEl.classList.toggle("hidden", pTotal <= 0);
+            // t() already calls function-type translations with the given args
+            if (pTotal > 0) pendingFeeEl.textContent = t("feePendingBanner", pCount, pTotal);
           }
           if (subEl) {
             const minLim = Number(s.walletMinLimit ?? 0);
@@ -8475,6 +9015,8 @@
 
         if (verifyRes && verifyRes.shop) {
           state.adminShopInfo = verifyRes.shop;
+          state.adminPendingFeeTotal = Number(verifyRes.platformFeePendingTotal || 0);
+          state.adminPendingFeeCount = Number(verifyRes.platformFeePendingCount || 0);
           state.adminRole = verifyRes.role || state.adminRole;
           state.adminScopedShopId = verifyRes.shopId || state.adminScopedShopId;
         }
@@ -8505,6 +9047,7 @@
           updateLiveTimerUI();
         }
         renderAdminOrders();
+        maybeAlertExpiredAssignments(newOrders);
         renderAdminMenu();
         renderAdminAnalytics();
         renderAdminExpenses();
@@ -8573,6 +9116,57 @@
     }
 
     // --- ADMIN TAB 1: LIVE ORDERS + KOT + BILL + RIDER + CASH/UPI ---
+    // Reset ("♻️") buttons can be created either by the full list render or by the
+// 1-second countdown ticker, so binding lives in one guarded place.
+function bindResetRiderButtons(root) {
+  if (!root) return;
+  root.querySelectorAll("button[data-reset-rider]").forEach((btn) => {
+    if (btn.dataset.boundReset === "1") return;
+    btn.dataset.boundReset = "1";
+    btn.addEventListener("click", async () => {
+      const ok = await showConfirmDialog({
+        icon: "♻️",
+        title: state.lang === "hi" ? "राइडर असाइनमेंट रीसेट करें?" : "Reset the rider assignment?",
+        message:
+          state.lang === "hi"
+            ? "ऑर्डर दुकान पर वापस आ जाएगा और पुराना डिलीवरी पिन बेकार हो जाएगा। फिर आप इसे नए राइडर को भेज सकते हैं — और ग्राहक के लिए नया पिन “🔐 पिन देखें” से बन जाएगा।"
+            : "The order comes back to the shop and the old delivery PIN stops working. Assign it to another rider, then create a fresh PIN with “🔐 View PIN”.",
+        confirmText: state.lang === "hi" ? "हाँ, रीसेट करें" : "Yes, reset",
+        cancelText: state.lang === "hi" ? "रद्द करें" : "Cancel",
+        tone: "warning",
+      });
+      if (!ok) return;
+      try {
+        const out = await apiFetch(`/api/admin/orders/${btn.dataset.resetRider}/unassign-rider`, { method: "PATCH" }, true);
+        if (out && out.deliveryPin) {
+          // the reset rotates the handover PIN — put the new one in front of the
+          // shopkeeper instead of letting him hunt for it later
+          openDeliveryPinModal({
+            pin: out.deliveryPin,
+            orderNumber: out.orderNumber || btn.dataset.viewPinNum || "",
+            phone: "",
+            allowRegenerate: true,
+            orderId: btn.dataset.resetRider,
+          });
+        }
+        showToast(
+          out && out.platformFeeRefunded
+            ? state.lang === "hi"
+              ? `रीसेट हो गया — ₹${out.platformFeeRefunded} फ़ीस वॉलेट में वापस`
+              : `Reset — ₹${out.platformFeeRefunded} fee returned to the wallet`
+            : state.lang === "hi"
+            ? "रीसेट हो गया — ऑर्डर दुकान पर वापस, नया पिन बन गया"
+            : "Reset — order back at the shop, a fresh PIN was created"
+        );
+        await refreshAdminData();
+      } catch (err) {
+        showToast(err.message, true);
+        await refreshAdminData();
+      }
+    });
+  });
+    }
+
     function renderAdminOrders() {
       const filters = ["All", "Pending", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
       const counts = { All: state.adminOrders.length };
@@ -8590,6 +9184,14 @@
             }">${escapeHtml(TRANSLATIONS[state.lang].statuses[st] || st)} (${counts[st]})</button>`;
         })
         .join("");
+
+      const timeoutBannerClose = document.getElementById("riderTimeoutBannerClose");
+      if (timeoutBannerClose && timeoutBannerClose.dataset.bound !== "1") {
+        timeoutBannerClose.dataset.bound = "1";
+        timeoutBannerClose.addEventListener("click", () =>
+          document.getElementById("riderTimeoutBanner").classList.add("hidden")
+        );
+      }
 
       pillBox.querySelectorAll("[data-of]").forEach((b) =>
         b.addEventListener("click", () => {
@@ -8683,9 +9285,10 @@
                 const cap = Number(r.maxActiveOrders || 3);
                 const flags = [];
                 if (r.hasLogin === false) flags.push(state.lang === "hi" ? "पासवर्ड नहीं" : "no login");
-                if (r.isOnline === false) flags.push(state.lang === "hi" ? "ऑफ़लाइन" : "offline");
+                if (r.isOnline === false) flags.push(state.lang === "hi" ? "📴 ऑफ़लाइन" : "📴 offline");
                 const tail = flags.length ? ` — ${flags.join(", ")}` : ` — ${load}/${cap} ${state.lang === "hi" ? "ऑर्डर" : "orders"}`;
-                return `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>🛵 ${escapeHtml(
+                const dot = r.isOnline === false ? "○" : "●";
+                return `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>${dot} 🛵 ${escapeHtml(
                   r.name
                 )}${escapeHtml(tail)}</option>`;
               })
@@ -8707,6 +9310,32 @@
                   )}</span>
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600">${escapeHtml(ord.source || "Website")}</span>
                   ${ord.platformFeeDeducted ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">✅ Fee Paid</span>` : ""}
+                  ${Number(ord.platformFeePending || 0) > 0 ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-100 text-red-700" title="${escapeHtml(state.lang === "hi" ? "वॉलेट में बैलेंस न था — रीचार्ज पर अपने आप कटेगी" : "Wallet was empty — auto-deducted on next recharge")}">⚠️ Fee ₹${Number(ord.platformFeePending)} Due</span>` : ""}
+                  ${(() => {
+                    const flow = (ord.riderFlow && ord.riderFlow.state) || "Unassigned";
+                    if (ord.status === "Delivered" || ord.status === "Cancelled") return "";
+                    if (flow === "Rejected") {
+                      const auto = /auto-timeout/i.test(String((ord.riderFlow && ord.riderFlow.rejectReason) || ""));
+                      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900" title="${escapeHtml((ord.riderFlow && ord.riderFlow.rejectReason) || "")}">${auto ? "⏰" : "🙅"} ${escapeHtml(
+                        auto
+                          ? state.lang === "hi"
+                            ? "राइडर ने 3 मिनट में जवाब नहीं दिया"
+                            : "Rider did not respond in 3 min"
+                          : state.lang === "hi"
+                          ? "राइडर ने मना किया"
+                          : "Rider declined"
+                      )}</span>`;
+                    }
+                    if (flow === "FailedDelivery") {
+                      // A phone has no hover: the shopkeeper must be able to READ
+                      // why the delivery failed, not chase a tooltip.
+                      const why = String((ord.riderFlow && ord.riderFlow.failedReason) || "").trim().slice(0, 60);
+                      return `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-100 text-red-800" title="${escapeHtml(why)}">🚫 ${escapeHtml(
+                        state.lang === "hi" ? "डिलीवरी फेल — ग्राहक नहीं मिला" : "Delivery failed — customer not reachable"
+                      )}${why ? escapeHtml(` · ${why}`) : ""}</span>`;
+                    }
+                    return "";
+                  })()}
                   ${isActive ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${timerClass}">⏱️ ${mins}m</span>` : ""}
                   ${cancelWindowBadge}
                 </div>
@@ -8751,6 +9380,32 @@
 
             <div>${itemsHtml}</div>
 
+            ${
+              Array.isArray(ord.riderReassignmentLog) && ord.riderReassignmentLog.length
+                ? `<div class="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-2 space-y-1">
+                    <div class="text-[10px] font-extrabold text-amber-900 uppercase tracking-wide">${escapeHtml(state.lang === "hi" ? "राइडर बदलने का रिकॉर्ड" : "Rider change log")}</div>
+                    ${ord.riderReassignmentLog
+                      .slice(-3)
+                      .reverse()
+                      .map((r) => {
+                        const reasonTxt = r.rejectReason
+                          ? state.lang === "hi"
+                            ? `कारण: ${r.rejectReason}`
+                            : `Reason: ${r.rejectReason}`
+                          : state.lang === "hi"
+                          ? "कारण दर्ज नहीं"
+                          : "no reason recorded";
+                        return `<div class="text-[11px] font-semibold text-amber-900">🛵 ${escapeHtml(r.name || "—")}${
+                          r.phone ? ` (${escapeHtml(r.phone)})` : ""
+                        } — ${escapeHtml(reasonTxt)}${
+                          r.flowState ? ` <span class="text-[10px] font-bold text-amber-700">[${escapeHtml(r.flowState)}]</span>` : ""
+                        }</div>`;
+                      })
+                      .join("")}
+                  </div>`
+                : ""
+            }
+
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
               <div class="flex items-center gap-1.5 flex-wrap">
                 ${(() => {
@@ -8769,9 +9424,10 @@
                       .join("")}
                   </select>`;
                 })()}
-                <select data-ord-rider="${ord._id}" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700">
+                <select data-ord-rider="${ord._id}" ${isActive ? "" : "disabled"} class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700 disabled:opacity-60">
                   ${riderOptions}
                 </select>
+                <span data-assign-slot="${ord._id}" class="inline-flex items-center gap-1">${assignCountdownHtml(ord)}</span>
                 ${
                   ord.status === "Delivered"
                     ? `<select data-ord-paymode="${ord._id}" class="rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">
@@ -8786,7 +9442,11 @@
                 ${
                   isMaskedPending
                     ? ""
-                    : `<button type="button" data-print-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-extrabold">
+                    : `<button type="button" data-view-pin="${ord._id}" data-view-pin-num="${escapeHtml(ord.orderNumber || "")}" data-view-pin-phone="${escapeHtml(ord.phone || "")}" data-view-pin-has="${ord.deliveryPinHashPresent === false ? "0" : "1"}"
+                        class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">
+                        ${escapeHtml(t("viewPinBtn"))}
+                      </button>
+                      <button type="button" data-print-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-extrabold">
                         🧾 ${escapeHtml(t("billBtn"))}
                       </button>
                       <button type="button" data-block-phone="${escapeHtml(ord.phone)}" ${isBlocked ? "disabled" : ""}
@@ -8987,11 +9647,37 @@
               await apiFetch(`/api/admin/orders/${sel.dataset.ordRider}/unassign-rider`, { method: "PATCH" }, true);
               showToast(state.lang === "hi" ? "राइडर हटा दिया गया" : "Rider removed");
             } else {
-              const out = await apiFetch(
-                `/api/admin/orders/${sel.dataset.ordRider}/assign-rider`,
-                { method: "PATCH", body: JSON.stringify({ riderId, acceptSeconds: 180 }) },
-                true
-              );
+              let out;
+              try {
+                out = await apiFetch(
+                  `/api/admin/orders/${sel.dataset.ordRider}/assign-rider`,
+                  { method: "PATCH", body: JSON.stringify({ riderId, acceptSeconds: 180 }) },
+                  true
+                );
+              } catch (assignErr) {
+                // rider is offline: make the shop decide on purpose, never by accident
+                if (assignErr && assignErr.code === "RIDER_OFFLINE") {
+                  const forced = await showConfirmDialog({
+                    icon: "📴",
+                    title: t("riderOfflineTitle"),
+                    message: assignErr.message,
+                    confirmText: t("riderOfflineConfirm"),
+                    cancelText: state.lang === "hi" ? "रद्द करें" : "Cancel",
+                    tone: "warning",
+                  });
+                  if (!forced) {
+                    await refreshAdminData();
+                    return;
+                  }
+                  out = await apiFetch(
+                    `/api/admin/orders/${sel.dataset.ordRider}/assign-rider`,
+                    { method: "PATCH", body: JSON.stringify({ riderId, acceptSeconds: 180, force: true }) },
+                    true
+                  );
+                } else {
+                  throw assignErr;
+                }
+              }
               showToast(
                 out && out.message
                   ? out.message
@@ -9004,6 +9690,63 @@
           } catch (err) {
             showToast(err.message, true);
             await refreshAdminData();
+          }
+        });
+      });
+
+      bindResetRiderButtons(list);
+
+      list.querySelectorAll("button[data-view-pin]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const orderId = btn.dataset.viewPin;
+          const orderNumber = btn.dataset.viewPinNum || "";
+          const phone = btn.dataset.viewPinPhone || "";
+          try {
+            // 1) the order still has a live PIN -> rotating it VOIDS the code the
+            //    customer may already be holding, so only rotate after the shop
+            //    says yes. (Before this, tapping "show PIN" twice silently broke
+            //    the PIN the customer had already been told.)
+            // 2) no PIN at all (old order) -> this simply creates the first one
+            const hadPin = btn.dataset.viewPinHas !== "0";
+            if (hadPin) {
+              const ok = await showConfirmDialog({
+                icon: "🔐",
+                title: state.lang === "hi" ? "नया पिन बनाएँ?" : "Create a new PIN?",
+                message:
+                  state.lang === "hi"
+                    ? "पुराना पिन तुरंत बेकार हो जाएगा। अगर आपने ग्राहक को पहले ही पिन बता दिया है, तो वह काम नहीं करेगा — नया पिन बताना पड़ेगा।"
+                    : "The old PIN stops working immediately. If you already told the customer the old code, it will no longer work — you must share the new one.",
+                confirmText: state.lang === "hi" ? "हाँ, नया पिन बनाएँ" : "Yes, create new",
+                cancelText: state.lang === "hi" ? "रहने दें" : "Keep old",
+                tone: "warning",
+              });
+              if (!ok) return;
+            }
+            const out = await apiFetch(
+              `/api/admin/orders/${orderId}/regenerate-delivery-pin`,
+              { method: "POST" },
+              true
+            );
+            openDeliveryPinModal({
+              pin: out.deliveryPin,
+              orderNumber: out.orderNumber || orderNumber,
+              phone,
+              allowRegenerate: true,
+              orderId,
+            });
+            showToast(
+              out.hadPinBefore
+                ? state.lang === "hi"
+                  ? "पुराना पिन बेकार — यह नया पिन है"
+                  : "Old PIN void — this is the new one"
+                : state.lang === "hi"
+                  ? "इस ऑर्डर का पिन बन गया — ग्राहक को बता दें"
+                  : "PIN created for this order — share it with the customer",
+              "info"
+            );
+            await refreshAdminData();
+          } catch (err) {
+            showToast(err.message, true);
           }
         });
       });
@@ -9313,9 +10056,22 @@
       };
 
       try {
-        await apiFetch("/api/admin/orders", { method: "POST", body: JSON.stringify(payload) }, true);
+        const created = await apiFetch("/api/admin/orders", { method: "POST", body: JSON.stringify(payload) }, true);
         document.getElementById("manualOrderModal").classList.add("hidden");
         await refreshAdminData();
+        // A phone order carries its own delivery PIN — show it immediately,
+        // otherwise the rider can never hand the food over.
+        if (created && created.deliveryPin) {
+          openDeliveryPinModal({
+            pin: created.deliveryPin,
+            orderNumber: created.order?.orderNumber || "",
+            phone,
+            allowRegenerate: false,
+            orderId: created.order?._id || "",
+          });
+        } else {
+          showToast(t("manualOrderSavedToast") || "ऑर्डर सेव हो गया");
+        }
       } catch (err) {
         showToast(err.message, true);
       }
@@ -9907,7 +10663,7 @@
           <h3 class="font-extrabold text-slate-900 text-base">${escapeHtml(title)}</h3>
           <span class="text-xs font-bold text-slate-500">${escapeHtml(t("deliveredOrdersSub"))}: ${stats.deliveredCount}</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           <div class="bg-blue-50 border border-blue-100 rounded-xl p-3">
             <div class="text-[11px] font-bold text-blue-700">${escapeHtml(t("totalSales"))}</div>
             <div class="text-lg font-extrabold text-blue-900 mt-1">₹${stats.totalSales}</div>
@@ -9921,9 +10677,23 @@
             <div class="text-[11px] font-bold text-purple-700">${escapeHtml(t("deliveryCollected"))}</div>
             <div class="text-lg font-extrabold text-purple-900 mt-1">₹${stats.deliveryChargesCollected}</div>
           </div>
+          <div class="bg-orange-50 border border-orange-100 rounded-xl p-3" data-rider-payout="${Number(stats.riderDeliveryPayouts || 0)}" data-rider-deliveries="${Number(stats.riderDeliveries || 0)}">
+            <div class="text-[11px] font-bold text-orange-700">${escapeHtml(t("riderPayouts"))}</div>
+            <div class="text-lg font-extrabold text-orange-900 mt-1">₹${stats.riderDeliveryPayouts || 0}</div>
+            <div class="text-[10px] font-semibold text-orange-700 mt-0.5">${escapeHtml(
+              state.lang === "hi"
+                ? `डिलीवरी चार्ज ₹${stats.deliveryChargesCollected || 0} − राइडर = ₹${stats.deliveryMargin || 0}`
+                : `₹${stats.deliveryChargesCollected || 0} collected − rider = ₹${stats.deliveryMargin || 0}`
+            )}</div>
+          </div>
           <div class="bg-red-50 border border-red-100 rounded-xl p-3">
             <div class="text-[11px] font-bold text-red-700">${escapeHtml(t("extraExpenses"))}</div>
             <div class="text-lg font-extrabold text-red-900 mt-1">₹${stats.totalExpenses || 0}</div>
+          </div>
+          <div class="bg-teal-50 border border-teal-100 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-teal-700">${escapeHtml(t("grossProfit"))}</div>
+            <div class="text-lg font-extrabold text-teal-900 mt-1">₹${stats.grossProfit} <span class="text-xs">(${stats.grossMarginPercent}%)</span></div>
+            <div class="text-[10px] font-semibold text-teal-700 mt-0.5">${escapeHtml(t("kitchenRevenueLbl"))}: ₹${stats.foodRevenueNet}</div>
           </div>
           <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 col-span-2 sm:col-span-1">
             <div class="text-[11px] font-bold text-emerald-700">${escapeHtml(t("netProfit"))}</div>
@@ -11007,10 +11777,17 @@
         }
       } catch (err) {
         if (err && err.code === "PIN_REQUIRED") {
+          // a number with no PIN yet must be told to CREATE one, not to type one
+          const pinInfo = err.payload || {};
           state.needsPin = true;
-          state.pinHasPin = true;
+          state.pinHasPin = pinInfo.hasPin !== false;
+          state.pinCanClaim = !!pinInfo.canClaimPin;
+          state.pinActionHint = pinInfo.pinActionHint || "";
+          state.pinActionLabel = pinInfo.pinActionLabel || "";
+          state.showPhoneLookup = true;
+          renderRecentOrderCard();
           if (pinNeededEl) pinNeededEl.classList.remove("hidden");
-          errEl.textContent = t("pinNeededMsg");
+          errEl.textContent = pinInfo.canClaimPin ? (err.message || t("pinNeededMsg")) : t("pinNeededMsg");
         } else {
           errEl.textContent = (err && err.message) || t("trackNotFoundToast");
         }
@@ -13312,7 +14089,11 @@
           "manualOrderModal",
           "superWalletModal",
           "superEditShopModal",
-          "customConfirmModal"
+          "customConfirmModal",
+          // a rider mid-delivery must not be thrown back to the storefront
+          "riderDashboard",
+          "customerPinGateModal",
+          "deliveryPinModal"
         ];
         for (const id of blockingModals) {
           const el = document.getElementById(id);
@@ -13429,6 +14210,17 @@
       }
     }, 180000);
 
+    try {
+      wireDeliveryPinModal();
+    } catch (e) {
+      console.error('delivery PIN modal wiring failed', e);
+    }
+    try {
+      wireCustomerPinGate();
+    } catch (e) {
+      console.error('customer PIN gate wiring failed', e);
+    }
+
     window.__notifyAppReady = function () {
       try {
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.onAppReady === "function") {
@@ -13442,6 +14234,6 @@
       window.addEventListener("DOMContentLoaded", () => setTimeout(window.__notifyAppReady, 120));
     }
   </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a62852f15d8a09a7',t:'MTc5NjAyNTY4NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a62852f15d8a09a7',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
