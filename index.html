@@ -6712,6 +6712,33 @@
 
     // GPS & Checkout (Strict 5-10m Real Live GPS Lock + Draggable Satellite/Street Map Pin)
     const GPS_TARGET_MAX_ACCURACY_M = 10.5;
+    // Anti-fake settings (see handlePos in startGpsSearch):
+    const GPS_REQUIRE_SATELLITE_FIX = true; // true = ignore Wi-Fi/tower locations (they have no altitude)
+    const GPS_VERIFY_MIN_FIXES = 3; // need this many different live fixes
+    const GPS_VERIFY_MIN_SPAN_MS = 4000; // ...spread over at least this long
+
+    function gpsDistM(lat1, lng1, lat2, lng2) {
+      const R = 6371000;
+      const toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    function gpsFixTexts() {
+      return state.lang === "hi"
+        ? {
+            verifying: (n, total) => `🔎 लोकेशन जाँची जा रही है (${n}/${total}) — फ़ोन को स्थिर पकड़िए।`,
+            noSatellite:
+              "📡 अभी फ़ोन वाई-फ़ाई/टावर से अनुमानित लोकेशन दे रहा है, जो गलत जगह (दूर की दुकान/स्कूल) दिखा सकती है। असली GPS चाहिए: खुले आसमान के नीचे आइए (आँगन/छत) और फ़ोन की लोकेशन सेटिंग में \"उच्च सटीकता / GPS\" चालू कीजिए।",
+          }
+        : {
+            verifying: (n, total) => `🔎 Verifying location (${n}/${total}) — hold the phone steady.`,
+            noSatellite:
+              "📡 Your phone is giving an approximate Wi-Fi/tower location, which can point to a wrong place (a nearby shop/school). Real GPS is needed: step out into the open (yard/rooftop) and turn ON High-accuracy / GPS in location settings.",
+          };
+    }
 
     function haversineMeters(lat1, lng1, lat2, lng2) {
       const R = 6371000;
@@ -6786,6 +6813,9 @@
       state.gps = null;
       state.gpsBestAcc = null;
       state.gpsWatchStartedAt = Date.now();
+      state.gpsFixes = [];
+      state.gpsSawAltitude = false;
+      state.gpsNoAltGood = 0;
       document.getElementById("gpsConfirmedBox").classList.add("hidden");
       statusEl.classList.add("hidden");
       if (skyTip) skyTip.classList.add("hidden");
@@ -6832,29 +6862,97 @@
         }
         if (bestEl) bestEl.textContent = `${lat}, ${lng}`;
 
-        // Strictly do NOT lock until real GPS accuracy reaches 5-10 meters (<= 10m)
-        if (!Number.isFinite(acc) || acc > GPS_TARGET_MAX_ACCURACY_M) {
-          if (state.gpsWatchId === -1) {
+        // ---------------------------------------------------------------------
+        // STRICT LOCK (<= 10 m) with anti-fake checks.
+        // Problem: indoors, phones often return a Wi-Fi / mobile-tower location that is
+        // "snapped" to a known place (school, shop) 100-500 m away but still reports a
+        // tiny accuracy. A single good-looking reading must therefore never be trusted.
+        // We lock only when ALL of these hold:
+        //   1) accuracy <= 10 m,
+        //   2) the fix carries satellite data (altitude present) - Wi-Fi/tower fixes do not,
+        //   3) at least 3 DIFFERENT live fixes (timestamps increasing) over >= 4 seconds,
+        //   4) all of them lie within 10 m of their average (no jumping around).
+        // ---------------------------------------------------------------------
+        const fixTs = Number(pos.timestamp) || Date.now();
+        const arrivedAt = Date.now();
+        const hasAlt = typeof pos.coords.altitude === "number" && Number.isFinite(pos.coords.altitude);
+        const goodAcc = Number.isFinite(acc) && acc <= GPS_TARGET_MAX_ACCURACY_M;
+        if (!Array.isArray(state.gpsFixes)) state.gpsFixes = [];
+        const fixes = state.gpsFixes;
+        const singleShotMode = state.gpsWatchId === -1;
+
+        if (hasAlt) state.gpsSawAltitude = true;
+        if (goodAcc && !hasAlt) state.gpsNoAltGood = (state.gpsNoAltGood || 0) + 1;
+
+        if (Number.isFinite(acc) && acc > 25) {
+          fixes.length = 0; // lost real GPS -> start the verification again
+        }
+
+        const qualifies = goodAcc && (!GPS_REQUIRE_SATELLITE_FIX || hasAlt);
+        if (qualifies) {
+          if (fixes.length) {
+            const cLat = fixes.reduce((n, f) => n + f.lat, 0) / fixes.length;
+            const cLng = fixes.reduce((n, f) => n + f.lng, 0) / fixes.length;
+            if (gpsDistM(lat, lng, cLat, cLng) > 20) fixes.length = 0; // sudden jump -> not trustworthy
+          }
+          const lastFix = fixes[fixes.length - 1];
+          if (!lastFix || fixTs > lastFix.ts) {
+            fixes.push({ lat, lng, acc, ts: fixTs, at: arrivedAt });
+          }
+          while (fixes.length && arrivedAt - fixes[0].at > 30000) fixes.shift();
+        }
+
+        const needFixes = singleShotMode ? 1 : GPS_VERIFY_MIN_FIXES;
+        let verified = false;
+        let lockLat = lat;
+        let lockLng = lng;
+        let lockAcc = accRounded;
+        if (qualifies && fixes.length >= needFixes) {
+          const spanOk = singleShotMode || fixes[fixes.length - 1].at - fixes[0].at >= GPS_VERIFY_MIN_SPAN_MS;
+          const cLat = fixes.reduce((n, f) => n + f.lat, 0) / fixes.length;
+          const cLng = fixes.reduce((n, f) => n + f.lng, 0) / fixes.length;
+          const tight = fixes.every((f) => gpsDistM(f.lat, f.lng, cLat, cLng) <= GPS_TARGET_MAX_ACCURACY_M);
+          if (spanOk && tight) {
+            verified = true;
+            lockLat = Number(cLat.toFixed(6));
+            lockLng = Number(cLng.toFixed(6));
+            lockAcc = Math.max(1, Math.round(Math.max.apply(null, fixes.map((f) => f.acc)) * 10) / 10);
+          }
+        }
+
+        if (!verified) {
+          if (skyTip) {
+            const waited = Date.now() - state.gpsWatchStartedAt;
+            const gt = gpsFixTexts();
+            let tip = "";
+            if (qualifies && fixes.length) {
+              tip = gt.verifying(Math.min(fixes.length, needFixes), needFixes);
+            } else if (goodAcc && !hasAlt && GPS_REQUIRE_SATELLITE_FIX && (state.gpsNoAltGood || 0) >= 4 && !state.gpsSawAltitude) {
+              tip = gt.noSatellite;
+            } else if (waited >= 9000) {
+              tip = waited >= 40000 ? t("gpsSkyTip2") : t("gpsSkyTip");
+            }
+            if (tip) {
+              skyTip.textContent = tip;
+              skyTip.classList.remove("hidden");
+            }
+          }
+          if (singleShotMode && !goodAcc) {
             stopGpsWatch(false);
             statusEl.className = "text-xs text-amber-700 font-semibold text-center";
             statusEl.textContent = t("gpsFallbackTooWide", Math.round(accRounded));
             statusEl.classList.remove("hidden");
-            return;
-          }
-          if (skyTip && Date.now() - state.gpsWatchStartedAt >= 9000) {
-            skyTip.textContent = Date.now() - state.gpsWatchStartedAt >= 40000 ? t("gpsSkyTip2") : t("gpsSkyTip");
-            skyTip.classList.remove("hidden");
           }
           return;
         }
 
-        const mapLink = `https://maps.google.com/?q=${lat},${lng}`;
+        const mapLink = `https://maps.google.com/?q=${lockLat},${lockLng}`;
         state.gps = {
-          lat,
-          lng,
-          rawLat: lat,
-          rawLng: lng,
-          accuracy: accRounded,
+          lat: lockLat,
+          lng: lockLng,
+          rawLat: lockLat,
+          rawLng: lockLng,
+          accuracy: lockAcc,
           pinAdjusted: false,
           offsetMeters: 0,
           mapLink,
@@ -6862,7 +6960,7 @@
         };
         stopGpsWatch(false);
         syncConfirmedGpsUI();
-        showToast(t("gpsLockedExact", accRounded));
+        showToast(t("gpsLockedExact", state.gps.accuracy));
         if (state.pendingOrderAfterGps) {
           state.pendingOrderAfterGps = false;
           const checkoutFormEl = document.getElementById("checkoutForm");
