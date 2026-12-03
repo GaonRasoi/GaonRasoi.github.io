@@ -628,6 +628,10 @@
             <span>🏪</span>
             <span id="footerVendorLoginLabel">दुकानदार लॉगिन</span>
           </button>
+          <button id="footerRiderLoginBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-800 text-[11px] font-bold transition">
+            <span>🛵</span>
+            <span>रायडर लॉगिन</span>
+          </button>
         </div>
       </div>
 
@@ -777,7 +781,7 @@
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
-            <button id="shareGpsBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            <button id="shareGpsBtn" type="button" class="hidden w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-sm flex items-center justify-center gap-2 transition active:scale-[0.98]">
               <span id="shareGpsBtnText">📍 लाइव GPS लोकेशन साझा करें</span>
             </button>
             <p id="gpsStatusText" class="text-[11px] text-slate-500 text-center">वैकल्पिक: डिलीवरी बॉय सीधे आपके दरवाज़े तक पहुँच सके (5–10m सटीक GPS)</p>
@@ -811,14 +815,10 @@
                   </div>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <a id="gpsPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold truncate">Google Maps</a>
-                    <span id="gpsPinAdjustedBadge" class="hidden px-1.5 py-0.5 rounded bg-orange-100 text-orange-800 border border-orange-300 text-[10px] font-extrabold"></span>
                   </div>
                 </div>
                 <button id="clearGpsBtn" type="button" class="text-red-600 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-red-50">✕</button>
               </div>
-              <button id="openGpsPinMapBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-white hover:bg-orange-50 border border-orange-300 text-orange-800 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-sm transition active:scale-[0.98]">
-                <span id="openGpsPinMapBtnText">📌 मैप पर पिन खिसकाकर ठीक करें (दरवाज़े पर सेट)</span>
-              </button>
             </div>
           </div>
 
@@ -877,6 +877,13 @@
             <span class="text-slate-500 font-semibold" id="successTotalLabel">कुल भुगतान</span>
             <span id="successTotalVal" class="text-sm font-extrabold text-slate-900">₹0 (COD)</span>
           </div>
+        </div>
+
+        <!-- Delivery code (customer shows this to the delivery boy) -->
+        <div id="successDeliveryCodeBox" class="hidden rounded-2xl border-2 border-dashed border-indigo-300 bg-indigo-50 p-3.5 text-center space-y-1">
+          <div id="successDeliveryCodeTitle" class="text-xs font-extrabold text-indigo-800">🔐 आपका डिलीवरी कोड</div>
+          <div id="successDeliveryCodeVal" class="text-4xl font-black tracking-[0.35em] text-indigo-900 font-mono pl-[0.35em]">0000</div>
+          <p id="successDeliveryCodeHint" class="text-[11px] font-semibold text-indigo-800 leading-snug">डिलीवरी बॉय के आने पर उसे यही 4 अंकों का कोड बताइए। कोड सिर्फ़ डिलीवरी बॉय को ही दें।</p>
         </div>
 
         <!-- 5-Minute Cancel Countdown & Auto-Lock Box -->
@@ -1409,6 +1416,9 @@
             <input id="riderName" type="text" required placeholder="राइडर का नाम (जैसे: राजू)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <input id="riderPhone" type="tel" required maxlength="10" placeholder="10 अंकों का मोबाइल *" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <input id="riderVehicle" type="text" placeholder="बाइक / साइकिल" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="riderUsername" type="text" autocomplete="off" autocapitalize="none" maxlength="20" placeholder="रायडर लॉगिन यूज़रनेम (जैसे: raju01)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="riderPassword" type="text" autocomplete="new-password" maxlength="64" placeholder="रायडर पासवर्ड (कम से कम 6)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <p class="sm:col-span-4 text-[11px] text-slate-500 font-semibold">यूज़रनेम व पासवर्ड भरने पर रायडर अपने फ़ोन से लॉगिन करके सिर्फ़ अपने ऑर्डर देख पाएगा। चाहें तो बाद में भी जोड़ सकते हैं।</p>
             <button type="submit" class="rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold py-2 px-4">
               + <span id="addRiderBtnText">राइडर जोड़ें</span>
             </button>
@@ -1918,74 +1928,6 @@
   </div>
 
   <!-- INTERACTIVE DRAGGABLE MAP PIN MODAL (Pin Khiskana — Satellite + Street + Blue GPS Radius) -->
-  <div id="gpsPinMapModal" class="hidden fixed inset-0 z-[75] bg-slate-900/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="gpsPinMapTitle">
-    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[92vh] max-h-[92dvh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
-      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
-        <div class="min-w-0">
-          <h3 id="gpsPinMapTitle" class="text-sm sm:text-base font-extrabold text-slate-900 truncate">📌 मैप खिसकाकर पिन अपने दरवाज़े पर रखें</h3>
-          <p id="gpsPinMapHint" class="text-[11px] text-slate-500 truncate">मैप को उंगली से खिसकाएँ या टैप करें — लाल पिन आपके दरवाज़े पर रहना चाहिए</p>
-        </div>
-        <button id="closeGpsPinMapBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold shrink-0">✕</button>
-      </div>
-
-      <!-- Map Viewport -->
-      <div id="gpsPinViewport" class="relative w-full h-[330px] sm:h-[380px] bg-slate-900 overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing">
-        <!-- Subtle coordinate grid fallback when tiles are loading/offline -->
-        <div class="absolute inset-0 opacity-25 pointer-events-none" style="background-image: linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 32px 32px;"></div>
-        <div id="gpsPinTilesLayer" class="absolute inset-0 pointer-events-none"></div>
-
-        <!-- Original Locked GPS Blue Dot & Real Accuracy Circle -->
-        <div id="gpsOriginMarker" class="hidden absolute pointer-events-none" style="transform: translate(-50%, -50%);">
-          <div id="gpsOriginRadius" class="rounded-full bg-blue-500/20 border-2 border-blue-400/80 flex items-center justify-center">
-            <div class="w-3.5 h-3.5 rounded-full bg-blue-600 border-2 border-white shadow-md"></div>
-          </div>
-        </div>
-
-        <!-- Fixed Center Delivery Pin -->
-        <div id="gpsCenterPin" class="pointer-events-none absolute left-1/2 top-1/2 z-20 transition-transform duration-100" style="transform: translate(-50%, -94%);">
-          <div class="flex flex-col items-center">
-            <div class="px-2 py-0.5 mb-1 rounded-full bg-slate-900/90 text-white text-[10px] font-extrabold shadow whitespace-nowrap">📍 डिलीवरी पिन</div>
-            <svg class="w-9 h-9 drop-shadow-lg" viewBox="0 0 36 44" fill="none">
-              <path d="M18 2C9.716 2 3 8.716 3 17c0 10.5 15 25 15 25s15-14.5 15-25C33 8.716 26.284 2 18 2z" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/>
-              <circle cx="18" cy="17" r="5.5" fill="#ffffff"/>
-            </svg>
-          </div>
-        </div>
-        <!-- Exact ground target dot under pin tip -->
-        <div class="pointer-events-none absolute left-1/2 top-1/2 w-2.5 h-2.5 rounded-full bg-orange-600/80 ring-2 ring-white/90 z-10" style="transform: translate(-50%, -50%);"></div>
-
-        <!-- Top Controls: Satellite / Street Toggle -->
-        <div class="absolute top-2.5 left-2.5 z-30 flex items-center gap-1 bg-white/95 backdrop-blur rounded-xl p-1 shadow-md border border-slate-200">
-          <button id="gpsLayerSatBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold transition">🛰️ सैटेलाइट</button>
-          <button id="gpsLayerOsmBtn" type="button" class="px-2.5 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-[11px] font-extrabold transition">🗺️ मैप</button>
-        </div>
-
-        <!-- Right Controls: Zoom +/- & Re-center -->
-        <div class="absolute top-2.5 right-2.5 z-30 flex flex-col gap-1.5">
-          <button id="gpsPinZoomInBtn" type="button" aria-label="Zoom In" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-slate-900 font-black text-lg shadow-md border border-slate-200 flex items-center justify-center">+</button>
-          <button id="gpsPinZoomOutBtn" type="button" aria-label="Zoom Out" class="w-9 h-9 rounded-xl bg-white/95 hover:bg-white text-slate-900 font-black text-lg shadow-md border border-slate-200 flex items-center justify-center">−</button>
-          <button id="gpsPinRecenterBtn" type="button" title="Re-center to live GPS" class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-base shadow-md flex items-center justify-center">🎯</button>
-        </div>
-
-        <!-- Live Offset Pill -->
-        <div class="absolute bottom-2.5 left-2.5 right-2.5 z-30 flex items-center justify-between gap-2 pointer-events-none">
-          <span id="gpsPinOffsetBadge" class="px-2.5 py-1 rounded-full bg-slate-900/85 text-white text-[11px] font-bold shadow">🎯 5–10m GPS</span>
-          <span id="gpsPinAccTag" class="px-2.5 py-1 rounded-full bg-emerald-600/95 text-white text-[11px] font-extrabold shadow">±5m</span>
-        </div>
-      </div>
-
-      <div class="p-4 border-t border-slate-100 space-y-2.5 shrink-0">
-        <div class="flex items-center justify-between gap-2 text-[11px] font-mono text-slate-500">
-          <span id="gpsPinLiveCoords">0.000000, 0.000000</span>
-          <span id="gpsPinZoomLabel">Zoom: 18</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="gpsPinUseGpsBtn" type="button" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold border border-slate-200 transition shrink-0">🎯 मेरी GPS पर जाएं</button>
-          <button id="gpsPinConfirmBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-sm font-extrabold shadow-md transition active:scale-[0.98]">✅ यह पिन पक्का करें</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- CUSTOM APP CONFIRMATION MODAL (replaces native browser confirm popups) -->
   <div id="customConfirmModal" class="hidden fixed inset-0 z-[80] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="customConfirmTitle">
@@ -2060,6 +2002,48 @@
   <!-- ===================================================================== -->
   <!-- 10. APPLICATION JAVASCRIPT                                            -->
   <!-- ===================================================================== -->
+  <!-- ===================================================================== -->
+  <!-- RIDER APP (delivery boy): own login, sees only his assigned orders     -->
+  <!-- ===================================================================== -->
+  <div id="riderApp" class="hidden fixed inset-0 bg-slate-100 overflow-y-auto" style="z-index: 80;">
+    <div class="max-w-md mx-auto min-h-full flex flex-col">
+      <header class="sticky top-0 z-10 bg-indigo-900 text-white px-4 py-3 flex items-center justify-between gap-2 shadow-md">
+        <div class="min-w-0">
+          <div class="font-extrabold text-sm">🛵 रायडर पैनल</div>
+          <div id="riderAppSub" class="text-[11px] text-indigo-200 truncate">लॉगिन करें</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="riderRefreshBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-xs font-bold border border-indigo-600">↻</button>
+          <button id="riderLogoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">🚪 लॉगआउट</button>
+          <button id="riderCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-xs font-bold border border-indigo-600" aria-label="बंद करें">✕</button>
+        </div>
+      </header>
+
+      <section id="riderLoginView" class="p-4 space-y-3">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
+          <h2 class="font-extrabold text-slate-900 text-base">🔐 रायडर लॉगिन</h2>
+          <p class="text-xs text-slate-500">दुकानदार से मिला यूज़रनेम और पासवर्ड डालिए।</p>
+          <form id="riderLoginForm" class="space-y-3">
+            <input id="riderLoginUser" type="text" autocomplete="username" autocapitalize="none" maxlength="20" required placeholder="यूज़रनेम" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="riderLoginPass" type="password" autocomplete="current-password" maxlength="64" required placeholder="पासवर्ड" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <div id="riderLoginError" class="hidden text-xs text-red-600 font-semibold"></div>
+            <button id="riderLoginBtn" type="submit" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm transition">लॉगिन करें</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="riderDashView" class="hidden p-3 space-y-3 pb-10">
+        <div id="riderMsgBox" class="hidden rounded-xl border px-3 py-2 text-xs font-bold"></div>
+        <div id="riderCashBox" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs font-extrabold text-amber-900"></div>
+        <div id="riderOrdersList" class="space-y-3"></div>
+        <div id="riderDoneWrap" class="hidden space-y-1.5">
+          <h3 class="text-xs font-extrabold text-slate-500 pt-1">✅ पिछले 24 घंटे में पूरे हुए (जानकारी छुपी हुई)</h3>
+          <div id="riderDoneList" class="space-y-1.5"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
   <script>
     /* Storage safety shim: if localStorage/sessionStorage is blocked (private mode, some WebViews), fall back to in-memory storage so the app never crashes at load. */
     (function () {
@@ -2303,7 +2287,9 @@
         copyPinBtn: "कॉपी",
         shareGps: "📍 लाइव GPS लोकेशन साझा करें",
         gpsFetching: "📡 आपकी लाइव लोकेशन जाँची जा रही है, कृपया प्रतीक्षा करें...",
-        gpsHint: "वैकल्पिक: डिलीवरी बॉय सीधे आपके दरवाज़े तक पहुँच सके (5–10m सटीक GPS)",
+        gpsHint: "ऑर्डर दबाने पर आपकी लाइव लोकेशन (10 मीटर तक सटीक) ली जाएगी — यह ज़रूरी है",
+        gpsSkyTip2: "📡 अभी भी लोकेशन पक्की नहीं हुई। कृपया खुले आसमान के नीचे (आँगन, छत या खुले मैदान में) आइए और फ़ोन की लोकेशन सेटिंग में \"उच्च सटीकता\" चालू कीजिए। लोकेशन पक्की होते ही ऑर्डर अपने आप लग जाएगा।",
+        gpsNeededToOrder: "📍 ऑर्डर के लिए आपकी लोकेशन चाहिए। नीचे लोकेशन पक्की हो रही है — पक्की होते ही ऑर्डर अपने आप लग जाएगा।",
         gpsSuccess: "✅ पक्की लोकेशन लॉक:",
         gpsUnsupported: "आपके ब्राउज़र में GPS लोकेशन उपलब्ध नहीं है।",
         gpsDenied: "GPS अनुमति नहीं मिली। कृपया ब्राउज़र/ऐप सेटिंग में Location Allow करें या ऊपर पूरा पता लिखें।",
@@ -2693,7 +2679,9 @@
         copyPinBtn: "Copy",
         shareGps: "📍 Share Live GPS Location",
         gpsFetching: "📡 Checking your live GPS location, please wait...",
-        gpsHint: "Optional: Exact 5–10m GPS so delivery reaches your doorstep",
+        gpsHint: "Your live location (within 10 meters) will be captured when you place the order — it is required",
+        gpsSkyTip2: "📡 Still not locked. Please step out into the open sky (yard, rooftop or open field) and turn ON High-Accuracy location. Your order will be placed automatically once the location is locked.",
+        gpsNeededToOrder: "📍 Your location is required to order. It is being locked below — your order will be placed automatically once it is.",
         gpsSuccess: "✅ Exact Location Locked:",
         gpsUnsupported: "GPS Geolocation is not supported in your browser.",
         gpsDenied: "GPS permission denied. Please allow Location in settings or enter your landmark address above.",
@@ -2950,21 +2938,6 @@
       gpsWatchId: null,
       gpsWatchStartedAt: 0,
       gpsBestAcc: null,
-      gpsPinMap: {
-        lat: 27.4922,
-        lng: 77.2602,
-        rawLat: 27.4922,
-        rawLng: 77.2602,
-        zoom: 18,
-        layer: "sat",
-        accuracy: 8,
-        dragging: false,
-        dragMoved: false,
-        startX: 0,
-        startY: 0,
-        startCenterPxX: 0,
-        startCenterPxY: 0,
-      },
       isInitialStoreLoading: true,
       isLiveServerSynced: false,
       isPlacingOrder: false,
@@ -4185,9 +4158,6 @@
       setOptTxt("gpsLiveTargetMsg", "gpsTargetHint");
       setOptTxt("stopGpsWatchBtn", "gpsStopWatch");
       setOptTxt("gpsSkyTipText", "gpsSkyTip");
-      setOptTxt("openGpsPinMapBtnText", "gpsPinAdjustBtn");
-      setOptTxt("gpsPinMapTitle", "gpsPinMapTitle");
-      setOptTxt("gpsPinMapHint", "gpsPinMapHint");
       setOptTxt("gpsLayerSatBtn", "gpsPinSatBtn");
       setOptTxt("gpsLayerOsmBtn", "gpsPinStreetBtn");
       setOptTxt("gpsPinUseGpsBtn", "gpsPinRecenterBtn");
@@ -5783,6 +5753,18 @@
       });
     }
 
+    function deliveryCodeText() {
+      return state.lang === "hi"
+        ? {
+            title: "🔐 आपका डिलीवरी कोड",
+            hint: "डिलीवरी बॉय के आने पर उसे यही 4 अंकों का कोड बताइए। कोड सिर्फ़ डिलीवरी बॉय को ही दें, पहले किसी को नहीं।",
+          }
+        : {
+            title: "🔐 Your delivery code",
+            hint: "Tell this 4-digit code to the delivery boy when he arrives. Share it only with the delivery boy, never earlier.",
+          };
+    }
+
     function renderOrderSuccessModal() {
       const ord =
         (state.lastPlacedOrderNumber &&
@@ -5807,6 +5789,17 @@
         etaBox.classList.remove("hidden");
       }
 
+      const dcBox = document.getElementById("successDeliveryCodeBox");
+      if (dcBox) {
+        const dcOk = !!ord.deliveryCode && ["Pending", "Cooking", "Out for Delivery"].includes(ord.status || "Pending");
+        dcBox.classList.toggle("hidden", !dcOk);
+        if (dcOk) {
+          const dcTxt = deliveryCodeText();
+          document.getElementById("successDeliveryCodeTitle").textContent = dcTxt.title;
+          document.getElementById("successDeliveryCodeHint").textContent = dcTxt.hint;
+          document.getElementById("successDeliveryCodeVal").textContent = String(ord.deliveryCode);
+        }
+      }
       document.getElementById("successGreetingName").textContent = ord.customerName ? t("successGreeting", ord.customerName) : "";
       document.getElementById("successOrderNumVal").textContent = ord.orderNumber || "GR-0000";
       document.getElementById("successCustVal").textContent = `${ord.customerName || "-"}${ord.phone ? ` (${ord.phone})` : ""}`;
@@ -6188,6 +6181,16 @@
                       <span>${escapeHtml(t("totalLabel"))}: ₹${ord.totalAmount ?? 0} (COD)</span>
                       ${ord.address ? `<span class="text-[11px] font-medium text-slate-500 truncate max-w-[55%]">📍 ${escapeHtml(ord.address)}</span>` : ""}
                     </div>
+                  </div>`
+                : ""
+            }
+
+            ${
+              isActive && ord.deliveryCode
+                ? `<div class="rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-center">
+                    <div class="text-[11px] font-extrabold text-indigo-800">${escapeHtml(deliveryCodeText().title)}</div>
+                    <div class="text-3xl font-black tracking-[0.35em] text-indigo-900 font-mono pl-[0.35em]">${escapeHtml(String(ord.deliveryCode))}</div>
+                    <div class="text-[10px] font-semibold text-indigo-700 leading-snug">${escapeHtml(deliveryCodeText().hint)}</div>
                   </div>`
                 : ""
             }
@@ -6754,7 +6757,6 @@
       if (statusEl) statusEl.classList.add("hidden");
       const link = document.getElementById("gpsPreviewLink");
       const accBadge = document.getElementById("gpsConfirmedAccBadge");
-      const adjBadge = document.getElementById("gpsPinAdjustedBadge");
       if (link) {
         link.href = state.gps.mapLink;
         link.textContent = `${state.gps.lat}, ${state.gps.lng}`;
@@ -6763,156 +6765,10 @@
         const accVal = state.gps.accuracy !== null && state.gps.accuracy !== undefined ? state.gps.accuracy : 10;
         accBadge.textContent = t("gpsLockedExact", accVal);
       }
-      if (adjBadge) {
-        if (state.gps.pinAdjusted && (state.gps.offsetMeters || 0) >= 1) {
-          adjBadge.textContent = t("gpsPinAdjustedPill", state.gps.offsetMeters);
-          adjBadge.classList.remove("hidden");
-        } else {
-          adjBadge.classList.add("hidden");
-        }
-      }
       confBox.classList.remove("hidden");
     }
 
-    function latLngToWorldPx(lat, lng, zoom) {
-      const scale = 256 * Math.pow(2, zoom);
-      const clampedLat = Math.max(-85.05112878, Math.min(85.05112878, lat));
-      const sinLat = Math.sin((clampedLat * Math.PI) / 180);
-      const x = ((lng + 180) / 360) * scale;
-      const y = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
-      return { x, y };
-    }
-
-    function worldPxToLatLng(px, py, zoom) {
-      const scale = 256 * Math.pow(2, zoom);
-      const lng = (px / scale) * 360 - 180;
-      const n = Math.PI - (2 * Math.PI * py) / scale;
-      const lat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-      return {
-        lat: Math.max(-85.05, Math.min(85.05, lat)),
-        lng: ((lng + 540) % 360) - 180,
-      };
-    }
-
-    function renderGpsPinMap() {
-      const viewport = document.getElementById("gpsPinViewport");
-      const tilesLayer = document.getElementById("gpsPinTilesLayer");
-      if (!viewport || !tilesLayer) return;
-      const m = state.gpsPinMap;
-      const vw = viewport.clientWidth || 340;
-      const vh = viewport.clientHeight || 340;
-      const centerPx = latLngToWorldPx(m.lat, m.lng, m.zoom);
-      const topLeftPxX = centerPx.x - vw / 2;
-      const topLeftPxY = centerPx.y - vh / 2;
-
-      // Cap Esri World Imagery native tile fetch at zoom 18 (upscaled cleanly at zoom 19 for rural villages)
-      const tileZoom = m.layer === "sat" ? Math.min(18, m.zoom) : m.zoom;
-      const scaleFactor = Math.pow(2, m.zoom - tileZoom);
-      const tileSizePx = 256 * scaleFactor;
-      const maxTile = Math.pow(2, tileZoom);
-
-      const minTx = Math.floor(topLeftPxX / tileSizePx);
-      const maxTx = Math.floor((topLeftPxX + vw) / tileSizePx);
-      const minTy = Math.max(0, Math.floor(topLeftPxY / tileSizePx));
-      const maxTy = Math.min(maxTile - 1, Math.floor((topLeftPxY + vh) / tileSizePx));
-
-      const existingByKey = new Map();
-      if (tilesLayer.children && tilesLayer.children.length) {
-        Array.from(tilesLayer.children).forEach((node) => {
-          const k = node && node.dataset ? node.dataset.tileKey : "";
-          if (k) existingByKey.set(k, node);
-        });
-      }
-      const activeKeys = new Set();
-
-      for (let ty = minTy; ty <= maxTy; ty++) {
-        for (let tx = minTx; tx <= maxTx; tx++) {
-          const wrapTx = ((tx % maxTile) + maxTile) % maxTile;
-          const left = Math.round(tx * tileSizePx - topLeftPxX);
-          const top = Math.round(ty * tileSizePx - topLeftPxY);
-          const tileKey = `${m.layer}_${tileZoom}_${ty}_${wrapTx}_${tx}`;
-          activeKeys.add(tileKey);
-
-          let img = existingByKey.get(tileKey);
-          if (!img) {
-            img = document.createElement("img");
-            img.alt = "";
-            img.draggable = false;
-            img.dataset.tileKey = tileKey;
-            img.src =
-              m.layer === "sat"
-                ? `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${tileZoom}/${ty}/${wrapTx}`
-                : `https://tile.openstreetmap.org/${tileZoom}/${wrapTx}/${ty}.png`;
-            img.onerror = function () { this.style.opacity = "0"; };
-            img.style.position = "absolute";
-            img.style.maxWidth = "none";
-            img.style.userSelect = "none";
-            tilesLayer.appendChild(img);
-          }
-          img.style.left = `${left}px`;
-          img.style.top = `${top}px`;
-          img.style.width = `${tileSizePx}px`;
-          img.style.height = `${tileSizePx}px`;
-        }
-      }
-
-      for (const [k, node] of existingByKey.entries()) {
-        if (!activeKeys.has(k) && node.parentNode === tilesLayer) {
-          tilesLayer.removeChild(node);
-        }
-      }
-
-      // Draw original locked GPS blue dot & real accuracy radius circle
-      const originEl = document.getElementById("gpsOriginMarker");
-      const radiusEl = document.getElementById("gpsOriginRadius");
-      if (originEl && radiusEl) {
-        const origPx = latLngToWorldPx(m.rawLat, m.rawLng, m.zoom);
-        const ox = origPx.x - topLeftPxX;
-        const oy = origPx.y - topLeftPxY;
-        const metersPerPx = (156543.03392 * Math.cos((m.rawLat * Math.PI) / 180)) / Math.pow(2, m.zoom);
-        const radPx = Math.max(14, Math.min(180, Math.round(((m.accuracy || 8) / Math.max(0.1, metersPerPx)) * 2)));
-        originEl.style.left = `${ox}px`;
-        originEl.style.top = `${oy}px`;
-        radiusEl.style.width = `${radPx}px`;
-        radiusEl.style.height = `${radPx}px`;
-        originEl.classList.remove("hidden");
-      }
-
-      const distM = Math.round(haversineMeters(m.rawLat, m.rawLng, m.lat, m.lng));
-      const coordsEl = document.getElementById("gpsPinLiveCoords");
-      const zoomEl = document.getElementById("gpsPinZoomLabel");
-      const offsetEl = document.getElementById("gpsPinOffsetBadge");
-      const accEl = document.getElementById("gpsPinAccTag");
-      if (coordsEl) coordsEl.textContent = `${m.lat.toFixed(6)}, ${m.lng.toFixed(6)}`;
-      if (zoomEl) zoomEl.textContent = `Zoom: ${m.zoom}`;
-      if (offsetEl) offsetEl.textContent = distM >= 1 ? t("gpsPinOffsetDist", distM) : t("gpsPinAtExact");
-      if (accEl) accEl.textContent = `±${m.accuracy}m`;
-
-      const satBtn = document.getElementById("gpsLayerSatBtn");
-      const osmBtn = document.getElementById("gpsLayerOsmBtn");
-      if (satBtn && osmBtn) {
-        satBtn.className = m.layer === "sat"
-          ? "px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold transition"
-          : "px-2.5 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-[11px] font-extrabold transition";
-        osmBtn.className = m.layer === "osm"
-          ? "px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold transition"
-          : "px-2.5 py-1 rounded-lg text-slate-700 hover:bg-slate-100 text-[11px] font-extrabold transition";
-      }
-    }
-
-    function openGpsPinMapModal() {
-      if (!state.gps) return;
-      state.gpsPinMap.lat = state.gps.lat;
-      state.gpsPinMap.lng = state.gps.lng;
-      state.gpsPinMap.rawLat = state.gps.rawLat ?? state.gps.lat;
-      state.gpsPinMap.rawLng = state.gps.rawLng ?? state.gps.lng;
-      state.gpsPinMap.accuracy = state.gps.accuracy ?? 8;
-      state.gpsPinMap.zoom = 18;
-      document.getElementById("gpsPinMapModal").classList.remove("hidden");
-      setTimeout(renderGpsPinMap, 25);
-    }
-
-    document.getElementById("shareGpsBtn").addEventListener("click", () => {
+    function startGpsSearch() {
       const statusEl = document.getElementById("gpsStatusText");
       const liveBox = document.getElementById("gpsLiveAccuracyBox");
       const accPill = document.getElementById("gpsLiveAccPill");
@@ -6986,7 +6842,7 @@
             return;
           }
           if (skyTip && Date.now() - state.gpsWatchStartedAt >= 9000) {
-            skyTip.textContent = t("gpsSkyTip");
+            skyTip.textContent = Date.now() - state.gpsWatchStartedAt >= 40000 ? t("gpsSkyTip2") : t("gpsSkyTip");
             skyTip.classList.remove("hidden");
           }
           return;
@@ -7002,10 +6858,20 @@
           pinAdjusted: false,
           offsetMeters: 0,
           mapLink,
+          lockedAt: Date.now(),
         };
         stopGpsWatch(false);
         syncConfirmedGpsUI();
         showToast(t("gpsLockedExact", accRounded));
+        if (state.pendingOrderAfterGps) {
+          state.pendingOrderAfterGps = false;
+          const checkoutFormEl = document.getElementById("checkoutForm");
+          if (checkoutFormEl && typeof checkoutFormEl.requestSubmit === "function") {
+            checkoutFormEl.requestSubmit();
+          } else if (checkoutFormEl) {
+            checkoutFormEl.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+          }
+        }
       };
 
       const handleErr = (err) => {
@@ -7047,116 +6913,17 @@
           maximumAge: 0,
         });
       }
-    });
+    }
+
+    document.getElementById("shareGpsBtn").addEventListener("click", startGpsSearch);
 
     document.getElementById("stopGpsWatchBtn").addEventListener("click", () => {
+      state.pendingOrderAfterGps = false;
       stopGpsWatch(true);
     });
 
-    document.getElementById("openGpsPinMapBtn").addEventListener("click", openGpsPinMapModal);
-    document.getElementById("closeGpsPinMapBtn").addEventListener("click", () => {
-      document.getElementById("gpsPinMapModal").classList.add("hidden");
-    });
-    document.getElementById("gpsPinMapModal").addEventListener("click", (e) => {
-      if (e.target && e.target.id === "gpsPinMapModal") {
-        document.getElementById("gpsPinMapModal").classList.add("hidden");
-      }
-    });
-    document.getElementById("gpsLayerSatBtn").addEventListener("click", () => {
-      state.gpsPinMap.layer = "sat";
-      renderGpsPinMap();
-    });
-    document.getElementById("gpsLayerOsmBtn").addEventListener("click", () => {
-      state.gpsPinMap.layer = "osm";
-      renderGpsPinMap();
-    });
-    document.getElementById("gpsPinZoomInBtn").addEventListener("click", () => {
-      state.gpsPinMap.zoom = Math.min(19, state.gpsPinMap.zoom + 1);
-      renderGpsPinMap();
-    });
-    document.getElementById("gpsPinZoomOutBtn").addEventListener("click", () => {
-      state.gpsPinMap.zoom = Math.max(15, state.gpsPinMap.zoom - 1);
-      renderGpsPinMap();
-    });
-    const recenterPinMap = () => {
-      state.gpsPinMap.lat = state.gpsPinMap.rawLat;
-      state.gpsPinMap.lng = state.gpsPinMap.rawLng;
-      renderGpsPinMap();
-    };
-    document.getElementById("gpsPinRecenterBtn").addEventListener("click", recenterPinMap);
-    document.getElementById("gpsPinUseGpsBtn").addEventListener("click", recenterPinMap);
-    document.getElementById("gpsPinConfirmBtn").addEventListener("click", () => {
-      if (!state.gps) return;
-      const lat = Number(state.gpsPinMap.lat.toFixed(6));
-      const lng = Number(state.gpsPinMap.lng.toFixed(6));
-      const offsetMeters = Math.round(haversineMeters(state.gpsPinMap.rawLat, state.gpsPinMap.rawLng, lat, lng));
-      state.gps = {
-        ...state.gps,
-        lat,
-        lng,
-        pinAdjusted: offsetMeters >= 1,
-        offsetMeters,
-        mapLink: `https://maps.google.com/?q=${lat},${lng}`,
-      };
-      document.getElementById("gpsPinMapModal").classList.add("hidden");
-      syncConfirmedGpsUI();
-      showToast(t("gpsPinConfirmedToast"));
-    });
-
-    (function bindGpsPinViewportDrag() {
-      const vp = document.getElementById("gpsPinViewport");
-      if (!vp) return;
-      vp.addEventListener("pointerdown", (e) => {
-        if (e.target && e.target.closest && e.target.closest("button")) return;
-        const m = state.gpsPinMap;
-        const cpx = latLngToWorldPx(m.lat, m.lng, m.zoom);
-        m.dragging = true;
-        m.dragMoved = false;
-        m.startX = e.clientX;
-        m.startY = e.clientY;
-        m.startCenterPxX = cpx.x;
-        m.startCenterPxY = cpx.y;
-        const pin = document.getElementById("gpsCenterPin");
-        if (pin) pin.style.transform = "translate(-50%, -106%) scale(1.06)";
-        if (vp.setPointerCapture) {
-          try { vp.setPointerCapture(e.pointerId); } catch {}
-        }
-      });
-      vp.addEventListener("pointermove", (e) => {
-        const m = state.gpsPinMap;
-        if (!m.dragging) return;
-        const dx = e.clientX - m.startX;
-        const dy = e.clientY - m.startY;
-        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) m.dragMoved = true;
-        const next = worldPxToLatLng(m.startCenterPxX - dx, m.startCenterPxY - dy, m.zoom);
-        m.lat = next.lat;
-        m.lng = next.lng;
-        renderGpsPinMap();
-      });
-      const endDrag = (e) => {
-        const m = state.gpsPinMap;
-        if (!m.dragging) return;
-        m.dragging = false;
-        const pin = document.getElementById("gpsCenterPin");
-        if (pin) pin.style.transform = "translate(-50%, -94%)";
-        if (!m.dragMoved && e && typeof e.clientX === "number") {
-          const rect = vp.getBoundingClientRect();
-          if (rect.width > 0 && rect.height > 0) {
-            const tapDx = e.clientX - (rect.left + rect.width / 2);
-            const tapDy = e.clientY - (rect.top + rect.height / 2);
-            const cpx = latLngToWorldPx(m.lat, m.lng, m.zoom);
-            const tapped = worldPxToLatLng(cpx.x + tapDx, cpx.y + tapDy, m.zoom);
-            m.lat = tapped.lat;
-            m.lng = tapped.lng;
-            renderGpsPinMap();
-          }
-        }
-      };
-      vp.addEventListener("pointerup", endDrag);
-      vp.addEventListener("pointercancel", endDrag);
-    })();
-
     document.getElementById("clearGpsBtn").addEventListener("click", () => {
+      state.pendingOrderAfterGps = false;
       stopGpsWatch(false);
       state.gps = null;
       syncConfirmedGpsUI();
@@ -7223,6 +6990,21 @@
         return;
       }
 
+      // Location is mandatory and is taken only now, at order time (fresh lock within 3 minutes, accuracy <= 10m).
+      const gpsFresh =
+        state.gps &&
+        Number(state.gps.accuracy) <= GPS_TARGET_MAX_ACCURACY_M &&
+        Date.now() - (state.gps.lockedAt || 0) <= 3 * 60 * 1000;
+      if (!gpsFresh) {
+        state.gps = null;
+        syncConfirmedGpsUI();
+        state.pendingOrderAfterGps = true;
+        errBox.textContent = t("gpsNeededToOrder");
+        errBox.classList.remove("hidden");
+        startGpsSearch();
+        return;
+      }
+
       const btn = document.getElementById("placeOrderBtn");
       const btnText = document.getElementById("placeOrderBtnText");
       const coldHint = document.getElementById("coldStartHint");
@@ -7255,7 +7037,7 @@
                   lng: state.gps.lng,
                   mapLink: state.gps.mapLink,
                   accuracy: state.gps.accuracy ?? null,
-                  pinAdjusted: Boolean(state.gps.pinAdjusted),
+                  pinAdjusted: false,
                 }
               : null,
             customerPin: customerPinToSend,
@@ -7289,6 +7071,7 @@
         }
         const newSavedOrder = {
           orderNumber: res.order.orderNumber,
+          deliveryCode: res.order.deliveryCode || "",
           customerName: res.order.customerName || name,
           phone: cleanPhone,
           address: res.order.address || address,
@@ -7887,7 +7670,7 @@
                 (r) =>
                   `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>🛵 ${escapeHtml(
                     r.name
-                  )}</option>`
+                  )}${r.username ? "" : " ⚠️ लॉगिन नहीं"}</option>`
               )
               .join("");
 
@@ -7972,6 +7755,18 @@
                 <select data-ord-rider="${ord._id}" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700">
                   ${riderOptions}
                 </select>
+                ${
+                  ord.deliveryCodeBlocked
+                    ? `<span class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-extrabold">🔒 गलत कोड बहुत बार — ग्राहक से पुष्टि करके खुद "Delivered" करें</span>`
+                    : ord.deliveryCodeLockedUntil && new Date(ord.deliveryCodeLockedUntil).getTime() > Date.now() - (state.clockOffsetMs || 0)
+                    ? `<span class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">⏳ रायडर का कोड 15 मिनट के लिए बंद (गलत कोड)</span>`
+                    : ""
+                }
+                ${
+                  ord.deliveredVia === "RiderCode"
+                    ? `<span class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">🔐 कोड से डिलीवर</span>`
+                    : ""
+                }
                 ${
                   ord.status === "Delivered"
                     ? `<select data-ord-paymode="${ord._id}" class="rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">
@@ -9257,6 +9052,31 @@
               </div>
               <button type="button" data-del-rider="${r._id}" class="px-2 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold">🗑️</button>
             </div>
+            <div class="rounded-xl bg-indigo-50 border border-indigo-100 px-3 py-2 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold">
+                ${
+                  r.username
+                    ? `<span class="text-indigo-900">🔑 यूज़रनेम: <span class="font-mono">${escapeHtml(r.username)}</span></span>`
+                    : `<span class="text-amber-700">⚠️ रायडर लॉगिन अभी नहीं बना</span>`
+                }
+                <span class="flex items-center gap-1.5">
+                  <button type="button" data-rider-cred-toggle="${r._id}" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-800 text-[11px] font-extrabold">${r.username ? "पासवर्ड बदलें" : "लॉगिन बनाएँ"}</button>
+                  ${
+                    r.username
+                      ? `<button type="button" data-rider-active="${r._id}" data-rider-active-to="${r.isActive === false ? "1" : "0"}" class="px-2 py-1 rounded-lg border text-[11px] font-extrabold ${
+                          r.isActive === false ? "bg-emerald-50 border-emerald-300 text-emerald-800" : "bg-red-50 border-red-200 text-red-700"
+                        }">${r.isActive === false ? "▶ चालू करें" : "⏸ बंद करें"}</button>`
+                      : ""
+                  }
+                </span>
+              </div>
+              ${r.isActive === false ? `<div class="text-[11px] font-bold text-red-700">⛔ यह रायडर अभी बंद है, लॉगिन नहीं कर सकता।</div>` : ""}
+              <div data-rider-cred-box="${r._id}" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input data-rider-cred-user="${r._id}" type="text" autocomplete="off" autocapitalize="none" maxlength="20" value="${escapeHtml(r.username || "")}" placeholder="यूज़रनेम" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+                <input data-rider-cred-pass="${r._id}" type="text" autocomplete="new-password" maxlength="64" placeholder="नया पासवर्ड (6+)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+                <button type="button" data-rider-cred-save="${r._id}" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold py-1.5">सेव करें</button>
+              </div>
+            </div>
             <div class="grid grid-cols-3 gap-2 text-center text-xs bg-slate-50 rounded-xl p-2 border border-slate-100">
               <div><div class="text-slate-500">Active / Del</div><div class="font-extrabold">${r.activeCount || 0} / ${r.deliveredCount || 0}</div></div>
               <div><div class="text-slate-500">Cash / UPI</div><div class="font-extrabold">₹${r.cashCollected || 0} / ₹${r.upiCollected || 0}</div></div>
@@ -9272,6 +9092,48 @@
           </div>`
         )
         .join("");
+
+      list.querySelectorAll("[data-rider-cred-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const box = list.querySelector(`[data-rider-cred-box="${btn.dataset.riderCredToggle}"]`);
+          if (box) box.classList.toggle("hidden");
+        });
+      });
+      list.querySelectorAll("[data-rider-cred-save]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const rid = btn.dataset.riderCredSave;
+          const username = (list.querySelector(`[data-rider-cred-user="${rid}"]`) || {}).value || "";
+          const password = (list.querySelector(`[data-rider-cred-pass="${rid}"]`) || {}).value || "";
+          btn.disabled = true;
+          try {
+            await apiFetch(
+              `/api/admin/riders/${rid}/credentials`,
+              { method: "POST", body: JSON.stringify({ username: username.trim(), password }) },
+              true
+            );
+            showToast(state.lang === "hi" ? "रायडर लॉगिन सेव हो गया" : "Rider login saved", "info");
+            await refreshAdminData();
+          } catch (err) {
+            showToast(err.message, true);
+          } finally {
+            btn.disabled = false;
+          }
+        });
+      });
+      list.querySelectorAll("[data-rider-active]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await apiFetch(
+              `/api/admin/riders/${btn.dataset.riderActive}/active`,
+              { method: "PATCH", body: JSON.stringify({ isActive: btn.dataset.riderActiveTo === "1" }) },
+              true
+            );
+            await refreshAdminData();
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        });
+      });
 
       list.querySelectorAll("[data-settle-rider]").forEach((btn) => {
         btn.addEventListener("click", async () => {
@@ -9316,6 +9178,12 @@
         phone,
         vehicleNote: document.getElementById("riderVehicle").value.trim() || "Bike",
       };
+      const riderUserVal = document.getElementById("riderUsername").value.trim();
+      const riderPassVal = document.getElementById("riderPassword").value;
+      if (riderUserVal || riderPassVal) {
+        payload.username = riderUserVal;
+        payload.password = riderPassVal;
+      }
       try {
         await apiFetch("/api/admin/riders", { method: "POST", body: JSON.stringify(payload) }, true);
         document.getElementById("adminRiderForm").reset();
@@ -10730,7 +10598,7 @@
       if (e.key !== "Escape") return;
       const cm = document.getElementById("customConfirmModal");
       if (cm && !cm.classList.contains("hidden")) { resolveCustomConfirm(false); return; }
-      for (const extraId of ["gpsPinMapModal", "appInstallPopupModal", "superWalletModal", "superEditShopModal", "walletLedgerModal", "marketplaceModal"]) {
+      for (const extraId of ["appInstallPopupModal", "superWalletModal", "superEditShopModal", "walletLedgerModal", "marketplaceModal"]) {
         const em = document.getElementById(extraId);
         if (em && !em.classList.contains("hidden")) { em.classList.add("hidden"); return; }
       }
@@ -11921,7 +11789,6 @@
         "adminLoginModal",
         "adminPinResetModal",
         "checkoutModal",
-        "gpsPinMapModal",
         "orderSuccessModal",
         "orderTrackModal",
         "productDetailModal",
@@ -12063,8 +11930,7 @@
           return "HANDLED";
         }
         const priorityModals = [
-          "gpsPinMapModal",
-          "appInstallPopupModal",
+            "appInstallPopupModal",
           "adminPinResetModal",
           "superWalletModal",
           "superEditShopModal",
@@ -12285,5 +12151,355 @@
     }
   </script>
 
+  <script>
+    // =========================================================================
+    // RIDER APP LOGIC (separate from shop panel). Token stays only on this device.
+    // =========================================================================
+    (function () {
+      var TOKEN_KEY = "gr_rider_token";
+      var $ = function (id) { return document.getElementById(id); };
+      var token = "";
+      var pollTimer = null;
+      var tickTimer = null;
+      var loading = false;
+      var lockUntil = {};
+      var info = { name: "", shop: "" };
+
+      function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function getToken() { try { return localStorage.getItem(TOKEN_KEY) || ""; } catch (e) { return ""; } }
+      function setToken(v) {
+        try { if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+      }
+      function showMsg(text, isError) {
+        var box = $("riderMsgBox");
+        if (!box) return;
+        if (!text) { box.classList.add("hidden"); return; }
+        box.textContent = text;
+        box.className = "rounded-xl border px-3 py-2 text-xs font-bold " + (isError ? "bg-red-50 border-red-200 text-red-700" : "bg-emerald-50 border-emerald-200 text-emerald-800");
+      }
+
+      async function riderFetch(path, opts) {
+        opts = opts || {};
+        var controller = new AbortController();
+        var timeoutId = setTimeout(function () { controller.abort(); }, 40000);
+        try {
+          var res = await fetch(API_BASE_URL + path, {
+            method: opts.method || "GET",
+            headers: Object.assign({ "Content-Type": "application/json" }, token ? { Authorization: "Bearer " + token } : {}),
+            body: opts.body,
+            signal: controller.signal,
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok) {
+            var err = new Error(data.error || "Request failed (" + res.status + ")");
+            err.status = res.status;
+            err.code = data.code;
+            err.data = data;
+            throw err;
+          }
+          return data;
+        } catch (e) {
+          if (e && e.name === "AbortError") {
+            var te = new Error("नेटवर्क धीमा है, दोबारा कोशिश करें।");
+            te.status = 0;
+            throw te;
+          }
+          throw e;
+        } finally {
+          clearTimeout(timeoutId);
+        }
+      }
+
+      function showLogin(msg) {
+        stopTimers();
+        $("riderLoginView").classList.remove("hidden");
+        $("riderDashView").classList.add("hidden");
+        $("riderRefreshBtn").classList.add("hidden");
+        $("riderLogoutBtn").classList.add("hidden");
+        $("riderAppSub").textContent = "लॉगिन करें";
+        var errEl = $("riderLoginError");
+        if (msg) { errEl.textContent = msg; errEl.classList.remove("hidden"); } else { errEl.classList.add("hidden"); }
+      }
+
+      function logout(msg) {
+        token = "";
+        setToken("");
+        lockUntil = {};
+        showLogin(msg || "");
+      }
+
+      function stopTimers() {
+        if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
+        if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
+      }
+
+      function startTimers() {
+        stopTimers();
+        pollTimer = setInterval(function () {
+          if (document.hidden || $("riderApp").classList.contains("hidden") || !token) return;
+          var ae = document.activeElement;
+          if (ae && $("riderOrdersList").contains(ae) && ae.tagName === "INPUT") return; // don't disturb typing
+          loadOrders(true);
+        }, 20000);
+        tickTimer = setInterval(updateLockClocks, 1000);
+      }
+
+      function fmtClock(sec) {
+        sec = Math.max(0, Math.floor(sec));
+        var m = Math.floor(sec / 60), s = sec % 60;
+        return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+      }
+
+      function updateLockClocks() {
+        var needRefresh = false;
+        document.querySelectorAll("[data-r-lock-clock]").forEach(function (node) {
+          var id = node.getAttribute("data-r-lock-clock");
+          var left = ((lockUntil[id] || 0) - Date.now()) / 1000;
+          if (left <= 0) { needRefresh = true; } else { node.textContent = fmtClock(left); }
+        });
+        if (needRefresh) loadOrders(true);
+      }
+
+      function snapshotInputs() {
+        var snap = { code: {}, pm: {} };
+        document.querySelectorAll("[data-r-code]").forEach(function (i) { snap.code[i.getAttribute("data-r-code")] = i.value; });
+        document.querySelectorAll("input[data-r-pm]:checked").forEach(function (i) { snap.pm[i.getAttribute("data-r-pm")] = i.value; });
+        return snap;
+      }
+
+      function mapUrl(o) {
+        if (!o.gpsLocation) return "";
+        var lat = o.gpsLocation.lat, lng = o.gpsLocation.lng;
+        if (typeof lat !== "number" || typeof lng !== "number") return "";
+        return "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(lat + "," + lng);
+      }
+
+      function activeCardHtml(o, snap) {
+        var id = esc(o._id);
+        var items = (o.items || []).map(function (it) { return esc(it.nameHi || it.nameEn) + " × " + esc(it.quantity); }).join(", ");
+        var murl = mapUrl(o);
+        var pmSaved = snap.pm[o._id] || (o.paymentCollectedMode === "UPI" ? "UPI" : "Cash");
+        var head =
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-xs font-extrabold bg-slate-100 text-slate-900 px-2 py-0.5 rounded-md">' + esc(o.orderNumber) + "</span>" +
+          '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (o.status === "Cooking" ? "bg-blue-100 text-blue-800" : "bg-purple-100 text-purple-800") + '">' +
+          (o.status === "Cooking" ? "🍳 तैयार हो रहा है" : "🛵 रास्ते में") + "</span></div>";
+        var body =
+          '<div class="space-y-1 text-sm">' +
+          '<div class="font-extrabold text-slate-900">👤 ' + esc(o.customerName) + "</div>" +
+          '<a href="tel:' + esc(o.phone) + '" class="inline-block text-sm font-extrabold text-emerald-700">📞 ' + esc(o.phone) + " (कॉल करें)</a>" +
+          '<div class="text-xs font-semibold text-slate-700 leading-relaxed">📍 ' + esc(o.address) + "</div>" +
+          (o.customerNote ? '<div class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">📝 ' + esc(o.customerNote) + "</div>" : "") +
+          (murl
+            ? '<a href="' + murl + '" target="_blank" rel="noopener noreferrer" class="block text-center py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">🗺️ नक्शे पर रास्ता खोलें</a>'
+            : '<div class="text-[11px] font-bold text-slate-500">📍 नक्शे की लोकेशन नहीं है — ग्राहक को फ़ोन करें।</div>') +
+          "</div>";
+        var summary =
+          '<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs space-y-0.5">' +
+          (items ? '<div class="font-semibold text-slate-700">' + items + "</div>" : "") +
+          '<div class="font-extrabold text-slate-900 text-sm">💵 ग्राहक से लेना है: ₹' + esc(o.totalAmount) + "</div></div>";
+        var action = "";
+        if (o.status === "Cooking") {
+          action =
+            '<button type="button" data-r-pickup="' + id + '" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-extrabold">📦 सामान ले लिया — रास्ते में हूँ</button>' +
+            '<p class="text-[11px] text-slate-500 font-semibold text-center">दुकान से सामान लेकर यह बटन दबाइए।</p>';
+        } else {
+          var pay =
+            '<div class="grid grid-cols-2 gap-2">' +
+            '<label class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-extrabold"><input type="radio" name="pm_' + id + '" data-r-pm="' + id + '" value="Cash" ' + (pmSaved !== "UPI" ? "checked" : "") + "> 💵 नकद मिला</label>" +
+            '<label class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-extrabold"><input type="radio" name="pm_' + id + '" data-r-pm="' + id + '" value="UPI" ' + (pmSaved === "UPI" ? "checked" : "") + "> 📲 UPI मिला</label></div>";
+          if (!o.codeRequired) {
+            action = pay + '<button type="button" data-r-deliver="' + id + '" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">✅ डिलीवर कर दिया</button>';
+          } else if (o.codeBlocked) {
+            action = '<div class="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-extrabold text-red-700 text-center">🔒 गलत कोड बहुत बार डाला गया। कृपया दुकानदार से संपर्क करें।</div>';
+          } else if ((lockUntil[o._id] || 0) > Date.now()) {
+            action =
+              '<div class="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2.5 text-center space-y-0.5">' +
+              '<div class="text-xs font-extrabold text-amber-900">⏳ गलत कोड 4 बार — कोड डालना कुछ देर के लिए बंद</div>' +
+              '<div class="text-2xl font-black font-mono text-amber-900" data-r-lock-clock="' + id + '">' + fmtClock((lockUntil[o._id] - Date.now()) / 1000) + "</div></div>";
+          } else {
+            action =
+              pay +
+              '<div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">🔐 ग्राहक की स्क्रीन पर दिखा 4 अंकों का कोड</label>' +
+              '<input data-r-code="' + id + '" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" value="' + esc(snap.code[o._id] || "") + '" class="w-full text-center text-3xl font-black tracking-[0.5em] font-mono rounded-xl border-2 border-slate-300 px-3 py-2.5 focus:outline-none focus:border-indigo-600" /></div>' +
+              '<div data-r-err="' + id + '" class="hidden text-xs font-extrabold text-red-600 text-center"></div>' +
+              '<button type="button" data-r-deliver="' + id + '" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">✅ कोड जाँचकर डिलीवर करें</button>' +
+              '<p class="text-[11px] text-slate-500 font-semibold text-center">कोड सिर्फ़ ग्राहक बताएगा। ' + esc(o.codeAttemptsLeft) + " कोशिशें बची हैं।</p>";
+          }
+        }
+        return '<section class="bg-white rounded-2xl border-2 ' + (o.status === "Cooking" ? "border-blue-200" : "border-purple-300") + ' shadow-sm p-3.5 space-y-2.5">' + head + body + summary + action + "</section>";
+      }
+
+      function doneRowHtml(o) {
+        return '<div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">' +
+          '<span class="font-extrabold text-slate-800">' + esc(o.orderNumber) + ' <span class="text-emerald-700">✅</span></span>' +
+          '<span class="font-mono text-slate-400 tracking-widest">***** ***** *****</span>' +
+          '<span class="font-extrabold text-slate-900">₹' + esc(o.totalAmount) + " (" + (o.paymentCollectedMode === "UPI" ? "UPI" : "नकद") + ")</span></div>";
+      }
+
+      function render(data) {
+        var snap = snapshotInputs();
+        info.name = (data.rider && data.rider.name) || "";
+        info.shop = (data.shop && data.shop.nameHi) || "";
+        $("riderAppSub").textContent = info.name + (info.shop ? " • " + info.shop : "");
+        var cashBox = $("riderCashBox");
+        if (data.cashToHandOver > 0) {
+          cashBox.textContent = "💵 दुकान को देने के लिए आपके पास नकद: ₹" + data.cashToHandOver + " (" + data.cashOrdersCount + " ऑर्डर)";
+          cashBox.classList.remove("hidden");
+        } else {
+          cashBox.classList.add("hidden");
+        }
+        var orders = data.orders || [];
+        orders.forEach(function (o) {
+          if (o.codeLockedSeconds > 0) lockUntil[o._id] = Date.now() + o.codeLockedSeconds * 1000;
+          else if (o.status !== "Delivered" && !(o.codeLockedSeconds > 0)) delete lockUntil[o._id];
+        });
+        var active = orders.filter(function (o) { return o.status !== "Delivered"; });
+        var done = orders.filter(function (o) { return o.status === "Delivered"; });
+        $("riderOrdersList").innerHTML = active.length
+          ? active.map(function (o) { return activeCardHtml(o, snap); }).join("")
+          : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs font-bold text-slate-400">अभी आपके पास कोई ऑर्डर नहीं है। नया ऑर्डर मिलते ही यहाँ दिखेगा।</div>';
+        $("riderDoneWrap").classList.toggle("hidden", done.length === 0);
+        $("riderDoneList").innerHTML = done.map(doneRowHtml).join("");
+      }
+
+      async function loadOrders(silent) {
+        if (loading || !token) return;
+        loading = true;
+        try {
+          var data = await riderFetch("/api/rider/orders");
+          $("riderLoginView").classList.add("hidden");
+          $("riderDashView").classList.remove("hidden");
+          $("riderRefreshBtn").classList.remove("hidden");
+          $("riderLogoutBtn").classList.remove("hidden");
+          if (!silent) showMsg("", false);
+          render(data);
+        } catch (e) {
+          if (e.status === 401 || e.code === "RIDER_DISABLED") {
+            logout(e.message);
+          } else if (!silent) {
+            showMsg(e.message || "लोड नहीं हो पाया, दोबारा कोशिश करें।", true);
+          }
+        } finally {
+          loading = false;
+        }
+      }
+
+      async function openApp() {
+        $("riderApp").classList.remove("hidden");
+        token = getToken();
+        if (!token) { showLogin(""); return; }
+        startTimers();
+        await loadOrders(false);
+      }
+
+      $("riderLoginForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var btn = $("riderLoginBtn");
+        var errEl = $("riderLoginError");
+        errEl.classList.add("hidden");
+        btn.disabled = true;
+        btn.textContent = "जाँच हो रही है…";
+        try {
+          var res = await riderFetch("/api/rider/login", {
+            method: "POST",
+            body: JSON.stringify({ username: $("riderLoginUser").value.trim(), password: $("riderLoginPass").value }),
+          });
+          token = res.token;
+          setToken(token);
+          $("riderLoginPass").value = "";
+          startTimers();
+          await loadOrders(false);
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "लॉगिन करें";
+        }
+      });
+
+      $("riderOrdersList").addEventListener("input", function (e) {
+        var t = e.target;
+        if (t && t.matches && t.matches("[data-r-code]")) {
+          t.value = t.value.replace(/\D/g, "").slice(0, 4);
+        }
+      });
+
+      $("riderOrdersList").addEventListener("click", async function (e) {
+        var pick = e.target.closest("[data-r-pickup]");
+        var del = e.target.closest("[data-r-deliver]");
+        if (pick) {
+          var pid = pick.getAttribute("data-r-pickup");
+          pick.disabled = true;
+          try {
+            await riderFetch("/api/rider/orders/" + encodeURIComponent(pid) + "/pickup", { method: "POST", body: "{}" });
+            showMsg("ठीक है — ऑर्डर रास्ते में दिखाया जा रहा है।", false);
+          } catch (err) {
+            showMsg(err.message, true);
+            if (err.status === 401 || err.code === "RIDER_DISABLED") logout(err.message);
+          } finally {
+            await loadOrders(true);
+          }
+          return;
+        }
+        if (del) {
+          var did = del.getAttribute("data-r-deliver");
+          var codeInput = document.querySelector('[data-r-code="' + did + '"]');
+          var errNode = document.querySelector('[data-r-err="' + did + '"]');
+          var code = codeInput ? codeInput.value.replace(/\D/g, "") : "";
+          var pmNode = document.querySelector('input[data-r-pm="' + did + '"]:checked');
+          if (codeInput && code.length !== 4) {
+            if (errNode) { errNode.textContent = "4 अंकों का पूरा कोड डालिए।"; errNode.classList.remove("hidden"); }
+            return;
+          }
+          del.disabled = true;
+          try {
+            var payload = { paymentMode: pmNode ? pmNode.value : "Cash" };
+            if (codeInput) payload.code = code;
+            await riderFetch("/api/rider/orders/" + encodeURIComponent(did) + "/deliver", { method: "POST", body: JSON.stringify(payload) });
+            showMsg("✅ डिलीवरी पूरी हुई। ग्राहक की जानकारी छुपा दी गई है।", false);
+            await loadOrders(true);
+          } catch (err) {
+            if (err.status === 401 || err.code === "RIDER_DISABLED") { logout(err.message); return; }
+            if (err.code === "CODE_LOCKED") {
+              lockUntil[did] = Date.now() + ((err.data && err.data.retryAfterSec) || 900) * 1000;
+              showMsg("गलत कोड 4 बार डाला — 15 मिनट के लिए कोड डालना बंद।", true);
+              await loadOrders(true);
+              return;
+            }
+            if (err.code === "CODE_BLOCKED") {
+              showMsg(err.message, true);
+              await loadOrders(true);
+              return;
+            }
+            var msg = err.code === "CODE_WRONG"
+              ? "❌ गलत कोड। " + ((err.data && err.data.attemptsLeft) != null ? err.data.attemptsLeft : "") + " कोशिशें बची हैं।"
+              : err.message;
+            if (codeInput) { codeInput.value = ""; }
+            if (errNode) { errNode.textContent = msg; errNode.classList.remove("hidden"); } else { showMsg(msg, true); }
+            del.disabled = false;
+            if (err.code === "ALREADY_DELIVERED" || err.code === "NOT_PICKED_UP") await loadOrders(true);
+          }
+        }
+      });
+
+      $("riderRefreshBtn").addEventListener("click", function () { loadOrders(false); });
+      $("riderLogoutBtn").addEventListener("click", function () { logout(""); });
+      $("riderCloseBtn").addEventListener("click", function () { $("riderApp").classList.add("hidden"); stopTimers(); });
+
+      var openBtn = $("footerRiderLoginBtn");
+      if (openBtn) openBtn.addEventListener("click", openApp);
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden && token && !$("riderApp").classList.contains("hidden")) loadOrders(true);
+      });
+      if (/^#rider$/i.test(location.hash || "")) openApp();
+      window.addEventListener("hashchange", function () { if (/^#rider$/i.test(location.hash || "")) openApp(); });
+    })();
+  </script>
 </body>
 </html>
