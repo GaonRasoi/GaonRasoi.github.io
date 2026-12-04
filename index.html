@@ -213,7 +213,8 @@
       background-color: #090d16 !important;
       color: #f1f5f9 !important;
     }
-    html[data-theme="dark"] header {
+    html[data-theme="dark"] header,
+    html[data-theme="dark"] #riderApp > .sticky {
       background-color: rgba(15, 23, 42, 0.96) !important;
       border-color: #1e293b !important;
     }
@@ -1070,15 +1071,20 @@
         <h3 id="adminLoginTitle" class="text-lg font-extrabold text-slate-900">🔐 पैनल लॉगिन</h3>
         <button id="closeAdminLoginBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
       </div>
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
         <button id="loginModeSuperBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition">👑 सुपर एडमिन</button>
         <button id="loginModeVendorBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🏪 दुकानदार</button>
+        <button id="loginModeRiderBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🛵 रायडर</button>
       </div>
       <p id="adminLoginDesc" class="text-xs text-slate-500">डैशबोर्ड खोलने के लिए सुपर एडमिन पासवर्ड दर्ज करें।</p>
       <form id="adminLoginForm" class="space-y-3">
         <div id="vendorPhoneWrap" class="hidden">
           <label class="block text-[11px] font-bold text-slate-600 mb-1">दुकानदार मोबाइल नंबर (10 अंक)</label>
           <input id="vendorPhoneInput" type="tel" inputmode="numeric" maxlength="13" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="9876543210" />
+        </div>
+        <div id="riderUserWrap" class="hidden">
+          <label id="riderUserLabel" class="block text-[11px] font-bold text-slate-600 mb-1">रायडर यूज़रनेम</label>
+          <input id="riderUserInput" type="text" autocomplete="username" autocapitalize="none" maxlength="20" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="raju01" />
         </div>
         <div>
           <label id="adminPasswordLabel" class="block text-[11px] font-bold text-slate-600 mb-1">पासवर्ड</label>
@@ -1109,7 +1115,7 @@
           <button id="adminLangBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700">🌐 EN/हिं</button>
           <button id="adminRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700">↻ <span id="adminRefreshText">रिफ्रेश</span></button>
           <button id="adminLogoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">🚪 <span id="adminLogoutText">लॉगआउट</span></button>
-          <button id="adminCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 text-xs font-extrabold">✕ <span id="adminBackShopText">दुकान देखें</span></button>
+          <button id="adminCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold">✕ <span id="adminBackShopText">दुकान देखें</span></button>
         </div>
       </div>
 
@@ -2003,43 +2009,69 @@
   <!-- 10. APPLICATION JAVASCRIPT                                            -->
   <!-- ===================================================================== -->
   <!-- ===================================================================== -->
-  <!-- RIDER APP (delivery boy): own login, sees only his assigned orders     -->
+  <!-- RIDER PANEL (delivery boy) - same look as the shop panel, own colour    -->
   <!-- ===================================================================== -->
-  <div id="riderApp" class="hidden fixed inset-0 bg-slate-100 overflow-y-auto" style="z-index: 80;">
-    <div class="max-w-md mx-auto min-h-full flex flex-col">
-      <header class="sticky top-0 z-10 bg-indigo-900 text-white px-4 py-3 flex items-center justify-between gap-2 shadow-md">
-        <div class="min-w-0">
-          <div class="font-extrabold text-sm">🛵 रायडर पैनल</div>
-          <div id="riderAppSub" class="text-[11px] text-indigo-200 truncate">लॉगिन करें</div>
+  <div id="riderApp" class="hidden fixed inset-0 bg-orange-50 overflow-y-auto" style="z-index: 55;">
+    <div class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-orange-100 text-slate-900 px-4 py-3 shadow-sm">
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center shadow-md shadow-orange-200 shrink-0 text-lg">🛵</span>
+          <h2 id="riderHeaderTitle" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">रायडर पैनल</h2>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button id="riderRefreshBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-xs font-bold border border-indigo-600">↻</button>
-          <button id="riderLogoutBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">🚪 लॉगआउट</button>
-          <button id="riderCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-800 hover:bg-indigo-700 text-xs font-bold border border-indigo-600" aria-label="बंद करें">✕</button>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="riderLangBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">🌐 EN/हिं</button>
+          <button id="riderRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">↻ <span id="riderRefreshText">रिफ्रेश</span></button>
+          <button id="riderLogoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">🚪 <span id="riderLogoutText">लॉगआउट</span></button>
+          <button id="riderCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold">✕ <span id="riderBackText">दुकान देखें</span></button>
         </div>
-      </header>
+      </div>
+      <div class="max-w-4xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        <button data-rider-tab="orders" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-orange-600 text-white shadow-sm">📦 <span id="riderTabOrdersText">मेरे ऑर्डर</span> <span id="riderTabOrdersCount" class="ml-1 px-1.5 rounded-full bg-white/25 text-[10px]">0</span></button>
+        <button data-rider-tab="done" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white border border-orange-100 text-slate-700">✅ <span id="riderTabDoneText">पूरे हुए</span></button>
+        <button data-rider-tab="cash" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white border border-orange-100 text-slate-700">💵 <span id="riderTabCashText">कैश हिसाब</span></button>
+      </div>
+    </div>
 
-      <section id="riderLoginView" class="p-4 space-y-3">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
-          <h2 class="font-extrabold text-slate-900 text-base">🔐 रायडर लॉगिन</h2>
-          <p class="text-xs text-slate-500">दुकानदार से मिला यूज़रनेम और पासवर्ड डालिए।</p>
-          <form id="riderLoginForm" class="space-y-3">
-            <input id="riderLoginUser" type="text" autocomplete="username" autocapitalize="none" maxlength="20" required placeholder="यूज़रनेम" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <input id="riderLoginPass" type="password" autocomplete="current-password" maxlength="64" required placeholder="पासवर्ड" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            <div id="riderLoginError" class="hidden text-xs text-red-600 font-semibold"></div>
-            <button id="riderLoginBtn" type="submit" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-bold text-sm transition">लॉगिन करें</button>
-          </form>
+    <div class="max-w-4xl mx-auto p-3.5 sm:p-5 space-y-4 pb-12">
+      <div id="riderMsgBox" class="hidden rounded-xl border px-3 py-2 text-xs font-bold"></div>
+
+      <!-- Online / Offline switch -->
+      <div id="riderOnlineBar" class="rounded-2xl bg-white border border-orange-100 p-3.5 shadow-sm flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div id="riderOnlineTitle" class="text-sm font-extrabold text-slate-900">⚪ आप ऑफ़लाइन हैं</div>
+          <p id="riderOnlineHint" class="text-[11px] text-slate-500 mt-0.5"></p>
         </div>
+        <button id="riderOnlineSwitch" type="button" role="switch" aria-checked="false" aria-label="Online / Offline" class="relative w-14 h-8 rounded-full bg-slate-300 transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-400">
+          <span id="riderOnlineKnob" class="absolute top-1 left-1 w-6 h-6 rounded-full bg-white shadow transition-transform"></span>
+        </button>
+      </div>
+
+      <!-- Cash banner (like the shop wallet banner) -->
+      <div id="riderCashBanner" class="hidden rounded-2xl bg-gradient-to-r from-orange-600 to-amber-600 text-white p-3.5 sm:p-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="riderCashBannerLabel" class="text-xs font-bold text-orange-50">💵 दुकान को देने के लिए आपके पास नकद:</span>
+            <span id="riderCashBannerAmt" class="text-lg sm:text-xl font-black text-white">₹0</span>
+          </div>
+          <p id="riderCashBannerSub" class="text-[11px] text-orange-50"></p>
+        </div>
+      </div>
+
+      <section id="riderTabOrders" class="space-y-3">
+        <div id="riderOrdersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </section>
 
-      <section id="riderDashView" class="hidden p-3 space-y-3 pb-10">
-        <div id="riderMsgBox" class="hidden rounded-xl border px-3 py-2 text-xs font-bold"></div>
-        <div id="riderCashBox" class="hidden rounded-2xl bg-amber-50 border border-amber-300 px-3.5 py-2.5 text-xs font-extrabold text-amber-900"></div>
-        <div id="riderOrdersList" class="space-y-3"></div>
-        <div id="riderDoneWrap" class="hidden space-y-1.5">
-          <h3 class="text-xs font-extrabold text-slate-500 pt-1">✅ पिछले 24 घंटे में पूरे हुए (जानकारी छुपी हुई)</h3>
-          <div id="riderDoneList" class="space-y-1.5"></div>
+      <section id="riderTabDone" class="hidden space-y-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm">
+          <h3 id="riderDoneTitle" class="font-extrabold text-slate-900 text-sm">✅ पिछले 24 घंटे में पूरे हुए ऑर्डर</h3>
+          <p id="riderDoneHint" class="text-[11px] text-slate-500 mt-0.5">प्राइवेसी के लिए ग्राहक की जानकारी छुपा दी जाती है — सिर्फ़ रकम दिखती है।</p>
         </div>
+        <div id="riderDoneList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <section id="riderTabCash" class="hidden space-y-3">
+        <div id="riderCashKpis" class="grid grid-cols-2 gap-3"></div>
+        <p id="riderCashNote" class="text-[11px] text-slate-500"></p>
       </section>
     </div>
   </div>
@@ -7274,34 +7306,46 @@
     });
 
     function setLoginMode(mode) {
-      state.loginMode = mode === "VENDOR" ? "VENDOR" : "SUPER_ADMIN";
-      const isVendor = state.loginMode === "VENDOR";
+      const isRider = mode === "RIDER";
+      state.loginIsRider = isRider;
+      if (!isRider) state.loginMode = mode === "VENDOR" ? "VENDOR" : "SUPER_ADMIN";
+      const isVendor = !isRider && state.loginMode === "VENDOR";
+      const isSuper = !isRider && !isVendor;
       const isHi = state.lang === "hi";
       const superBtn = document.getElementById("loginModeSuperBtn");
       const vendorBtn = document.getElementById("loginModeVendorBtn");
+      const riderBtn = document.getElementById("loginModeRiderBtn");
       const phoneWrap = document.getElementById("vendorPhoneWrap");
       const phoneInput = document.getElementById("vendorPhoneInput");
+      const riderWrap = document.getElementById("riderUserWrap");
+      const riderInput = document.getElementById("riderUserInput");
+      const submitBtn = document.getElementById("adminLoginSubmitBtn");
       const desc = document.getElementById("adminLoginDesc");
       const title = document.getElementById("adminLoginTitle");
-      if (superBtn) {
-        superBtn.className = isVendor
-          ? "py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition"
-          : "py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition";
-      }
-      if (vendorBtn) {
-        vendorBtn.className = isVendor
-          ? "py-2 rounded-xl text-xs font-extrabold bg-orange-600 text-white shadow-sm transition"
-          : "py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition";
-      }
+      const idle = "py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition";
+      if (superBtn) superBtn.className = isSuper ? "py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition" : idle;
+      if (vendorBtn) vendorBtn.className = isVendor ? "py-2 rounded-xl text-xs font-extrabold bg-orange-600 text-white shadow-sm transition" : idle;
+      if (riderBtn) riderBtn.className = isRider ? "py-2 rounded-xl text-xs font-extrabold bg-orange-600 text-white shadow-sm transition" : idle;
       if (phoneWrap) phoneWrap.classList.toggle("hidden", !isVendor);
       if (phoneInput) phoneInput.required = isVendor;
+      if (riderWrap) riderWrap.classList.toggle("hidden", !isRider);
+      if (riderInput) riderInput.required = isRider;
+      if (submitBtn) {
+        submitBtn.className = isRider
+          ? "w-full py-3 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm transition"
+          : "w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition";
+      }
       if (title) {
-        title.textContent = isVendor
+        title.textContent = isRider
+          ? (isHi ? "🛵 रायडर लॉगिन" : "🛵 Rider Login")
+          : isVendor
           ? (isHi ? "🏪 दुकानदार लॉगिन" : "🏪 Shop Vendor Login")
           : (isHi ? "👑 सुपर एडमिन लॉगिन" : "👑 Super Admin Login");
       }
       if (desc) {
-        desc.textContent = isVendor
+        desc.textContent = isRider
+          ? (isHi ? "दुकानदार से मिला यूज़रनेम और पासवर्ड डालिए। आपको सिर्फ़ अपने ऑर्डर दिखेंगे।" : "Enter the username and password given by your shopkeeper. You will see only your own orders.")
+          : isVendor
           ? (isHi ? "अपनी दुकान के ऑर्डर, मेनू और ₹5 वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।" : "Enter your registered shop mobile number and password to manage your shop & wallet.")
           : (isHi ? "पूरे नेटवर्क (गाँव, दुकानें व वॉलेट) और एडमिन पैनल के लिए सुपर एडमिन पासवर्ड दर्ज करें।" : "Enter Super Admin password to manage all villages, shops, wallets & orders.");
       }
@@ -7314,7 +7358,9 @@
       document.getElementById("adminPasswordInput").value = "";
       document.getElementById("adminLoginModal").classList.remove("hidden");
       setTimeout(() => {
-        if (state.loginMode === "VENDOR") {
+        if (state.loginIsRider) {
+          document.getElementById("riderUserInput").focus();
+        } else if (state.loginMode === "VENDOR") {
           document.getElementById("vendorPhoneInput").focus();
         } else {
           document.getElementById("adminPasswordInput").focus();
@@ -7324,6 +7370,7 @@
 
     document.getElementById("loginModeSuperBtn").addEventListener("click", () => setLoginMode("SUPER_ADMIN"));
     document.getElementById("loginModeVendorBtn").addEventListener("click", () => setLoginMode("VENDOR"));
+    document.getElementById("loginModeRiderBtn").addEventListener("click", () => setLoginMode("RIDER"));
     document.getElementById("footerVendorLoginBtn").addEventListener("click", () => {
       if (state.adminToken) {
         openAdminDashboard();
@@ -7349,6 +7396,14 @@
       btnText.textContent = t("adminLoginChecking");
 
       try {
+        if (state.loginIsRider) {
+          const riderUser = document.getElementById("riderUserInput").value.trim();
+          if (!window.grRider) throw new Error(state.lang === "hi" ? "रायडर पैनल लोड नहीं हुआ, पेज रिफ्रेश करें।" : "Rider panel not loaded, please refresh the page.");
+          await window.grRider.login(riderUser, pwd);
+          document.getElementById("adminLoginModal").classList.add("hidden");
+          document.getElementById("adminPasswordInput").value = "";
+          return;
+        }
         let res;
         if (state.loginMode === "VENDOR") {
           const phone = document.getElementById("vendorPhoneInput").value.trim();
@@ -7766,9 +7821,9 @@
             state.adminRiders
               .map(
                 (r) =>
-                  `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>🛵 ${escapeHtml(
+                  `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>${r.isOnline ? "🟢" : "⚪"} ${escapeHtml(
                     r.name
-                  )}${r.username ? "" : " ⚠️ लॉगिन नहीं"}</option>`
+                  )}${r.isOnline ? "" : state.lang === "en" ? " (offline)" : " (ऑफ़लाइन)"}${r.username ? "" : " ⚠️ लॉगिन नहीं"}</option>`
               )
               .join("");
 
@@ -9146,6 +9201,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="font-extrabold text-slate-900 text-sm">🛵 ${escapeHtml(r.name)} <span class="text-xs font-semibold text-slate-400">(${escapeHtml(r.vehicleNote || "Bike")})</span></div>
+                <div class="mt-0.5"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.isOnline ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">${r.isOnline ? "🟢 ऑनलाइन" : "⚪ ऑफ़लाइन"}</span></div>
                 <a href="tel:${escapeHtml(r.phone)}" class="text-xs font-bold text-emerald-700">📞 ${escapeHtml(r.phone)}</a>
               </div>
               <button type="button" data-del-rider="${r._id}" class="px-2 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold">🗑️</button>
@@ -11884,6 +11940,7 @@
     function isAnyOverlayModalOpen() {
       const ids = [
         "adminDashboard",
+        "riderApp",
         "adminLoginModal",
         "adminPinResetModal",
         "checkoutModal",
@@ -12113,6 +12170,7 @@
           "checkoutModal",
           "orderSuccessModal",
           "adminDashboard",
+          "riderApp",
           "adminLoginModal",
           "adminPinResetModal",
           "manualOrderModal",
@@ -12251,7 +12309,8 @@
 
   <script>
     // =========================================================================
-    // RIDER APP LOGIC (separate from shop panel). Token stays only on this device.
+    // RIDER PANEL LOGIC (separate from the shop panel). Token stays on this device only.
+    // Login happens in the common login modal (3rd tab: Rider).
     // =========================================================================
     (function () {
       var TOKEN_KEY = "gr_rider_token";
@@ -12260,8 +12319,67 @@
       var pollTimer = null;
       var tickTimer = null;
       var loading = false;
+      var hbTimer = null;
+      var isOnline = false;
+      var onlineBusy = false;
       var lockUntil = {};
-      var info = { name: "", shop: "" };
+      var lastData = null;
+      var tab = "orders";
+      var lastActiveCount = null;
+
+      var TX = {
+        hi: {
+          title: "रायडर पैनल", refresh: "रिफ्रेश", logout: "लॉगआउट", back: "दुकान देखें",
+          tabOrders: "मेरे ऑर्डर", tabDone: "पूरे हुए", tabCash: "कैश हिसाब",
+          cashLabel: "💵 दुकान को देने के लिए आपके पास नकद:", cashSub: function (n) { return n + " ऑर्डर का नकद आपके पास है।"; },
+          doneTitle: "✅ पिछले 24 घंटे में पूरे हुए ऑर्डर", doneHint: "प्राइवेसी के लिए ग्राहक की जानकारी छुपा दी जाती है — सिर्फ़ रकम दिखती है।",
+          noOrders: "अभी आपके पास कोई ऑर्डर नहीं है। नया ऑर्डर मिलते ही यहाँ दिखेगा।", noDone: "पिछले 24 घंटे में कोई डिलीवरी पूरी नहीं हुई।",
+          cooking: "🍳 तैयार हो रहा है", onway: "🛵 रास्ते में", callBtn: "कॉल करें", mapBtn: "🗺️ नक्शे पर रास्ता खोलें",
+          noMap: "📍 नक्शे की लोकेशन नहीं है — ग्राहक को फ़ोन करें।", collect: "💵 ग्राहक से लेना है: ₹",
+          pickup: "📦 सामान ले लिया — रास्ते में हूँ", pickupHint: "दुकान से सामान लेकर यह बटन दबाइए।",
+          cashGot: "💵 नकद मिला", upiGot: "📲 UPI मिला", codeLabel: "🔐 ग्राहक की स्क्रीन पर दिखा 4 अंकों का कोड",
+          deliverCode: "✅ कोड जाँचकर डिलीवर करें", deliverPlain: "✅ डिलीवर कर दिया",
+          codeNote: function (n) { return "कोड सिर्फ़ ग्राहक बताएगा। " + n + " कोशिशें बची हैं."; },
+          blocked: "🔒 गलत कोड बहुत बार डाला गया। कृपया दुकानदार से संपर्क करें।", lockedTitle: "⏳ गलत कोड 4 बार — कोड डालना कुछ देर के लिए बंद",
+          need4: "4 अंकों का पूरा कोड डालिए।", wrong: function (n) { return "❌ गलत कोड। " + n + " कोशिशें बची हैं."; },
+          lockedToast: "गलत कोड 4 बार डाला — 15 मिनट के लिए कोड डालना बंद।", pickedToast: "ठीक है — ऑर्डर रास्ते में दिखाया जा रहा है।",
+          doneToast: "✅ डिलीवरी पूरी हुई। ग्राहक की जानकारी छुपा दी गई है।", newOrder: "🛵 नया ऑर्डर मिला!",
+          loadFail: "लोड नहीं हो पाया, दोबारा कोशिश करें।", slow: "नेटवर्क धीमा है, दोबारा कोशिश करें।",
+          kCash: "कैश मिला (24 घंटे)", kUpi: "UPI मिला (24 घंटे)", kDelivered: "डिलीवर हुए (24 घंटे)", kPending: "दुकान को देना बाकी",
+          cashNote: "दुकानदार जब आपका नकद हिसाब 'सेटल' कर देगा, तब 'दुकान को देना बाकी' शून्य हो जाएगा।",
+          cash: "नकद", upi: "UPI", orders: "ऑर्डर",
+          onTitle: "🟢 आप ऑनलाइन हैं", offTitle: "⚪ आप ऑफ़लाइन हैं",
+          onHint: "दुकानदार को दिख रहा है कि आप ऑर्डर लेने के लिए तैयार हैं।",
+          offHint: "दुकानदार को आप ऑफ़लाइन दिखेंगे। ऑर्डर लेने के लिए स्विच ऑन कीजिए।",
+          statusFail: "स्टेटस बदल नहीं पाया, फिर कोशिश कीजिए।", switchLabel: "ऑनलाइन / ऑफ़लाइन"
+        },
+        en: {
+          title: "Rider Panel", refresh: "Refresh", logout: "Logout", back: "View Shop",
+          tabOrders: "My Orders", tabDone: "Completed", tabCash: "Cash Summary",
+          cashLabel: "💵 Cash you must hand over to the shop:", cashSub: function (n) { return "Cash from " + n + " order(s) is with you."; },
+          doneTitle: "✅ Orders completed in the last 24 hours", doneHint: "For privacy, customer details are hidden — only the amount is shown.",
+          noOrders: "No orders right now. New orders will show up here.", noDone: "No delivery completed in the last 24 hours.",
+          cooking: "🍳 Being prepared", onway: "🛵 On the way", callBtn: "Call", mapBtn: "🗺️ Open route on map",
+          noMap: "📍 No map location — please call the customer.", collect: "💵 Collect from customer: ₹",
+          pickup: "📦 Picked up — I'm on the way", pickupHint: "Tap this after you collect the order from the shop.",
+          cashGot: "💵 Got cash", upiGot: "📲 Got UPI", codeLabel: "🔐 4-digit code shown on the customer's screen",
+          deliverCode: "✅ Verify code & deliver", deliverPlain: "✅ Mark delivered",
+          codeNote: function (n) { return "Only the customer can tell the code. " + n + " attempts left."; },
+          blocked: "🔒 Too many wrong codes. Please contact the shopkeeper.", lockedTitle: "⏳ Wrong code 4 times — code entry is locked for a while",
+          need4: "Enter the full 4-digit code.", wrong: function (n) { return "❌ Wrong code. " + n + " attempts left."; },
+          lockedToast: "Wrong code 4 times — code entry locked for 15 minutes.", pickedToast: "Done — the order is now marked on the way.",
+          doneToast: "✅ Delivery complete. Customer details are now hidden.", newOrder: "🛵 New order received!",
+          loadFail: "Could not load, please try again.", slow: "Network is slow, please try again.",
+          kCash: "Cash collected (24h)", kUpi: "UPI collected (24h)", kDelivered: "Delivered (24h)", kPending: "Still to hand over",
+          cashNote: "Once the shopkeeper settles your cash, 'Still to hand over' becomes zero.",
+          cash: "Cash", upi: "UPI", orders: "orders",
+          onTitle: "🟢 You are Online", offTitle: "⚪ You are Offline",
+          onHint: "The shopkeeper can see you are ready to take orders.",
+          offHint: "The shopkeeper will see you as Offline. Switch on to take orders.",
+          statusFail: "Could not change status, please try again.", switchLabel: "Online / Offline"
+        }
+      };
+      function L() { return TX[(typeof state !== "undefined" && state.lang === "en") ? "en" : "hi"]; }
 
       function esc(v) {
         return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -12302,7 +12420,7 @@
           return data;
         } catch (e) {
           if (e && e.name === "AbortError") {
-            var te = new Error("नेटवर्क धीमा है, दोबारा कोशिश करें।");
+            var te = new Error(L().slow);
             te.status = 0;
             throw te;
           }
@@ -12312,29 +12430,52 @@
         }
       }
 
-      function showLogin(msg) {
-        stopTimers();
-        $("riderLoginView").classList.remove("hidden");
-        $("riderDashView").classList.add("hidden");
-        $("riderRefreshBtn").classList.add("hidden");
-        $("riderLogoutBtn").classList.add("hidden");
-        $("riderAppSub").textContent = "लॉगिन करें";
-        var errEl = $("riderLoginError");
-        if (msg) { errEl.textContent = msg; errEl.classList.remove("hidden"); } else { errEl.classList.add("hidden"); }
-      }
-
-      function logout(msg) {
-        token = "";
-        setToken("");
-        lockUntil = {};
-        showLogin(msg || "");
-      }
-
       function stopTimers() {
         if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
         if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
       }
-
+      function stopHeartbeat() { if (hbTimer) { clearInterval(hbTimer); hbTimer = null; } }
+      // Keeps "last seen" fresh even when the app is in the background, so the shopkeeper's Online badge stays correct.
+      function startHeartbeat() {
+        stopHeartbeat();
+        hbTimer = setInterval(function () {
+          if (!token || !isOnline) return;
+          riderFetch("/api/rider/ping", { method: "POST", body: "{}" }).catch(function (e) {
+            if (e && (e.status === 401 || e.code === "RIDER_DISABLED")) endSession(e.message);
+          });
+        }, 60000);
+      }
+      function paintOnline() {
+        var tx = L();
+        var sw = $("riderOnlineSwitch");
+        if (!sw) return;
+        $("riderOnlineTitle").textContent = isOnline ? tx.onTitle : tx.offTitle;
+        $("riderOnlineHint").textContent = isOnline ? tx.onHint : tx.offHint;
+        sw.setAttribute("aria-checked", isOnline ? "true" : "false");
+        sw.setAttribute("aria-label", tx.switchLabel);
+        sw.className = "relative w-14 h-8 rounded-full transition-colors shrink-0 focus:outline-none focus:ring-2 focus:ring-orange-400 " + (isOnline ? "bg-emerald-500" : "bg-slate-300");
+        sw.disabled = onlineBusy;
+        $("riderOnlineKnob").style.transform = isOnline ? "translateX(24px)" : "translateX(0)";
+      }
+      async function toggleOnline() {
+        if (onlineBusy || !token) return;
+        var next = !isOnline;
+        onlineBusy = true;
+        isOnline = next;
+        paintOnline();
+        try {
+          var r = await riderFetch("/api/rider/status", { method: "POST", body: JSON.stringify({ online: next }) });
+          isOnline = !!r.isOnline;
+          showMsg("", false);
+        } catch (e) {
+          isOnline = !next;
+          if (e.status === 401 || e.code === "RIDER_DISABLED") { onlineBusy = false; endSession(e.message); return; }
+          showMsg(e.message || L().statusFail, true);
+        } finally {
+          onlineBusy = false;
+          paintOnline();
+        }
+      }
       function startTimers() {
         stopTimers();
         pollTimer = setInterval(function () {
@@ -12346,12 +12487,29 @@
         tickTimer = setInterval(updateLockClocks, 1000);
       }
 
+      // Session ended / account turned off -> back to the common login modal (Rider tab)
+      function endSession(msg) {
+        token = "";
+        setToken("");
+        lockUntil = {};
+        lastData = null;
+        lastActiveCount = null;
+        isOnline = false;
+        stopTimers();
+        stopHeartbeat();
+        $("riderApp").classList.add("hidden");
+        if (typeof openLoginModal === "function") {
+          openLoginModal("RIDER");
+          var errEl = document.getElementById("adminLoginError");
+          if (errEl && msg) { errEl.textContent = msg; errEl.classList.remove("hidden"); }
+        }
+      }
+
       function fmtClock(sec) {
         sec = Math.max(0, Math.floor(sec));
         var m = Math.floor(sec / 60), s = sec % 60;
         return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
       }
-
       function updateLockClocks() {
         var needRefresh = false;
         document.querySelectorAll("[data-r-lock-clock]").forEach(function (node) {
@@ -12377,110 +12535,169 @@
       }
 
       function activeCardHtml(o, snap) {
+        var tx = L();
         var id = esc(o._id);
-        var items = (o.items || []).map(function (it) { return esc(it.nameHi || it.nameEn) + " × " + esc(it.quantity); }).join(", ");
+        var items = (o.items || []).map(function (it) {
+          var nm = (typeof state !== "undefined" && state.lang === "en") ? (it.nameEn || it.nameHi) : (it.nameHi || it.nameEn);
+          return '<span class="inline-block bg-slate-100 text-slate-800 rounded-md px-2 py-0.5 text-[11px] font-bold mr-1 mb-1">' + esc(nm) + " × " + esc(it.quantity) + "</span>";
+        }).join("");
         var murl = mapUrl(o);
         var pmSaved = snap.pm[o._id] || (o.paymentCollectedMode === "UPI" ? "UPI" : "Cash");
+        var isCooking = o.status === "Cooking";
         var head =
-          '<div class="flex items-center justify-between gap-2">' +
+          '<div class="flex items-start justify-between gap-2 flex-wrap">' +
           '<span class="text-xs font-extrabold bg-slate-100 text-slate-900 px-2 py-0.5 rounded-md">' + esc(o.orderNumber) + "</span>" +
-          '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold ' + (o.status === "Cooking" ? "bg-blue-100 text-blue-800" : "bg-purple-100 text-purple-800") + '">' +
-          (o.status === "Cooking" ? "🍳 तैयार हो रहा है" : "🛵 रास्ते में") + "</span></div>";
+          '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold ' + (isCooking ? "bg-blue-100 text-blue-800" : "bg-purple-100 text-purple-800") + '">' + (isCooking ? tx.cooking : tx.onway) + "</span></div>";
         var body =
-          '<div class="space-y-1 text-sm">' +
-          '<div class="font-extrabold text-slate-900">👤 ' + esc(o.customerName) + "</div>" +
-          '<a href="tel:' + esc(o.phone) + '" class="inline-block text-sm font-extrabold text-emerald-700">📞 ' + esc(o.phone) + " (कॉल करें)</a>" +
+          '<div class="space-y-1.5">' +
+          '<div class="font-extrabold text-slate-900 text-sm">👤 ' + esc(o.customerName) + "</div>" +
+          '<a href="tel:' + esc(o.phone) + '" class="inline-block text-xs font-bold text-emerald-700">📞 ' + esc(o.phone) + " (" + tx.callBtn + ")</a>" +
           '<div class="text-xs font-semibold text-slate-700 leading-relaxed">📍 ' + esc(o.address) + "</div>" +
           (o.customerNote ? '<div class="text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2 py-1">📝 ' + esc(o.customerNote) + "</div>" : "") +
           (murl
-            ? '<a href="' + murl + '" target="_blank" rel="noopener noreferrer" class="block text-center py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">🗺️ नक्शे पर रास्ता खोलें</a>'
-            : '<div class="text-[11px] font-bold text-slate-500">📍 नक्शे की लोकेशन नहीं है — ग्राहक को फ़ोन करें।</div>') +
+            ? '<a href="' + murl + '" target="_blank" rel="noopener noreferrer" class="block text-center py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold">' + tx.mapBtn + "</a>"
+            : '<div class="text-[11px] font-bold text-slate-500">' + tx.noMap + "</div>") +
           "</div>";
         var summary =
-          '<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs space-y-0.5">' +
-          (items ? '<div class="font-semibold text-slate-700">' + items + "</div>" : "") +
-          '<div class="font-extrabold text-slate-900 text-sm">💵 ग्राहक से लेना है: ₹' + esc(o.totalAmount) + "</div></div>";
+          '<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 space-y-1">' +
+          (items ? "<div>" + items + "</div>" : "") +
+          '<div class="font-extrabold text-slate-900 text-sm">' + tx.collect + esc(o.totalAmount) + "</div></div>";
         var action = "";
-        if (o.status === "Cooking") {
+        if (isCooking) {
           action =
-            '<button type="button" data-r-pickup="' + id + '" class="w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-sm font-extrabold">📦 सामान ले लिया — रास्ते में हूँ</button>' +
-            '<p class="text-[11px] text-slate-500 font-semibold text-center">दुकान से सामान लेकर यह बटन दबाइए।</p>';
+            '<button type="button" data-r-pickup="' + id + '" class="w-full py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-extrabold transition active:scale-95">' + tx.pickup + "</button>" +
+            '<p class="text-[11px] text-slate-500 font-semibold text-center">' + tx.pickupHint + "</p>";
         } else {
           var pay =
             '<div class="grid grid-cols-2 gap-2">' +
-            '<label class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-extrabold"><input type="radio" name="pm_' + id + '" data-r-pm="' + id + '" value="Cash" ' + (pmSaved !== "UPI" ? "checked" : "") + "> 💵 नकद मिला</label>" +
-            '<label class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-extrabold"><input type="radio" name="pm_' + id + '" data-r-pm="' + id + '" value="UPI" ' + (pmSaved === "UPI" ? "checked" : "") + "> 📲 UPI मिला</label></div>";
+            '<label class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-extrabold"><input type="radio" name="pm_' + id + '" data-r-pm="' + id + '" value="Cash" ' + (pmSaved !== "UPI" ? "checked" : "") + "> " + tx.cashGot + "</label>" +
+            '<label class="flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white py-2 text-xs font-extrabold"><input type="radio" name="pm_' + id + '" data-r-pm="' + id + '" value="UPI" ' + (pmSaved === "UPI" ? "checked" : "") + "> " + tx.upiGot + "</label></div>";
           if (!o.codeRequired) {
-            action = pay + '<button type="button" data-r-deliver="' + id + '" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">✅ डिलीवर कर दिया</button>';
+            action = pay + '<button type="button" data-r-deliver="' + id + '" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition active:scale-95">' + tx.deliverPlain + "</button>";
           } else if (o.codeBlocked) {
-            action = '<div class="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-extrabold text-red-700 text-center">🔒 गलत कोड बहुत बार डाला गया। कृपया दुकानदार से संपर्क करें।</div>';
+            action = '<div class="rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs font-extrabold text-red-700 text-center">' + tx.blocked + "</div>";
           } else if ((lockUntil[o._id] || 0) > Date.now()) {
             action =
               '<div class="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2.5 text-center space-y-0.5">' +
-              '<div class="text-xs font-extrabold text-amber-900">⏳ गलत कोड 4 बार — कोड डालना कुछ देर के लिए बंद</div>' +
+              '<div class="text-xs font-extrabold text-amber-900">' + tx.lockedTitle + "</div>" +
               '<div class="text-2xl font-black font-mono text-amber-900" data-r-lock-clock="' + id + '">' + fmtClock((lockUntil[o._id] - Date.now()) / 1000) + "</div></div>";
           } else {
             action =
               pay +
-              '<div><label class="block text-[11px] font-extrabold text-slate-600 mb-1">🔐 ग्राहक की स्क्रीन पर दिखा 4 अंकों का कोड</label>' +
-              '<input data-r-code="' + id + '" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" value="' + esc(snap.code[o._id] || "") + '" class="w-full text-center text-3xl font-black tracking-[0.5em] font-mono rounded-xl border-2 border-slate-300 px-3 py-2.5 focus:outline-none focus:border-indigo-600" /></div>' +
+              '<div><label class="block text-[11px] font-bold text-slate-600 mb-1">' + tx.codeLabel + "</label>" +
+              '<input data-r-code="' + id + '" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••" value="' + esc(snap.code[o._id] || "") + '" class="w-full text-center text-3xl font-black tracking-[0.5em] font-mono rounded-xl border border-slate-300 px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-orange-500" /></div>' +
               '<div data-r-err="' + id + '" class="hidden text-xs font-extrabold text-red-600 text-center"></div>' +
-              '<button type="button" data-r-deliver="' + id + '" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">✅ कोड जाँचकर डिलीवर करें</button>' +
-              '<p class="text-[11px] text-slate-500 font-semibold text-center">कोड सिर्फ़ ग्राहक बताएगा। ' + esc(o.codeAttemptsLeft) + " कोशिशें बची हैं।</p>";
+              '<button type="button" data-r-deliver="' + id + '" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold transition active:scale-95">' + tx.deliverCode + "</button>" +
+              '<p class="text-[11px] text-slate-500 font-semibold text-center">' + tx.codeNote(esc(o.codeAttemptsLeft)) + "</p>";
           }
         }
-        return '<section class="bg-white rounded-2xl border-2 ' + (o.status === "Cooking" ? "border-blue-200" : "border-purple-300") + ' shadow-sm p-3.5 space-y-2.5">' + head + body + summary + action + "</section>";
+        return '<div class="bg-white rounded-2xl border ' + (isCooking ? "border-slate-200" : "border-orange-300") + ' p-4 shadow-sm space-y-3">' + head + body + summary + action + "</div>";
       }
 
-      function doneRowHtml(o) {
-        return '<div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs">' +
-          '<span class="font-extrabold text-slate-800">' + esc(o.orderNumber) + ' <span class="text-emerald-700">✅</span></span>' +
-          '<span class="font-mono text-slate-400 tracking-widest">***** ***** *****</span>' +
-          '<span class="font-extrabold text-slate-900">₹' + esc(o.totalAmount) + " (" + (o.paymentCollectedMode === "UPI" ? "UPI" : "नकद") + ")</span></div>";
+      function doneCardHtml(o) {
+        var tx = L();
+        return '<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">' +
+          '<div class="flex items-center justify-between gap-2">' +
+          '<span class="text-xs font-extrabold bg-slate-100 text-slate-900 px-2 py-0.5 rounded-md">' + esc(o.orderNumber) + "</span>" +
+          '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">✅ Delivered</span></div>' +
+          '<div class="text-xs font-semibold text-slate-400 tracking-widest">👤 ***** &nbsp; 📞 ***** &nbsp; 📍 *****</div>' +
+          '<div class="font-extrabold text-slate-900 text-sm">₹' + esc(o.totalAmount) + ' <span class="text-xs font-bold text-slate-500">(' + (o.paymentCollectedMode === "UPI" ? tx.upi : tx.cash) + ")</span></div></div>";
       }
 
-      function render(data) {
+      function kpiHtml(label, value, tone) {
+        return '<div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm text-center">' +
+          '<div class="text-[11px] font-bold text-slate-500">' + label + "</div>" +
+          '<div class="text-xl font-black ' + (tone || "text-slate-900") + '">' + value + "</div></div>";
+      }
+
+      function applyLang() {
+        var tx = L();
+        $("riderRefreshText").textContent = tx.refresh;
+        $("riderLogoutText").textContent = tx.logout;
+        $("riderBackText").textContent = tx.back;
+        $("riderTabOrdersText").textContent = tx.tabOrders;
+        $("riderTabDoneText").textContent = tx.tabDone;
+        $("riderTabCashText").textContent = tx.tabCash;
+        $("riderDoneTitle").textContent = tx.doneTitle;
+        $("riderDoneHint").textContent = tx.doneHint;
+        $("riderCashBannerLabel").textContent = tx.cashLabel;
+        $("riderCashNote").textContent = tx.cashNote;
+        var shop = lastData && lastData.shop ? ((typeof state !== "undefined" && state.lang === "en") ? (lastData.shop.nameEn || lastData.shop.nameHi) : (lastData.shop.nameHi || lastData.shop.nameEn)) : "";
+        $("riderHeaderTitle").textContent = (shop ? shop + " - " : "") + tx.title;
+        paintOnline();
+      }
+
+      function setTab(next) {
+        tab = next;
+        document.querySelectorAll(".rider-tab-btn").forEach(function (b) {
+          var on = b.getAttribute("data-rider-tab") === tab;
+          b.className = "rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap " + (on ? "bg-orange-600 text-white shadow-sm" : "bg-white border border-orange-100 text-slate-700");
+        });
+        $("riderTabOrders").classList.toggle("hidden", tab !== "orders");
+        $("riderTabDone").classList.toggle("hidden", tab !== "done");
+        $("riderTabCash").classList.toggle("hidden", tab !== "cash");
+      }
+
+      function render() {
+        if (!lastData) return;
+        var data = lastData;
+        var tx = L();
         var snap = snapshotInputs();
-        info.name = (data.rider && data.rider.name) || "";
-        info.shop = (data.shop && data.shop.nameHi) || "";
-        $("riderAppSub").textContent = info.name + (info.shop ? " • " + info.shop : "");
-        var cashBox = $("riderCashBox");
-        if (data.cashToHandOver > 0) {
-          cashBox.textContent = "💵 दुकान को देने के लिए आपके पास नकद: ₹" + data.cashToHandOver + " (" + data.cashOrdersCount + " ऑर्डर)";
-          cashBox.classList.remove("hidden");
-        } else {
-          cashBox.classList.add("hidden");
-        }
+        applyLang();
         var orders = data.orders || [];
         orders.forEach(function (o) {
           if (o.codeLockedSeconds > 0) lockUntil[o._id] = Date.now() + o.codeLockedSeconds * 1000;
-          else if (o.status !== "Delivered" && !(o.codeLockedSeconds > 0)) delete lockUntil[o._id];
+          else if (o.status !== "Delivered") delete lockUntil[o._id];
         });
         var active = orders.filter(function (o) { return o.status !== "Delivered"; });
         var done = orders.filter(function (o) { return o.status === "Delivered"; });
+
+        $("riderTabOrdersCount").textContent = active.length;
+        var banner = $("riderCashBanner");
+        if (data.cashToHandOver > 0) {
+          $("riderCashBannerAmt").textContent = "₹" + data.cashToHandOver;
+          $("riderCashBannerSub").textContent = tx.cashSub(data.cashOrdersCount);
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+
         $("riderOrdersList").innerHTML = active.length
           ? active.map(function (o) { return activeCardHtml(o, snap); }).join("")
-          : '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-xs font-bold text-slate-400">अभी आपके पास कोई ऑर्डर नहीं है। नया ऑर्डर मिलते ही यहाँ दिखेगा।</div>';
-        $("riderDoneWrap").classList.toggle("hidden", done.length === 0);
-        $("riderDoneList").innerHTML = done.map(doneRowHtml).join("");
+          : '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-400">' + tx.noOrders + "</div>";
+        $("riderDoneList").innerHTML = done.length
+          ? done.map(doneCardHtml).join("")
+          : '<div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-400">' + tx.noDone + "</div>";
+
+        var cashSum = 0, upiSum = 0;
+        done.forEach(function (o) { if (o.paymentCollectedMode === "UPI") upiSum += Number(o.totalAmount) || 0; else cashSum += Number(o.totalAmount) || 0; });
+        $("riderCashKpis").innerHTML =
+          kpiHtml(tx.kPending, "₹" + (data.cashToHandOver || 0), "text-red-700") +
+          kpiHtml(tx.kDelivered, done.length, "text-slate-900") +
+          kpiHtml(tx.kCash, "₹" + cashSum, "text-emerald-700") +
+          kpiHtml(tx.kUpi, "₹" + upiSum, "text-blue-700");
+
+        // New-order alert (sound-free): toast + vibration
+        if (lastActiveCount !== null && active.length > lastActiveCount) {
+          if (typeof showToast === "function") showToast(tx.newOrder, "info");
+          try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+        }
+        lastActiveCount = active.length;
       }
 
       async function loadOrders(silent) {
         if (loading || !token) return;
         loading = true;
         try {
-          var data = await riderFetch("/api/rider/orders");
-          $("riderLoginView").classList.add("hidden");
-          $("riderDashView").classList.remove("hidden");
-          $("riderRefreshBtn").classList.remove("hidden");
-          $("riderLogoutBtn").classList.remove("hidden");
+          lastData = await riderFetch("/api/rider/orders");
+          if (!onlineBusy && lastData && lastData.rider) isOnline = !!lastData.rider.isOnline;
           if (!silent) showMsg("", false);
-          render(data);
+          render();
         } catch (e) {
           if (e.status === 401 || e.code === "RIDER_DISABLED") {
-            logout(e.message);
+            endSession(e.message);
           } else if (!silent) {
-            showMsg(e.message || "लोड नहीं हो पाया, दोबारा कोशिश करें।", true);
+            showMsg(e.message || L().loadFail, true);
           }
         } finally {
           loading = false;
@@ -12488,38 +12705,37 @@
       }
 
       async function openApp() {
-        $("riderApp").classList.remove("hidden");
         token = getToken();
-        if (!token) { showLogin(""); return; }
+        if (!token) {
+          if (typeof openLoginModal === "function") openLoginModal("RIDER");
+          return;
+        }
+        $("riderApp").classList.remove("hidden");
+        setTab(tab);
+        applyLang();
         startTimers();
+        startHeartbeat();
         await loadOrders(false);
       }
 
-      $("riderLoginForm").addEventListener("submit", async function (e) {
-        e.preventDefault();
-        var btn = $("riderLoginBtn");
-        var errEl = $("riderLoginError");
-        errEl.classList.add("hidden");
-        btn.disabled = true;
-        btn.textContent = "जाँच हो रही है…";
-        try {
-          var res = await riderFetch("/api/rider/login", {
-            method: "POST",
-            body: JSON.stringify({ username: $("riderLoginUser").value.trim(), password: $("riderLoginPass").value }),
-          });
-          token = res.token;
-          setToken(token);
-          $("riderLoginPass").value = "";
-          startTimers();
-          await loadOrders(false);
-        } catch (err) {
-          errEl.textContent = err.message;
-          errEl.classList.remove("hidden");
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "लॉगिन करें";
-        }
-      });
+      // Called by the common login modal (Rider tab)
+      async function login(username, password) {
+        var res = await riderFetch("/api/rider/login", {
+          method: "POST",
+          body: JSON.stringify({ username: username, password: password }),
+        });
+        token = res.token;
+        setToken(token);
+        lastActiveCount = null;
+        lastData = null;
+        $("riderApp").classList.remove("hidden");
+        setTab("orders");
+        applyLang();
+        startTimers();
+        startHeartbeat();
+        await loadOrders(false);
+      }
+      window.grRider = { login: login, open: openApp };
 
       $("riderOrdersList").addEventListener("input", function (e) {
         var t = e.target;
@@ -12529,6 +12745,7 @@
       });
 
       $("riderOrdersList").addEventListener("click", async function (e) {
+        var tx = L();
         var pick = e.target.closest("[data-r-pickup]");
         var del = e.target.closest("[data-r-deliver]");
         if (pick) {
@@ -12536,10 +12753,10 @@
           pick.disabled = true;
           try {
             await riderFetch("/api/rider/orders/" + encodeURIComponent(pid) + "/pickup", { method: "POST", body: "{}" });
-            showMsg("ठीक है — ऑर्डर रास्ते में दिखाया जा रहा है।", false);
+            showMsg(tx.pickedToast, false);
           } catch (err) {
+            if (err.status === 401 || err.code === "RIDER_DISABLED") { endSession(err.message); return; }
             showMsg(err.message, true);
-            if (err.status === 401 || err.code === "RIDER_DISABLED") logout(err.message);
           } finally {
             await loadOrders(true);
           }
@@ -12552,7 +12769,7 @@
           var code = codeInput ? codeInput.value.replace(/\D/g, "") : "";
           var pmNode = document.querySelector('input[data-r-pm="' + did + '"]:checked');
           if (codeInput && code.length !== 4) {
-            if (errNode) { errNode.textContent = "4 अंकों का पूरा कोड डालिए।"; errNode.classList.remove("hidden"); }
+            if (errNode) { errNode.textContent = tx.need4; errNode.classList.remove("hidden"); }
             return;
           }
           del.disabled = true;
@@ -12560,13 +12777,13 @@
             var payload = { paymentMode: pmNode ? pmNode.value : "Cash" };
             if (codeInput) payload.code = code;
             await riderFetch("/api/rider/orders/" + encodeURIComponent(did) + "/deliver", { method: "POST", body: JSON.stringify(payload) });
-            showMsg("✅ डिलीवरी पूरी हुई। ग्राहक की जानकारी छुपा दी गई है।", false);
+            showMsg(tx.doneToast, false);
             await loadOrders(true);
           } catch (err) {
-            if (err.status === 401 || err.code === "RIDER_DISABLED") { logout(err.message); return; }
+            if (err.status === 401 || err.code === "RIDER_DISABLED") { endSession(err.message); return; }
             if (err.code === "CODE_LOCKED") {
               lockUntil[did] = Date.now() + ((err.data && err.data.retryAfterSec) || 900) * 1000;
-              showMsg("गलत कोड 4 बार डाला — 15 मिनट के लिए कोड डालना बंद।", true);
+              showMsg(tx.lockedToast, true);
               await loadOrders(true);
               return;
             }
@@ -12575,9 +12792,7 @@
               await loadOrders(true);
               return;
             }
-            var msg = err.code === "CODE_WRONG"
-              ? "❌ गलत कोड। " + ((err.data && err.data.attemptsLeft) != null ? err.data.attemptsLeft : "") + " कोशिशें बची हैं।"
-              : err.message;
+            var msg = err.code === "CODE_WRONG" ? tx.wrong((err.data && err.data.attemptsLeft) != null ? err.data.attemptsLeft : "") : err.message;
             if (codeInput) { codeInput.value = ""; }
             if (errNode) { errNode.textContent = msg; errNode.classList.remove("hidden"); } else { showMsg(msg, true); }
             del.disabled = false;
@@ -12586,9 +12801,24 @@
         }
       });
 
+      document.querySelectorAll(".rider-tab-btn").forEach(function (b) {
+        b.addEventListener("click", function () { setTab(b.getAttribute("data-rider-tab")); });
+      });
       $("riderRefreshBtn").addEventListener("click", function () { loadOrders(false); });
-      $("riderLogoutBtn").addEventListener("click", function () { logout(""); });
+      $("riderLogoutBtn").addEventListener("click", async function () {
+        // Go Offline first (best effort) so the shopkeeper does not see a logged-out rider as Online.
+        if (token && isOnline) {
+          try { await riderFetch("/api/rider/status", { method: "POST", body: JSON.stringify({ online: false }) }); } catch (e) {}
+        }
+        token = ""; setToken(""); lockUntil = {}; lastData = null; lastActiveCount = null; isOnline = false; stopTimers(); stopHeartbeat();
+        $("riderApp").classList.add("hidden");
+      });
+      $("riderOnlineSwitch").addEventListener("click", toggleOnline);
       $("riderCloseBtn").addEventListener("click", function () { $("riderApp").classList.add("hidden"); stopTimers(); });
+      $("riderLangBtn").addEventListener("click", function () {
+        if (typeof toggleLanguage === "function") toggleLanguage();
+        render();
+      });
 
       var openBtn = $("footerRiderLoginBtn");
       if (openBtn) openBtn.addEventListener("click", openApp);
