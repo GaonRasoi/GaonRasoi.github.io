@@ -2219,6 +2219,21 @@
               <span id="riderSoundboxSwitchKnob" class="inline-block w-3.5 h-3.5 bg-white rounded-full shadow transform translate-x-4 translate-y-[1px] transition-transform"></span>
             </span>
           </button>
+          <!-- Rider 24x7 Always-On Background / App-Closed / Instagram Order Notification + Voice Switch -->
+          <button
+            id="riderBgOrderNotifBtn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            title="ऐप/वेबसाइट बंद होने या कोई भी दूसरा ऐप चलाते समय भी नए डिलीवरी ऑर्डर का वॉयस नोटिफिकेशन पाएँ"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-300 text-xs font-extrabold shadow-sm transition"
+          >
+            <span>📲</span>
+            <span id="riderBgOrderNotifLabel">बैकग्राउंड अलर्ट: बंद</span>
+            <span id="riderBgOrderSwitchTrack" class="relative inline-flex w-8 h-4 rounded-full bg-slate-400 transition-colors shrink-0">
+              <span id="riderBgOrderSwitchKnob" class="inline-block w-3.5 h-3.5 bg-white rounded-full shadow transform translate-x-0.5 translate-y-[1px] transition-transform"></span>
+            </span>
+          </button>
           <button id="riderSilenceSirenBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold animate-bounce shadow">🔇 घंटी बंद</button>
           <button id="riderLangBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">🌐 EN/हिं</button>
           <button id="riderRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">↻ <span id="riderRefreshText">रिफ्रेश</span></button>
@@ -3553,15 +3568,23 @@
       return true; // Dashboard soundbox voice ON by default when panel open
     }
 
+    function isRiderBgOrderNotifEnabled() {
+      const explicitPref = safeStorageGet(localStorage, "gr_rider_bg_order_notif");
+      if (explicitPref === "0") return false;
+      if (explicitPref === "1") return true;
+      const granted = "Notification" in window && Notification.permission === "granted";
+      return granted && safeStorageGet(localStorage, "gr_push_sub_RIDER") === "1";
+    }
+
     function isRiderSoundboxEnabled() {
       const hasNativeSoundbox =
         Boolean(window.GaonRasoiNative) && typeof window.GaonRasoiNative.startOrderSoundbox === "function";
       const explicitPref = safeStorageGet(localStorage, "gr_rider_soundbox_enabled");
       if (explicitPref === "0") return false;
       if (explicitPref === "1") return true;
+      if (isRiderBgOrderNotifEnabled()) return true;
       if (hasNativeSoundbox) return true;
-      const granted = "Notification" in window && Notification.permission === "granted";
-      return granted && safeStorageGet(localStorage, "gr_push_sub_RIDER") === "1";
+      return true;
     }
 
     async function fetchOrReusePulseToken(kind, fallbackAuthToken) {
@@ -3600,6 +3623,8 @@
     let _silentKeepAliveOsc = null;
     const _bgWebSeenOrders = new Set();
     let _bgWebSeenInit = false;
+    const _bgWebSeenRiderOrders = new Set();
+    let _bgWebSeenRiderInit = false;
 
     function startBrowserSilentKeepAlive() {
       try {
@@ -3698,20 +3723,82 @@
       } catch {}
     }
 
+    async function runBrowserBgRiderPulseOnce() {
+      if (!isRiderBgOrderNotifEnabled()) return;
+      if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") return;
+      const riderVisible =
+        document.visibilityState === "visible" &&
+        !document.getElementById("riderApp")?.classList.contains("hidden");
+      if (riderVisible) return;
+
+      const rPulseTok =
+        safeStorageGet(localStorage, "gr_rider_pulse_token_v1") ||
+        safeStorageGet(localStorage, "gr_rider_token") ||
+        "";
+      if (!rPulseTok) return;
+
+      try {
+        const resp = await fetch(`${API_BASE_URL}/api/rider/soundbox-pulse`, {
+          headers: { Authorization: `Bearer ${rPulseTok}` },
+        });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (!data || !data.ok) return;
+        const orders = Array.isArray(data.orders) ? data.orders : [];
+        let newestUnseen = null;
+        for (const o of orders) {
+          if (o && o.orderNumber && !_bgWebSeenRiderOrders.has(o.orderNumber)) {
+            _bgWebSeenRiderOrders.add(o.orderNumber);
+            if (!newestUnseen) newestUnseen = o;
+          }
+        }
+        if (!_bgWebSeenRiderInit) {
+          _bgWebSeenRiderInit = true;
+          return;
+        }
+        if (newestUnseen) {
+          const amt = Number(newestUnseen.totalAmount || 0);
+          const rTxt = buildRiderVoiceTextHi(amt);
+          state.__riderHasUnseenOrder = true;
+          startLoudOrderSiren(rTxt);
+          try {
+            if ("serviceWorker" in navigator && Notification.permission === "granted") {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg && reg.showNotification) {
+                reg.showNotification(`🛵 ₹${amt} का नया ऑर्डर मिला! (${newestUnseen.orderNumber})`, {
+                  body: "दुकानदार ने आपको ऑर्डर भेजा है — तुरंत डिलीवरी शुरू करें!",
+                  tag: `rider-order-${newestUnseen.orderNumber}`,
+                  renotify: true,
+                  requireInteraction: true,
+                  vibrate: [700, 150, 700, 150, 1000],
+                  data: { url: "./?openRider=1", type: "RIDER_ORDER", amount: amt, voiceTextHi: rTxt },
+                });
+              }
+            }
+          } catch {}
+        }
+      } catch {}
+    }
+
     function syncBrowserBgOrderPulseLoop() {
       if (_bgWebPulseTimer) {
         clearInterval(_bgWebPulseTimer);
         _bgWebPulseTimer = null;
       }
-      if (!isAdminBgOrderNotifEnabled()) {
+      const anyBgEnabled = isAdminBgOrderNotifEnabled() || isRiderBgOrderNotifEnabled();
+      if (!anyBgEnabled) {
         stopBrowserSilentKeepAlive();
         return;
       }
       if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
         return; // Native Android Foreground Service runs 24x7 in APK
       }
-      runBrowserBgOrderPulseOnce();
-      _bgWebPulseTimer = setInterval(runBrowserBgOrderPulseOnce, 8000);
+      const tickBoth = () => {
+        runBrowserBgOrderPulseOnce();
+        runBrowserBgRiderPulseOnce();
+      };
+      tickBoth();
+      _bgWebPulseTimer = setInterval(tickBoth, 7500);
     }
 
     // Syncs Vendor/SuperAdmin or Rider session with Native APK 24x7 Foreground Soundbox Service (using 180-day pulse token!)
@@ -3719,7 +3806,7 @@
       try {
         const isRider = String(role || "").toUpperCase() === "RIDER";
         const shouldRunNative = isRider
-          ? isRiderSoundboxEnabled()
+          ? isRiderSoundboxEnabled() || isRiderBgOrderNotifEnabled()
           : isAdminSoundboxEnabled() || isAdminBgOrderNotifEnabled();
         if (!shouldRunNative) {
           return;
@@ -3749,11 +3836,32 @@
     }
 
     window.__syncRiderSoundboxNative = function (riderToken) {
-      if (riderToken && isRiderSoundboxEnabled()) {
+      if (riderToken && (isRiderSoundboxEnabled() || isRiderBgOrderNotifEnabled())) {
         syncNativeApkSoundboxSession("RIDER", riderToken, "");
       } else if (!riderToken) {
         stopNativeApkSoundboxSession("RIDER");
       }
+    };
+
+    window.__activateRider24x7AlertsOnOnline = async function (riderToken) {
+      try {
+        safeStorageSet(localStorage, "gr_rider_bg_order_notif", "1");
+        safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "1");
+        if (riderToken) {
+          await fetchOrReusePulseToken("RIDER", riderToken);
+        }
+        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
+          await syncNativeApkSoundboxSession("RIDER", riderToken, "");
+          if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
+            window.GaonRasoiNative.requestSoundboxPermissions();
+          }
+          syncPushButtonsUI();
+          return;
+        }
+        startBrowserSilentKeepAlive();
+        await subscribeDeviceWebPush("RIDER").catch(() => false);
+        syncPushButtonsUI();
+      } catch {}
     };
 
     // High-power WebAudio siren (dual-oscillator + DynamicsCompressor at 0.85 gain for maximum phone speaker loudness)
@@ -13627,6 +13735,19 @@
         isHi ? "साउंडबॉक्स: बंद" : "Soundbox: OFF",
         true
       );
+
+      const bgRiderOn = isRiderBgOrderNotifEnabled();
+      updateSwitchToggleVisual(
+        "riderBgOrderNotifBtn",
+        "riderBgOrderNotifLabel",
+        "riderBgOrderSwitchTrack",
+        "riderBgOrderSwitchKnob",
+        bgRiderOn,
+        isHi ? "बैकग्राउंड अलर्ट: चालू" : "Background Alert: ON",
+        isHi ? "बैकग्राउंड अलर्ट: बंद" : "Background Alert: OFF",
+        true
+      );
+      syncBrowserBgOrderPulseLoop();
     }
 
     function renderAdminNoticesManageList() {
@@ -13841,8 +13962,9 @@
         if (currentlyOn) {
           safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "0");
           stopLoudOrderSiren();
-          stopNativeApkSoundboxSession("RIDER");
-          await unsubscribeDeviceWebPushRole("RIDER");
+          if (!isRiderBgOrderNotifEnabled()) {
+            stopNativeApkSoundboxSession("RIDER");
+          }
           syncPushButtonsUI();
           showToast("🔇 राइडर साउंडबॉक्स बंद कर दिया गया है।");
           return;
@@ -13851,7 +13973,7 @@
         // Turn ON Rider Soundbox
         safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "1");
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
-          syncNativeApkSoundboxSession("RIDER", rTok, "");
+          await syncNativeApkSoundboxSession("RIDER", rTok, "");
           if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
             window.GaonRasoiNative.requestSoundboxPermissions();
           }
@@ -13862,13 +13984,68 @@
           return;
         }
 
-        await subscribeDeviceWebPush("RIDER").catch(() => false);
         playNewOrderChime();
         speakHindiOrderSoundbox("गाँव रसोई राइडर साउंडबॉक्स चालू हो गया है!");
         syncPushButtonsUI();
         showToast("✅ राइडर साउंडबॉक्स चालू हो गया!");
       } catch (err) {
         showToast(err.message || "साउंडबॉक्स बदलने में त्रुटि आई।", true);
+      }
+    });
+
+    // Rider 24x7 Always-On Background / App-Closed / Instagram Order Notification + Voice Switch
+    document.getElementById("riderBgOrderNotifBtn")?.addEventListener("click", async () => {
+      try {
+        const rTok = localStorage.getItem("gr_rider_token") || sessionStorage.getItem("gr_rider_token") || "";
+        const currentlyOn = isRiderBgOrderNotifEnabled();
+
+        // Turn OFF 24x7 Rider Background Alert
+        if (currentlyOn) {
+          safeStorageSet(localStorage, "gr_rider_bg_order_notif", "0");
+          stopLoudOrderSiren();
+          if (!isAdminBgOrderNotifEnabled()) stopBrowserSilentKeepAlive();
+          if (!isRiderSoundboxEnabled()) {
+            stopNativeApkSoundboxSession("RIDER");
+          }
+          await unsubscribeDeviceWebPushRole("RIDER");
+          syncPushButtonsUI();
+          showToast("🔕 राइडर बैकग्राउंड नोटिफिकेशन बंद कर दिया गया है।");
+          return;
+        }
+
+        // Turn ON 24x7 Rider Background Alert
+        safeStorageSet(localStorage, "gr_rider_bg_order_notif", "1");
+        safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "1");
+        if (rTok) await fetchOrReusePulseToken("RIDER", rTok);
+
+        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
+          await syncNativeApkSoundboxSession("RIDER", rTok, "");
+          if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
+            window.GaonRasoiNative.requestSoundboxPermissions();
+          }
+          playNewOrderChime();
+          speakHindiOrderSoundbox(
+            "राइडर बैकग्राउंड अलर्ट चालू हो गया है! अब ऐप बंद होने या कोई दूसरा ऐप चलाते समय भी नए ऑर्डर का वॉयस नोटिफिकेशन तुरंत मिलेगा।"
+          );
+          syncPushButtonsUI();
+          showToast("✅ राइडर 24×7 बैकग्राउंड ऑर्डर नोटिफिकेशन चालू हो गया!");
+          return;
+        }
+
+        startBrowserSilentKeepAlive();
+        const pushOk = await subscribeDeviceWebPush("RIDER");
+        syncPushButtonsUI();
+        playNewOrderChime();
+        speakHindiOrderSoundbox(
+          "राइडर बैकग्राउंड अलर्ट चालू हो गया है! अब वेबसाइट बंद होने या कोई दूसरा ऐप चलाते समय भी आपको ऑर्डर नोटिफिकेशन मिलेगा।"
+        );
+        if (pushOk) {
+          showToast("✅ राइडर 24×7 बैकग्राउंड नोटिफिकेशन व आवाज़ चालू हो गई!");
+        } else {
+          showToast("⚠️ कृपया Chrome में Notification Allow करें ताकि वेबसाइट बंद होने पर भी अलर्ट मिले!", true);
+        }
+      } catch (err) {
+        showToast(err.message || "बैकग्राउंड अलर्ट बदलने में त्रुटि आई।", true);
       }
     });
 
@@ -13956,8 +14133,9 @@
             }
           } else if (d.payload.type === "RIDER_ORDER") {
             const rTxt = d.payload.voiceTextHi || buildRiderVoiceTextHi(d.payload.amount || 0);
+            if (d.payload.orderNumber) _bgWebSeenRiderOrders.add(d.payload.orderNumber);
             state.__riderHasUnseenOrder = true;
-            if (isRiderSoundboxEnabled()) {
+            if (isRiderSoundboxEnabled() || isRiderBgOrderNotifEnabled()) {
               startLoudOrderSiren(rTxt);
             }
           } else if (d.payload.type === "PROMO_OFFER") {
@@ -14079,8 +14257,8 @@
           cashNote: "दुकानदार जब आपका नकद हिसाब 'सेटल' कर देगा, तब 'दुकान को देना बाकी' शून्य हो जाएगा।",
           cash: "नकद", upi: "UPI", orders: "ऑर्डर",
           onTitle: "🟢 आप ऑनलाइन हैं", offTitle: "⚪ आप ऑफ़लाइन हैं",
-          onHint: "दुकानदार को दिख रहा है कि आप ऑर्डर लेने के लिए तैयार हैं।",
-          offHint: "दुकानदार को आप ऑफ़लाइन दिखेंगे। ऑर्डर लेने के लिए स्विच ऑन कीजिए।",
+          onHint: "एक बार ऑनलाइन करने पर आप हमेशा ऑनलाइन रहेंगे (चाहे ऐप/वेबसाइट बंद हो) और हर नए ऑर्डर का अलर्ट मिलेगा।",
+          offHint: "दुकानदार को आप ऑफ़लाइन दिखेंगे। डिलीवरी ऑर्डर और अलर्ट पाने के लिए स्विच ऑन कीजिए।",
           statusFail: "स्टेटस बदल नहीं पाया, फिर कोशिश कीजिए।", switchLabel: "ऑनलाइन / ऑफ़लाइन"
         },
         en: {
@@ -14104,8 +14282,8 @@
           cashNote: "Once the shopkeeper settles your cash, 'Still to hand over' becomes zero.",
           cash: "Cash", upi: "UPI", orders: "orders",
           onTitle: "🟢 You are Online", offTitle: "⚪ You are Offline",
-          onHint: "The shopkeeper can see you are ready to take orders.",
-          offHint: "The shopkeeper will see you as Offline. Switch on to take orders.",
+          onHint: "Once Online, you stay Online even after closing the app/website & receive instant order alerts.",
+          offHint: "The shopkeeper will see you as Offline. Switch on to stay Online and receive orders.",
           statusFail: "Could not change status, please try again.", switchLabel: "Online / Offline"
         }
       };
@@ -14197,6 +14375,13 @@
           var r = await riderFetch("/api/rider/status", { method: "POST", body: JSON.stringify({ online: next }) });
           isOnline = !!r.isOnline;
           showMsg("", false);
+          if (isOnline && typeof window.__activateRider24x7AlertsOnOnline === "function") {
+            window.__activateRider24x7AlertsOnOnline(token);
+            if (typeof playNewOrderChime === "function") playNewOrderChime();
+            if (typeof speakHindiOrderSoundbox === "function") {
+              speakHindiOrderSoundbox("आप ऑनलाइन हो गए हैं! अब ऐप या वेबसाइट बंद होने पर भी हर नए ऑर्डर का अलर्ट मिलेगा।");
+            }
+          }
         } catch (e) {
           isOnline = !next;
           if (e.status === 401 || e.code === "RIDER_DISABLED") { onlineBusy = false; endSession(e.message); return; }
@@ -14641,6 +14826,7 @@
         if (token && isOnline) {
           try { await riderFetch("/api/rider/status", { method: "POST", body: JSON.stringify({ online: false }) }); } catch (e) {}
         }
+        try { localStorage.removeItem("gr_rider_pulse_token_v1"); } catch (e) {}
         if (typeof window.__syncRiderSoundboxNative === "function") window.__syncRiderSoundboxNative("");
         token = ""; setToken(""); lockUntil = {}; lastData = null; lastActiveCount = null; isOnline = false; stopTimers(); stopHeartbeat();
         $("riderApp").classList.add("hidden");
@@ -14662,5 +14848,5 @@
     })();
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6532aeabb7184dd',t:'MTc5NjQ3NDkzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6532aeabb7184dd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
