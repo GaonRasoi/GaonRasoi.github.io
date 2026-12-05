@@ -1,9 +1,10 @@
 /* ============================================================================
- * GAON RASOI — LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js)
+ * GAON RASOI — LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js v2)
  * Receives encrypted RFC 8291 VAPID pushes even when phone is locked & Chrome closed!
+ * Forwards exact ₹ amount & Hindi voice text to open tabs / TWA for Soundbox speech!
  * ============================================================================ */
 
-const SW_VERSION = 'gaonrasoi-sw-v1';
+const SW_VERSION = 'gaonrasoi-sw-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -24,6 +25,9 @@ self.addEventListener('push', (event) => {
     url: './',
     tag: 'gaonrasoi-push',
     requireInteraction: false,
+    amount: 0,
+    orderNumber: '',
+    voiceTextHi: '',
     vibrate: [300, 120, 300],
   };
 
@@ -45,6 +49,13 @@ self.addEventListener('push', (event) => {
     payload.type === 'RIDER_ORDER' ||
     payload.type === 'DELIVERY_ALERT';
 
+  const actions =
+    payload.type === 'NEW_ORDER'
+      ? [{ action: 'accept_now', title: '👨‍🍳 अभी खोलकर स्वीकार करें' }]
+      : payload.type === 'RIDER_ORDER'
+      ? [{ action: 'deliver_now', title: '🛵 डिलीवरी पैनल खोलें' }]
+      : [];
+
   const notifOptions = {
     body: payload.body,
     icon: ICON_SVG_DATA_URI,
@@ -55,11 +66,15 @@ self.addEventListener('push', (event) => {
     vibrate: Array.isArray(payload.vibrate)
       ? payload.vibrate
       : isUrgentAlarm
-      ? [600, 180, 600, 180, 750, 200, 900]
+      ? [700, 150, 700, 150, 900, 180, 1200, 180, 1200]
       : [280, 120, 280],
+    actions,
     data: {
       url: payload.url || './',
       type: payload.type || 'GENERAL',
+      amount: Number(payload.amount || 0),
+      orderNumber: payload.orderNumber || '',
+      voiceTextHi: payload.voiceTextHi || '',
       couponCode: payload.couponCode || '',
     },
   };
@@ -67,7 +82,6 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     Promise.all([
       self.registration.showNotification(payload.title || '🍛 गाँव रसोई', notifOptions),
-      // Also notify any open tabs immediately so in-app continuous siren rings without waiting for poll!
       self.clients
         .matchAll({ type: 'window', includeUncontrolled: true })
         .then((clientList) => {
@@ -85,7 +99,11 @@ self.addEventListener('push', (event) => {
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
   const data = (event.notification && event.notification.data) || {};
-  const relUrl = data.url || './';
+  let relUrl = data.url || './';
+  if (data.amount && (data.type === 'NEW_ORDER' || data.type === 'RIDER_ORDER')) {
+    const sep = relUrl.includes('?') ? '&' : '?';
+    relUrl = `${relUrl}${sep}voiceAmt=${encodeURIComponent(data.amount)}&voiceRole=${encodeURIComponent(data.type)}`;
+  }
   const targetUrl = new URL(relUrl, self.location.origin).href;
 
   event.waitUntil(
