@@ -7563,10 +7563,22 @@
       try {
         if (isBackground) {
           // Lightweight background sync: fetch ONLY orders & shop wallet status (saves ~85% data & DB load)
-          const [ordersRes, verifyRes] = await Promise.all([
+          const [ordersRes, verifyRes, ridersBgRes] = await Promise.all([
             apiFetch("/api/admin/orders", {}, true),
             apiFetch("/api/admin/verify", {}, true),
+            // Riders are refreshed too, so the shopkeeper sees the rider's Online/Offline status live.
+            apiFetch("/api/admin/riders", {}, true).catch(() => null),
           ]);
+          if (ridersBgRes && Array.isArray(ridersBgRes.riders)) {
+            const ridersChanged = JSON.stringify(ridersBgRes.riders) !== JSON.stringify(state.adminRiders);
+            if (ridersChanged) {
+              state.adminRiders = ridersBgRes.riders;
+              const ridersListEl = document.getElementById("adminRidersList");
+              const typingInRiders = ridersListEl && document.activeElement && ridersListEl.contains(document.activeElement);
+              // Re-draw only when something really changed, so a half-typed rider password box is not wiped.
+              if (ridersListEl && !typingInRiders) renderAdminRiders();
+            }
+          }
           if (verifyRes && verifyRes.shop) {
             state.adminShopInfo = verifyRes.shop;
             state.adminRole = verifyRes.role || state.adminRole;
