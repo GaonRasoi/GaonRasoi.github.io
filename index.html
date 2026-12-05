@@ -436,29 +436,29 @@
             <path d="M3 11h18M5 11a7 7 0 0 0 14 0M12 4v2M8 5l.5 1.5M16 5l-.5 1.5M7 19h10" />
           </svg>
         </button>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <h1 id="headerShopName" class="text-[13px] sm:text-lg font-extrabold text-slate-900 leading-tight">गाँव रसोई</h1>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <h1 id="headerShopName" class="text-[13px] sm:text-lg font-extrabold text-slate-900 leading-tight truncate">गाँव रसोई</h1>
             <span id="headerStatusBadge" class="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
               <span id="headerStatusText">खुला है</span>
             </span>
           </div>
-          <p id="headerTagline" class="text-[10px] sm:text-xs text-slate-500 leading-snug line-clamp-2 sm:line-clamp-1">ताज़ा खाना • ₹199+ पर फ़्री डिलीवरी • न्यूनतम ₹60</p>
+          <p id="headerTagline" class="text-[10px] sm:text-xs text-slate-500 leading-snug truncate">ताज़ा खाना • ₹199+ पर फ़्री डिलीवरी • न्यूनतम ₹60</p>
         </div>
       </div>
 
       <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <a id="headerCallBtn" href="#" class="hidden px-2 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">📞</a>
         <button
           id="headerNotifBtn"
           type="button"
-          aria-label="Enable Offer Notifications"
-          title="ऑफ़र व ऑर्डर अलर्ट चालू करें"
+          aria-label="Customer Offers & Notifications"
+          title="ग्राहक ऑफ़र, कूपन व सूचनाएँ देखें"
           class="relative inline-flex items-center justify-center px-2 py-1.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold transition active:scale-95"
         >
           <span id="headerNotifIcon">🔔</span>
-          <span id="headerNotifDot" class="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          <span id="headerNotifBadge" class="hidden min-w-[16px] h-[16px] px-1 ml-0.5 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center">0</span>
+          <span id="headerNotifDot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white animate-ping"></span>
         </button>
         <button
           id="themeToggleBtn"
@@ -520,21 +520,6 @@
       </button>
     </div>
     <div id="serverBanner" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-medium border"></div>
-
-    <!-- 1-Tap Daily Coupon & Order Status Lock-Screen Notification Opt-In Card -->
-    <div id="customerPushOptInCard" class="hidden rounded-2xl bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50 border border-amber-300 px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-2.5">
-      <div class="min-w-0 flex items-center gap-2.5">
-        <span class="w-9 h-9 rounded-xl bg-orange-600 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">🎁</span>
-        <div class="min-w-0">
-          <div id="custPushOptTitle" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">रोज़ाना फ़्री डिलीवरी व ताज़ा कूपन अलर्ट पाएँ!</div>
-          <p id="custPushOptDesc" class="text-[11px] font-semibold text-slate-600 leading-snug">लॉक मोबाइल पर भी खास ऑफ़र और ऑर्डर की लाइव घंटी तुरंत मिलेगी (100% मुफ़्त)।</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="enableCustPushBtn" type="button" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition active:scale-95">🔔 चालू करें</button>
-        <button id="dismissCustPushBtn" type="button" aria-label="Dismiss" class="w-7 h-7 rounded-lg bg-white/80 hover:bg-white border border-amber-200 text-slate-500 text-xs font-bold">✕</button>
-      </div>
-    </div>
 
     <div id="announcementBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-2">
       <span>📢</span>
@@ -650,10 +635,6 @@
           <p id="footerBrandSub" class="text-[11px] text-slate-500 font-medium">खोह और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <a id="footerCallLink" href="#" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-bold transition">
-            <span>📞</span>
-            <span id="footerCallLabel">कॉल करें</span>
-          </a>
           <button id="footerVendorLoginBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-slate-700 hover:text-orange-800 text-[11px] font-bold transition">
             <span>🏪</span>
             <span id="footerVendorLoginLabel">दुकानदार लॉगिन</span>
@@ -667,7 +648,11 @@
 
       <div class="space-y-1.5">
         <div id="footerLinksTitle" class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">महत्वपूर्ण जानकारी व नीतियाँ</div>
-        <nav aria-label="Footer Links" class="flex flex-wrap gap-1.5">
+        <nav aria-label="Footer Links" class="flex flex-wrap items-center gap-1.5">
+          <a id="footerCallLink" href="#" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold transition">
+            <span>📞</span>
+            <span id="footerCallLabel">कॉल करें</span>
+          </a>
           <button type="button" data-legal-page="about" class="footer-legal-link px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-slate-700 hover:text-orange-800 text-[11px] font-bold transition"></button>
           <button type="button" data-legal-page="contact" class="footer-legal-link px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-slate-700 hover:text-orange-800 text-[11px] font-bold transition"></button>
           <button type="button" data-legal-page="privacy" class="footer-legal-link px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-slate-700 hover:text-orange-800 text-[11px] font-bold transition"></button>
@@ -1196,17 +1181,22 @@
           <h2 id="adminHeaderTitle" class="font-extrabold text-base sm:text-lg truncate">गाँव रसोई - एडमिन पैनल</h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <button id="adminPushSubBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold border border-indigo-400 shadow-sm">
-            🔊 <span id="adminPushSubLabel">साउंडबॉक्स चालू करें</span>
-          </button>
-          <button id="adminTestVoiceBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm">
-            📢 आवाज़ टेस्ट
+          <!-- Soundbox ON / OFF Toggle Switch -->
+          <button
+            id="adminPushSubBtn"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-extrabold transition shadow-sm"
+          >
+            <span>🔊</span>
+            <span id="adminPushSubLabel">साउंडबॉक्स: चालू</span>
+            <span id="adminSoundboxSwitchTrack" class="relative inline-flex w-9 h-5 rounded-full bg-emerald-500 transition-colors shrink-0">
+              <span id="adminSoundboxSwitchKnob" class="inline-block w-4 h-4 bg-white rounded-full shadow transform translate-x-4 translate-y-0.5 transition-transform"></span>
+            </span>
           </button>
           <button id="adminSilenceSirenBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold animate-bounce shadow">
             🔇 घंटी बंद करें
-          </button>
-          <button id="adminAutoRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-bold border border-emerald-500">
-            🔔 <span id="autoRefreshLabel">ऑटो-अलर्ट: चालू</span>
           </button>
           <button id="adminLangBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700">🌐 EN/हिं</button>
           <button id="adminRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700">↻ <span id="adminRefreshText">रिफ्रेश</span></button>
@@ -1692,11 +1682,15 @@
                 <button type="button" data-push-tpl="evening" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-pink-200">🍔 शाम का स्पेशल नाश्ता</button>
               </div>
               <button id="sendBroadcastPushBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition active:scale-95">
-                🚀 सभी ग्राहकों को मुफ़्त भेजें
+                🚀 होम-पेज 🔔 और ग्राहकों के मोबाइल पर भेजें
               </button>
             </div>
             <p id="pushBroadcastResultMsg" class="hidden text-xs font-bold text-emerald-300"></p>
           </form>
+          <div id="adminNoticesManageWrap" class="hidden pt-3 border-t border-indigo-800/80 space-y-2">
+            <div class="text-[11px] font-extrabold text-amber-300">📋 होम पेज 🔔 में लाइव दिख रही सूचनाएँ (हटाने के लिए 🗑️ दबाएँ):</div>
+            <div id="adminNoticesManageList" class="space-y-1.5 max-h-48 overflow-y-auto"></div>
+          </div>
         </div>
       </section>
 
@@ -1885,6 +1879,44 @@
         <div id="mpVillagePills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
       <div id="mpShopsGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- CUSTOMER NOTIFICATIONS, OFFERS & COUPONS MODAL (Strictly Customer-Only) -->
+  <div id="customerNotificationsModal" class="hidden fixed inset-0 z-[66] bg-slate-900/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-lg w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
+      <div class="px-5 py-4 border-b border-orange-100 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">🔔</span>
+          <div class="min-w-0">
+            <h3 id="custNotifModalTitle" class="text-base font-extrabold text-slate-900 truncate">ऑफ़र, कूपन व ज़रूरी सूचनाएँ</h3>
+            <p id="custNotifModalSub" class="text-[11px] font-medium text-slate-600 truncate">दुकानदार और एडमिन द्वारा भेजे गए ताज़ा ऑफ़र व अपडेट</p>
+          </div>
+        </div>
+        <button id="closeCustomerNotifModalBtn" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold shrink-0">✕</button>
+      </div>
+
+      <!-- Optional Customer Lock-Screen Alert Toggle Bar inside Bell Modal -->
+      <div id="custNotifPushToggleWrap" class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <div id="custNotifPushTitle" class="text-xs font-extrabold text-slate-800">📲 नए ऑफ़र का लॉक-स्क्रीन अलर्ट</div>
+          <p id="custNotifPushSub" class="text-[10px] text-slate-500 font-medium">नया कूपन या सूचना आते ही मोबाइल पर तुरंत घंटी बजेगी</p>
+        </div>
+        <button
+          id="custNotifPushSwitchBtn"
+          type="button"
+          role="switch"
+          aria-checked="false"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-800 shadow-sm shrink-0 transition"
+        >
+          <span id="custNotifPushSwitchLabel">बंद</span>
+          <span id="custNotifPushSwitchTrack" class="relative inline-flex w-8 h-4 rounded-full bg-slate-300 transition-colors">
+            <span id="custNotifPushSwitchKnob" class="inline-block w-3.5 h-3.5 bg-white rounded-full shadow transform translate-x-0.5 translate-y-[1px] transition-transform"></span>
+          </span>
+        </button>
+      </div>
+
+      <div id="customerNotificationsList" class="p-4 overflow-y-auto space-y-3 flex-1 bg-orange-50/25"></div>
     </div>
   </div>
 
@@ -2158,8 +2190,20 @@
           <h2 id="riderHeaderTitle" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">रायडर पैनल</h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
-          <button id="riderPushSubBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold shadow-sm">🔊 <span id="riderPushSubLabel">साउंडबॉक्स</span></button>
-          <button id="riderTestVoiceBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold shadow-sm">📢 टेस्ट</button>
+          <!-- Rider Soundbox ON / OFF Toggle Switch -->
+          <button
+            id="riderPushSubBtn"
+            type="button"
+            role="switch"
+            aria-checked="true"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-orange-50 text-slate-800 border border-orange-200 text-xs font-extrabold shadow-sm transition"
+          >
+            <span>🔊</span>
+            <span id="riderPushSubLabel">साउंडबॉक्स: चालू</span>
+            <span id="riderSoundboxSwitchTrack" class="relative inline-flex w-8 h-4 rounded-full bg-emerald-500 transition-colors shrink-0">
+              <span id="riderSoundboxSwitchKnob" class="inline-block w-3.5 h-3.5 bg-white rounded-full shadow transform translate-x-4 translate-y-[1px] transition-transform"></span>
+            </span>
+          </button>
           <button id="riderSilenceSirenBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold animate-bounce shadow">🔇 घंटी बंद</button>
           <button id="riderLangBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">🌐 EN/हिं</button>
           <button id="riderRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">↻ <span id="riderRefreshText">रिफ्रेश</span></button>
@@ -3157,6 +3201,8 @@
       adminRiders: [],
       adminCustomers: [],
       adminCoupons: [],
+      notices: [],
+      adminNotices: [],
       adminSettingsData: null,
       adminBlockedList: [],
       autoRefreshEnabled: true,
@@ -3469,9 +3515,39 @@
       return "राइडर भाई ध्यान दें! नया ऑर्डर मिला है। जल्दी से डिलीवरी करें!";
     }
 
+    function isAdminSoundboxEnabled() {
+      const hasNativeSoundbox =
+        Boolean(window.GaonRasoiNative) && typeof window.GaonRasoiNative.startOrderSoundbox === "function";
+      const explicitPref = safeStorageGet(localStorage, "gr_admin_soundbox_enabled");
+      if (explicitPref === "0") return false;
+      if (explicitPref === "1") return true;
+      if (hasNativeSoundbox) return true; // Default ON inside GaonRasoi APK once logged in
+      const granted = "Notification" in window && Notification.permission === "granted";
+      return (
+        granted &&
+        (safeStorageGet(localStorage, "gr_push_sub_VENDOR") === "1" ||
+          safeStorageGet(localStorage, "gr_push_sub_SUPER_ADMIN") === "1")
+      );
+    }
+
+    function isRiderSoundboxEnabled() {
+      const hasNativeSoundbox =
+        Boolean(window.GaonRasoiNative) && typeof window.GaonRasoiNative.startOrderSoundbox === "function";
+      const explicitPref = safeStorageGet(localStorage, "gr_rider_soundbox_enabled");
+      if (explicitPref === "0") return false;
+      if (explicitPref === "1") return true;
+      if (hasNativeSoundbox) return true;
+      const granted = "Notification" in window && Notification.permission === "granted";
+      return granted && safeStorageGet(localStorage, "gr_push_sub_RIDER") === "1";
+    }
+
     // Syncs Vendor/SuperAdmin or Rider session with Native APK 24x7 Foreground Soundbox Service
     function syncNativeApkSoundboxSession(role, authToken, shopId) {
       try {
+        const isRider = String(role || "").toUpperCase() === "RIDER";
+        if (isRider ? !isRiderSoundboxEnabled() : !isAdminSoundboxEnabled()) {
+          return;
+        }
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
           if (authToken) {
             window.GaonRasoiNative.startOrderSoundbox(
@@ -3496,9 +3572,9 @@
     }
 
     window.__syncRiderSoundboxNative = function (riderToken) {
-      if (riderToken) {
+      if (riderToken && isRiderSoundboxEnabled()) {
         syncNativeApkSoundboxSession("RIDER", riderToken, "");
-      } else {
+      } else if (!riderToken) {
         stopNativeApkSoundboxSession("RIDER");
       }
     };
@@ -3845,6 +3921,7 @@
         }
         state.menu = cached.menu;
         state.coupons = Array.isArray(cached.coupons) ? cached.coupons : [];
+        state.notices = Array.isArray(cached.notices) ? cached.notices : [];
         state.isInitialStoreLoading = false;
         const loader = document.getElementById("menuLoader");
         if (loader) loader.classList.add("hidden");
@@ -4331,6 +4408,7 @@
         }
         state.menu = data.menu || [];
         state.coupons = data.coupons || [];
+        state.notices = Array.isArray(data.notices) ? data.notices : [];
 
         try {
           localStorage.setItem(
@@ -4339,6 +4417,7 @@
               settings: state.settings,
               menu: state.menu,
               coupons: state.coupons,
+              notices: state.notices,
               ts: Date.now(),
             })
           );
@@ -4371,6 +4450,7 @@
           s: state.settings,
           m: state.menu,
           c: state.coupons,
+          n: state.notices,
           mp: state.marketplace?.summary,
         });
         const storeChanged = state._lastStoreDataSig !== nextStoreSig;
@@ -4428,15 +4508,6 @@
           : `Delivery ₹${s.deliveryCharge}`;
       const minPart = state.lang === "hi" ? `न्यूनतम ₹${s.minOrderAmount}` : `Min ₹${s.minOrderAmount}`;
       document.getElementById("headerTagline").textContent = `${freePart} • ${minPart}${hrs ? ` • ${hrs}` : ""}`;
-
-      const callBtn = document.getElementById("headerCallBtn");
-      const cleanSupport = normalizeIndianPhone(s.supportPhone || "");
-      if (cleanSupport) {
-        callBtn.href = `tel:${cleanSupport}`;
-        callBtn.classList.remove("hidden");
-      } else {
-        callBtn.classList.add("hidden");
-      }
 
       const annBanner = document.getElementById("announcementBanner");
       const annMsg = state.lang === "hi" ? s.announcementHi : s.announcementEn;
@@ -4553,7 +4624,9 @@
       document.getElementById("adminLoginDesc").textContent = t("adminLoginDesc");
       document.getElementById("adminLoginSubmitText").textContent = t("adminLoginBtn");
       document.getElementById("adminHeaderTitle").textContent = t("adminHeaderTitle");
-      document.getElementById("autoRefreshLabel").textContent = state.autoRefreshEnabled ? t("autoRefreshOn") : t("autoRefreshOff");
+      const autoRefLbl = document.getElementById("autoRefreshLabel");
+      if (autoRefLbl) autoRefLbl.textContent = state.autoRefreshEnabled ? t("autoRefreshOn") : t("autoRefreshOff");
+      if (typeof syncPushButtonsUI === "function") syncPushButtonsUI();
       document.getElementById("adminRefreshText").textContent = t("refresh");
       document.getElementById("adminLogoutText").textContent = t("logout");
       document.getElementById("adminBackShopText").textContent = t("backToShop");
@@ -7095,6 +7168,10 @@
       renderQuickSearchChips();
       renderCategoryPills();
       renderStorefrontCoupons();
+      if (typeof syncCustomerNotifBellBadge === "function") syncCustomerNotifBellBadge();
+      if (!document.getElementById("customerNotificationsModal")?.classList.contains("hidden")) {
+        if (typeof renderCustomerNotificationsModal === "function") renderCustomerNotificationsModal();
+      }
       renderMenuGrid();
       renderFloatingCart();
       renderRecentOrderCard();
@@ -8259,7 +8336,9 @@
           if (state.lastPendingCount !== null && (newPendingCount > state.lastPendingCount || unannounced)) {
             const targetOrd = unannounced || pendingList[0];
             if (targetOrd && targetOrd.orderNumber) _announcedAdminOrderNums.add(targetOrd.orderNumber);
-            startLoudOrderSiren(buildVendorVoiceTextHi(targetOrd?.totalAmount || 0));
+            if (isAdminSoundboxEnabled()) {
+              startLoudOrderSiren(buildVendorVoiceTextHi(targetOrd?.totalAmount || 0));
+            }
           } else if (newPendingCount === 0) {
             stopLoudOrderSiren();
           }
@@ -10957,17 +11036,6 @@
       }
     });
 
-    document.getElementById("adminAutoRefreshBtn").addEventListener("click", () => {
-      state.autoRefreshEnabled = !state.autoRefreshEnabled;
-      const btn = document.getElementById("adminAutoRefreshBtn");
-      btn.className = state.autoRefreshEnabled
-        ? "px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-xs font-bold border border-emerald-500"
-        : "px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700";
-      document.getElementById("autoRefreshLabel").textContent = state.autoRefreshEnabled ? t("autoRefreshOn") : t("autoRefreshOff");
-      if (state.autoRefreshEnabled) startAdminAutoRefresh();
-      else stopAdminAutoRefresh();
-    });
-
     document.getElementById("shuffleMenuBtn").addEventListener("click", () => rotateMenuDiscovery(true));
     document.getElementById("refreshMenuBtn").addEventListener("click", async () => {
       try {
@@ -13092,15 +13160,250 @@
       return true;
     }
 
+    async function unsubscribeDeviceWebPushRole(roleKey) {
+      try {
+        if ("serviceWorker" in navigator && "PushManager" in window) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
+          if (sub && sub.endpoint) {
+            await apiFetch("/api/push/unsubscribe", {
+              method: "POST",
+              body: JSON.stringify({ endpoint: sub.endpoint }),
+            }).catch(() => {});
+          }
+        }
+      } catch {}
+      if (roleKey) localStorage.removeItem(`gr_push_sub_${roleKey}`);
+    }
+
+    function getCustomerNotificationFeedItems() {
+      const items = [];
+      const s = state.settings || {};
+      const isHi = state.lang === "hi";
+      const annTxt = String((isHi ? s.announcementHi : s.announcementEn) || s.announcementHi || s.announcementEn || "").trim();
+      if (annTxt) {
+        items.push({
+          id: `ann_${s.shopId || "shop"}_${annTxt.slice(0, 24)}`,
+          kind: "ANNOUNCEMENT",
+          sender: (isHi ? s.shopNameHi : s.shopNameEn) || "दुकान सूचना",
+          title: isHi ? "📢 दुकान की ज़रूरी सूचना" : "📢 Important Shop Notice",
+          body: annTxt,
+          couponCode: "",
+          createdAt: null,
+        });
+      }
+      (state.notices || []).forEach((n) => {
+        if (!n || !n.title) return;
+        items.push({
+          id: `ntc_${n._id || n.title}`,
+          kind: n.senderRole === "SUPER_ADMIN" ? "SUPER_NOTICE" : "SHOP_NOTICE",
+          sender:
+            n.senderRole === "SUPER_ADMIN"
+              ? (isHi ? "👑 गाँव रसोई ऑफ़िशियल" : "👑 Gaon Rasoi Official")
+              : (isHi ? n.shopNameHi || s.shopNameHi || "दुकान" : n.shopNameEn || s.shopNameEn || "Shop"),
+          title: n.title,
+          body: n.body || "",
+          couponCode: n.couponCode || "",
+          createdAt: n.createdAt || null,
+        });
+      });
+      (state.coupons || []).forEach((c) => {
+        if (!c || !c.code) return;
+        const discTxt =
+          c.applyTarget === "FREE_DELIVERY" || c.discountType === "FREE_DELIVERY"
+            ? (isHi ? "100% फ़्री होम डिलीवरी" : "100% Free Home Delivery")
+            : c.discountType === "PERCENT"
+            ? `${c.discountValue}% ${isHi ? "छूट" : "OFF"}${c.maxDiscount > 0 ? ` (${isHi ? "अधिकतम" : "up to"} ₹${c.maxDiscount})` : ""}`
+            : `₹${c.discountValue} ${isHi ? "की सीधी छूट" : "Flat OFF"}`;
+        const minTxt = c.minOrderAmount > 0 ? (isHi ? ` • न्यूनतम ऑर्डर ₹${c.minOrderAmount}` : ` • Min order ₹${c.minOrderAmount}`) : "";
+        items.push({
+          id: `cp_${c._id || c.code}`,
+          kind: "COUPON",
+          sender: (isHi ? s.shopNameHi : s.shopNameEn) || "ऑफ़र कूपन",
+          title: (isHi ? c.titleHi : c.titleEn) || c.titleHi || `🎟️ स्पेशल कूपन: ${c.code}`,
+          body: `${discTxt}${minTxt}`,
+          couponCode: c.code,
+          createdAt: null,
+        });
+      });
+      return items;
+    }
+
+    function syncCustomerNotifBellBadge() {
+      const feed = getCustomerNotificationFeedItems();
+      const total = feed.length;
+      const seenRaw = safeStorageGet(localStorage, "gr_seen_cust_notif_ids_v1") || "[]";
+      let seenSet = new Set();
+      try {
+        seenSet = new Set(JSON.parse(seenRaw));
+      } catch {}
+      const unseenCount = feed.filter((it) => !seenSet.has(it.id)).length;
+
+      const badge = document.getElementById("headerNotifBadge");
+      const dot = document.getElementById("headerNotifDot");
+      const icon = document.getElementById("headerNotifIcon");
+      if (icon) icon.textContent = "🔔";
+      if (badge) {
+        if (total > 0) {
+          badge.textContent = String(total > 9 ? "9+" : total);
+          badge.classList.remove("hidden");
+        } else {
+          badge.classList.add("hidden");
+        }
+      }
+      if (dot) {
+        dot.classList.toggle("hidden", unseenCount === 0);
+      }
+    }
+
+    function markAllCustomerNotifsSeen() {
+      try {
+        const ids = getCustomerNotificationFeedItems().map((it) => it.id);
+        safeStorageSet(localStorage, "gr_seen_cust_notif_ids_v1", JSON.stringify(ids.slice(0, 60)));
+      } catch {}
+      syncCustomerNotifBellBadge();
+    }
+
+    function renderCustomerNotificationsModal() {
+      const listEl = document.getElementById("customerNotificationsList");
+      if (!listEl) return;
+      const isHi = state.lang === "hi";
+      const titleEl = document.getElementById("custNotifModalTitle");
+      const subEl = document.getElementById("custNotifModalSub");
+      if (titleEl) titleEl.textContent = isHi ? "ऑफ़र, कूपन व ज़रूरी सूचनाएँ" : "Offers, Coupons & Notices";
+      if (subEl) subEl.textContent = isHi ? "दुकानदार और एडमिन द्वारा भेजे गए ताज़ा ऑफ़र व अपडेट" : "Latest offers & updates from Shopkeeper and Admin";
+
+      // Update Customer-Only Push Toggle inside Modal (hidden inside Native APK WebView where PushManager is absent)
+      const pushWrap = document.getElementById("custNotifPushToggleWrap");
+      const canWebPush = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+      if (pushWrap) {
+        pushWrap.classList.toggle("hidden", !canWebPush);
+      }
+      const granted = "Notification" in window && Notification.permission === "granted";
+      const custSubbed = granted && safeStorageGet(localStorage, "gr_push_sub_CUSTOMER") === "1";
+      const swBtn = document.getElementById("custNotifPushSwitchBtn");
+      const swLbl = document.getElementById("custNotifPushSwitchLabel");
+      const swTrack = document.getElementById("custNotifPushSwitchTrack");
+      const swKnob = document.getElementById("custNotifPushSwitchKnob");
+      if (swBtn) swBtn.setAttribute("aria-checked", custSubbed ? "true" : "false");
+      if (swLbl) swLbl.textContent = custSubbed ? (isHi ? "चालू" : "ON") : (isHi ? "बंद" : "OFF");
+      if (swTrack) {
+        swTrack.className = `relative inline-flex w-8 h-4 rounded-full transition-colors ${custSubbed ? "bg-emerald-500" : "bg-slate-300"}`;
+      }
+      if (swKnob) {
+        swKnob.className = `inline-block w-3.5 h-3.5 bg-white rounded-full shadow transform translate-y-[1px] transition-transform ${
+          custSubbed ? "translate-x-4" : "translate-x-0.5"
+        }`;
+      }
+
+      const feed = getCustomerNotificationFeedItems();
+      if (feed.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-orange-100 p-8 text-center space-y-2">
+            <div class="text-3xl">🔔</div>
+            <div class="text-sm font-extrabold text-slate-800">${isHi ? "अभी कोई नई सूचना या ऑफ़र नहीं है" : "No active offers or notices right now"}</div>
+            <p class="text-xs text-slate-500">${isHi ? "जब भी दुकानदार या सुपर एडमिन कोई नया कूपन कोड, छूट या ज़रूरी सूचना भेजेंगे, वह यहीं दिखाई देगी।" : "New coupons, discounts & notices from the shop or admin will appear right here."}</p>
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = feed
+        .map((it) => {
+          const badgeStyle =
+            it.kind === "SUPER_NOTICE"
+              ? "bg-purple-100 text-purple-800 border-purple-200"
+              : it.kind === "COUPON"
+              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
+              : "bg-amber-100 text-amber-900 border-amber-200";
+          const timeStr = it.createdAt
+            ? new Date(it.createdAt).toLocaleString(isHi ? "hi-IN" : "en-IN", {
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+              })
+            : "";
+          return `
+            <div class="bg-white rounded-2xl border border-orange-200/80 p-3.5 shadow-sm space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold border ${badgeStyle}">${escapeHtml(it.sender)}</span>
+                ${timeStr ? `<span class="text-[10px] font-semibold text-slate-400">${escapeHtml(timeStr)}</span>` : ""}
+              </div>
+              <div class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(it.title)}</div>
+              <p class="text-xs text-slate-600 font-medium leading-relaxed">${escapeHtml(it.body)}</p>
+              ${
+                it.couponCode
+                  ? `<div class="pt-1 flex items-center justify-between gap-2 bg-orange-50 border border-dashed border-orange-300 rounded-xl px-3 py-2">
+                      <div>
+                        <span class="text-[10px] font-bold text-slate-500 block">${isHi ? "कूपन कोड:" : "Coupon Code:"}</span>
+                        <span class="font-mono text-sm font-black text-orange-700 tracking-wider">${escapeHtml(it.couponCode)}</span>
+                      </div>
+                      <button type="button" data-notif-apply-coupon="${escapeHtml(it.couponCode)}" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
+                        ${isHi ? "✅ कूपन लगाएँ" : "✅ Apply Code"}
+                      </button>
+                    </div>`
+                  : ""
+              }
+            </div>`;
+        })
+        .join("");
+
+      listEl.querySelectorAll("[data-notif-apply-coupon]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const code = String(btn.dataset.notifApplyCoupon || "").trim().toUpperCase();
+          if (!code) return;
+          state.pendingCouponCode = code;
+          const cpIn = document.getElementById("couponCodeInput");
+          if (cpIn) cpIn.value = code;
+          document.getElementById("customerNotificationsModal")?.classList.add("hidden");
+          const cartCount = Object.values(state.cart || {}).reduce((s, q) => s + (Number(q) || 0), 0);
+          if (cartCount > 0) {
+            openCheckoutModalFromHeaderOrBar();
+            setTimeout(() => document.getElementById("applyCouponBtn")?.click(), 120);
+          } else {
+            showToast(isHi ? `🎟️ कूपन ${code} सेव हो गया! आइटम जोड़ते ही कार्ट में लग जाएगा।` : `🎟️ Coupon ${code} ready! Add items to apply.`);
+          }
+        });
+      });
+    }
+
+    function openCustomerNotificationsModal() {
+      const modal = document.getElementById("customerNotificationsModal");
+      if (!modal) return;
+      renderCustomerNotificationsModal();
+      modal.classList.remove("hidden");
+      markAllCustomerNotifsSeen();
+    }
+
+    function updateSwitchToggleVisual(btnId, lblId, trackId, knobId, isOn, onText, offText, isCompact = false) {
+      const btn = document.getElementById(btnId);
+      const lbl = document.getElementById(lblId);
+      const track = document.getElementById(trackId);
+      const knob = document.getElementById(knobId);
+      if (btn) btn.setAttribute("aria-checked", isOn ? "true" : "false");
+      if (lbl) lbl.textContent = isOn ? onText : offText;
+      if (track) {
+        track.className = isCompact
+          ? `relative inline-flex w-8 h-4 rounded-full transition-colors shrink-0 ${isOn ? "bg-emerald-500" : "bg-slate-400"}`
+          : `relative inline-flex w-9 h-5 rounded-full transition-colors shrink-0 ${isOn ? "bg-emerald-500" : "bg-slate-500"}`;
+      }
+      if (knob) {
+        knob.className = isCompact
+          ? `inline-block w-3.5 h-3.5 bg-white rounded-full shadow transform translate-y-[1px] transition-transform ${isOn ? "translate-x-4" : "translate-x-0.5"}`
+          : `inline-block w-4 h-4 bg-white rounded-full shadow transform translate-y-0.5 transition-transform ${isOn ? "translate-x-4" : "translate-x-0.5"}`;
+      }
+    }
+
     function syncPushButtonsUI() {
       const granted = "Notification" in window && Notification.permission === "granted";
       const custSubbed = granted && safeStorageGet(localStorage, "gr_push_sub_CUSTOMER") === "1";
       const custDismissed = safeStorageGet(sessionStorage, "gr_cust_push_dismissed") === "1";
+      const isHi = state.lang === "hi";
 
-      const dot = document.getElementById("headerNotifDot");
-      const icon = document.getElementById("headerNotifIcon");
-      if (dot) dot.classList.toggle("hidden", custSubbed);
-      if (icon) icon.textContent = custSubbed ? "🔔" : "🔕";
+      syncCustomerNotifBellBadge();
+      if (!document.getElementById("customerNotificationsModal")?.classList.contains("hidden")) {
+        renderCustomerNotificationsModal();
+      }
 
       const optCard = document.getElementById("customerPushOptInCard");
       if (optCard) {
@@ -13108,28 +13411,72 @@
         optCard.classList.toggle("hidden", !canPush || custSubbed || custDismissed);
       }
 
-      const hasNativeSoundbox =
-        Boolean(window.GaonRasoiNative) && typeof window.GaonRasoiNative.startOrderSoundbox === "function";
+      const adminOn = isAdminSoundboxEnabled();
+      updateSwitchToggleVisual(
+        "adminPushSubBtn",
+        "adminPushSubLabel",
+        "adminSoundboxSwitchTrack",
+        "adminSoundboxSwitchKnob",
+        adminOn,
+        isHi ? "साउंडबॉक्स: चालू" : "Soundbox: ON",
+        isHi ? "साउंडबॉक्स: बंद" : "Soundbox: OFF",
+        false
+      );
 
-      const adminLbl = document.getElementById("adminPushSubLabel");
-      const adminSubbed =
-        (hasNativeSoundbox &&
-          (safeStorageGet(localStorage, "gr_apk_sb_VENDOR") === "1" ||
-            safeStorageGet(localStorage, "gr_apk_sb_SUPER_ADMIN") === "1")) ||
-        (granted &&
-          (safeStorageGet(localStorage, "gr_push_sub_VENDOR") === "1" ||
-            safeStorageGet(localStorage, "gr_push_sub_SUPER_ADMIN") === "1"));
-      if (adminLbl) {
-        adminLbl.textContent = adminSubbed ? "साउंडबॉक्स: चालू ✅" : "साउंडबॉक्स चालू करें";
-      }
+      const riderOn = isRiderSoundboxEnabled();
+      updateSwitchToggleVisual(
+        "riderPushSubBtn",
+        "riderPushSubLabel",
+        "riderSoundboxSwitchTrack",
+        "riderSoundboxSwitchKnob",
+        riderOn,
+        isHi ? "साउंडबॉक्स: चालू" : "Soundbox: ON",
+        isHi ? "साउंडबॉक्स: बंद" : "Soundbox: OFF",
+        true
+      );
+    }
 
-      const riderLbl = document.getElementById("riderPushSubLabel");
-      const riderSubbed =
-        (hasNativeSoundbox && safeStorageGet(localStorage, "gr_apk_sb_RIDER") === "1") ||
-        (granted && safeStorageGet(localStorage, "gr_push_sub_RIDER") === "1");
-      if (riderLbl) {
-        riderLbl.textContent = riderSubbed ? "साउंडबॉक्स ✅" : "साउंडबॉक्स चालू";
+    function renderAdminNoticesManageList() {
+      const wrap = document.getElementById("adminNoticesManageWrap");
+      const listEl = document.getElementById("adminNoticesManageList");
+      if (!wrap || !listEl) return;
+      const notices = state.adminNotices || [];
+      if (notices.length === 0) {
+        wrap.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
       }
+      wrap.classList.remove("hidden");
+      listEl.innerHTML = notices
+        .map(
+          (n) => `
+          <div class="flex items-center justify-between gap-2 bg-slate-900/80 border border-indigo-700/70 rounded-xl px-3 py-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-extrabold text-white truncate">${escapeHtml(n.title)} ${
+            n.couponCode ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px]">${escapeHtml(n.couponCode)}</span>` : ""
+          }</div>
+              <div class="text-[11px] text-indigo-200 truncate">${escapeHtml(n.body)}</div>
+            </div>
+            <button type="button" data-del-notice="${escapeHtml(n._id)}" class="px-2.5 py-1 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-[11px] font-bold shrink-0">🗑️ हटाएँ</button>
+          </div>`
+        )
+        .join("");
+      listEl.querySelectorAll("[data-del-notice]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delNotice;
+          if (!id) return;
+          btn.disabled = true;
+          try {
+            await apiFetch(`/api/admin/notices/${encodeURIComponent(id)}`, { method: "DELETE" }, true);
+            showToast("🗑️ सूचना होम पेज 🔔 से हटा दी गई!");
+            await refreshAdminPushStats();
+            loadStoreData(0, true);
+          } catch (err) {
+            showToast(err.message || "हटाने में त्रुटि आई।", true);
+            btn.disabled = false;
+          }
+        });
+      });
     }
 
     async function refreshAdminPushStats() {
@@ -13138,24 +13485,49 @@
         const st = await apiFetch("/api/admin/push/stats", {}, true);
         const badge = document.getElementById("adminPushStatsBadge");
         if (badge && st) {
-          badge.textContent = `👥 ग्राहक सब्सक्राइबर: ${st.customers || 0} • दुकान/राइडर: ${(st.vendors || 0) + (st.riders || 0)}`;
+          const custCnt = st.customerCount ?? st.customers ?? 0;
+          badge.textContent = `👥 पुश सब्सक्राइबर ग्राहक: ${custCnt}`;
+        }
+        if (st && Array.isArray(st.notices)) {
+          state.adminNotices = st.notices;
+          renderAdminNoticesManageList();
         }
       } catch {}
     }
 
-    // Wire all push buttons, siren mute buttons, and promo broadcast form
-    document.getElementById("headerNotifBtn")?.addEventListener("click", async () => {
-      try {
-        const ok = await subscribeDeviceWebPush("CUSTOMER");
-        if (ok) showToast("🎉 ऑफ़र और ऑर्डर के लॉक-स्क्रीन अलर्ट चालू हो गए!");
-      } catch (err) {
-        showToast(err.message || "नोटिफिकेशन चालू नहीं हो पाया।", true);
+    // Wire Home Page Customer Notification Bell (Strictly Customer-Only — Zero Vendor/Rider Connection!)
+    document.getElementById("headerNotifBtn")?.addEventListener("click", () => {
+      openCustomerNotificationsModal();
+    });
+    document.getElementById("closeCustomerNotifModalBtn")?.addEventListener("click", () => {
+      document.getElementById("customerNotificationsModal")?.classList.add("hidden");
+    });
+    document.getElementById("customerNotificationsModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "customerNotificationsModal") {
+        e.currentTarget.classList.add("hidden");
       }
     });
+    document.getElementById("custNotifPushSwitchBtn")?.addEventListener("click", async () => {
+      const granted = "Notification" in window && Notification.permission === "granted";
+      const custSubbed = granted && safeStorageGet(localStorage, "gr_push_sub_CUSTOMER") === "1";
+      if (custSubbed) {
+        await unsubscribeDeviceWebPushRole("CUSTOMER");
+        syncPushButtonsUI();
+        showToast("🔕 ऑफ़र लॉक-स्क्रीन अलर्ट बंद कर दिया गया।");
+      } else {
+        try {
+          const ok = await subscribeDeviceWebPush("CUSTOMER");
+          if (ok) showToast("🎉 ऑफ़र और कूपन के लॉक-स्क्रीन अलर्ट चालू हो गए!");
+        } catch (err) {
+          showToast(err.message || "नोटिफिकेशन चालू नहीं हो पाया।", true);
+        }
+      }
+    });
+
     document.getElementById("enableCustPushBtn")?.addEventListener("click", async () => {
       try {
         const ok = await subscribeDeviceWebPush("CUSTOMER");
-        if (ok) showToast("🎉 रोज़ाना फ़्री कूपन और लाइव ऑर्डर अलर्ट चालू हो गए!");
+        if (ok) showToast("🎉 रोज़ाना फ़्री कूपन और ऑफ़र अलर्ट चालू हो गए!");
       } catch (err) {
         showToast(err.message || "नोटिफिकेशन चालू नहीं हो पाया।", true);
       }
@@ -13164,70 +13536,91 @@
       safeStorageSet(sessionStorage, "gr_cust_push_dismissed", "1");
       syncPushButtonsUI();
     });
+
+    // Shopkeeper / Super Admin Soundbox True ON / OFF Toggle Switch
     document.getElementById("adminPushSubBtn")?.addEventListener("click", async () => {
       try {
         const roleToSub = state.adminRole === "SUPER_ADMIN" ? "SUPER_ADMIN" : "VENDOR";
-        // 1) Inside GaonRasoi APK -> activate 24x7 Native Foreground Soundbox + Battery Optimization exemption
+        const currentlyOn = isAdminSoundboxEnabled();
+
+        // Turn OFF Soundbox
+        if (currentlyOn) {
+          safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "0");
+          stopLoudOrderSiren();
+          stopNativeApkSoundboxSession("VENDOR");
+          stopNativeApkSoundboxSession("SUPER_ADMIN");
+          await unsubscribeDeviceWebPushRole(roleToSub);
+          syncPushButtonsUI();
+          showToast("🔇 दुकानदार साउंडबॉक्स बंद कर दिया गया है।");
+          return;
+        }
+
+        // Turn ON Soundbox
+        safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "1");
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
           syncNativeApkSoundboxSession(roleToSub, state.adminToken, state.adminScopedShopId || "");
           if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
             window.GaonRasoiNative.requestSoundboxPermissions();
           }
           playNewOrderChime();
-          speakHindiOrderSoundbox("गाँव रसोई दुकानदार साउंडबॉक्स चालू हो गया है! अब मोबाइल लॉक होने पर भी ऑर्डर की रकम बोलकर सुनाई देगी।");
+          speakHindiOrderSoundbox("गाँव रसोई दुकानदार साउंडबॉक्स चालू हो गया है!");
           syncPushButtonsUI();
-          showToast("✅ 24×7 दुकानदार वॉइस साउंडबॉक्स चालू हो गया!");
+          showToast("✅ दुकानदार साउंडबॉक्स चालू हो गया!");
           return;
         }
-        // 2) Browser / PWA -> subscribe Web Push + unlock Hindi Web Speech
-        const ok = await subscribeDeviceWebPush(roleToSub);
-        if (ok) {
-          playNewOrderChime();
-          speakHindiOrderSoundbox("गाँव रसोई दुकानदार अलर्ट चालू हो गया है!");
-          showToast("✅ दुकानदार लॉक-स्क्रीन ऑर्डर अलर्ट चालू हो गया!");
-          refreshAdminPushStats();
-        }
+
+        // Browser / PWA -> try Web Push + unlock Web Audio / Hindi Speech
+        await subscribeDeviceWebPush(roleToSub).catch(() => false);
+        playNewOrderChime();
+        speakHindiOrderSoundbox("गाँव रसोई दुकानदार साउंडबॉक्स चालू हो गया है!");
+        syncPushButtonsUI();
+        showToast("✅ दुकानदार साउंडबॉक्स चालू हो गया!");
       } catch (err) {
-        showToast(err.message || "अलर्ट चालू करने में त्रुटि आई।", true);
+        showToast(err.message || "साउंडबॉक्स बदलने में त्रुटि आई।", true);
       }
     });
 
-    document.getElementById("adminTestVoiceBtn")?.addEventListener("click", () => {
-      playNewOrderChime();
-      speakHindiOrderSoundbox(buildVendorVoiceTextHi(60));
-      showToast("🔊 टेस्ट: '60 रुपये का नया ऑर्डर आया है, जल्दी से स्वीकार करें!'");
-    });
-
+    // Rider Soundbox True ON / OFF Toggle Switch
     document.getElementById("riderPushSubBtn")?.addEventListener("click", async () => {
       try {
         const rTok = localStorage.getItem("gr_rider_token") || sessionStorage.getItem("gr_rider_token") || "";
+        const currentlyOn = isRiderSoundboxEnabled();
+
+        // Turn OFF Rider Soundbox
+        if (currentlyOn) {
+          safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "0");
+          stopLoudOrderSiren();
+          stopNativeApkSoundboxSession("RIDER");
+          await unsubscribeDeviceWebPushRole("RIDER");
+          syncPushButtonsUI();
+          showToast("🔇 राइडर साउंडबॉक्स बंद कर दिया गया है।");
+          return;
+        }
+
+        // Turn ON Rider Soundbox
+        safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "1");
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
           syncNativeApkSoundboxSession("RIDER", rTok, "");
           if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
             window.GaonRasoiNative.requestSoundboxPermissions();
           }
           playNewOrderChime();
-          speakHindiOrderSoundbox("गाँव रसोई राइडर साउंडबॉक्स चालू हो गया है! अब जेब में लॉक मोबाइल पर भी डिलीवरी अलर्ट बोलकर सुनाई देगा।");
+          speakHindiOrderSoundbox("गाँव रसोई राइडर साउंडबॉक्स चालू हो गया है!");
           syncPushButtonsUI();
-          showToast("✅ 24×7 राइडर वॉइस साउंडबॉक्स चालू हो गया!");
+          showToast("✅ राइडर साउंडबॉक्स चालू हो गया!");
           return;
         }
-        const ok = await subscribeDeviceWebPush("RIDER");
-        if (ok) {
-          playNewOrderChime();
-          speakHindiOrderSoundbox("गाँव रसोई राइडर अलर्ट चालू हो गया है!");
-          showToast("✅ राइडर लॉक-स्क्रीन ऑर्डर अलर्ट चालू हो गया!");
-        }
+
+        await subscribeDeviceWebPush("RIDER").catch(() => false);
+        playNewOrderChime();
+        speakHindiOrderSoundbox("गाँव रसोई राइडर साउंडबॉक्स चालू हो गया है!");
+        syncPushButtonsUI();
+        showToast("✅ राइडर साउंडबॉक्स चालू हो गया!");
       } catch (err) {
-        showToast(err.message || "अलर्ट चालू करने में त्रुटि आई।", true);
+        showToast(err.message || "साउंडबॉक्स बदलने में त्रुटि आई।", true);
       }
     });
 
-    document.getElementById("riderTestVoiceBtn")?.addEventListener("click", () => {
-      playNewOrderChime();
-      speakHindiOrderSoundbox(buildRiderVoiceTextHi(120));
-      showToast("🔊 टेस्ट: '120 रुपये का नया ऑर्डर मिला है, जल्दी से डिलीवरी करें!'");
-    });
     document.getElementById("adminSilenceSirenBtn")?.addEventListener("click", stopLoudOrderSiren);
     document.getElementById("riderSilenceSirenBtn")?.addEventListener("click", stopLoudOrderSiren);
 
@@ -13273,13 +13666,18 @@
           },
           true
         );
-        const sentTxt = `✅ ${res.sent || 0} ग्राहकों के मोबाइल पर ऑफ़र नोटिफिकेशन तुरंत भेज दिया गया!`;
+        const sentTxt = `✅ होम-पेज 🔔 सूचना जोड़ दी गई और ${res.sent || 0} ग्राहकों के मोबाइल पर भेज दी गई!`;
         if (msgEl) {
           msgEl.textContent = sentTxt;
           msgEl.classList.remove("hidden");
         }
+        const tIn = document.getElementById("pushPromoTitle");
+        const bIn = document.getElementById("pushPromoBody");
+        if (tIn) tIn.value = "";
+        if (bIn) bIn.value = "";
         showToast(sentTxt);
         refreshAdminPushStats();
+        loadStoreData(0, true);
       } catch (err) {
         showToast(err.message || "पुश भेजने में त्रुटि आई।", true);
       } finally {
@@ -13296,14 +13694,20 @@
           if (d.payload.type === "NEW_ORDER") {
             const vTxt = d.payload.voiceTextHi || buildVendorVoiceTextHi(d.payload.amount || 0);
             if (d.payload.orderNumber) _announcedAdminOrderNums.add(d.payload.orderNumber);
-            startLoudOrderSiren(vTxt);
+            if (isAdminSoundboxEnabled()) {
+              startLoudOrderSiren(vTxt);
+            }
             if (!document.getElementById("adminDashboard")?.classList.contains("hidden")) {
               refreshAdminData(true);
             }
           } else if (d.payload.type === "RIDER_ORDER") {
             const rTxt = d.payload.voiceTextHi || buildRiderVoiceTextHi(d.payload.amount || 0);
             state.__riderHasUnseenOrder = true;
-            startLoudOrderSiren(rTxt);
+            if (isRiderSoundboxEnabled()) {
+              startLoudOrderSiren(rTxt);
+            }
+          } else if (d.payload.type === "PROMO_OFFER") {
+            loadStoreData(0, true);
           } else if (d.payload.type === "DELIVERY_ALERT") {
             playNewOrderChime();
             speakHindiOrderSoundbox("डिलीवरी बॉय आपके दरवाज़े पर पहुँच गया है! कृपया अपना ऑर्डर प्राप्त करें।");
@@ -13780,8 +14184,11 @@
           var rVoice = typeof buildRiderVoiceTextHi === "function" ? buildRiderVoiceTextHi(newestOrd.totalAmount || 0) : "";
           if (typeof showToast === "function") showToast(tx.newOrder, "info");
           if (typeof state !== "undefined") state.__riderHasUnseenOrder = true;
-          if (typeof startLoudOrderSiren === "function") startLoudOrderSiren(rVoice);
-          try { if (navigator.vibrate) navigator.vibrate([550, 140, 550, 140, 800]); } catch (e) {}
+          var sbAllowed = typeof isRiderSoundboxEnabled === "function" ? isRiderSoundboxEnabled() : true;
+          if (sbAllowed && typeof startLoudOrderSiren === "function") startLoudOrderSiren(rVoice);
+          if (sbAllowed) {
+            try { if (navigator.vibrate) navigator.vibrate([550, 140, 550, 140, 800]); } catch (e) {}
+          }
         } else if (active.length === 0 && typeof stopLoudOrderSiren === "function") {
           stopLoudOrderSiren();
         }
