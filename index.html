@@ -798,21 +798,21 @@
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button id="shareGpsBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                <span id="shareGpsBtnText">📍 लाइव GPS लें</span>
+                <span id="shareGpsBtnText">📍 5–10m लाइव GPS लें</span>
               </button>
               <button id="openMapPinModalBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
                 <span>🛰️</span>
-                <span id="openMapPinBtnText">मैप पर अपना घर चुनें</span>
+                <span id="openMapPinBtnText">Esri सैटेलाइट मैप देखें</span>
               </button>
             </div>
-            <p id="gpsStatusText" class="text-[11px] text-slate-500 text-center">घर के अंदर हों तो "🛰️ मैप पर अपना घर चुनें" दबाकर पिन अपनी छत पर रखें — 500m जंप कभी नहीं होगा!</p>
+            <p id="gpsStatusText" class="text-[11px] text-slate-600 font-semibold text-center">🎯 ऑर्डर लगाने के लिए 5 से 10 मीटर की सटीक GPS लोकेशन अनिवार्य है!</p>
 
             <!-- Live GPS Refining / Accuracy Meter -->
             <div id="gpsLiveAccuracyBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 space-y-2 text-xs">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 space-y-0.5">
-                  <div id="gpsLiveWaitMsg" class="font-extrabold text-amber-900 animate-pulse">📡 असली GPS लॉक किया जा रहा है (मोबाइल टावर जंप रोका गया है)...</div>
-                  <div id="gpsLiveTargetMsg" class="text-[11px] font-semibold text-amber-800">🎯 15–45 मीटर सटीक होते ही लॉक होगा, या नीचे मैप पर छत चुनें</div>
+                  <div id="gpsLiveWaitMsg" class="font-extrabold text-amber-900 animate-pulse">📡 5 से 10 मीटर सटीक सैटेलाइट GPS लॉक किया जा रहा है...</div>
+                  <div id="gpsLiveTargetMsg" class="text-[11px] font-semibold text-amber-800">🎯 जब तक 5–10 मीटर की सटीकता नहीं आएगी, ऑर्डर नहीं लगेगा</div>
                 </div>
                 <button id="stopGpsWatchBtn" type="button" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-amber-300 text-red-700 text-[11px] font-extrabold">✖️ रोकें</button>
               </div>
@@ -823,7 +823,12 @@
               <div class="w-full h-1.5 rounded-full bg-amber-200/80 overflow-hidden">
                 <div id="gpsLiveAccBar" class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width: 15%"></div>
               </div>
-              <button id="gpsPickRooftopDuringScanBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">🛰️ अभी सैटेलाइट मैप खोलकर अपनी छत पर पिन रखें</button>
+              <!-- Urgent 30-second Open Sky Alert Box -->
+              <div id="gpsOpenSky30sAlert" class="hidden rounded-xl bg-red-600 text-white p-2.5 shadow-md space-y-1">
+                <div class="font-black text-xs sm:text-sm leading-snug">🌤️ कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!</div>
+                <div id="gpsOpenSky30sSub" class="text-[11px] font-semibold text-red-100 leading-snug">30 सेकंड हो गए हैं और अभी 5 से 10 मीटर की सटीकता नहीं आई है। केवल 10 सेकंड बाहर खुले आसमान के नीचे खड़े होते ही तुरंत 5–10m GPS लॉक हो जाएगा!</div>
+              </div>
+              <button id="gpsPickRooftopDuringScanBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">🛰️ Esri World Imagery सैटेलाइट मैप खोलें</button>
               <p id="gpsSkyTipText" class="hidden text-[11px] font-semibold text-amber-900 bg-white/80 border border-amber-200 rounded-lg px-2 py-1.5 leading-snug"></p>
             </div>
 
@@ -1087,23 +1092,23 @@
     </div>
   </div>
 
-  <!-- 5D. SATELLITE + STREET DRAGGABLE ROOFTOP PIN MODAL (Anti-500m Jump) -->
+  <!-- 5D. SATELLITE + STREET DRAGGABLE ROOFTOP PIN MODAL (Esri World Imagery + Strict 5–10m GPS) -->
   <div id="mapPinModal" class="hidden fixed inset-0 z-[55] bg-slate-900/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl h-[92vh] h-[92dvh] sm:h-[86vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
-          <h3 id="mapPinModalTitle" class="text-sm sm:text-base font-extrabold truncate">🛰️ सैटेलाइट मैप पर अपना घर / छत चुनें</h3>
-          <p id="mapPinModalSub" class="text-[11px] text-amber-300 font-semibold truncate">नक्शा खिसकाकर लाल पिन ठीक अपने दरवाज़े या छत पर रखें</p>
+          <h3 id="mapPinModalTitle" class="text-sm sm:text-base font-extrabold truncate">🛰️ Esri World Imagery सैटेलाइट मैप</h3>
+          <p id="mapPinModalSub" class="text-[11px] text-amber-300 font-semibold truncate">ऑर्डर लॉक करने के लिए 5–10 मीटर सटीक लाइव GPS ज़रूरी है</p>
         </div>
         <button id="closeMapPinModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold shrink-0">✕</button>
       </div>
 
       <div class="px-3 py-2 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between gap-2 shrink-0 flex-wrap">
         <div class="flex items-center gap-1.5">
-          <button id="mapLayerSatBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold shadow-sm">🛰️ सैटेलाइट (छत देखें)</button>
+          <button id="mapLayerSatBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold shadow-sm">🛰️ Esri World Imagery</button>
           <button id="mapLayerStreetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">🗺️ सड़क मैप</button>
         </div>
-        <button id="mapRecenterLiveBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm">📍 मेरी लाइव लोकेशन</button>
+        <button id="mapRecenterLiveBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm">📍 5–10m लाइव GPS लें</button>
       </div>
 
       <!-- Interactive Map Canvas with Center Crosshair Pin -->
@@ -2533,23 +2538,24 @@
         adminPinPrompt: "इस ग्राहक के लिए नया 4-अंकों का पासकोड डालें (खाली छोड़ने पर रैंडम बनेगा):",
         adminPinUpdated: (pin) => `✅ ग्राहक पासकोड सेट: ${pin}`,
         copyPinBtn: "कॉपी",
-        shareGps: "📍 लाइव GPS लें",
-        gpsFetching: "📡 असली GPS जाँचा जा रहा है (500m टावर जंप रोका गया है)...",
-        gpsHint: "घर के अंदर हों तो \"🛰️ मैप पर अपना घर चुनें\" दबाकर पिन अपनी छत पर रखें — 500m जंप कभी नहीं होगा!",
-        gpsSkyTip2: "📡 कमरे के अंदर GPS धीमा है? नीचे नीला बटन \"🛰️ सैटेलाइट मैप पर अपनी छत चुनें\" दबाएँ और 2 सेकंड में पिन सेट करें!",
-        gpsNeededToOrder: "📍 ऑर्डर के लिए सटीक लोकेशन चाहिए — नीचे लाइव GPS लॉक हो रहा है, या आप \"🛰️ मैप पर अपनी छत चुनें\" दबा सकते हैं।",
-        gpsSuccess: "✅ पक्की लोकेशन लॉक:",
+        shareGps: "📍 5–10m लाइव GPS लें",
+        gpsFetching: "📡 5 से 10 मीटर सटीक सैटेलाइट GPS लॉक किया जा रहा है...",
+        gpsHint: "🎯 ऑर्डर लगाने के लिए 5 से 10 मीटर की सटीक GPS लोकेशन अनिवार्य है!",
+        gpsSkyTip2: "📡 5–10 मीटर की सटीक लोकेशन नहीं आ रही? कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!",
+        gpsOpenSky30sMsg: "🌤️ कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए! (जब तक 5 से 10 मीटर की एक्यूरेसी नहीं आती, ऑर्डर नहीं लगेगा)",
+        gpsNeededToOrder: "📍 ऑर्डर लगाने के लिए 5 से 10 मीटर की सटीक लोकेशन ज़रूरी है — नीचे लाइव GPS जाँचा जा रहा है...",
+        gpsSuccess: "✅ 5–10m पक्की लोकेशन लॉक:",
         gpsUnsupported: "आपके ब्राउज़र में GPS लोकेशन उपलब्ध नहीं है।",
         gpsDenied: "GPS अनुमति बंद है। कृपया फ़ोन/ब्राउज़र में Location चालू (Allow) करें।",
-        gpsTargetHint: "🎯 15–45m सटीक होते ही लॉक होगा, या सैटेलाइट मैप पर अपनी छत चुनें",
+        gpsTargetHint: "🎯 जब तक 5–10 मीटर की सटीकता नहीं आएगी, ऑर्डर नहीं लगेगा",
         gpsStopWatch: "✖️ रोकें",
         gpsAccuracyReading: (m) => `🎯 सटीकता: ±${m} मीटर`,
         gpsAccuracySearching: "🎯 सटीकता: जाँच हो रही है...",
         gpsLockedExact: (m) => `🎯 ±${m}m सटीक`,
-        gpsSkyTip: "💡 5–10 मीटर की सटीक लोकेशन के लिए कृपया खुले आसमान, आँगन या खिड़की के पास खड़े हों और मोबाइल High-Accuracy GPS चालू रखें।",
-        gpsTimeoutTip: "⏳ GPS सिग्नल लेने में समय लग रहा है (Timeout) — कृपया खुले आसमान या आँगन में आएं, खोज जारी है।",
+        gpsSkyTip: "💡 5–10 मीटर की सटीक लोकेशन के लिए कृपया बाहर खुले आसमान के नीचे सिर्फ़ 10 सेकंड के लिए खड़े हों और High-Accuracy GPS चालू रखें।",
+        gpsTimeoutTip: "⏳ 5–10 मीटर GPS सिग्नल अभी नहीं मिला — कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए!",
         gpsUnavailableTip: "📡 GPS सिग्नल उपलब्ध नहीं है — कृपया मोबाइल की Location (High Accuracy) चालू करें।",
-        gpsFallbackTooWide: (m) => `अभी सटीकता ±${m}m मिली है (5–10m से कम चाहिए)। कृपया खुले आसमान के नीचे आकर फिर से प्रयास करें।`,
+        gpsFallbackTooWide: (m) => `अभी सटीकता ±${m}m मिली है (ऑर्डर के लिए 5–10m चाहिए)। कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए!`,
         gpsPinAdjustBtn: "📌 मैप पर पिन खिसकाकर ठीक करें (दरवाज़े पर सेट)",
         gpsPinAdjustedPill: (m) => `📌 दरवाज़े पर सेट (${m}m खिसकाया)`,
         gpsPinMapTitle: "📌 मैप खिसकाकर पिन अपने दरवाज़े पर रखें",
@@ -2925,23 +2931,24 @@
         adminPinPrompt: "Enter new 4-digit passcode for customer (leave blank for random):",
         adminPinUpdated: (pin) => `✅ Customer passcode set: ${pin}`,
         copyPinBtn: "Copy",
-        shareGps: "📍 Get Live GPS",
-        gpsFetching: "📡 Locking true GPS (blocking 500m tower jumps)...",
-        gpsHint: "Indoors? Tap \"🛰️ Pick Home on Map\" to place the pin right on your rooftop — zero 500m jump!",
-        gpsSkyTip2: "📡 Slow GPS indoors? Tap the blue \"🛰️ Pick Rooftop on Satellite Map\" button below to lock your exact house in 2 seconds!",
-        gpsNeededToOrder: "📍 Accurate location is needed to order — locking GPS below, or tap \"🛰️ Pick Home on Map\".",
-        gpsSuccess: "✅ Exact Location Locked:",
+        shareGps: "📍 Get 5–10m Live GPS",
+        gpsFetching: "📡 Locking strict 5–10m satellite GPS accuracy...",
+        gpsHint: "🎯 Strict 5–10 meter GPS accuracy is mandatory before an order can be placed!",
+        gpsSkyTip2: "📡 Accuracy not 5–10m yet? Please step outside under open sky for just 10 seconds!",
+        gpsOpenSky30sMsg: "🌤️ Please step outside under open sky for just 10 seconds! (Orders require 5–10m GPS accuracy)",
+        gpsNeededToOrder: "📍 Strict 5–10 meter GPS accuracy is required to place an order — locking live GPS below...",
+        gpsSuccess: "✅ 5–10m Exact Location Locked:",
         gpsUnsupported: "GPS Geolocation is not supported in your browser.",
         gpsDenied: "GPS permission denied. Please allow Location in phone/browser settings.",
-        gpsTargetHint: "🎯 Locks at 15–45m accuracy, or pick your rooftop on Satellite Map",
+        gpsTargetHint: "🎯 Order cannot be placed until 5–10m GPS accuracy is locked",
         gpsStopWatch: "✖️ Stop",
         gpsAccuracyReading: (m) => `🎯 Accuracy: ±${m} meters`,
         gpsAccuracySearching: "🎯 Accuracy: measuring...",
         gpsLockedExact: (m) => `🎯 ±${m}m Exact`,
-        gpsSkyTip: "💡 For 5–10m GPS precision, please step near a window or open sky and ensure High-Accuracy Location is turned ON.",
-        gpsTimeoutTip: "⏳ GPS signal timed out — please step under open sky or near a window, still searching.",
+        gpsSkyTip: "💡 For 5–10m GPS precision, please step outdoors under open sky for just 10 seconds with High-Accuracy Location ON.",
+        gpsTimeoutTip: "⏳ Still waiting for 5–10m GPS accuracy — please step outside under open sky for just 10 seconds!",
         gpsUnavailableTip: "📡 GPS signal unavailable — please turn ON your device Location (High Accuracy).",
-        gpsFallbackTooWide: (m) => `Current accuracy is ±${m}m (needs 5–10m). Please step outdoors under open sky and try again.`,
+        gpsFallbackTooWide: (m) => `Current accuracy is ±${m}m (strict 5–10m required). Please step outside under open sky for just 10 seconds!`,
         gpsPinAdjustBtn: "📌 Move Pin on Map (Set at Doorstep)",
         gpsPinAdjustedPill: (m) => `📌 Doorstep set (+${m}m moved)`,
         gpsPinMapTitle: "📌 Slide Map to Place Pin at Your Doorstep",
@@ -7176,8 +7183,18 @@
         submitBtnText.textContent = t("addMoreBtnShort", diff, state.settings.minOrderAmount);
       } else {
         minWarn.classList.add("hidden");
+        const hasValid5to10mGps = Boolean(
+          state.gps &&
+            Number.isFinite(Number(state.gps.accuracy)) &&
+            Number(state.gps.accuracy) <= 10 &&
+            Date.now() - (state.gps.lockedAt || 0) <= 5 * 60 * 1000
+        );
         submitBtn.disabled = false;
-        submitBtnText.textContent = t("placeOrderBtn");
+        submitBtnText.textContent = hasValid5to10mGps
+          ? t("placeOrderBtn")
+          : state.lang === "hi"
+          ? "📍 5–10m GPS लॉक करें व ऑर्डर लगाएँ (COD)"
+          : "📍 Lock 5–10m GPS & Place Order (COD)";
       }
     }
 
@@ -7490,12 +7507,15 @@
       renderCheckoutDrawer();
     });
 
-    // GPS & Checkout (Smart Anti-500m-Tower-Jump Live GPS + Interactive Satellite Rooftop Pin)
-    const GPS_FAST_LOCK_ACCURACY_M = 18; // <= 18m locks cleanly after 2 steady fixes
-    const GPS_INDOOR_MAX_ACCURACY_M = 45; // <= 45m locks indoors without forcing outdoor altitude
-    const GPS_ROOFTOP_RAW_MAX_ACCURACY_M = 120; // up to 120m allowed when customer places pin on their rooftop
-    const GPS_ROOFTOP_MAX_OFFSET_M = 250; // pin drag must stay within 250m of live phone signal
-    const GPS_TARGET_MAX_ACCURACY_M = GPS_INDOOR_MAX_ACCURACY_M;
+    // GPS & Checkout (Strict 5–10m Live GPS Lock + 30s Open-Sky Alert + Esri World Imagery Satellite Map)
+    const GPS_STRICT_MAX_ACCURACY_M = 10; // Strict rule: order CANNOT be placed until accuracy <= 10m (5–10m precision)
+    const GPS_FAST_LOCK_ACCURACY_M = 10;
+    const GPS_INDOOR_MAX_ACCURACY_M = GPS_STRICT_MAX_ACCURACY_M;
+    const GPS_ROOFTOP_RAW_MAX_ACCURACY_M = GPS_STRICT_MAX_ACCURACY_M;
+    const GPS_ROOFTOP_MAX_OFFSET_M = 250; // pin drag must stay within 250m of live 5–10m GPS point
+    const GPS_TARGET_MAX_ACCURACY_M = GPS_STRICT_MAX_ACCURACY_M;
+    const GPS_OPEN_SKY_TIMEOUT_MS = 30000; // 30 seconds -> prompt user to step under open sky for 10 seconds
+    let _gpsOpenSky30sTimer = null;
 
     function gpsDistM(lat1, lng1, lat2, lng2) {
       const R = 6371000;
@@ -7509,14 +7529,20 @@
     function gpsFixTexts() {
       return state.lang === "hi"
         ? {
-            verifying: (n, total) => `🔎 सटीक लोकेशन पक्की हो रही है (${n}/${total}) — 500m जंप रोका जा रहा है...`,
-            towerRejected: (accM) =>
-              `📡 अभी फ़ोन ±${accM}m की कच्ची टावर लोकेशन दे रहा है (जो 500m दूर कूद सकती है)। नीचे नीला बटन "🛰️ सैटेलाइट मैप पर अपनी छत चुनें" दबाएँ!`,
+            verifying: (n, total) => `🔎 5–10m सटीक लोकेशन पक्की हो रही है (${n}/${total})...`,
+            towerRejected: (accM, remSec) =>
+              `📡 अभी सटीकता ±${accM}m है (ऑर्डर के लिए 5–10 मीटर ज़रूरी है${remSec > 0 ? ` • ${remSec}s` : ""})...`,
+            openSkyTitle: "🌤️ कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!",
+            openSkySub: (bestAcc) =>
+              `30 सेकंड में 5 से 10 मीटर की एक्यूरेसी नहीं आई${bestAcc ? ` (अभी ±${bestAcc}m)` : ""}। कृपया बाहर खुले आसमान के नीचे सिर्फ़ 10 सेकंड के लिए जाएँ ताकि 5–10m लोकेशन लॉक हो और ऑर्डर लग सके!`,
           }
         : {
-            verifying: (n, total) => `🔎 Stabilizing true location (${n}/${total}) — preventing 500m tower jump...`,
-            towerRejected: (accM) =>
-              `📡 Phone is reporting rough ±${accM}m tower signal (which can jump 500m). Tap the blue "🛰️ Pick Rooftop on Satellite Map" button below!`,
+            verifying: (n, total) => `🔎 Verifying 5–10m GPS precision (${n}/${total})...`,
+            towerRejected: (accM, remSec) =>
+              `📡 Current accuracy is ±${accM}m (strict 5–10m required to order${remSec > 0 ? ` • ${remSec}s` : ""})...`,
+            openSkyTitle: "🌤️ Please step outside under open sky for just 10 seconds!",
+            openSkySub: (bestAcc) =>
+              `5–10m GPS accuracy was not reached in 30 seconds${bestAcc ? ` (currently ±${bestAcc}m)` : ""}. Please step outside under open sky for just 10 seconds so your order can be placed!`,
           };
     }
 
@@ -7531,7 +7557,17 @@
       return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    function updatePlaceOrderGpsLockUI() {
+      if (!document.getElementById("checkoutModal")?.classList.contains("hidden") && !state.isPlacingOrder) {
+        renderCheckoutDrawer();
+      }
+    }
+
     function stopGpsWatch(keepStatusHint = false) {
+      if (_gpsOpenSky30sTimer) {
+        clearTimeout(_gpsOpenSky30sTimer);
+        _gpsOpenSky30sTimer = null;
+      }
       if (state.gpsWatchId !== null && navigator.geolocation && typeof navigator.geolocation.clearWatch === "function") {
         try {
           navigator.geolocation.clearWatch(state.gpsWatchId);
@@ -7542,23 +7578,30 @@
       if (liveBox) liveBox.classList.add("hidden");
       const statusEl = document.getElementById("gpsStatusText");
       if (statusEl && !state.gps && keepStatusHint) {
-        statusEl.className = "text-[11px] text-slate-500 text-center";
+        statusEl.className = "text-[11px] text-slate-600 font-semibold text-center";
         statusEl.textContent = t("gpsHint");
         statusEl.classList.remove("hidden");
       }
+      updatePlaceOrderGpsLockUI();
     }
 
     function syncConfirmedGpsUI() {
       const confBox = document.getElementById("gpsConfirmedBox");
       const statusEl = document.getElementById("gpsStatusText");
       if (!confBox) return;
-      if (!state.gps) {
+      if (
+        !state.gps ||
+        !Number.isFinite(Number(state.gps.accuracy)) ||
+        Number(state.gps.accuracy) > GPS_STRICT_MAX_ACCURACY_M
+      ) {
+        state.gps = null;
         confBox.classList.add("hidden");
         if (statusEl && state.gpsWatchId === null) {
-          statusEl.className = "text-[11px] text-slate-500 text-center";
+          statusEl.className = "text-[11px] text-slate-600 font-semibold text-center";
           statusEl.textContent = t("gpsHint");
           statusEl.classList.remove("hidden");
         }
+        updatePlaceOrderGpsLockUI();
         return;
       }
       if (statusEl) statusEl.classList.add("hidden");
@@ -7570,13 +7613,14 @@
         link.textContent = `${state.gps.lat}, ${state.gps.lng}`;
       }
       if (accBadge) {
-        const accVal = state.gps.accuracy !== null && state.gps.accuracy !== undefined ? state.gps.accuracy : 15;
+        const accVal = state.gps.accuracy !== null && state.gps.accuracy !== undefined ? state.gps.accuracy : 10;
         accBadge.textContent = t("gpsLockedExact", accVal);
       }
       if (pinBadge) {
         pinBadge.classList.toggle("hidden", !state.gps.pinAdjusted);
       }
       confBox.classList.remove("hidden");
+      updatePlaceOrderGpsLockUI();
     }
 
     // -------------------------------------------------------------------------
@@ -7627,12 +7671,15 @@
       if (errEl) errEl.classList.add("hidden");
       if (_rooftopAnchorLat !== null && _rooftopAnchorLng !== null && distHint) {
         const d = Math.round(gpsDistM(_rooftopAnchorLat, _rooftopAnchorLng, cLat, cLng));
-        if (d > GPS_ROOFTOP_MAX_OFFSET_M) {
+        if (_rooftopAnchorAcc > GPS_STRICT_MAX_ACCURACY_M) {
+          distHint.className = "font-extrabold text-amber-700 truncate";
+          distHint.textContent = `⚠️ अभी ±${Math.round(_rooftopAnchorAcc)}m है — ऑर्डर के लिए बाहर खुले आसमान में जाकर 5–10m GPS लें`;
+        } else if (d > GPS_ROOFTOP_MAX_OFFSET_M) {
           distHint.className = "font-extrabold text-red-600 truncate";
-          distHint.textContent = `⚠️ फोन सिग्नल से ${d}m दूर (अधिकतम ${GPS_ROOFTOP_MAX_OFFSET_M}m अनुमत)`;
+          distHint.textContent = `⚠️ 5–10m GPS से ${d}m दूर (अधिकतम ${GPS_ROOFTOP_MAX_OFFSET_M}m अनुमत)`;
         } else {
           distHint.className = "font-bold text-emerald-700 truncate";
-          distHint.textContent = `🎯 फोन सिग्नल से ${d}m अंतर — छत/दरवाज़े पर पिन रखें`;
+          distHint.textContent = `🎯 5–10m GPS (±${Math.round(_rooftopAnchorAcc)}m) से ${d}m अंतर — छत/दरवाज़े पर पिन रखें`;
         }
       }
     }
@@ -7680,7 +7727,7 @@
               (pos) => {
                 _rooftopAnchorLat = Number(pos.coords.latitude.toFixed(6));
                 _rooftopAnchorLng = Number(pos.coords.longitude.toFixed(6));
-                _rooftopAnchorAcc = Math.max(5, Math.min(115, Math.round(pos.coords.accuracy || 40)));
+                _rooftopAnchorAcc = Math.max(1, Math.round((pos.coords.accuracy || 99) * 10) / 10);
                 startLat = _rooftopAnchorLat;
                 startLng = _rooftopAnchorLng;
                 state.lastRawGps = { lat: _rooftopAnchorLat, lng: _rooftopAnchorLng, acc: _rooftopAnchorAcc, at: Date.now() };
@@ -7699,24 +7746,31 @@
         }
 
         if (!_rooftopMapInstance) {
+          // Esri World Imagery official high-resolution satellite tile service
           _rooftopSatLayer = L.tileLayer(
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-            { maxZoom: 19, attribution: "Esri Satellite" }
+            {
+              maxZoom: 20,
+              maxNativeZoom: 19,
+              attribution: "Tiles &copy; Esri &mdash; Source: Esri World Imagery",
+            }
           );
           _rooftopStreetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            maxZoom: 19,
+            maxZoom: 20,
+            maxNativeZoom: 19,
             attribution: "OSM",
           });
           _rooftopMapInstance = L.map("rooftopMapCanvas", {
             center: [startLat, startLng],
-            zoom: 18,
+            zoom: 19,
             layers: [_rooftopSatLayer],
             zoomControl: true,
           });
           _rooftopMapInstance.on("move", updateRooftopModalCoordsUI);
           _rooftopMapInstance.on("moveend", updateRooftopModalCoordsUI);
         } else {
-          _rooftopMapInstance.setView([startLat, startLng], 18);
+          switchRooftopLayer("sat");
+          _rooftopMapInstance.setView([startLat, startLng], 19);
         }
 
         setTimeout(() => {
@@ -7748,6 +7802,22 @@
       if (modal) modal.classList.add("hidden");
     }
 
+    function showOpenSky30sAlert(bestAcc) {
+      const openSkyBox = document.getElementById("gpsOpenSky30sAlert");
+      const openSkySub = document.getElementById("gpsOpenSky30sSub");
+      const errBox = document.getElementById("checkoutErrorBox");
+      const gt = gpsFixTexts();
+      const titleEl = openSkyBox ? openSkyBox.firstElementChild : null;
+      if (titleEl) titleEl.textContent = gt.openSkyTitle;
+      if (openSkySub) openSkySub.textContent = gt.openSkySub(bestAcc ? Math.round(bestAcc) : null);
+      if (openSkyBox) openSkyBox.classList.remove("hidden");
+      if (errBox && state.pendingOrderAfterGps) {
+        errBox.textContent = t("gpsOpenSky30sMsg");
+        errBox.classList.remove("hidden");
+      }
+      showToast(t("gpsOpenSky30sMsg"));
+    }
+
     function startGpsSearch() {
       const statusEl = document.getElementById("gpsStatusText");
       const liveBox = document.getElementById("gpsLiveAccuracyBox");
@@ -7755,10 +7825,12 @@
       const accBar = document.getElementById("gpsLiveAccBar");
       const bestEl = document.getElementById("gpsLiveBestCoords");
       const skyTip = document.getElementById("gpsSkyTipText");
+      const openSkyBox = document.getElementById("gpsOpenSky30sAlert");
       if (!navigator.geolocation) {
         statusEl.textContent = t("gpsUnsupported");
         statusEl.className = "text-xs text-red-600 font-semibold text-center";
         statusEl.classList.remove("hidden");
+        updatePlaceOrderGpsLockUI();
         return;
       }
 
@@ -7766,12 +7838,14 @@
       state.gps = null;
       state.gpsBestAcc = null;
       state.gpsWatchStartedAt = Date.now();
+      state.gpsOpenSkyAlerted = false;
       state.gpsFixes = [];
       state.gpsSawAltitude = false;
       state.gpsNoAltGood = 0;
       document.getElementById("gpsConfirmedBox").classList.add("hidden");
       statusEl.classList.add("hidden");
       if (skyTip) skyTip.classList.add("hidden");
+      if (openSkyBox) openSkyBox.classList.add("hidden");
       if (accPill) {
         accPill.textContent = t("gpsAccuracySearching");
         accPill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 text-[11px] font-black";
@@ -7782,6 +7856,15 @@
       }
       if (bestEl) bestEl.textContent = "";
       if (liveBox) liveBox.classList.remove("hidden");
+      updatePlaceOrderGpsLockUI();
+
+      // Exact 30-second watchdog: if <= 10m accuracy still hasn't locked after 30s, tell user to step under open sky for 10 seconds!
+      _gpsOpenSky30sTimer = setTimeout(() => {
+        if (!state.gps && state.gpsWatchId !== null && !state.gpsOpenSkyAlerted) {
+          state.gpsOpenSkyAlerted = true;
+          showOpenSky30sAlert(state.gpsBestAcc);
+        }
+      }, GPS_OPEN_SKY_TIMEOUT_MS);
 
       const handlePos = (pos) => {
         if (state.gpsWatchId === null) return;
@@ -7797,89 +7880,95 @@
         if (accPill) {
           accPill.textContent = t("gpsAccuracyReading", Math.round(accRounded));
           accPill.className =
-            accRounded <= GPS_TARGET_MAX_ACCURACY_M
+            accRounded <= GPS_STRICT_MAX_ACCURACY_M
               ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black"
-              : accRounded <= 25
+              : accRounded <= 20
               ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[11px] font-black"
               : "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-black";
         }
         if (accBar) {
-          const pct = Math.max(12, Math.min(100, Math.round((GPS_TARGET_MAX_ACCURACY_M / Math.max(GPS_TARGET_MAX_ACCURACY_M, accRounded)) * 100)));
+          const pct = Math.max(12, Math.min(100, Math.round((GPS_STRICT_MAX_ACCURACY_M / Math.max(GPS_STRICT_MAX_ACCURACY_M, accRounded)) * 100)));
           accBar.style.width = `${pct}%`;
           accBar.className =
-            accRounded <= GPS_TARGET_MAX_ACCURACY_M
+            accRounded <= GPS_STRICT_MAX_ACCURACY_M
               ? "h-full rounded-full bg-emerald-500 transition-all duration-300"
-              : accRounded <= 25
+              : accRounded <= 20
               ? "h-full rounded-full bg-blue-500 transition-all duration-300"
               : "h-full rounded-full bg-amber-500 transition-all duration-300";
         }
         if (bestEl) bestEl.textContent = `${lat}, ${lng}`;
 
         // ---------------------------------------------------------------------
-        // SMART ANTI-500m-TOWER-JUMP GPS STABILIZER (Indoor + Outdoor Ready)
-        // 1) Saves raw phone signal in state.lastRawGps (if <=120m) so customer can open
-        //    Satellite Rooftop Map at any instant and drag pin onto their house.
-        // 2) Rejects coarse >45m cell-tower fixes from auto-locking (never jumps 500m!).
-        // 3) Does NOT force `altitude !== null`, because indoor phones often have null altitude
-        //    even at true 12-30m accuracy. Instead requires 2 steady fixes within 22m of each other!
+        // STRICT 5–10 METER SATELLITE GPS GATE
+        // 1) Order CANNOT lock or submit unless raw GPS accuracy <= 10 meters!
+        // 2) Keeps latest preview coordinates in state.lastRawGps so customer can view
+        //    Esri World Imagery satellite map, while still enforcing <= 10m before lock.
+        // 3) If 30 seconds pass without <= 10m accuracy, prompts customer to step outside
+        //    under open sky for just 10 seconds while continuing live watch!
         // ---------------------------------------------------------------------
         const fixTs = Number(pos.timestamp) || Date.now();
         const arrivedAt = Date.now();
-        if (Number.isFinite(acc) && acc <= GPS_ROOFTOP_RAW_MAX_ACCURACY_M) {
-          state.lastRawGps = { lat, lng, acc: Math.round(accRounded), at: arrivedAt };
+        if (Number.isFinite(acc) && acc <= 250) {
+          state.lastRawGps = { lat, lng, acc: accRounded, at: arrivedAt };
         }
 
-        const goodAcc = Number.isFinite(acc) && acc <= GPS_INDOOR_MAX_ACCURACY_M;
+        const goodAcc = Number.isFinite(acc) && acc <= GPS_STRICT_MAX_ACCURACY_M;
         if (!Array.isArray(state.gpsFixes)) state.gpsFixes = [];
         const fixes = state.gpsFixes;
         const singleShotMode = state.gpsWatchId === -1;
 
         if (!goodAcc) {
-          fixes.length = 0; // coarse tower signal -> reset buffer so 500m jump never enters average
+          fixes.length = 0; // >10m signal -> never allowed to lock
         } else {
           if (fixes.length) {
             const cLat = fixes.reduce((n, f) => n + f.lat, 0) / fixes.length;
             const cLng = fixes.reduce((n, f) => n + f.lng, 0) / fixes.length;
-            if (gpsDistM(lat, lng, cLat, cLng) > 28) fixes.length = 0; // sudden tower jump -> discard
+            if (gpsDistM(lat, lng, cLat, cLng) > 15) fixes.length = 0; // discard jump >15m
           }
           const lastFix = fixes[fixes.length - 1];
-          if (!lastFix || fixTs > lastFix.ts || arrivedAt - lastFix.at >= 900) {
+          if (!lastFix || fixTs > lastFix.ts || arrivedAt - lastFix.at >= 500) {
             fixes.push({ lat, lng, acc, ts: fixTs, at: arrivedAt });
           }
           while (fixes.length && arrivedAt - fixes[0].at > 30000) fixes.shift();
         }
 
-        // Fast outdoor lock (<= 18m) needs 2 steady readings; indoor (19-45m) needs 2 readings >= 1.8s apart
-        const needFixes = singleShotMode ? 1 : 2;
-        const minSpanMs = accRounded <= GPS_FAST_LOCK_ACCURACY_M ? 800 : 1800;
+        // Lock cleanly once <= 10m accuracy is achieved (immediate if <= 8m, or 2 steady <= 10m fixes)
+        const needFixes = singleShotMode || accRounded <= 8 ? 1 : 2;
+        const minSpanMs = needFixes === 1 ? 0 : 600;
         let verified = false;
         let lockLat = lat;
         let lockLng = lng;
         let lockAcc = accRounded;
         if (goodAcc && fixes.length >= needFixes) {
-          const spanOk = singleShotMode || fixes[fixes.length - 1].at - fixes[0].at >= minSpanMs;
+          const spanOk = singleShotMode || needFixes === 1 || fixes[fixes.length - 1].at - fixes[0].at >= minSpanMs;
           const cLat = fixes.reduce((n, f) => n + f.lat, 0) / fixes.length;
           const cLng = fixes.reduce((n, f) => n + f.lng, 0) / fixes.length;
-          const tight = fixes.every((f) => gpsDistM(f.lat, f.lng, cLat, cLng) <= 22);
+          const tight = fixes.every((f) => gpsDistM(f.lat, f.lng, cLat, cLng) <= 12);
           if (spanOk && tight) {
             verified = true;
             lockLat = Number(cLat.toFixed(6));
             lockLng = Number(cLng.toFixed(6));
-            lockAcc = Math.max(1, Math.round(Math.max.apply(null, fixes.map((f) => f.acc)) * 10) / 10);
+            lockAcc = Math.min(GPS_STRICT_MAX_ACCURACY_M, Math.max(1, Math.round(Math.max.apply(null, fixes.map((f) => f.acc)) * 10) / 10));
           }
         }
 
         if (!verified) {
+          const waited = Date.now() - state.gpsWatchStartedAt;
+          if (waited >= GPS_OPEN_SKY_TIMEOUT_MS && !state.gpsOpenSkyAlerted) {
+            state.gpsOpenSkyAlerted = true;
+            showOpenSky30sAlert(state.gpsBestAcc || accRounded);
+          } else if (state.gpsOpenSkyAlerted) {
+            const openSkySub = document.getElementById("gpsOpenSky30sSub");
+            if (openSkySub) openSkySub.textContent = gpsFixTexts().openSkySub(Math.round(state.gpsBestAcc || accRounded));
+          }
           if (skyTip) {
-            const waited = Date.now() - state.gpsWatchStartedAt;
             const gt = gpsFixTexts();
+            const remSec = Math.max(0, Math.ceil((GPS_OPEN_SKY_TIMEOUT_MS - waited) / 1000));
             let tip = "";
             if (goodAcc && fixes.length) {
               tip = gt.verifying(Math.min(fixes.length, needFixes), needFixes);
-            } else if (!goodAcc && Number.isFinite(acc) && acc > GPS_INDOOR_MAX_ACCURACY_M) {
-              tip = gt.towerRejected(Math.round(accRounded));
-            } else if (waited >= 6000) {
-              tip = t("gpsSkyTip2");
+            } else if (!goodAcc && Number.isFinite(acc)) {
+              tip = gt.towerRejected(Math.round(accRounded), remSec);
             }
             if (tip) {
               skyTip.textContent = tip;
@@ -7888,13 +7977,15 @@
           }
           if (singleShotMode && !goodAcc) {
             stopGpsWatch(false);
-            statusEl.className = "text-xs text-amber-700 font-semibold text-center";
+            statusEl.className = "text-xs text-red-600 font-extrabold text-center";
             statusEl.textContent = t("gpsFallbackTooWide", Math.round(accRounded));
             statusEl.classList.remove("hidden");
           }
           return;
         }
 
+        const errBox = document.getElementById("checkoutErrorBox");
+        if (errBox) errBox.classList.add("hidden");
         const mapLink = `https://maps.google.com/?q=${lockLat},${lockLng}`;
         state.gps = {
           lat: lockLat,
@@ -7965,7 +8056,6 @@
     document.getElementById("shareGpsBtn").addEventListener("click", startGpsSearch);
     document.getElementById("openMapPinModalBtn")?.addEventListener("click", openRooftopMapModal);
     document.getElementById("gpsPickRooftopDuringScanBtn")?.addEventListener("click", () => {
-      stopGpsWatch(false);
       openRooftopMapModal();
     });
     document.getElementById("adjustConfirmedPinBtn")?.addEventListener("click", openRooftopMapModal);
@@ -7975,21 +8065,23 @@
     document.getElementById("mapRecenterLiveBtn")?.addEventListener("click", () => {
       if (!navigator.geolocation) return;
       const loadingOv = document.getElementById("mapPinLoadingOverlay");
+      const errEl = document.getElementById("mapPinErrorMsg");
+      if (errEl) errEl.classList.add("hidden");
       if (loadingOv) loadingOv.classList.remove("hidden");
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           _rooftopAnchorLat = Number(pos.coords.latitude.toFixed(6));
           _rooftopAnchorLng = Number(pos.coords.longitude.toFixed(6));
-          _rooftopAnchorAcc = Math.max(5, Math.min(115, Math.round(pos.coords.accuracy || 35)));
+          _rooftopAnchorAcc = Math.max(1, Math.round((pos.coords.accuracy || 99) * 10) / 10);
           state.lastRawGps = { lat: _rooftopAnchorLat, lng: _rooftopAnchorLng, acc: _rooftopAnchorAcc, at: Date.now() };
           if (_rooftopMapInstance && window.L) {
-            _rooftopMapInstance.setView([_rooftopAnchorLat, _rooftopAnchorLng], 18);
+            _rooftopMapInstance.setView([_rooftopAnchorLat, _rooftopAnchorLng], 19);
             if (_rooftopLiveCircle) _rooftopMapInstance.removeLayer(_rooftopLiveCircle);
             _rooftopLiveCircle = window.L.circle([_rooftopAnchorLat, _rooftopAnchorLng], {
-              radius: Math.max(12, Math.min(120, _rooftopAnchorAcc)),
-              color: "#2563eb",
-              fillColor: "#3b82f6",
-              fillOpacity: 0.18,
+              radius: Math.max(5, Math.min(120, _rooftopAnchorAcc)),
+              color: _rooftopAnchorAcc <= GPS_STRICT_MAX_ACCURACY_M ? "#059669" : "#2563eb",
+              fillColor: _rooftopAnchorAcc <= GPS_STRICT_MAX_ACCURACY_M ? "#10b981" : "#3b82f6",
+              fillOpacity: 0.2,
               weight: 2,
             }).addTo(_rooftopMapInstance);
           }
@@ -8000,7 +8092,7 @@
           if (loadingOv) loadingOv.classList.add("hidden");
           showToast(t("gpsDenied"));
         },
-        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
       );
     });
     document.getElementById("confirmMapPinBtn")?.addEventListener("click", () => {
@@ -8011,7 +8103,14 @@
       const errEl = document.getElementById("mapPinErrorMsg");
       if (_rooftopAnchorLat === null || _rooftopAnchorLng === null) {
         if (errEl) {
-          errEl.textContent = "📍 पहले ऊपर 'मेरी लाइव लोकेशन' दबाकर फ़ोन का GPS चालू करें ताकि असली इलाका प्रमाणित हो सके।";
+          errEl.textContent = "📍 पहले ऊपर '📍 5–10m लाइव GPS लें' दबाकर फ़ोन का GPS चालू करें।";
+          errEl.classList.remove("hidden");
+        }
+        return;
+      }
+      if (!Number.isFinite(_rooftopAnchorAcc) || _rooftopAnchorAcc > GPS_STRICT_MAX_ACCURACY_M) {
+        if (errEl) {
+          errEl.textContent = `🌤️ अभी आपकी GPS एक्यूरेसी ±${Math.round(_rooftopAnchorAcc || 99)}m है (ऑर्डर के लिए 5 से 10 मीटर ज़रूरी है)। कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए और ऊपर '📍 5–10m लाइव GPS लें' दबाएँ!`;
           errEl.classList.remove("hidden");
         }
         return;
@@ -8030,7 +8129,7 @@
         lng: pinLng,
         rawLat: _rooftopAnchorLat,
         rawLng: _rooftopAnchorLng,
-        accuracy: Math.min(GPS_ROOFTOP_RAW_MAX_ACCURACY_M, Math.max(8, Math.round(_rooftopAnchorAcc || 35))),
+        accuracy: Math.min(GPS_STRICT_MAX_ACCURACY_M, Math.max(1, Number(_rooftopAnchorAcc.toFixed(1)))),
         pinAdjusted: true,
         offsetMeters: Math.round(dist),
         mapLink,
@@ -8039,7 +8138,7 @@
       stopGpsWatch(false);
       closeRooftopMapModal();
       syncConfirmedGpsUI();
-      showToast("🛰️ आपकी छत/घर की पक्की लोकेशन लॉक हो गई!");
+      showToast(`🛰️ ±${state.gps.accuracy}m पक्की लोकेशन व छत पिन लॉक!`);
       if (state.pendingOrderAfterGps) {
         state.pendingOrderAfterGps = false;
         const checkoutFormEl = document.getElementById("checkoutForm");
@@ -8122,11 +8221,11 @@
         return;
       }
 
-      // Location is mandatory and is taken only now, at order time (fresh lock within 3 minutes, accuracy <= 10m).
-      const maxAllowedAcc = state.gps && state.gps.pinAdjusted ? GPS_ROOFTOP_RAW_MAX_ACCURACY_M : GPS_INDOOR_MAX_ACCURACY_M;
+      // Strict 5–10m GPS gate: order CANNOT be placed unless fresh GPS accuracy <= 10m!
       const gpsFresh =
         state.gps &&
-        Number(state.gps.accuracy) <= maxAllowedAcc &&
+        Number.isFinite(Number(state.gps.accuracy)) &&
+        Number(state.gps.accuracy) <= GPS_STRICT_MAX_ACCURACY_M &&
         Date.now() - (state.gps.lockedAt || 0) <= 5 * 60 * 1000;
       if (!gpsFresh) {
         state.gps = null;
@@ -8134,7 +8233,7 @@
         state.pendingOrderAfterGps = true;
         errBox.textContent = t("gpsNeededToOrder");
         errBox.classList.remove("hidden");
-        startGpsSearch();
+        if (state.gpsWatchId === null) startGpsSearch();
         return;
       }
 
@@ -14848,5 +14947,5 @@
     })();
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6539dfd2c617e53',t:'MTc5NjQ3OTY0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6539dfd2c617e53',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
