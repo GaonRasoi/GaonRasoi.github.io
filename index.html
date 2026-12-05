@@ -1195,6 +1195,21 @@
               <span id="adminSoundboxSwitchKnob" class="inline-block w-4 h-4 bg-white rounded-full shadow transform translate-x-4 translate-y-0.5 transition-transform"></span>
             </span>
           </button>
+          <!-- 24x7 Always-On Background / Lock-Screen / Instagram Order Notification + Voice Switch -->
+          <button
+            id="adminBgOrderNotifBtn"
+            type="button"
+            role="switch"
+            aria-checked="false"
+            title="वेबसाइट बंद होने, लॉक स्क्रीन या इंस्टाग्राम चलाते समय भी हर ऑर्डर का वॉयस नोटिफिकेशन पाएँ"
+            class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-500/70 text-xs font-extrabold transition shadow-sm"
+          >
+            <span>📲</span>
+            <span id="adminBgOrderNotifLabel">बैकग्राउंड अलर्ट: बंद</span>
+            <span id="adminBgOrderSwitchTrack" class="relative inline-flex w-9 h-5 rounded-full bg-slate-500 transition-colors shrink-0">
+              <span id="adminBgOrderSwitchKnob" class="inline-block w-4 h-4 bg-white rounded-full shadow transform translate-x-0.5 translate-y-0.5 transition-transform"></span>
+            </span>
+          </button>
           <button id="adminSilenceSirenBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold animate-bounce shadow">
             🔇 घंटी बंद करें
           </button>
@@ -3515,19 +3530,27 @@
       return "राइडर भाई ध्यान दें! नया ऑर्डर मिला है। जल्दी से डिलीवरी करें!";
     }
 
-    function isAdminSoundboxEnabled() {
-      const hasNativeSoundbox =
-        Boolean(window.GaonRasoiNative) && typeof window.GaonRasoiNative.startOrderSoundbox === "function";
-      const explicitPref = safeStorageGet(localStorage, "gr_admin_soundbox_enabled");
+    function isAdminBgOrderNotifEnabled() {
+      const explicitPref = safeStorageGet(localStorage, "gr_admin_bg_order_notif");
       if (explicitPref === "0") return false;
       if (explicitPref === "1") return true;
-      if (hasNativeSoundbox) return true; // Default ON inside GaonRasoi APK once logged in
       const granted = "Notification" in window && Notification.permission === "granted";
       return (
         granted &&
         (safeStorageGet(localStorage, "gr_push_sub_VENDOR") === "1" ||
           safeStorageGet(localStorage, "gr_push_sub_SUPER_ADMIN") === "1")
       );
+    }
+
+    function isAdminSoundboxEnabled() {
+      const hasNativeSoundbox =
+        Boolean(window.GaonRasoiNative) && typeof window.GaonRasoiNative.startOrderSoundbox === "function";
+      const explicitPref = safeStorageGet(localStorage, "gr_admin_soundbox_enabled");
+      if (explicitPref === "0") return false;
+      if (explicitPref === "1") return true;
+      if (isAdminBgOrderNotifEnabled()) return true;
+      if (hasNativeSoundbox) return true; // Default ON inside GaonRasoi APK once logged in
+      return true; // Dashboard soundbox voice ON by default when panel open
     }
 
     function isRiderSoundboxEnabled() {
@@ -3541,18 +3564,172 @@
       return granted && safeStorageGet(localStorage, "gr_push_sub_RIDER") === "1";
     }
 
-    // Syncs Vendor/SuperAdmin or Rider session with Native APK 24x7 Foreground Soundbox Service
-    function syncNativeApkSoundboxSession(role, authToken, shopId) {
+    async function fetchOrReusePulseToken(kind, fallbackAuthToken) {
+      const storageKey = kind === "RIDER" ? "gr_rider_pulse_token_v1" : `gr_admin_pulse_token_v1_${state.adminScopedShopId || "all"}`;
+      const existing = safeStorageGet(localStorage, storageKey);
+      if (existing && existing.startsWith("sbpulse.")) {
+        return existing;
+      }
+      try {
+        if (kind === "RIDER") {
+          const res = await fetch(`${API_BASE_URL}/api/rider/soundbox-token`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${fallbackAuthToken}`,
+            },
+          }).then((r) => (r.ok ? r.json() : null));
+          if (res && res.pulseToken) {
+            safeStorageSet(localStorage, storageKey, res.pulseToken);
+            return res.pulseToken;
+          }
+        } else if (state.adminToken) {
+          const res = await apiFetch("/api/admin/soundbox-token", { method: "POST" }, true);
+          if (res && res.pulseToken) {
+            safeStorageSet(localStorage, storageKey, res.pulseToken);
+            return res.pulseToken;
+          }
+        }
+      } catch {}
+      return fallbackAuthToken || "";
+    }
+
+    // Browser Background Heartbeat + Silent Audio Keep-Alive (when website is in background tab / Instagram / Lock-Screen)
+    let _bgWebPulseTimer = null;
+    let _silentKeepAliveCtx = null;
+    let _silentKeepAliveOsc = null;
+    const _bgWebSeenOrders = new Set();
+    let _bgWebSeenInit = false;
+
+    function startBrowserSilentKeepAlive() {
+      try {
+        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!_silentKeepAliveCtx || _silentKeepAliveCtx.state === "closed") {
+          _silentKeepAliveCtx = new AudioCtx();
+          const osc = _silentKeepAliveCtx.createOscillator();
+          const gain = _silentKeepAliveCtx.createGain();
+          osc.frequency.value = 30;
+          gain.gain.value = 0.00005; // Inaudible, prevents mobile Chrome from throttling background timer & TTS!
+          osc.connect(gain);
+          gain.connect(_silentKeepAliveCtx.destination);
+          osc.start();
+          _silentKeepAliveOsc = osc;
+        }
+        if (_silentKeepAliveCtx.state === "suspended") {
+          _silentKeepAliveCtx.resume().catch(() => {});
+        }
+      } catch {}
+    }
+
+    function stopBrowserSilentKeepAlive() {
+      try {
+        if (_silentKeepAliveOsc) {
+          _silentKeepAliveOsc.stop();
+          _silentKeepAliveOsc.disconnect();
+          _silentKeepAliveOsc = null;
+        }
+        if (_silentKeepAliveCtx && _silentKeepAliveCtx.state !== "closed") {
+          _silentKeepAliveCtx.close().catch(() => {});
+          _silentKeepAliveCtx = null;
+        }
+      } catch {}
+    }
+
+    async function runBrowserBgOrderPulseOnce() {
+      if (!isAdminBgOrderNotifEnabled()) return;
+      if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") return; // APK handles natively
+      // Skip duplicate poll if Admin Dashboard is actively open & visible in foreground
+      const adminVisible =
+        document.visibilityState === "visible" &&
+        !document.getElementById("adminDashboard")?.classList.contains("hidden");
+      if (adminVisible) return;
+
+      const shopKey = state.adminScopedShopId || safeStorageGet(localStorage, "gr_admin_shop_id") || "all";
+      const pulseTok =
+        safeStorageGet(localStorage, `gr_admin_pulse_token_v1_${shopKey}`) ||
+        safeStorageGet(localStorage, "gr_admin_pulse_token_v1_all") ||
+        state.adminToken ||
+        "";
+      if (!pulseTok) return;
+
+      try {
+        const headers = { Authorization: `Bearer ${pulseTok}` };
+        const savedShop = state.adminScopedShopId || safeStorageGet(localStorage, "gr_admin_shop_id") || "";
+        if (savedShop) headers["X-Shop-Id"] = savedShop;
+        const resp = await fetch(`${API_BASE_URL}/api/admin/soundbox-pulse`, { headers });
+        if (!resp.ok) return;
+        const data = await resp.json();
+        if (!data || !data.ok || data.shopOpen === false) return;
+        const orders = Array.isArray(data.orders) ? data.orders : [];
+        let newestUnseen = null;
+        for (const o of orders) {
+          if (o && o.orderNumber && !_bgWebSeenOrders.has(o.orderNumber)) {
+            _bgWebSeenOrders.add(o.orderNumber);
+            if (!newestUnseen) newestUnseen = o;
+          }
+        }
+        if (!_bgWebSeenInit) {
+          _bgWebSeenInit = true;
+          return;
+        }
+        if (newestUnseen) {
+          const amt = Number(newestUnseen.totalAmount || 0);
+          const vTxt = buildVendorVoiceTextHi(amt);
+          _announcedAdminOrderNums.add(newestUnseen.orderNumber);
+          startLoudOrderSiren(vTxt);
+          try {
+            if ("serviceWorker" in navigator && Notification.permission === "granted") {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg && reg.showNotification) {
+                reg.showNotification(`🚨 ₹${amt} का नया ऑर्डर आया है! (${newestUnseen.orderNumber})`, {
+                  body: "तुरंत टैप करके ऑर्डर स्वीकार (Accept) करें!",
+                  tag: `new-order-${newestUnseen.orderNumber}`,
+                  renotify: true,
+                  requireInteraction: true,
+                  vibrate: [700, 150, 700, 150, 1000],
+                  data: { url: "./?openAdmin=orders", type: "NEW_ORDER", amount: amt, voiceTextHi: vTxt },
+                });
+              }
+            }
+          } catch {}
+        }
+      } catch {}
+    }
+
+    function syncBrowserBgOrderPulseLoop() {
+      if (_bgWebPulseTimer) {
+        clearInterval(_bgWebPulseTimer);
+        _bgWebPulseTimer = null;
+      }
+      if (!isAdminBgOrderNotifEnabled()) {
+        stopBrowserSilentKeepAlive();
+        return;
+      }
+      if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
+        return; // Native Android Foreground Service runs 24x7 in APK
+      }
+      runBrowserBgOrderPulseOnce();
+      _bgWebPulseTimer = setInterval(runBrowserBgOrderPulseOnce, 8000);
+    }
+
+    // Syncs Vendor/SuperAdmin or Rider session with Native APK 24x7 Foreground Soundbox Service (using 180-day pulse token!)
+    async function syncNativeApkSoundboxSession(role, authToken, shopId) {
       try {
         const isRider = String(role || "").toUpperCase() === "RIDER";
-        if (isRider ? !isRiderSoundboxEnabled() : !isAdminSoundboxEnabled()) {
+        const shouldRunNative = isRider
+          ? isRiderSoundboxEnabled()
+          : isAdminSoundboxEnabled() || isAdminBgOrderNotifEnabled();
+        if (!shouldRunNative) {
           return;
         }
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
           if (authToken) {
+            const longTok = await fetchOrReusePulseToken(isRider ? "RIDER" : "ADMIN", authToken);
             window.GaonRasoiNative.startOrderSoundbox(
               String(role || "VENDOR"),
-              String(authToken),
+              String(longTok || authToken),
               String(shopId || ""),
               String(API_BASE_URL)
             );
@@ -8436,8 +8613,11 @@
       stopAdminAutoRefresh();
       stopLoudOrderSiren();
       releasePanelWakeLock();
-      stopNativeApkSoundboxSession("VENDOR");
-      stopNativeApkSoundboxSession("SUPER_ADMIN");
+      // Keep 24x7 Background Order Notification running if explicitly switched ON by Shopkeeper / Super Admin!
+      if (!isAdminBgOrderNotifEnabled()) {
+        stopNativeApkSoundboxSession("VENDOR");
+        stopNativeApkSoundboxSession("SUPER_ADMIN");
+      }
       clearPendingItemPhoto();
       cleanupUploadedUnattachedPhoto();
       state.adminToken = "";
@@ -13423,6 +13603,19 @@
         false
       );
 
+      const bgAdminOn = isAdminBgOrderNotifEnabled();
+      updateSwitchToggleVisual(
+        "adminBgOrderNotifBtn",
+        "adminBgOrderNotifLabel",
+        "adminBgOrderSwitchTrack",
+        "adminBgOrderSwitchKnob",
+        bgAdminOn,
+        isHi ? "बैकग्राउंड अलर्ट: चालू" : "Background Alert: ON",
+        isHi ? "बैकग्राउंड अलर्ट: बंद" : "Background Alert: OFF",
+        false
+      );
+      syncBrowserBgOrderPulseLoop();
+
       const riderOn = isRiderSoundboxEnabled();
       updateSwitchToggleVisual(
         "riderPushSubBtn",
@@ -13547,18 +13740,19 @@
         if (currentlyOn) {
           safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "0");
           stopLoudOrderSiren();
-          stopNativeApkSoundboxSession("VENDOR");
-          stopNativeApkSoundboxSession("SUPER_ADMIN");
-          await unsubscribeDeviceWebPushRole(roleToSub);
+          if (!isAdminBgOrderNotifEnabled()) {
+            stopNativeApkSoundboxSession("VENDOR");
+            stopNativeApkSoundboxSession("SUPER_ADMIN");
+          }
           syncPushButtonsUI();
-          showToast("🔇 दुकानदार साउंडबॉक्स बंद कर दिया गया है।");
+          showToast("🔇 पैनल साउंडबॉक्स बंद कर दिया गया है।");
           return;
         }
 
         // Turn ON Soundbox
         safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "1");
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
-          syncNativeApkSoundboxSession(roleToSub, state.adminToken, state.adminScopedShopId || "");
+          await syncNativeApkSoundboxSession(roleToSub, state.adminToken, state.adminScopedShopId || "");
           if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
             window.GaonRasoiNative.requestSoundboxPermissions();
           }
@@ -13569,14 +13763,71 @@
           return;
         }
 
-        // Browser / PWA -> try Web Push + unlock Web Audio / Hindi Speech
-        await subscribeDeviceWebPush(roleToSub).catch(() => false);
         playNewOrderChime();
         speakHindiOrderSoundbox("गाँव रसोई दुकानदार साउंडबॉक्स चालू हो गया है!");
         syncPushButtonsUI();
         showToast("✅ दुकानदार साउंडबॉक्स चालू हो गया!");
       } catch (err) {
         showToast(err.message || "साउंडबॉक्स बदलने में त्रुटि आई।", true);
+      }
+    });
+
+    // 24x7 Always-On Background / Closed-Website / Lock-Screen / Instagram Order Notification + Voice Switch
+    document.getElementById("adminBgOrderNotifBtn")?.addEventListener("click", async () => {
+      try {
+        const roleToSub = state.adminRole === "SUPER_ADMIN" ? "SUPER_ADMIN" : "VENDOR";
+        const currentlyOn = isAdminBgOrderNotifEnabled();
+
+        // Turn OFF 24x7 Background Order Alert
+        if (currentlyOn) {
+          safeStorageSet(localStorage, "gr_admin_bg_order_notif", "0");
+          stopLoudOrderSiren();
+          stopBrowserSilentKeepAlive();
+          if (!isAdminSoundboxEnabled()) {
+            stopNativeApkSoundboxSession("VENDOR");
+            stopNativeApkSoundboxSession("SUPER_ADMIN");
+          }
+          await unsubscribeDeviceWebPushRole(roleToSub);
+          syncPushButtonsUI();
+          showToast("🔕 24×7 बैकग्राउंड ऑर्डर नोटिफिकेशन बंद कर दिया गया है।");
+          return;
+        }
+
+        // Turn ON 24x7 Background Order Alert (works when website closed, phone locked in pocket, or browsing Instagram!)
+        safeStorageSet(localStorage, "gr_admin_bg_order_notif", "1");
+        safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "1");
+        await fetchOrReusePulseToken("ADMIN", state.adminToken);
+
+        // 1) Inside GaonRasoi APK -> start 180-day Native Foreground Soundbox + Battery Optimization exemption
+        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
+          await syncNativeApkSoundboxSession(roleToSub, state.adminToken, state.adminScopedShopId || "");
+          if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
+            window.GaonRasoiNative.requestSoundboxPermissions();
+          }
+          playNewOrderChime();
+          speakHindiOrderSoundbox(
+            "बैकग्राउंड ऑर्डर नोटिफिकेशन चालू हो गया है! अब ऐप बंद होने, लॉक स्क्रीन या इंस्टाग्राम चलाते समय भी हर नए ऑर्डर की रकम बोलकर सुनाई देगी।"
+          );
+          syncPushButtonsUI();
+          showToast("✅ 24×7 बैकग्राउंड ऑर्डर वॉयस नोटिफिकेशन चालू हो गया!");
+          return;
+        }
+
+        // 2) Website / PWA (Chrome) -> Subscribe Web Push (works when website is 100% closed!) + Silent Audio Keep-Alive for Hindi Voice
+        startBrowserSilentKeepAlive();
+        const pushOk = await subscribeDeviceWebPush(roleToSub);
+        syncPushButtonsUI();
+        playNewOrderChime();
+        speakHindiOrderSoundbox(
+          "बैकग्राउंड ऑर्डर नोटिफिकेशन चालू हो गया है! अब वेबसाइट बंद होने या मोबाइल लॉक होने पर भी ऑर्डर का अलर्ट मिलेगा।"
+        );
+        if (pushOk) {
+          showToast("✅ 24×7 बैकग्राउंड ऑर्डर नोटिफिकेशन व आवाज़ चालू हो गई!");
+        } else {
+          showToast("⚠️ कृपया Chrome में Notification Allow करें ताकि वेबसाइट बंद होने पर भी अलर्ट मिले!", true);
+        }
+      } catch (err) {
+        showToast(err.message || "बैकग्राउंड अलर्ट बदलने में त्रुटि आई।", true);
       }
     });
 
@@ -13693,8 +13944,11 @@
         if (d.__grPushEvent && d.payload) {
           if (d.payload.type === "NEW_ORDER") {
             const vTxt = d.payload.voiceTextHi || buildVendorVoiceTextHi(d.payload.amount || 0);
-            if (d.payload.orderNumber) _announcedAdminOrderNums.add(d.payload.orderNumber);
-            if (isAdminSoundboxEnabled()) {
+            if (d.payload.orderNumber) {
+              _announcedAdminOrderNums.add(d.payload.orderNumber);
+              _bgWebSeenOrders.add(d.payload.orderNumber);
+            }
+            if (isAdminSoundboxEnabled() || isAdminBgOrderNotifEnabled()) {
               startLoudOrderSiren(vTxt);
             }
             if (!document.getElementById("adminDashboard")?.classList.contains("hidden")) {
@@ -13754,9 +14008,14 @@
         const voiceRole = sp.get("voiceRole") || "";
         setTimeout(() => {
           syncPushButtonsUI();
-          if (sp.get("openAdmin") === "orders" && state.adminToken) {
-            openAdminDashboard();
+          if (sp.get("openAdmin") === "orders") {
+            if (state.adminToken) {
+              openAdminDashboard();
+            } else {
+              openLoginModal("VENDOR");
+            }
             if (voiceAmt > 0 && voiceRole === "NEW_ORDER") {
+              playNewOrderChime();
               speakHindiOrderSoundbox(buildVendorVoiceTextHi(voiceAmt));
             }
           } else if (sp.get("openRider") === "1" && window.grRider) {
@@ -14403,5 +14662,5 @@
     })();
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6532aeabb7184dd',t:'MTc5NjQ3NDkzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6532aeabb7184dd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
