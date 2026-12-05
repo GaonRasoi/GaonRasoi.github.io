@@ -3624,39 +3624,155 @@
       return fallbackAuthToken || "";
     }
 
-    // Browser Background Heartbeat + Silent Audio Keep-Alive (when website is in background tab / Instagram / Lock-Screen)
+    // Browser Background Heartbeat + Real HTML5 Media Keep-Alive + MP3 Hindi Voice Player
+    // (Mobile Chrome suspends speechSynthesis & WebAudio in background/lock-screen unless an <audio> MediaSession is active!)
     let _bgWebPulseTimer = null;
     let _silentKeepAliveCtx = null;
     let _silentKeepAliveOsc = null;
+    let _silentKeepAliveAudioEl = null;
+    let _silentKeepAliveBlobUrl = "";
+    let _hindiMp3PlayerEl = null;
+    let _bgRepeatLeft = 0;
     const _bgWebSeenOrders = new Set();
     let _bgWebSeenInit = false;
     const _bgWebSeenRiderOrders = new Set();
     let _bgWebSeenRiderInit = false;
 
+    function getSilentWavBlobUrl() {
+      if (_silentKeepAliveBlobUrl) return _silentKeepAliveBlobUrl;
+      // Valid 1-second 8000Hz 8-bit mono PCM silent WAV so Android/iOS Chrome grants background Media playback!
+      const sampleRate = 8000;
+      const numSamples = sampleRate;
+      const buf = new ArrayBuffer(44 + numSamples);
+      const v = new DataView(buf);
+      const writeStr = (off, s) => {
+        for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      v.setUint32(4, 36 + numSamples, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      v.setUint32(16, 16, true);
+      v.setUint16(20, 1, true);
+      v.setUint16(22, 1, true);
+      v.setUint32(24, sampleRate, true);
+      v.setUint32(28, sampleRate, true);
+      v.setUint16(32, 1, true);
+      v.setUint16(34, 8, true);
+      writeStr(36, "data");
+      v.setUint32(40, numSamples, true);
+      new Uint8Array(buf, 44).fill(128); // 128 = zero-crossing silence in unsigned 8-bit PCM
+      _silentKeepAliveBlobUrl = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+      return _silentKeepAliveBlobUrl;
+    }
+
+    function getLoudChimeWavBlobUrl() {
+      if (window.__grLoudChimeWavUrl) return window.__grLoudChimeWavUrl;
+      // Synthesize a crisp, ultra-loud PhonePe-style 4-note fanfare WAV for HTML5 <audio> background playback!
+      const sr = 22050;
+      const durSec = 0.85;
+      const total = Math.floor(sr * durSec);
+      const buf = new ArrayBuffer(44 + total * 2);
+      const v = new DataView(buf);
+      const writeStr = (off, s) => {
+        for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      v.setUint32(4, 36 + total * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      v.setUint32(16, 16, true);
+      v.setUint16(20, 1, true);
+      v.setUint16(22, 1, true);
+      v.setUint32(24, sr, true);
+      v.setUint32(28, sr * 2, true);
+      v.setUint16(32, 2, true);
+      v.setUint16(34, 16, true);
+      writeStr(36, "data");
+      v.setUint32(40, total * 2, true);
+      const notes = [1046.5, 1318.5, 1568.0, 2093.0];
+      for (let i = 0; i < total; i++) {
+        const tSec = i / sr;
+        const idx = Math.min(notes.length - 1, Math.floor(tSec / 0.19));
+        const localT = tSec - idx * 0.19;
+        const env = Math.max(0, 1 - localT / 0.22);
+        const f = notes[idx];
+        const wave = 0.62 * Math.sin(2 * Math.PI * f * tSec) + 0.38 * Math.sign(Math.sin(2 * Math.PI * f * 1.003 * tSec));
+        const sample = Math.max(-1, Math.min(1, wave * env * 0.96));
+        v.setInt16(44 + i * 2, Math.round(sample * 32767), true);
+      }
+      window.__grLoudChimeWavUrl = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+      return window.__grLoudChimeWavUrl;
+    }
+
+    function ensureBrowserAudioUnlocked() {
+      try {
+        if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") return;
+        if (isAdminBgOrderNotifEnabled() || isRiderBgOrderNotifEnabled()) {
+          startBrowserSilentKeepAlive();
+        }
+        if (!_hindiMp3PlayerEl) {
+          _hindiMp3PlayerEl = new Audio();
+          _hindiMp3PlayerEl.preload = "auto";
+          _hindiMp3PlayerEl.volume = 1.0;
+        }
+        if (_sirenAudioCtx && _sirenAudioCtx.state === "suspended") {
+          _sirenAudioCtx.resume().catch(() => {});
+        }
+      } catch {}
+    }
+
+    ["pointerdown", "touchstart", "click", "keydown"].forEach((evName) => {
+      document.addEventListener(evName, ensureBrowserAudioUnlocked, { passive: true });
+    });
+
     function startBrowserSilentKeepAlive() {
       try {
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") return;
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        if (!_silentKeepAliveCtx || _silentKeepAliveCtx.state === "closed") {
-          _silentKeepAliveCtx = new AudioCtx();
-          const osc = _silentKeepAliveCtx.createOscillator();
-          const gain = _silentKeepAliveCtx.createGain();
-          osc.frequency.value = 30;
-          gain.gain.value = 0.00005; // Inaudible, prevents mobile Chrome from throttling background timer & TTS!
-          osc.connect(gain);
-          gain.connect(_silentKeepAliveCtx.destination);
-          osc.start();
-          _silentKeepAliveOsc = osc;
+        // 1) Real HTML5 looping <audio> + MediaSession keeps mobile Chrome alive in background / locked screen / Instagram!
+        if (!_silentKeepAliveAudioEl) {
+          _silentKeepAliveAudioEl = new Audio(getSilentWavBlobUrl());
+          _silentKeepAliveAudioEl.loop = true;
+          _silentKeepAliveAudioEl.volume = 0.01;
+          _silentKeepAliveAudioEl.setAttribute("playsinline", "true");
         }
-        if (_silentKeepAliveCtx.state === "suspended") {
-          _silentKeepAliveCtx.resume().catch(() => {});
+        if (_silentKeepAliveAudioEl.paused) {
+          _silentKeepAliveAudioEl.play().catch(() => {});
+        }
+        if ("mediaSession" in navigator && window.MediaMetadata) {
+          try {
+            navigator.mediaSession.metadata = new MediaMetadata({
+              title: "गाँव रसोई 24×7 ऑर्डर साउंडबॉक्स सक्रिय",
+              artist: "नया ऑर्डर आते ही हिंदी आवाज़ बोलेगी",
+            });
+          } catch {}
+        }
+        // 2) Also keep WebAudio context warm
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          if (!_silentKeepAliveCtx || _silentKeepAliveCtx.state === "closed") {
+            _silentKeepAliveCtx = new AudioCtx();
+            const osc = _silentKeepAliveCtx.createOscillator();
+            const gain = _silentKeepAliveCtx.createGain();
+            osc.frequency.value = 30;
+            gain.gain.value = 0.00005;
+            osc.connect(gain);
+            gain.connect(_silentKeepAliveCtx.destination);
+            osc.start();
+            _silentKeepAliveOsc = osc;
+          }
+          if (_silentKeepAliveCtx.state === "suspended") {
+            _silentKeepAliveCtx.resume().catch(() => {});
+          }
         }
       } catch {}
     }
 
     function stopBrowserSilentKeepAlive() {
       try {
+        if (_silentKeepAliveAudioEl) {
+          _silentKeepAliveAudioEl.pause();
+        }
         if (_silentKeepAliveOsc) {
           _silentKeepAliveOsc.stop();
           _silentKeepAliveOsc.disconnect();
@@ -3800,6 +3916,7 @@
       if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
         return; // Native Android Foreground Service runs 24x7 in APK
       }
+      startBrowserSilentKeepAlive();
       const tickBoth = () => {
         runBrowserBgOrderPulseOnce();
         runBrowserBgRiderPulseOnce();
@@ -3871,8 +3988,29 @@
       } catch {}
     };
 
-    // High-power WebAudio siren (dual-oscillator + DynamicsCompressor at 0.85 gain for maximum phone speaker loudness)
+    // High-power WebAudio siren + HTML5 <audio> fallback so sound ALWAYS rings even in background tabs / locked screen!
+    let _chimeAudioEl = null;
     function playNewOrderChime() {
+      try {
+        if (navigator.vibrate) {
+          navigator.vibrate([600, 140, 600, 140, 900]);
+        }
+      } catch {}
+      // 1) HTML5 <audio> WAV fanfare (works in mobile Chrome background / lock-screen unlike suspended AudioContext!)
+      try {
+        if (!(window.GaonRasoiNative && typeof window.GaonRasoiNative.speakHindiLoud === "function")) {
+          if (!_chimeAudioEl) {
+            _chimeAudioEl = new Audio();
+            _chimeAudioEl.preload = "auto";
+            _chimeAudioEl.setAttribute("playsinline", "true");
+          }
+          _chimeAudioEl.src = getLoudChimeWavBlobUrl();
+          _chimeAudioEl.volume = 1.0;
+          _chimeAudioEl.currentTime = 0;
+          _chimeAudioEl.play().catch(() => {});
+        }
+      } catch {}
+      // 2) WebAudio dual-oscillator + DynamicsCompressor boost (extra punch when tab is active)
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
@@ -3890,7 +4028,6 @@
           _sirenAudioCtx.resume().catch(() => {});
         }
         const dest = _sirenCompressor || _sirenAudioCtx.destination;
-        // PhonePe-style bright dual chime + attention fanfare
         const notes = [1046.5, 1318.5, 1568.0, 2093.0];
         notes.forEach((freq, idx) => {
           const osc1 = _sirenAudioCtx.createOscillator();
@@ -3911,49 +4048,76 @@
           osc1.stop(startAt + 0.25);
           osc2.stop(startAt + 0.25);
         });
-        if (navigator.vibrate) {
-          navigator.vibrate([550, 140, 550, 140, 800]);
-        }
       } catch {}
     }
 
-    // Speaks loud Hindi announcement via Native Android Alarm-Stream TTS (if inside APK) OR Browser Web Speech API
+    // Speaks loud Hindi announcement via:
+    // 1) Native Android Alarm-Stream TTS (if inside APK)
+    // 2) Real Hindi MP3 stream (/api/tts/hindi via HTML5 <audio>) -> WORKS IN BACKGROUND / LOCK-SCREEN ON WEBSITE!
+    // 3) Browser window.speechSynthesis fallback
     function speakHindiOrderSoundbox(hindiText) {
       const cleanTxt = String(hindiText || "").trim();
       if (!cleanTxt) return;
-      // 1) Inside GaonRasoi APK -> use Native Android TextToSpeech on USAGE_ALARM stream (loudest possible!)
+      // 1) Inside GaonRasoi APK -> use Native Android TextToSpeech on USAGE_ALARM stream
       try {
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.speakHindiLoud === "function") {
           window.GaonRasoiNative.speakHindiLoud(cleanTxt);
           return;
         }
       } catch {}
-      // 2) Browser / Installed PWA -> use window.speechSynthesis with Hindi voice (hi-IN)
-      try {
-        if ("speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function") {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(cleanTxt);
-          utter.lang = "hi-IN";
-          utter.volume = 1.0;
-          utter.rate = 0.96;
-          utter.pitch = 1.05;
-          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          const hiVoice =
-            voices.find((v) => /hi[-_]IN/i.test(v.lang) && /google|lekha|swara|madhur|kalpana|india/i.test(v.name)) ||
-            voices.find((v) => /^hi/i.test(v.lang)) ||
-            voices.find((v) => /IN$/i.test(v.lang));
-          if (hiVoice) utter.voice = hiVoice;
-          setTimeout(() => {
-            try {
-              window.speechSynthesis.speak(utter);
-            } catch {}
-          }, 520);
+
+      const speakViaWebSpeechFallback = () => {
+        try {
+          if ("speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function") {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(cleanTxt);
+            utter.lang = "hi-IN";
+            utter.volume = 1.0;
+            utter.rate = 0.96;
+            utter.pitch = 1.05;
+            const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+            const hiVoice =
+              voices.find((v) => /hi[-_]IN/i.test(v.lang) && /google|lekha|swara|madhur|kalpana|india/i.test(v.name)) ||
+              voices.find((v) => /^hi/i.test(v.lang)) ||
+              voices.find((v) => /IN$/i.test(v.lang));
+            if (hiVoice) utter.voice = hiVoice;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch {}
+      };
+
+      // 2) Website / Mobile Chrome -> Play real server-proxied Hindi MP3 via HTML5 <audio> after 550ms chime!
+      //    Unlike window.speechSynthesis (which Android Chrome mutes when backgrounded or lacking Hindi voice pack),
+      //    HTML5 <audio> plays loud & clear on lock-screen, background tabs, and every phone browser!
+      setTimeout(() => {
+        try {
+          if (!_hindiMp3PlayerEl) {
+            _hindiMp3PlayerEl = new Audio();
+            _hindiMp3PlayerEl.preload = "auto";
+            _hindiMp3PlayerEl.setAttribute("playsinline", "true");
+          }
+          const ttsUrl = `${API_BASE_URL}/api/tts/hindi?q=${encodeURIComponent(cleanTxt)}`;
+          _hindiMp3PlayerEl.pause();
+          _hindiMp3PlayerEl.src = ttsUrl;
+          _hindiMp3PlayerEl.volume = 1.0;
+          const playPromise = _hindiMp3PlayerEl.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {
+              speakViaWebSpeechFallback();
+            });
+          }
+          _hindiMp3PlayerEl.onerror = () => {
+            speakViaWebSpeechFallback();
+          };
+        } catch {
+          speakViaWebSpeechFallback();
         }
-      } catch {}
+      }, 580);
     }
 
     function startLoudOrderSiren(voiceTextHi = "") {
       if (voiceTextHi) _lastAnnouncedVoiceText = voiceTextHi;
+      _bgRepeatLeft = Math.max(_bgRepeatLeft, 4); // Repeat at least 4 times even when website is minimized / in background!
       playNewOrderChime();
       if (_lastAnnouncedVoiceText) {
         speakHindiOrderSoundbox(_lastAnnouncedVoiceText);
@@ -3969,15 +4133,17 @@
         const hasRiderAssigned =
           !document.getElementById("riderApp")?.classList.contains("hidden") &&
           Boolean(state.__riderHasUnseenOrder);
-        if (!hasAdminPending && !hasRiderAssigned) {
+        const keepRepeatingInBg = _bgRepeatLeft > 0;
+        if (!hasAdminPending && !hasRiderAssigned && !keepRepeatingInBg) {
           stopLoudOrderSiren();
           return;
         }
+        if (_bgRepeatLeft > 0) _bgRepeatLeft--;
         playNewOrderChime();
         if (_lastAnnouncedVoiceText) {
           speakHindiOrderSoundbox(_lastAnnouncedVoiceText);
         }
-      }, 6800);
+      }, 7200);
     }
 
     function stopLoudOrderSiren() {
@@ -3985,8 +4151,19 @@
         clearInterval(_sirenIntervalId);
         _sirenIntervalId = null;
       }
+      _bgRepeatLeft = 0;
       _lastAnnouncedVoiceText = "";
       state.__riderHasUnseenOrder = false;
+      try {
+        if (_hindiMp3PlayerEl) {
+          _hindiMp3PlayerEl.pause();
+          _hindiMp3PlayerEl.currentTime = 0;
+        }
+        if (_chimeAudioEl) {
+          _chimeAudioEl.pause();
+          _chimeAudioEl.currentTime = 0;
+        }
+      } catch {}
       try {
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.silenceActiveAlarm === "function") {
           window.GaonRasoiNative.silenceActiveAlarm();
@@ -7746,23 +7923,27 @@
         }
 
         if (!_rooftopMapInstance) {
-          // Esri World Imagery official high-resolution satellite tile service
+          // Esri World Imagery official satellite tile service:
+          // Rural Indian villages have real Esri satellite imagery up to zoom 17–18 (while zoom 19+ returns the 2521-byte
+          // "Map data not yet available" grey tile!). Setting maxNativeZoom: 17 + maxZoom: 21 lets Leaflet smoothly
+          // digitally zoom/upscale real village rooftops up to level 21 with ZERO "Map data not available" errors!
           _rooftopSatLayer = L.tileLayer(
             "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
             {
-              maxZoom: 20,
-              maxNativeZoom: 19,
+              maxZoom: 21,
+              maxNativeZoom: 17,
               attribution: "Tiles &copy; Esri &mdash; Source: Esri World Imagery",
             }
           );
           _rooftopStreetLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-            maxZoom: 20,
+            maxZoom: 21,
             maxNativeZoom: 19,
             attribution: "OSM",
           });
           _rooftopMapInstance = L.map("rooftopMapCanvas", {
             center: [startLat, startLng],
-            zoom: 19,
+            zoom: 18,
+            maxZoom: 21,
             layers: [_rooftopSatLayer],
             zoomControl: true,
           });
@@ -7770,7 +7951,7 @@
           _rooftopMapInstance.on("moveend", updateRooftopModalCoordsUI);
         } else {
           switchRooftopLayer("sat");
-          _rooftopMapInstance.setView([startLat, startLng], 19);
+          _rooftopMapInstance.setView([startLat, startLng], 18);
         }
 
         setTimeout(() => {
@@ -8075,7 +8256,7 @@
           _rooftopAnchorAcc = Math.max(1, Math.round((pos.coords.accuracy || 99) * 10) / 10);
           state.lastRawGps = { lat: _rooftopAnchorLat, lng: _rooftopAnchorLng, acc: _rooftopAnchorAcc, at: Date.now() };
           if (_rooftopMapInstance && window.L) {
-            _rooftopMapInstance.setView([_rooftopAnchorLat, _rooftopAnchorLng], 19);
+            _rooftopMapInstance.setView([_rooftopAnchorLat, _rooftopAnchorLng], 18);
             if (_rooftopLiveCircle) _rooftopMapInstance.removeLayer(_rooftopLiveCircle);
             _rooftopLiveCircle = window.L.circle([_rooftopAnchorLat, _rooftopAnchorLng], {
               radius: Math.max(5, Math.min(120, _rooftopAnchorAcc)),
@@ -13473,8 +13654,11 @@
       if (!("serviceWorker" in navigator)) return null;
       if (_swRegistrationPromise) return _swRegistrationPromise;
       _swRegistrationPromise = navigator.serviceWorker
-        .register("./sw.js", { scope: "./" })
-        .then((reg) => reg)
+        .register("./sw.js?v=3", { scope: "./" })
+        .then((reg) => {
+          try { reg.update(); } catch {}
+          return reg;
+        })
         .catch(() => null);
       return _swRegistrationPromise;
     }
@@ -14262,6 +14446,7 @@
           showToast(`🎟️ कूपन ${state.pendingCouponCode} कार्ट के लिए तैयार है!`);
         }
         if (data.voiceTextHi) {
+          playNewOrderChime();
           speakHindiOrderSoundbox(data.voiceTextHi);
         }
         if (u.includes("openAdmin=orders") && state.adminToken) {
@@ -14298,6 +14483,7 @@
           } else if (sp.get("openRider") === "1" && window.grRider) {
             window.grRider.open();
             if (voiceAmt > 0 && voiceRole === "RIDER_ORDER") {
+              playNewOrderChime();
               speakHindiOrderSoundbox(buildRiderVoiceTextHi(voiceAmt));
             }
           } else if (sp.get("trackOrder") === "1") {
@@ -14947,5 +15133,5 @@
     })();
   </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6539dfd2c617e53',t:'MTc5NjQ3OTY0Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6539dfd2c617e53',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>

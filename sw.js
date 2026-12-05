@@ -1,10 +1,11 @@
 /* ============================================================================
- * GAON RASOI — LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js v2)
+ * GAON RASOI — LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js v3)
  * Receives encrypted RFC 8291 VAPID pushes even when phone is locked & Chrome closed!
- * Forwards exact ₹ amount & Hindi voice text to open tabs / TWA for Soundbox speech!
+ * Uses unique per-event notification tags + aggressive vibrate + silent:false so Android
+ * Chrome ALWAYS plays full system notification ringtone & forwards Hindi MP3 voice!
  * ============================================================================ */
 
-const SW_VERSION = 'gaonrasoi-sw-v2';
+const SW_VERSION = 'gaonrasoi-sw-v3';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -23,12 +24,12 @@ self.addEventListener('push', (event) => {
     title: '🍛 गाँव रसोई अपडेट',
     body: 'आपके लिए एक नया अपडेट आया है — खोलकर देखें!',
     url: './',
-    tag: 'gaonrasoi-push',
+    tag: '',
     requireInteraction: false,
     amount: 0,
     orderNumber: '',
     voiceTextHi: '',
-    vibrate: [300, 120, 300],
+    vibrate: [500, 150, 500],
   };
 
   if (event.data) {
@@ -53,21 +54,28 @@ self.addEventListener('push', (event) => {
     payload.type === 'NEW_ORDER'
       ? [{ action: 'accept_now', title: '👨‍🍳 अभी खोलकर स्वीकार करें' }]
       : payload.type === 'RIDER_ORDER'
-      ? [{ action: 'deliver_now', title: '🛵 डिलीवरी पैनल खोलें' }]
+      ? [{ action: 'deliver_now', title: '🛵 अभी खोलकर डिलीवरी देखें' }]
       : [];
+
+  // Unique tag for urgent order alarms prevents Android Chrome's notification-coalescing cooldown from muting sound!
+  const uniqueTag = isUrgentAlarm
+    ? `${payload.tag || payload.type}-${Date.now()}`
+    : payload.tag || `gr-${Date.now()}`;
 
   const notifOptions = {
     body: payload.body,
     icon: ICON_SVG_DATA_URI,
     badge: ICON_SVG_DATA_URI,
-    tag: payload.tag || `gr-${Date.now()}`,
+    tag: uniqueTag,
+    silent: false,
     renotify: true,
+    timestamp: Date.now(),
     requireInteraction: Boolean(payload.requireInteraction || isUrgentAlarm),
-    vibrate: Array.isArray(payload.vibrate)
+    vibrate: isUrgentAlarm
+      ? [900, 160, 900, 160, 1100, 180, 1300, 180, 1300]
+      : Array.isArray(payload.vibrate)
       ? payload.vibrate
-      : isUrgentAlarm
-      ? [700, 150, 700, 150, 900, 180, 1200, 180, 1200]
-      : [280, 120, 280],
+      : [400, 120, 400],
     actions,
     data: {
       url: payload.url || './',
