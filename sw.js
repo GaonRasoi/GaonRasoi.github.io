@@ -6,6 +6,7 @@
  * ============================================================================ */
 
 const SW_VERSION = 'gaonrasoi-sw-v3';
+const CACHE_NAME = "gaonrasoi-v2";
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
