@@ -8,12 +8,12 @@
   <meta name="copyright" content="© 2026 Khoh Gaon Rasoi — Developed by Pawan Verma" />
   <meta name="description" content="Khoh गाँव रसोई (Gaon Rasoi) — खोह और आसपास के गाँवों में ताज़ा समोसा, बर्गर, चाउमीन, मोमोज़, कचौड़ी सब्ज़ी, कॉम्बो व कोल्ड ड्रिंक्स की तेज़ होम डिलीवरी (COD / UPI)।" />
   <meta name="keywords" content="Gaon Rasoi, Khoh Gaon Rasoi, village food delivery, samosa delivery, burger, chowmein, momos, kachori sabzi, Khoh food order online" />
-  <link rel="canonical" href="https://gaonrasoi.github.io/" />
+  <link rel="canonical" href="https://gaonrasoi.pages.dev/" />
   <meta property="og:title" content="गाँव रसोई | Khoh Gaon Rasoi - Fresh Village Food Delivery" />
   <meta property="og:description" content="ताज़ा और गरमागरम नाश्ता, बर्गर, चाउमीन, मोमोज़ व कॉम्बो सीधे आपके घर पर। आसान COD / UPI ऑर्डर।" />
   <meta property="og:image" content="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1200&q=80" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gaonrasoi.github.io/" />
+  <meta property="og:url" content="https://gaonrasoi.pages.dev/" />
   <link rel="manifest" href="./manifest.json" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -29,7 +29,7 @@
       "@type": "Person",
       "name": "Pawan Verma"
     },
-    "url": "https://gaonrasoi.github.io/",
+    "url": "https://gaonrasoi.pages.dev/",
     "email": "khohgaonrasoi123@gmail.com",
     "servesCuisine": ["Indian", "Snacks", "Fast Food", "Chinese", "Beverages"],
     "priceRange": "₹",
@@ -406,7 +406,7 @@
         <a
           id="appBannerDownloadBtn"
           href="https://github.com/GaonRasoi/GaonRasoi.github.io/releases/latest/download/GaonRasoi.apk"
-          download="GaonRasoi.apk"
+          rel="noopener noreferrer"
           class="px-3.5 py-2 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm whitespace-nowrap transition active:scale-95"
         >ऐप डाउनलोड करें</a>
         <button
@@ -1854,6 +1854,7 @@
         <div class="grid grid-cols-2 gap-2.5">
           <input id="moDelivery" type="number" min="0" placeholder="डिलीवरी चार्ज (₹)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
           <select id="moStatus" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
+            <option value="Accepted">Accepted (स्वीकार किया गया)</option>
             <option value="Cooking">Cooking</option>
             <option value="Pending">Pending</option>
             <option value="Out for Delivery">Out for Delivery</option>
@@ -2112,7 +2113,7 @@
         <a
           id="appPopupDownloadBtn"
           href="https://github.com/GaonRasoi/GaonRasoi.github.io/releases/latest/download/GaonRasoi.apk"
-          download="GaonRasoi.apk"
+          rel="noopener noreferrer"
           class="block w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-center text-[15px] font-extrabold shadow-md shadow-orange-200 transition active:scale-[0.98]"
         >ऐप इंस्टॉल करें</a>
         <button
@@ -2390,6 +2391,7 @@
         orderTimerNextStage: (st) => `⏳ अगला अपडेट (${st})`,
         orderDeliveredTimerDone: "✅ ऑर्डर डिलीवर हो चुका है",
         stepPending: "ऑर्डर मिला",
+        stepAccepted: "स्वीकार",
         stepCooking: "बन रहा है",
         stepOut: "रास्ते में",
         stepDelivered: "पहुँच गया",
@@ -2733,6 +2735,7 @@
         statuses: {
           All: "सभी",
           Pending: "लंबित (Pending)",
+          Accepted: "स्वीकार किया गया (Accepted)",
           Cooking: "बन रहा है (Cooking)",
           "Out for Delivery": "रास्ते में है",
           Delivered: "डिलीवर हो गया",
@@ -2783,6 +2786,7 @@
         orderTimerNextStage: (st) => `⏳ Next stage (${st})`,
         orderDeliveredTimerDone: "✅ Order Delivered",
         stepPending: "Placed",
+        stepAccepted: "Accepted",
         stepCooking: "Cooking",
         stepOut: "On the Way",
         stepDelivered: "Delivered",
@@ -3126,6 +3130,7 @@
         statuses: {
           All: "All",
           Pending: "Pending",
+          Accepted: "Accepted",
           Cooking: "Cooking",
           "Out for Delivery": "Out for Delivery",
           Delivered: "Delivered",
@@ -3595,8 +3600,15 @@
     }
 
     async function fetchOrReusePulseToken(kind, fallbackAuthToken) {
-      const storageKey = kind === "RIDER" ? "gr_rider_pulse_token_v1" : `gr_admin_pulse_token_v1_${state.adminScopedShopId || "all"}`;
-      const existing = safeStorageGet(localStorage, storageKey);
+      const savedShopId =
+        state.adminScopedShopId ||
+        safeStorageGet(localStorage, "gr_sb_saved_shop_id") ||
+        safeStorageGet(localStorage, "gr_admin_shop_id") ||
+        "";
+      const storageKey = kind === "RIDER" ? "gr_rider_pulse_token_v1" : `gr_admin_pulse_token_v1_${savedShopId || "all"}`;
+      const existing =
+        safeStorageGet(localStorage, storageKey) ||
+        (kind !== "RIDER" ? safeStorageGet(localStorage, "gr_sb_active_admin_pulse_token_v1") : "");
       if (existing && existing.startsWith("sbpulse.")) {
         return existing;
       }
@@ -3613,10 +3625,14 @@
             safeStorageSet(localStorage, storageKey, res.pulseToken);
             return res.pulseToken;
           }
-        } else if (state.adminToken) {
+        } else if (state.adminToken || fallbackAuthToken) {
           const res = await apiFetch("/api/admin/soundbox-token", { method: "POST" }, true);
           if (res && res.pulseToken) {
-            safeStorageSet(localStorage, storageKey, res.pulseToken);
+            const effShop = res.shopId || savedShopId || "";
+            if (effShop) safeStorageSet(localStorage, "gr_sb_saved_shop_id", effShop);
+            safeStorageSet(localStorage, `gr_admin_pulse_token_v1_${effShop || "all"}`, res.pulseToken);
+            safeStorageSet(localStorage, "gr_sb_active_admin_pulse_token_v1", res.pulseToken);
+            if (res.role) safeStorageSet(localStorage, "gr_sb_saved_admin_role", res.role);
             return res.pulseToken;
           }
         }
@@ -3794,9 +3810,15 @@
         !document.getElementById("adminDashboard")?.classList.contains("hidden");
       if (adminVisible) return;
 
-      const shopKey = state.adminScopedShopId || safeStorageGet(localStorage, "gr_admin_shop_id") || "all";
+      const savedShop =
+        state.adminScopedShopId ||
+        safeStorageGet(localStorage, "gr_sb_saved_shop_id") ||
+        safeStorageGet(localStorage, "gr_admin_shop_id") ||
+        "";
+      const shopKey = savedShop || "all";
       const pulseTok =
         safeStorageGet(localStorage, `gr_admin_pulse_token_v1_${shopKey}`) ||
+        safeStorageGet(localStorage, "gr_sb_active_admin_pulse_token_v1") ||
         safeStorageGet(localStorage, "gr_admin_pulse_token_v1_all") ||
         state.adminToken ||
         "";
@@ -3804,7 +3826,6 @@
 
       try {
         const headers = { Authorization: `Bearer ${pulseTok}` };
-        const savedShop = state.adminScopedShopId || safeStorageGet(localStorage, "gr_admin_shop_id") || "";
         if (savedShop) headers["X-Shop-Id"] = savedShop;
         const resp = await fetch(`${API_BASE_URL}/api/admin/soundbox-pulse`, { headers });
         if (!resp.ok) return;
@@ -6815,7 +6836,7 @@
       const pulse = document.getElementById("headerOrderPulse");
       if (!btn) return;
       const list = Array.isArray(state.customerOrders) ? state.customerOrders : [];
-      const activeCount = list.filter((o) => ["Pending", "Cooking", "Out for Delivery"].includes(o.status || "Pending")).length;
+      const activeCount = list.filter((o) => ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status || "Pending")).length;
       const totalCount = list.length;
 
       if (totalCount > 0) {
@@ -6860,7 +6881,7 @@
       updateOrderTrackTimerUI();
       updateCancelLockUI();
       const hasActiveOrder = (state.customerOrders || []).some((o) =>
-        ["Pending", "Cooking", "Out for Delivery"].includes(o.status || "Pending")
+        ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status || "Pending")
       );
       const successOpen = !document.getElementById("orderSuccessModal").classList.contains("hidden");
       const trackOpen = !document.getElementById("orderTrackModal").classList.contains("hidden");
@@ -6881,12 +6902,13 @@
       updateHeaderOrderBtn();
 
       const orders = Array.isArray(state.customerOrders) ? state.customerOrders : [];
-      const activeOrders = orders.filter((o) => ["Pending", "Cooking", "Out for Delivery"].includes(o.status || "Pending"));
+      const activeOrders = orders.filter((o) => ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status || "Pending"));
       const primary = state.recentOrder || orders[0] || null;
 
       // Sync Cart / Checkout strip
       const badgeColors = {
         Pending: "bg-amber-100 text-amber-800",
+        Accepted: "bg-teal-100 text-teal-800",
         Cooking: "bg-blue-100 text-blue-800",
         "Out for Delivery": "bg-purple-100 text-purple-800",
         Delivered: "bg-emerald-100 text-emerald-800",
@@ -6988,7 +7010,7 @@
       const qNoHash = q.replace(/^#/, "");
       const filtered = orders.filter((ord) => {
         const st = ord.status || "Pending";
-        const isActive = ["Pending", "Cooking", "Out for Delivery"].includes(st);
+        const isActive = ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(st);
         if (state.customerOrderFilter === "Active" && !isActive) return false;
         if (state.customerOrderFilter === "Delivered" && st !== "Delivered") return false;
         if (state.customerOrderFilter === "Cancelled" && st !== "Cancelled") return false;
@@ -7013,6 +7035,7 @@
 
       const steps = [
         { key: "Pending", icon: "📝", label: t("stepPending") },
+        { key: "Accepted", icon: "👍", label: t("stepAccepted") },
         { key: "Cooking", icon: "🍳", label: t("stepCooking") },
         { key: "Out for Delivery", icon: "🛵", label: t("stepOut") },
         { key: "Delivered", icon: "✅", label: t("stepDelivered") },
@@ -7021,7 +7044,7 @@
       listEl.innerHTML = filtered
         .map((ord) => {
           const st = ord.status || "Pending";
-          const isActive = ["Pending", "Cooking", "Out for Delivery"].includes(st);
+          const isActive = ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(st);
           const canDelete = st === "Delivered" || st === "Cancelled";
           const stLabel = TRANSLATIONS[state.lang].statuses[st] || st;
           const itemsStr = (ord.items || [])
@@ -7035,11 +7058,11 @@
           const stepperHtml =
             st === "Cancelled"
               ? ""
-              : `<div class="grid grid-cols-4 gap-1 text-center text-[10px] font-bold pt-1">
+              : `<div class="grid grid-cols-5 gap-1 text-center text-[10px] font-bold pt-1">
                   ${steps
                     .map((step, idx) => {
                       const done = idx <= curIdx;
-                      return `<div class="rounded-lg py-1 px-1 border ${
+                      return `<div class="rounded-lg py-1 px-0.5 border ${
                         done
                           ? "bg-emerald-50 border-emerald-300 text-emerald-800"
                           : "bg-slate-50 border-slate-200 text-slate-400"
@@ -8716,6 +8739,10 @@
           localStorage.setItem("gr_admin_token", res.token);
           localStorage.setItem("gr_admin_role", state.adminRole);
           localStorage.setItem("gr_admin_shop_id", state.adminScopedShopId || "");
+          if (state.adminScopedShopId) {
+            localStorage.setItem("gr_sb_saved_shop_id", state.adminScopedShopId);
+          }
+          localStorage.setItem("gr_sb_saved_admin_role", state.adminRole);
         } catch (_) {}
         document.getElementById("adminLoginModal").classList.add("hidden");
         openAdminDashboard();
@@ -9001,8 +9028,18 @@
       stopAdminAutoRefresh();
       stopLoudOrderSiren();
       releasePanelWakeLock();
-      // Keep 24x7 Background Order Notification running if explicitly switched ON by Shopkeeper / Super Admin!
-      if (!isAdminBgOrderNotifEnabled()) {
+      // Preserve Shop ID & Role for Lifetime 24x7 Background Alert & Soundbox BEFORE clearing login session!
+      if (state.adminScopedShopId) {
+        safeStorageSet(localStorage, "gr_sb_saved_shop_id", state.adminScopedShopId);
+      }
+      if (state.adminRole) {
+        safeStorageSet(localStorage, "gr_sb_saved_admin_role", state.adminRole);
+      }
+      // Keep 24x7 Background Order Notification & Soundbox running FOREVER across logout unless explicitly turned OFF!
+      const keepSoundboxAlive =
+        safeStorageGet(localStorage, "gr_admin_bg_order_notif") === "1" ||
+        safeStorageGet(localStorage, "gr_admin_soundbox_enabled") === "1";
+      if (!keepSoundboxAlive) {
         stopNativeApkSoundboxSession("VENDOR");
         stopNativeApkSoundboxSession("SUPER_ADMIN");
       }
@@ -9022,6 +9059,7 @@
         localStorage.removeItem("gr_admin_shop_id");
       } catch (_) {}
       document.getElementById("adminDashboard").classList.add("hidden");
+      syncBrowserBgOrderPulseLoop();
     }
 
     function switchAdminTab(tab) {
@@ -9044,7 +9082,7 @@
 
     // --- ADMIN TAB 1: LIVE ORDERS + KOT + BILL + RIDER + CASH/UPI ---
     function renderAdminOrders() {
-      const filters = ["All", "Pending", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
+      const filters = ["All", "Pending", "Accepted", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
       const counts = { All: state.adminOrders.length };
       filters.slice(1).forEach((st) => {
         counts[st] = state.adminOrders.filter((o) => o.status === st).length;
@@ -9096,6 +9134,7 @@
 
       const statusColors = {
         Pending: "bg-amber-100 text-amber-800",
+        Accepted: "bg-teal-100 text-teal-800",
         Cooking: "bg-blue-100 text-blue-800",
         "Out for Delivery": "bg-purple-100 text-purple-800",
         Delivered: "bg-emerald-100 text-emerald-800",
@@ -9107,7 +9146,7 @@
           const isBlocked = state.adminBlockedSet.has(ord.phone);
           const hasGps = ord.gpsLocation && ord.gpsLocation.mapLink && ord.gpsLocation.mapLink.startsWith("https://maps.google.com/");
           const mins = getElapsedMinutes(ord.createdAt);
-          const isActive = ["Pending", "Cooking", "Out for Delivery"].includes(ord.status);
+          const isActive = ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(ord.status);
           const timerClass =
             isActive && mins >= 25
               ? "bg-red-100 text-red-800"
@@ -9124,7 +9163,7 @@
           let cancelWindowBadge = "";
           if (ord.status === "Cancelled" && ord.cancelledBy === "Customer") {
             cancelWindowBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 text-red-700">❌ Customer Cancelled (&lt;5m)</span>`;
-          } else if (["Pending", "Cooking"].includes(ord.status) && cancelRemSec > 0) {
+          } else if (["Pending", "Accepted", "Cooking"].includes(ord.status) && cancelRemSec > 0) {
             cancelWindowBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">⏳ Cancel Window: ${Math.ceil(cancelRemSec / 60)}m</span>`;
           } else if (isActive) {
             cancelWindowBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">🔒 Cancel Locked</span>`;
@@ -9154,11 +9193,14 @@
               )
               .join("");
 
+          const isPendingDecision = ord.status === "Pending";
           const isMaskedPending = state.adminRole !== "SUPER_ADMIN" && (ord.contactMasked || (ord.source === "Website" && ord.status === "Pending"));
           const isVendorFeeSettledActive = state.adminRole !== "SUPER_ADMIN" && ord.platformFeeDeducted && ord.status !== "Delivered";
           const allowedStatusOpts = isVendorFeeSettledActive
-            ? ["Cooking", "Out for Delivery", "Delivered"]
-            : ["Pending", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
+            ? ["Accepted", "Cooking", "Out for Delivery", "Delivered"]
+            : state.adminRole === "SUPER_ADMIN"
+            ? ["Pending", "Accepted", "Cooking", "Out for Delivery", "Delivered", "Cancelled"]
+            : ["Accepted", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
 
           return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -9201,10 +9243,18 @@
               </div>
               <div class="flex flex-wrap sm:justify-end items-center gap-1.5">
                 ${
-                  isMaskedPending
-                    ? `<button type="button" data-accept-ord="${ord._id}" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
-                        👨‍🍳 ${escapeHtml(state.lang === "hi" ? "ऑर्डर स्वीकार करें (फ़ोन/GPS खोलें)" : "Accept Order (Unlock Contact)")}
+                  isPendingDecision
+                    ? `<button type="button" data-accept-ord="${ord._id}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
+                        ✅ ${escapeHtml(state.lang === "hi" ? "स्वीकार करें (Accept)" : "Accept Order")}
+                      </button>
+                      <button type="button" data-reject-ord="${ord._id}" data-reject-num="${escapeHtml(ord.orderNumber)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
+                        ❌ ${escapeHtml(state.lang === "hi" ? "अस्वीकार करें (Reject)" : "Reject Order")}
                       </button>`
+                    : ""
+                }
+                ${
+                  isMaskedPending
+                    ? ""
                     : `<a href="tel:${escapeHtml(ord.phone)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
                         📞 ${escapeHtml(ord.phone)}
                       </a>
@@ -9226,54 +9276,74 @@
 
             <div>${itemsHtml}</div>
 
-            <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                ${(() => {
-                  const isVendorLockedDelivered = state.adminRole !== "SUPER_ADMIN" && ord.status === "Delivered";
-                  if (isVendorLockedDelivered) {
-                    return `<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-extrabold" title="${escapeHtml(state.lang === "hi" ? "डिलीवर्ड ऑर्डर लॉक है — बदला नहीं जा सकता" : "Delivered order is locked")}">🔒 ${escapeHtml(TRANSLATIONS[state.lang].statuses[ord.status] || ord.status)}</span>`;
-                  }
-                  return `<select data-ord-status="${ord._id}" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800">
-                    ${allowedStatusOpts
-                      .map(
-                        (st) =>
-                          `<option value="${st}" ${ord.status === st ? "selected" : ""}>${escapeHtml(
-                            TRANSLATIONS[state.lang].statuses[st] || st
-                          )}</option>`
-                      )
-                      .join("")}
-                  </select>`;
-                })()}
-                <select data-ord-rider="${ord._id}" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700">
-                  ${riderOptions}
-                </select>
-                ${
-                  ord.deliveryCodeBlocked
-                    ? `<span class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-extrabold">🔒 गलत कोड बहुत बार — ग्राहक से पुष्टि करके खुद "Delivered" करें</span>`
-                    : ord.deliveryCodeLockedUntil && new Date(ord.deliveryCodeLockedUntil).getTime() > Date.now() - (state.clockOffsetMs || 0)
-                    ? `<span class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">⏳ रायडर का कोड 15 मिनट के लिए बंद (गलत कोड)</span>`
-                    : ""
-                }
-                ${
-                  ord.deliveredVia === "RiderCode"
-                    ? `<span class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">🔐 कोड से डिलीवर</span>`
-                    : ""
-                }
-                ${
-                  ord.status === "Delivered"
-                    ? `<select data-ord-paymode="${ord._id}" class="rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">
-                        <option value="Cash" ${ord.paymentCollectedMode !== "UPI" ? "selected" : ""}>💵 Cash</option>
-                        <option value="UPI" ${ord.paymentCollectedMode === "UPI" ? "selected" : ""}>📲 UPI</option>
-                      </select>`
-                    : ""
-                }
-              </div>
+            ${
+              isPendingDecision
+                ? `<div class="rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-xs font-extrabold text-amber-900 flex items-center justify-between gap-2 flex-wrap">
+                    <span>⏳ ${escapeHtml(
+                      state.lang === "hi"
+                        ? "ऑर्डर स्टेटस और राइडर चुनने के विकल्प ऑर्डर स्वीकार (Accept) करने के बाद खुलेंगे।"
+                        : "Order Status & Rider controls unlock once you Accept this order."
+                    )}</span>
+                    ${
+                      state.adminRole === "SUPER_ADMIN"
+                        ? `<button type="button" data-del-ord="${ord._id}" class="px-2.5 py-1 rounded-lg bg-white hover:bg-red-50 text-slate-500 hover:text-red-700 border border-slate-200 text-xs font-bold">🗑️</button>`
+                        : ""
+                    }
+                  </div>`
+                : `<div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 flex-wrap">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      ${(() => {
+                        if (ord.status === "Cancelled" && state.adminRole !== "SUPER_ADMIN") {
+                          return `<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-red-200 bg-red-50 text-red-700 text-xs font-extrabold">❌ ${escapeHtml(
+                            TRANSLATIONS[state.lang].statuses[ord.status] || ord.status
+                          )}</span>`;
+                        }
+                        const isVendorLockedDelivered = state.adminRole !== "SUPER_ADMIN" && ord.status === "Delivered";
+                        if (isVendorLockedDelivered) {
+                          return `<span class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 text-xs font-extrabold" title="${escapeHtml(state.lang === "hi" ? "डिलीवर्ड ऑर्डर लॉक है — बदला नहीं जा सकता" : "Delivered order is locked")}">🔒 ${escapeHtml(TRANSLATIONS[state.lang].statuses[ord.status] || ord.status)}</span>`;
+                        }
+                        return `<select data-ord-status="${ord._id}" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                          ${allowedStatusOpts
+                            .map(
+                              (st) =>
+                                `<option value="${st}" ${ord.status === st ? "selected" : ""}>${escapeHtml(
+                                  TRANSLATIONS[state.lang].statuses[st] || st
+                                )}</option>`
+                            )
+                            .join("")}
+                        </select>`;
+                      })()}
+                      ${
+                        ord.status === "Cancelled"
+                          ? ""
+                          : `<select data-ord-rider="${ord._id}" class="rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-700">
+                              ${riderOptions}
+                            </select>`
+                      }
+                      ${
+                        ord.deliveryCodeBlocked
+                          ? `<span class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-extrabold">🔒 गलत कोड बहुत बार — ग्राहक से पुष्टि करके खुद "Delivered" करें</span>`
+                          : ord.deliveryCodeLockedUntil && new Date(ord.deliveryCodeLockedUntil).getTime() > Date.now() - (state.clockOffsetMs || 0)
+                          ? `<span class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">⏳ रायडर का कोड 15 मिनट के लिए बंद (गलत कोड)</span>`
+                          : ""
+                      }
+                      ${
+                        ord.deliveredVia === "RiderCode"
+                          ? `<span class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-extrabold">🔐 कोड से डिलीवर</span>`
+                          : ""
+                      }
+                      ${
+                        ord.status === "Delivered"
+                          ? `<select data-ord-paymode="${ord._id}" class="rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800">
+                              <option value="Cash" ${ord.paymentCollectedMode !== "UPI" ? "selected" : ""}>💵 Cash</option>
+                              <option value="UPI" ${ord.paymentCollectedMode === "UPI" ? "selected" : ""}>📲 UPI</option>
+                            </select>`
+                          : ""
+                      }
+                    </div>
 
-              <div class="flex items-center gap-1.5 flex-wrap">
-                ${
-                  isMaskedPending
-                    ? ""
-                    : `<button type="button" data-print-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-extrabold">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <button type="button" data-print-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-xs font-extrabold">
                         🧾 ${escapeHtml(t("billBtn"))}
                       </button>
                       <button type="button" data-block-phone="${escapeHtml(ord.phone)}" ${isBlocked ? "disabled" : ""}
@@ -9283,18 +9353,18 @@
                             : "bg-red-50 hover:bg-red-100 text-red-700 border-red-200"
                         }">
                         🚫 ${escapeHtml(isBlocked ? t("alreadyBlocked") : t("blockNumber"))}
-                      </button>`
-                }
-                ${
-                  state.adminRole === "SUPER_ADMIN" || (ord.status !== "Delivered" && !ord.platformFeeDeducted && ord.source !== "Website")
-                    ? `<button type="button" data-del-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-red-50 text-slate-500 hover:text-red-700 border border-slate-200 text-xs font-bold">🗑️</button>`
-                    : ""
-                }
-              </div>
-            </div>
+                      </button>
+                      ${
+                        state.adminRole === "SUPER_ADMIN" || (ord.status !== "Delivered" && !ord.platformFeeDeducted && ord.source !== "Website")
+                          ? `<button type="button" data-del-ord="${ord._id}" class="px-2.5 py-1.5 rounded-xl bg-slate-50 hover:bg-red-50 text-slate-500 hover:text-red-700 border border-slate-200 text-xs font-bold">🗑️</button>`
+                          : ""
+                      }
+                    </div>
+                  </div>`
+            }
 
             ${
-              isActive
+              isActive && !isPendingDecision
                 ? (() => {
                     const sch = ord.statusSchedule || {};
                     const fmtTime = (d) =>
@@ -9438,10 +9508,41 @@
           try {
             await apiFetch(
               `/api/admin/orders/${btn.dataset.acceptOrd}/status`,
-              { method: "PATCH", body: JSON.stringify({ status: "Cooking" }) },
+              { method: "PATCH", body: JSON.stringify({ status: "Accepted" }) },
               true
             );
-            showToast(state.lang === "hi" ? "✅ ऑर्डर स्वीकार! फ़ोन व GPS खुल गया" : "✅ Order accepted! Contact unlocked");
+            showToast(state.lang === "hi" ? "✅ ऑर्डर स्वीकार (Accepted)! फ़ोन, GPS व राइडर असाइनमेंट खुल गया" : "✅ Order Accepted! Contact, GPS & Rider assignment unlocked");
+            await refreshAdminData();
+          } catch (err) {
+            showToast(err.message, true);
+            btn.disabled = false;
+          }
+        });
+      });
+
+      list.querySelectorAll("[data-reject-ord]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ordNum = btn.dataset.rejectNum || "";
+          const confirmed = await showConfirmDialog({
+            icon: "❌",
+            title: state.lang === "hi" ? "ऑर्डर अस्वीकार (Reject) करें?" : "Reject this order?",
+            message:
+              state.lang === "hi"
+                ? "ऑर्डर कैंसिल हो जाएगा और ग्राहक को इसकी सूचना मिल जाएगी। प्लेटफ़ॉर्म शुल्क नहीं कटेगा।"
+                : "This order will be marked Cancelled for the customer and no platform fee will be charged.",
+            highlight: ordNum ? `#${ordNum}` : "",
+            confirmText: state.lang === "hi" ? "हाँ, अस्वीकार करें" : "Yes, Reject",
+            tone: "danger",
+          });
+          if (!confirmed) return;
+          btn.disabled = true;
+          try {
+            await apiFetch(
+              `/api/admin/orders/${btn.dataset.rejectOrd}/status`,
+              { method: "PATCH", body: JSON.stringify({ status: "Cancelled" }) },
+              true
+            );
+            showToast(state.lang === "hi" ? "❌ ऑर्डर अस्वीकार कर दिया गया (ग्राहक को सूचित किया गया)" : "❌ Order rejected (customer notified)", "info");
             await refreshAdminData();
           } catch (err) {
             showToast(err.message, true);
@@ -10112,6 +10213,8 @@
       metaEl.textContent = metaText || t("photoDefaultHint");
     }
 
+    const TARGET_MENU_PHOTO_MAX_BYTES = 40 * 1024; // Strict <= 40,960 bytes (~40 KB) verified ceiling
+
     async function compressImageForMenu(file) {
       if (!file || (file.type && !file.type.startsWith("image/"))) {
         throw new Error(state.lang === "hi" ? "कृपया केवल फोटो (Image) चुनें" : "Please select a valid image file.");
@@ -10119,7 +10222,6 @@
       if (file.size && file.size > 30 * 1024 * 1024) {
         throw new Error(state.lang === "hi" ? "फोटो 30 MB से छोटी होनी चाहिए" : "Image must be smaller than 30 MB.");
       }
-      const maxDim = 640;
       let bitmap = null;
       let fallbackImg = null;
       let objUrl = "";
@@ -10148,32 +10250,63 @@
         if (!srcW || !srcH) {
           throw new Error(state.lang === "hi" ? "फोटो पढ़ी नहीं जा सकी" : "Could not read image dimensions.");
         }
-        const scale = Math.min(1, maxDim / Math.max(srcW, srcH));
-        const targetW = Math.max(1, Math.round(srcW * scale));
-        const targetH = Math.max(1, Math.round(srcH * scale));
+
         const canvas = document.createElement("canvas");
-        canvas.width = targetW;
-        canvas.height = targetH;
         const ctx = canvas.getContext("2d");
         if (!ctx) throw new Error("Canvas unavailable");
-        ctx.clearRect(0, 0, targetW, targetH);
-        ctx.drawImage(bitmap || fallbackImg, 0, 0, targetW, targetH);
 
-        const canvasToBlob = (mime, quality) =>
-          new Promise((resolve) => {
-            canvas.toBlob((b) => resolve(b), mime, quality);
+        const renderAndEncode = (dimCap, mime, quality) => {
+          const scale = Math.min(1, dimCap / Math.max(srcW, srcH));
+          const w = Math.max(1, Math.round(srcW * scale));
+          const h = Math.max(1, Math.round(srcH * scale));
+          if (canvas.width !== w || canvas.height !== h) {
+            canvas.width = w;
+            canvas.height = h;
+            ctx.imageSmoothingEnabled = true;
+            if ("imageSmoothingQuality" in ctx) ctx.imageSmoothingQuality = "high";
+            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(bitmap || fallbackImg, 0, 0, w, h);
+          }
+          return new Promise((resolve) => {
+            canvas.toBlob((b) => resolve(b ? { blob: b, w, h } : null), mime, quality);
           });
+        };
 
+        // Detect true WebP encoder support in this browser / Android WebView
         let mime = "image/webp";
-        let blob = await canvasToBlob("image/webp", 0.8);
-        if (!blob || blob.type !== "image/webp") {
+        const probe = await renderAndEncode(560, "image/webp", 0.74);
+        if (!probe || !probe.blob || probe.blob.type !== "image/webp") {
           mime = "image/jpeg";
-          blob = await canvasToBlob("image/jpeg", 0.82);
-        } else if (blob.size > 90 * 1024) {
-          const smaller = await canvasToBlob("image/webp", 0.65);
-          if (smaller && smaller.size < blob.size) blob = smaller;
         }
-        if (!blob) throw new Error("Compression failed");
+
+        // Iterative dimension + quality stepping so EVERY photo (even complex 12MP camera food shots)
+        // stays crisp while strictly <= 40,960 bytes (40 KB) — protecting 25 GB Cloudinary storage!
+        const dimSteps = [560, 520, 480, 440, 400, 360, 320];
+        const qualSteps = [0.76, 0.68, 0.60, 0.52, 0.44, 0.36];
+        let best = null;
+
+        if (mime === "image/webp" && probe && probe.blob.size <= TARGET_MENU_PHOTO_MAX_BYTES) {
+          best = probe;
+        } else {
+          outerLoop: for (const dim of dimSteps) {
+            for (const q of qualSteps) {
+              const cand = await renderAndEncode(dim, mime, q);
+              if (!cand || !cand.blob) continue;
+              if (!best || cand.blob.size < best.blob.size) {
+                best = cand;
+              }
+              if (cand.blob.size <= TARGET_MENU_PHOTO_MAX_BYTES) {
+                best = cand;
+                break outerLoop;
+              }
+            }
+          }
+        }
+
+        if (!best || !best.blob) throw new Error("Compression failed");
+        const blob = best.blob;
+        const targetW = best.w;
+        const targetH = best.h;
         const ext = mime === "image/webp" ? "webp" : "jpg";
         const previewUrl = URL.createObjectURL(blob);
         return {
@@ -10223,26 +10356,45 @@
       }
     }
 
-    async function uploadPendingPhotoToCloudinary(photoObj) {
-      const signData = await apiFetch("/api/admin/media/sign-upload", { method: "POST" }, true);
-      const fd = new FormData();
-      fd.append("file", photoObj.blob, `${signData.publicId}.${photoObj.ext || "webp"}`);
-      fd.append("api_key", String(signData.apiKey));
-      fd.append("timestamp", String(signData.timestamp));
-      fd.append("signature", String(signData.signature));
-      fd.append("folder", String(signData.folder));
-      fd.append("public_id", String(signData.publicId));
-
-      const uploadRes = await fetch(signData.uploadUrl, {
-        method: "POST",
-        body: fd,
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => resolve(String(reader.result || ""));
+        reader.onerror = () => reject(new Error("Failed to read compressed image."));
+        reader.readAsDataURL(blob);
       });
-      const uploadJson = await uploadRes.json().catch(() => ({}));
-      if (!uploadRes.ok || !uploadJson.secure_url) {
-        const msg = uploadJson?.error?.message || "Cloudinary upload failed";
-        throw new Error(msg);
+    }
+
+    async function uploadPendingPhotoToCloudinary(photoObj) {
+      if (!photoObj || !photoObj.blob) {
+        throw new Error("No compressed photo available.");
       }
-      return uploadJson.secure_url;
+      if (photoObj.blob.size > 44 * 1024) {
+        throw new Error(
+          state.lang === "hi"
+            ? `फोटो साइज़ ${formatPhotoBytes(photoObj.blob.size)} है — अधिकतम 40 KB अनुमति है।`
+            : `Compressed photo is ${formatPhotoBytes(photoObj.blob.size)} — maximum 40 KB allowed.`
+        );
+      }
+      const dataUrl = await blobToDataUrl(photoObj.blob);
+      const serverUpload = await apiFetch(
+        "/api/admin/media/upload",
+        {
+          method: "POST",
+          body: JSON.stringify({
+            dataUrl,
+            originalBytes: photoObj.originalBytes || 0,
+            compressedBytes: photoObj.blob.size,
+            width: photoObj.width || 0,
+            height: photoObj.height || 0,
+          }),
+        },
+        true
+      );
+      if (serverUpload && serverUpload.secure_url) {
+        return serverUpload.secure_url;
+      }
+      throw new Error("Photo upload failed");
     }
 
     document.getElementById("btnTakeItemPhoto").addEventListener("click", () => {
@@ -12145,7 +12297,7 @@
     // =========================================================================
 
     function getShopShareUrl(slug) {
-      const base = isInsideGaonRasoiApp() ? "https://gaonrasoi.github.io/" : `${window.location.origin}${window.location.pathname}`;
+      const base = isInsideGaonRasoiApp() ? "https://gaonrasoi.pages.dev/" : `${window.location.origin}${window.location.pathname}`;
       return slug ? `${base}?shop=${encodeURIComponent(slug)}` : base;
     }
 
@@ -13490,20 +13642,44 @@
       return "EXIT";
     };
 
-    // Guard so live hot-reload never interrupts active order submission or typing in forms
+    // Helper to preserve active Admin/Rider panel tab across automatic 5-minute hot-reload
+    window.__saveHotReloadViewState = function () {
+      try {
+        const adminDash = document.getElementById("adminDashboard");
+        const riderAppEl = document.getElementById("riderApp");
+        if (adminDash && !adminDash.classList.contains("hidden")) {
+          sessionStorage.setItem("gr_hot_reload_restore_view", `ADMIN:${state.activeAdminTab || "orders"}`);
+        } else if (riderAppEl && !riderAppEl.classList.contains("hidden")) {
+          sessionStorage.setItem("gr_hot_reload_restore_view", "RIDER");
+        } else {
+          sessionStorage.removeItem("gr_hot_reload_restore_view");
+        }
+      } catch (_) {}
+    };
+
+    window.__triggerSafeHotReload = function () {
+      window.__saveHotReloadViewState();
+      window.location.reload();
+    };
+
+    // Guard so live hot-reload never interrupts active order submission or typing in forms,
+    // while allowing idle Admin / Rider / Customer screens to auto-update every 5 minutes!
     window.__isBusyForHotReload = function () {
       try {
-        if (state.isPlacingOrder) return true;
+        if (state.isPlacingOrder || state.pendingItemPhoto || state.editingItemId) return true;
         const activeEl = document.activeElement;
         if (activeEl && ["INPUT", "TEXTAREA", "SELECT"].includes(activeEl.tagName)) {
           if (activeEl.id !== "customerMenuSearch") return true;
+        }
+        // Also defer if Rider has typed digits into any delivery OTP input
+        const riderOtpInputs = document.querySelectorAll("[data-r-code]");
+        for (const inp of riderOtpInputs) {
+          if (inp && String(inp.value || "").trim().length > 0) return true;
         }
         const blockingModals = [
           "mapPinModal",
           "checkoutModal",
           "orderSuccessModal",
-          "adminDashboard",
-          "riderApp",
           "adminLoginModal",
           "adminPinResetModal",
           "manualOrderModal",
@@ -13515,6 +13691,7 @@
           const el = document.getElementById(id);
           if (el && !el.classList.contains("hidden")) return true;
         }
+        window.__saveHotReloadViewState();
       } catch (_) {}
       return false;
     };
@@ -13529,52 +13706,77 @@
         pill.type = "button";
         pill.className = "fixed top-3 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xl flex items-center gap-2 transition active:scale-95";
         pill.innerHTML = "✨ नया अपडेट आ गया है — अभी लागू करें ↻";
-        pill.addEventListener("click", () => window.location.reload());
+        pill.addEventListener("click", () => window.__triggerSafeHotReload());
         document.body.appendChild(pill);
       }
       pill.classList.remove("hidden");
     };
 
-    // Apply deferred website update automatically once user finishes checkout/admin modal
+    // Apply deferred website update automatically once user finishes checkout/form modal
     setInterval(() => {
       if (window.__pendingLiveWebsiteUpdate && !window.__isBusyForHotReload()) {
         window.__pendingLiveWebsiteUpdate = false;
-        window.location.reload();
+        window.__triggerSafeHotReload();
       }
     }, 3000);
 
-    // Browser-side ETag watcher (throttled to >= 5 min to preserve mobile data)
-    let __initialPageEtag = null;
-    let __lastHtmlEtagCheckTs = 0;
-    async function checkBrowserHtmlVersionSync(force = false) {
-      if (isInsideGaonRasoiApp()) return; // Native APK handles HTML ETag/SHA-256 sync directly in Java
+    // Exact 5-minute (300,000 ms) SHA-256 live HTML watcher (works on Cloudflare Pages even without ETag headers)
+    const LIVE_HTML_SYNC_INTERVAL_MS = 300000;
+    let __initialPageContentSig = null;
+    let __htmlSyncInFlight = false;
+
+    async function computeTextSha256Hex(text) {
+      if (window.crypto && window.crypto.subtle && typeof TextEncoder !== "undefined") {
+        const buf = new TextEncoder().encode(text);
+        const hashBuf = await window.crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hashBuf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+      let h = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return `fnv-${(h >>> 0).toString(16)}-${text.length}`;
+    }
+
+    async function checkBrowserHtmlVersionSync(captureInitialOnly = false) {
+      if (isInsideGaonRasoiApp()) return; // Native APK handles exact 5-minute SHA-256 sync directly in Java
       if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") return;
-      if (navigator.connection && navigator.connection.saveData) return;
-      const nowTs = Date.now();
-      if (!force && nowTs - __lastHtmlEtagCheckTs < 300000) return;
-      __lastHtmlEtagCheckTs = nowTs;
+      if (__htmlSyncInFlight) return;
+      __htmlSyncInFlight = true;
       try {
-        const res = await fetch(`${window.location.origin}${window.location.pathname}`, {
-          method: "HEAD",
-          cache: "no-cache"
+        const sep = window.location.search ? "&" : "?";
+        const syncUrl = `${window.location.origin}${window.location.pathname}${window.location.search}${sep}_gr_sync=${Date.now()}`;
+        const res = await fetch(syncUrl, {
+          method: "GET",
+          cache: "no-store",
+          headers: { "Cache-Control": "no-cache, no-store, max-age=0", Pragma: "no-cache" }
         });
         if (!res.ok) return;
-        const rawEtag = res.headers.get("etag") || res.headers.get("last-modified") || "";
-        const etag = rawEtag.trim().replace(/^[Ww]\//, "");
-        if (!etag) return;
-        if (__initialPageEtag === null) {
-          __initialPageEtag = etag;
-        } else if (__initialPageEtag !== etag) {
-          __initialPageEtag = etag;
+        const htmlText = await res.text();
+        if (!htmlText || htmlText.length < 512) return;
+        const sig = await computeTextSha256Hex(htmlText);
+        if (!sig) return;
+        if (__initialPageContentSig === null || captureInitialOnly) {
+          __initialPageContentSig = sig;
+        } else if (__initialPageContentSig !== sig) {
+          __initialPageContentSig = sig;
           if (!window.__isBusyForHotReload()) {
-            window.location.reload();
+            window.__triggerSafeHotReload();
           } else {
             window.__notifyLiveUpdatePending();
           }
         }
-      } catch (_) {}
+      } catch (_) {
+      } finally {
+        __htmlSyncInFlight = false;
+      }
     }
-    setTimeout(() => checkBrowserHtmlVersionSync(true), 8000);
+    // Capture baseline signature once shortly after boot (no reload), then check strictly every 5 minutes (300,000 ms)
+    setTimeout(() => checkBrowserHtmlVersionSync(true), 4000);
+    setInterval(() => checkBrowserHtmlVersionSync(false), LIVE_HTML_SYNC_INTERVAL_MS);
 
     let __lastInstantLiveSyncTs = 0;
     function triggerInstantLiveSync() {
@@ -13587,7 +13789,6 @@
         } else if (!state.isPlacingOrder) {
           loadStoreData(0, true);
         }
-        checkBrowserHtmlVersionSync(false);
       } catch (_) {}
     }
 
@@ -13601,28 +13802,15 @@
       }
     });
 
-    let __lastNativeOnlineSyncTs = 0;
     window.addEventListener("online", () => {
-      __lastInstantLiveSyncTs = 0; // Allow immediate store ETag check once back online
+      __lastInstantLiveSyncTs = 0; // Allow immediate store API ETag check once back online
       triggerInstantLiveSync();
-      try {
-        const nowTs = Date.now();
-        if (
-          nowTs - __lastNativeOnlineSyncTs >= 300000 &&
-          window.GaonRasoiNative &&
-          typeof window.GaonRasoiNative.checkLiveUpdateNow === "function"
-        ) {
-          __lastNativeOnlineSyncTs = nowTs;
-          window.GaonRasoiNative.checkLiveUpdateNow();
-        }
-      } catch (_) {}
     });
 
     // Silent background store data sync every 3 minutes while visible (uses ETag/304 + Gzip for ~0 KB idle overhead)
     setInterval(() => {
       if (!document.hidden && document.getElementById("adminDashboard").classList.contains("hidden") && !state.isPlacingOrder) {
         loadStoreData(0, true);
-        checkBrowserHtmlVersionSync(false);
       }
     }, 180000);
 
@@ -13654,7 +13842,7 @@
       if (!("serviceWorker" in navigator)) return null;
       if (_swRegistrationPromise) return _swRegistrationPromise;
       _swRegistrationPromise = navigator.serviceWorker
-        .register("./sw.js?v=3", { scope: "./" })
+        .register("./sw.js?v=4", { scope: "./" })
         .then((reg) => {
           try { reg.update(); } catch {}
           return reg;
@@ -13672,24 +13860,71 @@
       return _cachedVapidPublicKey;
     }
 
-    async function subscribeDeviceWebPush(role) {
+    async function syncSwLifetimePushContext() {
+      try {
+        if (!("serviceWorker" in navigator)) return;
+        const reg = await ensureServiceWorkerRegistered();
+        const target = (reg && (reg.active || reg.waiting || reg.installing)) || navigator.serviceWorker.controller;
+        if (!target) return;
+        const adminBg = isAdminBgOrderNotifEnabled();
+        const riderBg = isRiderBgOrderNotifEnabled();
+        let role = "";
+        let pulseToken = "";
+        let shopId = "";
+        if (adminBg) {
+          role = state.adminRole === "SUPER_ADMIN" || safeStorageGet(localStorage, "gr_sb_saved_admin_role") === "SUPER_ADMIN"
+            ? "SUPER_ADMIN"
+            : "VENDOR";
+          shopId =
+            state.adminScopedShopId ||
+            safeStorageGet(localStorage, "gr_sb_saved_shop_id") ||
+            safeStorageGet(localStorage, "gr_admin_shop_id") ||
+            "";
+          pulseToken =
+            safeStorageGet(localStorage, `gr_admin_pulse_token_v1_${shopId || "all"}`) ||
+            safeStorageGet(localStorage, "gr_sb_active_admin_pulse_token_v1") ||
+            "";
+        } else if (riderBg) {
+          role = "RIDER";
+          pulseToken = safeStorageGet(localStorage, "gr_rider_pulse_token_v1") || "";
+        }
+        target.postMessage({
+          __grSyncPushContext: true,
+          apiBaseUrl: API_BASE_URL,
+          vapidPublicKey: _cachedVapidPublicKey || "",
+          role,
+          pulseToken,
+          shopId,
+        });
+      } catch {}
+    }
+
+    async function subscribeDeviceWebPush(role, { silentAutoHeal = false } = {}) {
       if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
-        showToast("आपके ब्राउज़र में लॉक-स्क्रीन पुश नोटिफिकेशन उपलब्ध नहीं है (Chrome में खोलें)।", true);
+        if (!silentAutoHeal) {
+          showToast("आपके ब्राउज़र में लॉक-स्क्रीन पुश नोटिफिकेशन उपलब्ध नहीं है (Chrome में खोलें)।", true);
+        }
         return false;
       }
-      const perm = await Notification.requestPermission();
+      const perm = silentAutoHeal ? Notification.permission : await Notification.requestPermission();
       if (perm !== "granted") {
-        showToast("कृपया फ़ोन/Chrome की सेटिंग में Notification को Allow (चालू) करें।", true);
+        if (!silentAutoHeal) {
+          showToast("कृपया फ़ोन/Chrome की सेटिंग में Notification को Allow (चालू) करें।", true);
+        }
         return false;
       }
       const reg = await ensureServiceWorkerRegistered();
       if (!reg) {
-        showToast("सर्विस वर्कर लोड नहीं हो सका। कृपया पेज रीफ़्रेश करें।", true);
+        if (!silentAutoHeal) {
+          showToast("सर्विस वर्कर लोड नहीं हो सका। कृपया पेज रीफ़्रेश करें।", true);
+        }
         return false;
       }
       const pubKey = await fetchServerVapidPublicKey();
       if (!pubKey) {
-        showToast("सर्वर पुश कुंजी उपलब्ध नहीं है — कुछ सेकंड बाद पुनः प्रयास करें।", true);
+        if (!silentAutoHeal) {
+          showToast("सर्वर पुश कुंजी उपलब्ध नहीं है — कुछ सेकंड बाद पुनः प्रयास करें।", true);
+        }
         return false;
       }
       let sub = await reg.pushManager.getSubscription();
@@ -13701,10 +13936,24 @@
       }
 
       const headers = {};
+      const savedShopId =
+        state.adminScopedShopId ||
+        safeStorageGet(localStorage, "gr_sb_saved_shop_id") ||
+        safeStorageGet(localStorage, "gr_admin_shop_id") ||
+        "";
       if (role === "VENDOR" || role === "SUPER_ADMIN") {
-        if (state.adminToken) headers["Authorization"] = `Bearer ${state.adminToken}`;
+        const pulseTok =
+          safeStorageGet(localStorage, `gr_admin_pulse_token_v1_${savedShopId || "all"}`) ||
+          safeStorageGet(localStorage, "gr_sb_active_admin_pulse_token_v1") ||
+          "";
+        const tokToUse = state.adminToken || pulseTok;
+        if (tokToUse) headers["Authorization"] = `Bearer ${tokToUse}`;
       } else if (role === "RIDER") {
-        const rTok = localStorage.getItem("gr_rider_token") || sessionStorage.getItem("gr_rider_token") || "";
+        const rTok =
+          localStorage.getItem("gr_rider_token") ||
+          sessionStorage.getItem("gr_rider_token") ||
+          safeStorageGet(localStorage, "gr_rider_pulse_token_v1") ||
+          "";
         if (rTok) headers["Authorization"] = `Bearer ${rTok}`;
       }
 
@@ -13720,31 +13969,69 @@
         body: JSON.stringify({
           subscription: sub.toJSON(),
           role,
-          shopId: state.adminScopedShopId || state.settings?.shopId || state.selectedShopId || "",
+          shopId: savedShopId || state.settings?.shopId || state.selectedShopId || "",
           villageId: state.settings?.villageId || state.selectedVillageId || "",
           phone: custPhone,
         }),
       });
 
       safeStorageSet(localStorage, `gr_push_sub_${role}`, "1");
-      syncPushButtonsUI();
+      syncSwLifetimePushContext();
+      if (!silentAutoHeal) syncPushButtonsUI();
       return true;
+    }
+
+    let _autoHealPushDone = false;
+    async function autoHealLifetimeWebPushOnBoot() {
+      if (_autoHealPushDone) return;
+      if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
+        _autoHealPushDone = true;
+        if (safeStorageGet(localStorage, "gr_admin_bg_order_notif") === "1" || safeStorageGet(localStorage, "gr_admin_soundbox_enabled") === "1") {
+          const savedRole = safeStorageGet(localStorage, "gr_sb_saved_admin_role") || state.adminRole || "VENDOR";
+          syncNativeApkSoundboxSession(savedRole, state.adminToken || "", "");
+        }
+        if (safeStorageGet(localStorage, "gr_rider_bg_order_notif") === "1" || safeStorageGet(localStorage, "gr_rider_soundbox_enabled") === "1") {
+          const rTok = safeStorageGet(localStorage, "gr_rider_token") || "";
+          syncNativeApkSoundboxSession("RIDER", rTok, "");
+        }
+        return;
+      }
+      if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) return;
+      if (Notification.permission !== "granted") return;
+      _autoHealPushDone = true;
+      try {
+        if (isAdminBgOrderNotifEnabled()) {
+          const savedRole =
+            state.adminRole === "SUPER_ADMIN" || safeStorageGet(localStorage, "gr_sb_saved_admin_role") === "SUPER_ADMIN"
+              ? "SUPER_ADMIN"
+              : "VENDOR";
+          await subscribeDeviceWebPush(savedRole, { silentAutoHeal: true });
+        } else if (isRiderBgOrderNotifEnabled()) {
+          await subscribeDeviceWebPush("RIDER", { silentAutoHeal: true });
+        } else if (safeStorageGet(localStorage, "gr_push_sub_CUSTOMER") === "1") {
+          await subscribeDeviceWebPush("CUSTOMER", { silentAutoHeal: true });
+        }
+      } catch {}
     }
 
     async function unsubscribeDeviceWebPushRole(roleKey) {
       try {
         if ("serviceWorker" in navigator && "PushManager" in window) {
-          const reg = await navigator.serviceWorker.getRegistration();
+          const reg = await Promise.race([
+            navigator.serviceWorker.getRegistration(),
+            new Promise((resolve) => setTimeout(() => resolve(null), 1500)),
+          ]);
           const sub = reg && reg.pushManager ? await reg.pushManager.getSubscription() : null;
           if (sub && sub.endpoint) {
             await apiFetch("/api/push/unsubscribe", {
               method: "POST",
-              body: JSON.stringify({ endpoint: sub.endpoint }),
+              body: JSON.stringify({ endpoint: sub.endpoint, role: roleKey || "" }),
             }).catch(() => {});
           }
         }
       } catch {}
       if (roleKey) localStorage.removeItem(`gr_push_sub_${roleKey}`);
+      syncSwLifetimePushContext();
     }
 
     function getCustomerNotificationFeedItems() {
@@ -14134,6 +14421,29 @@
       syncPushButtonsUI();
     });
 
+    function clearSwLifetimePushContext() {
+      syncSwLifetimePushContext();
+    }
+
+    function purgeAdminLifetimeSoundboxStorage() {
+      try {
+        const effShop = state.adminScopedShopId || safeStorageGet(localStorage, "gr_sb_saved_shop_id") || "";
+        if (effShop) localStorage.removeItem(`gr_admin_pulse_token_v1_${effShop}`);
+        localStorage.removeItem("gr_admin_pulse_token_v1_all");
+        localStorage.removeItem("gr_sb_active_admin_pulse_token_v1");
+        localStorage.removeItem("gr_sb_saved_shop_id");
+        localStorage.removeItem("gr_sb_saved_admin_role");
+      } catch (_) {}
+      clearSwLifetimePushContext(state.adminRole === "SUPER_ADMIN" ? "SUPER_ADMIN" : "VENDOR");
+    }
+
+    function purgeRiderLifetimeSoundboxStorage() {
+      try {
+        localStorage.removeItem("gr_rider_pulse_token_v1");
+      } catch (_) {}
+      clearSwLifetimePushContext("RIDER");
+    }
+
     // Shopkeeper / Super Admin Soundbox True ON / OFF Toggle Switch
     document.getElementById("adminPushSubBtn")?.addEventListener("click", async () => {
       try {
@@ -14145,9 +14455,11 @@
           safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "0");
           stopLoudOrderSiren();
           if (!isAdminBgOrderNotifEnabled()) {
+            purgeAdminLifetimeSoundboxStorage();
             stopNativeApkSoundboxSession("VENDOR");
             stopNativeApkSoundboxSession("SUPER_ADMIN");
           }
+          syncBrowserBgOrderPulseLoop();
           syncPushButtonsUI();
           showToast("🔇 पैनल साउंडबॉक्स बंद कर दिया गया है।");
           return;
@@ -14155,6 +14467,8 @@
 
         // Turn ON Soundbox
         safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "1");
+        await fetchOrReusePulseToken("ADMIN", state.adminToken);
+        syncBrowserBgOrderPulseLoop();
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
           await syncNativeApkSoundboxSession(roleToSub, state.adminToken, state.adminScopedShopId || "");
           if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
@@ -14186,14 +14500,18 @@
         if (currentlyOn) {
           safeStorageSet(localStorage, "gr_admin_bg_order_notif", "0");
           stopLoudOrderSiren();
-          stopBrowserSilentKeepAlive();
+          if (!isRiderBgOrderNotifEnabled()) stopBrowserSilentKeepAlive();
           if (!isAdminSoundboxEnabled()) {
+            purgeAdminLifetimeSoundboxStorage();
             stopNativeApkSoundboxSession("VENDOR");
             stopNativeApkSoundboxSession("SUPER_ADMIN");
           }
-          await unsubscribeDeviceWebPushRole(roleToSub);
+          syncBrowserBgOrderPulseLoop();
           syncPushButtonsUI();
           showToast("🔕 24×7 बैकग्राउंड ऑर्डर नोटिफिकेशन बंद कर दिया गया है।");
+          await unsubscribeDeviceWebPushRole(roleToSub);
+          syncSwLifetimePushContext();
+          syncPushButtonsUI();
           return;
         }
 
@@ -14246,8 +14564,10 @@
           safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "0");
           stopLoudOrderSiren();
           if (!isRiderBgOrderNotifEnabled()) {
+            purgeRiderLifetimeSoundboxStorage();
             stopNativeApkSoundboxSession("RIDER");
           }
+          syncBrowserBgOrderPulseLoop();
           syncPushButtonsUI();
           showToast("🔇 राइडर साउंडबॉक्स बंद कर दिया गया है।");
           return;
@@ -14255,6 +14575,8 @@
 
         // Turn ON Rider Soundbox
         safeStorageSet(localStorage, "gr_rider_soundbox_enabled", "1");
+        if (rTok) await fetchOrReusePulseToken("RIDER", rTok);
+        syncBrowserBgOrderPulseLoop();
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
           await syncNativeApkSoundboxSession("RIDER", rTok, "");
           if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
@@ -14288,11 +14610,15 @@
           stopLoudOrderSiren();
           if (!isAdminBgOrderNotifEnabled()) stopBrowserSilentKeepAlive();
           if (!isRiderSoundboxEnabled()) {
+            purgeRiderLifetimeSoundboxStorage();
             stopNativeApkSoundboxSession("RIDER");
           }
-          await unsubscribeDeviceWebPushRole("RIDER");
+          syncBrowserBgOrderPulseLoop();
           syncPushButtonsUI();
           showToast("🔕 राइडर बैकग्राउंड नोटिफिकेशन बंद कर दिया गया है।");
+          await unsubscribeDeviceWebPushRole("RIDER");
+          syncSwLifetimePushContext();
+          syncPushButtonsUI();
           return;
         }
 
@@ -14470,6 +14796,22 @@
         const voiceRole = sp.get("voiceRole") || "";
         setTimeout(() => {
           syncPushButtonsUI();
+          let restoredHotReloadView = false;
+          try {
+            const restoreView = sessionStorage.getItem("gr_hot_reload_restore_view") || "";
+            if (restoreView) {
+              sessionStorage.removeItem("gr_hot_reload_restore_view");
+              if (restoreView.startsWith("ADMIN:") && state.adminToken) {
+                const tabName = restoreView.split(":")[1] || "orders";
+                state.activeAdminTab = tabName;
+                openAdminDashboard();
+                restoredHotReloadView = true;
+              } else if (restoreView === "RIDER" && window.grRider) {
+                window.grRider.open();
+                restoredHotReloadView = true;
+              }
+            }
+          } catch {}
           if (sp.get("openAdmin") === "orders") {
             if (state.adminToken) {
               openAdminDashboard();
@@ -14486,7 +14828,7 @@
               playNewOrderChime();
               speakHindiOrderSoundbox(buildRiderVoiceTextHi(voiceAmt));
             }
-          } else if (sp.get("trackOrder") === "1") {
+          } else if (!restoredHotReloadView && sp.get("trackOrder") === "1") {
             document.getElementById("headerOrderBtn")?.click();
           }
         }, 550);
@@ -14527,7 +14869,7 @@
           cashLabel: "💵 दुकान को देने के लिए आपके पास नकद:", cashSub: function (n) { return n + " ऑर्डर का नकद आपके पास है।"; },
           doneTitle: "✅ पिछले 24 घंटे में पूरे हुए ऑर्डर", doneHint: "प्राइवेसी के लिए ग्राहक की जानकारी छुपा दी जाती है — सिर्फ़ रकम दिखती है।",
           noOrders: "अभी आपके पास कोई ऑर्डर नहीं है। नया ऑर्डर मिलते ही यहाँ दिखेगा।", noDone: "पिछले 24 घंटे में कोई डिलीवरी पूरी नहीं हुई।",
-          cooking: "🍳 तैयार हो रहा है", onway: "🛵 रास्ते में", callBtn: "कॉल करें", mapBtn: "🗺️ नक्शे पर रास्ता खोलें",
+          accepted: "✅ दुकानदार द्वारा स्वीकार", cooking: "🍳 तैयार हो रहा है", onway: "🛵 रास्ते में", callBtn: "कॉल करें", mapBtn: "🗺️ नक्शे पर रास्ता खोलें",
           noMap: "📍 नक्शे की लोकेशन नहीं है — ग्राहक को फ़ोन करें।", collect: "💵 ग्राहक से लेना है: ₹",
           pickup: "📦 सामान ले लिया — रास्ते में हूँ", pickupHint: "दुकान से सामान लेकर यह बटन दबाइए।",
           cashGot: "💵 नकद मिला", upiGot: "📲 UPI मिला", codeLabel: "🔐 ग्राहक की स्क्रीन पर दिखा 4 अंकों का कोड",
@@ -14688,13 +15030,13 @@
       }
 
       // Session ended / account turned off -> back to the common login modal (Rider tab)
+      // NEVER kill lifetime 24x7 Soundbox / Background Alert on 24h JWT expiry!
       function endSession(msg) {
         token = "";
         setToken("");
         lockUntil = {};
         lastData = null;
         lastActiveCount = null;
-        isOnline = false;
         stopTimers();
         stopHeartbeat();
         $("riderApp").classList.add("hidden");
@@ -15107,14 +15449,25 @@
       });
       $("riderRefreshBtn").addEventListener("click", function () { loadOrders(false); });
       $("riderLogoutBtn").addEventListener("click", async function () {
-        // Go Offline first (best effort) so the shopkeeper does not see a logged-out rider as Online.
-        if (token && isOnline) {
-          try { await riderFetch("/api/rider/status", { method: "POST", body: JSON.stringify({ online: false }) }); } catch (e) {}
+        var keepLifetimeRiderAlerts = false;
+        try {
+          keepLifetimeRiderAlerts =
+            localStorage.getItem("gr_rider_bg_order_notif") === "1" ||
+            localStorage.getItem("gr_rider_soundbox_enabled") === "1";
+        } catch (e) {}
+        // Only go Offline & stop Soundbox if Rider explicitly turned OFF Background Alert & Soundbox!
+        // If ON, Rider stays Online & receives lifetime 24x7 alerts even after logging out!
+        if (!keepLifetimeRiderAlerts) {
+          if (token && isOnline) {
+            try { await riderFetch("/api/rider/status", { method: "POST", body: JSON.stringify({ online: false }) }); } catch (e) {}
+          }
+          try { localStorage.removeItem("gr_rider_pulse_token_v1"); } catch (e) {}
+          if (typeof window.__syncRiderSoundboxNative === "function") window.__syncRiderSoundboxNative("");
+          isOnline = false;
         }
-        try { localStorage.removeItem("gr_rider_pulse_token_v1"); } catch (e) {}
-        if (typeof window.__syncRiderSoundboxNative === "function") window.__syncRiderSoundboxNative("");
-        token = ""; setToken(""); lockUntil = {}; lastData = null; lastActiveCount = null; isOnline = false; stopTimers(); stopHeartbeat();
+        token = ""; setToken(""); lockUntil = {}; lastData = null; lastActiveCount = null; stopTimers(); stopHeartbeat();
         $("riderApp").classList.add("hidden");
+        if (typeof syncBrowserBgOrderPulseLoop === "function") syncBrowserBgOrderPulseLoop();
       });
       $("riderOnlineSwitch").addEventListener("click", toggleOnline);
       $("riderCloseBtn").addEventListener("click", function () { $("riderApp").classList.add("hidden"); stopTimers(); });
@@ -15132,7 +15485,6 @@
       window.addEventListener("hashchange", function () { if (/^#rider$/i.test(location.hash || "")) openApp(); });
     })();
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a661dfa1abff54cb',t:'MTc5NjYyOTEzNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a661dfa1abff54cb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>

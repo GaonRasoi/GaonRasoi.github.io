@@ -1,19 +1,137 @@
 /* ============================================================================
- * GAON RASOI — LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js v3)
- * Receives encrypted RFC 8291 VAPID pushes even when phone is locked & Chrome closed!
- * Uses unique per-event notification tags + aggressive vibrate + silent:false so Android
- * Chrome ALWAYS plays full system notification ringtone & forwards Hindi MP3 voice!
+ * GAON RASOI — LIFETIME 24x7 LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js v4)
+ * - Receives encrypted RFC 8291 VAPID pushes even when phone is locked, logged out,
+ *   or unopened for 10+ days!
+ * - Persists Lifetime Soundbox Pulse Token in IndexedDB (`gr_sw_push_ctx`) so if
+ *   FCM/Chrome ever rotates the push endpoint (`pushsubscriptionchange`) days later
+ *   with zero open tabs, the Service Worker auto-resubscribes on the spot!
  * ============================================================================ */
 
-const SW_VERSION = 'gaonrasoi-sw-v3';
-const CACHE_NAME = "gaonrasoi-v2";
+const SW_VERSION = 'gaonrasoi-sw-v4';
+const DB_NAME = 'gaonrasoi_sw_lifetime_db';
+const STORE_NAME = 'push_ctx';
 
-self.addEventListener('install', (event) => {
+function openCtxDb() {
+  return new Promise((resolve, reject) => {
+    try {
+      const req = indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    } catch (e) {
+      reject(e);
+    }
+  });
+}
+
+async function savePushCtx(ctx) {
+  try {
+    const db = await openCtxDb();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(ctx, 'lifetime');
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  } catch {}
+}
+
+async function loadPushCtx() {
+  try {
+    const db = await openCtxDb();
+    const res = await new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const g = tx.objectStore(STORE_NAME).get('lifetime');
+      g.onsuccess = () => resolve(g.result || null);
+      g.onerror = () => resolve(null);
+    });
+    db.close();
+    return res;
+  } catch {
+    return null;
+  }
+}
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
+self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('message', (event) => {
+  const d = (event && event.data) || {};
+  if (d && d.__grSyncPushContext) {
+    event.waitUntil(
+      savePushCtx({
+        apiBaseUrl: d.apiBaseUrl || 'https://gaon-rasoi-api.onrender.com',
+        vapidPublicKey: d.vapidPublicKey || '',
+        role: d.role || '',
+        pulseToken: d.pulseToken || '',
+        shopId: d.shopId || '',
+        updatedAt: Date.now(),
+      })
+    );
+  }
+});
+
+// Auto-heal FCM/Chrome push subscription rotation even after 10+ unopened days!
+self.addEventListener('pushsubscriptionchange', (event) => {
+  event.waitUntil(
+    (async () => {
+      try {
+        const ctx = (await loadPushCtx()) || {};
+        const apiBase = ctx.apiBaseUrl || 'https://gaon-rasoi-api.onrender.com';
+        let pubKey = ctx.vapidPublicKey || '';
+        if (!pubKey) {
+          const pkRes = await fetch(`${apiBase}/api/push/public-key`).then((r) => (r.ok ? r.json() : null));
+          pubKey = (pkRes && pkRes.publicKey) || '';
+        }
+        const appServerKey =
+          (event.oldSubscription && event.oldSubscription.options && event.oldSubscription.options.applicationServerKey) ||
+          (pubKey ? urlBase64ToUint8Array(pubKey) : null);
+        if (!appServerKey) return;
+
+        const newSub = await self.registration.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: appServerKey,
+        });
+
+        const headers = { 'Content-Type': 'application/json' };
+        if (ctx.pulseToken) {
+          headers['Authorization'] = `Bearer ${ctx.pulseToken}`;
+        }
+
+        await fetch(`${apiBase}/api/push/subscribe`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            subscription: newSub.toJSON(),
+            role: ctx.role || undefined,
+            shopId: ctx.shopId || '',
+          }),
+        });
+      } catch {}
+    })()
+  );
 });
 
 const ICON_SVG_DATA_URI =
