@@ -1,5 +1,5 @@
 /* ============================================================================
- * GAON RASOI — LIFETIME 24x7 LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js v4)
+ * HAATLO (हाटलो) — LIFETIME 24x7 LOCK-SCREEN WEB PUSH & PWA SERVICE WORKER (sw.js v5)
  * - Receives encrypted RFC 8291 VAPID pushes even when phone is locked, logged out,
  *   or unopened for 10+ days!
  * - Persists Lifetime Soundbox Pulse Token in IndexedDB (`gr_sw_push_ctx`) so if
@@ -7,7 +7,7 @@
  *   with zero open tabs, the Service Worker auto-resubscribes on the spot!
  * ============================================================================ */
 
-const SW_VERSION = 'gaonrasoi-sw-v4';
+const SW_VERSION = 'haatlo-sw-v5';
 const DB_NAME = 'gaonrasoi_sw_lifetime_db';
 const STORE_NAME = 'push_ctx';
 
@@ -135,12 +135,12 @@ self.addEventListener('pushsubscriptionchange', (event) => {
 });
 
 const ICON_SVG_DATA_URI =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='96' r='68' fill='%23fff7ed'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='88'%3E%F0%9F%8D%9B%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='44' fill='%23ea580c'/%3E%3Ccircle cx='96' cy='96' r='68' fill='%23fff7ed'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='86'%3E%F0%9F%9B%8D%EF%B8%8F%3C/text%3E%3C/svg%3E";
 
 self.addEventListener('push', (event) => {
   let payload = {
     type: 'GENERAL',
-    title: '🍛 गाँव रसोई अपडेट',
+    title: '🛍️ हाटलो (HaatLo) अपडेट',
     body: 'आपके लिए एक नया अपडेट आया है — खोलकर देखें!',
     url: './',
     tag: '',
@@ -171,7 +171,7 @@ self.addEventListener('push', (event) => {
 
   const actions =
     payload.type === 'NEW_ORDER'
-      ? [{ action: 'accept_now', title: '👨‍🍳 अभी खोलकर स्वीकार करें' }]
+      ? [{ action: 'accept_now', title: '📦 अभी खोलकर स्वीकार करें' }]
       : payload.type === 'RIDER_ORDER'
       ? [{ action: 'deliver_now', title: '🛵 अभी खोलकर डिलीवरी देखें' }]
       : [];
@@ -208,7 +208,7 @@ self.addEventListener('push', (event) => {
 
   event.waitUntil(
     Promise.all([
-      self.registration.showNotification(payload.title || '🍛 गाँव रसोई', notifOptions),
+      self.registration.showNotification(payload.title || '🛍️ हाटलो (HaatLo)', notifOptions),
       self.clients
         .matchAll({ type: 'window', includeUncontrolled: true })
         .then((clientList) => {
