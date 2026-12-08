@@ -7,7 +7,7 @@
  *   with zero open tabs, the Service Worker auto-resubscribes on the spot!
  * ============================================================================ */
 
-const SW_VERSION = 'haatlo-sw-v5';
+const SW_VERSION = 'haatlo-sw-v6-design-20261208';
 const DB_NAME = 'gaonrasoi_sw_lifetime_db';
 const STORE_NAME = 'push_ctx';
 

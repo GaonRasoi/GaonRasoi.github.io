@@ -41,7 +41,8 @@
     }
   }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/tailwind.css" />
+  <link rel="stylesheet" href="./assets/haatlo-design.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -419,7 +420,7 @@
   <!-- ===================================================================== -->
   <!-- 1. TOP STICKY HEADER (HAATLO DESIGN 2: Brand + Village/Zone + Universal Actions) -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-orange-100 shadow-sm">
+  <header id="storefrontHeader" class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-orange-100 shadow-sm">
     <div class="max-w-3xl mx-auto px-2.5 sm:px-3.5 py-2 flex items-center justify-between gap-1.5 sm:gap-2">
       <!-- Brand Logo (Tap 5 times in 3 seconds for Secret Admin Login) -->
       <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
@@ -441,7 +442,7 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+      <div class="hl-header-controls"><button type="button" id="hlAccount" aria-label="अपना खाता खोलें" class="hl-icon-button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0114 0v2"/></svg></button><button type="button" id="hlMore" aria-label="भाषा, सूचनाएँ और अन्य सुविधाएँ" aria-expanded="false" aria-controls="hlHeaderActions" class="hl-icon-button">⋯</button></div><div id="hlHeaderActions" class="flex items-center gap-1 sm:gap-1.5 shrink-0">
         <button
           id="headerNotifBtn"
           type="button"
@@ -497,7 +498,7 @@
   <!-- ===================================================================== -->
   <!-- 2. MAIN CUSTOMER VIEW (HAATLO DESIGN 2: ALL-IN-ONE BAZAAR + SHOP FILTER) -->
   <!-- ===================================================================== -->
-  <main class="max-w-3xl mx-auto px-3 pt-2.5 space-y-3">
+  <main id="storefrontMain" class="max-w-3xl mx-auto px-3 pt-2.5 space-y-3">
     <!-- Zone / Bazaar Mode Switcher Bar -->
     <div id="marketplaceTopBar" class="rounded-2xl bg-white border border-orange-200/80 px-3 py-2 shadow-sm flex items-center justify-between gap-2">
       <div class="min-w-0 flex items-center gap-1.5 text-xs font-bold text-slate-700 truncate">
@@ -520,7 +521,7 @@
     <div id="serverBanner" class="hidden rounded-2xl p-3 text-xs sm:text-sm font-medium border"></div>
 
     <!-- Universal Search Bar RIGHT AT TOP (Design 2 Core UX: Text + Hindi/Hinglish Voice Mic) -->
-    <div class="relative">
+    <div class="relative hl-search">
       <input id="customerMenuSearch" type="search" class="w-full rounded-2xl bg-white border-2 border-orange-200/90 shadow-sm pl-4 pr-20 py-2.5 text-sm font-semibold focus:outline-none focus:border-orange-500" placeholder="🔍 आटा, समोसा, शर्ट, जूते, चार्जर या दुकान खोजें..." />
       <div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
         <button id="clearMenuSearchBtn" type="button" aria-label="Clear search" class="hidden w-6 h-6 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-extrabold flex items-center justify-center">✕</button>
@@ -547,7 +548,7 @@
           <p class="text-[11px] text-slate-500 font-semibold">⚖️ हर नई व छोटी दुकान को बराबर मौका (Fair Rotation)</p>
         </div>
       </div>
-      <div id="bazaarAllShopsDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      <div id="bazaarAllShopsDirectoryGrid" class="grid grid-cols-2 gap-3"></div>
     </section>
 
     <section id="bazaarTabProfilePanel" class="hidden bg-white rounded-3xl border border-orange-100 p-4 sm:p-5 shadow-sm space-y-3.5">
@@ -791,7 +792,9 @@
         <span class="text-base leading-none">👤</span>
         <span class="text-[10px] mt-0.5" data-bnav-lbl="profile">प्रोफ़ाइल</span>
       </button>
-    </div>
+    
+<button type="button" id="hlCartNav" class="hl-cart-nav" aria-label="टोकरी खोलें"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 4h2l2 11h11l3-8H6M9 20h.01M17 20h.01" stroke-linecap="round" stroke-linejoin="round"/></svg><span>टोकरी</span><span id="hlCartCount" class="hl-cart-count">0</span></button>
+</div>
   </nav>
 
   <!-- ===================================================================== -->
@@ -2636,7 +2639,7 @@
         shopClosedBanner: "दुकान अभी बंद है। कृपया खुलने के समय पर ऑर्डर करें।",
         themeSwitched: (m) => `🎨 थीम बदली गई: ${m}`,
         themeNames: { light: "लाइट", dark: "डार्क", warm: "वॉर्म" },
-        freeDeliveryBanner: (amt) => `🎉 ₹${amt} या उससे ऊपर के ऑर्डर पर डिलीवरी बिल्कुल फ़्री!`,
+        freeDeliveryBanner: (amt) => `₹${amt}+ के ऑर्डर पर फ़्री डिलीवरी`,
         freeDeliveryApplied: "फ़्री!",
         recentOrderTitle: "आपका ऑर्डर",
         orderTrackModalTitle: "📦 मेरे ऑर्डर व हिस्ट्री",
@@ -5708,14 +5711,14 @@
       document.getElementById("trackLookupPhone").placeholder = t("trackLookupPhonePh");
       document.getElementById("trackLookupSubmitText").textContent = t("trackLookupBtn");
 
-      const MENU_HEADING_HI = state.bazaarMode ? "🛍️ आज का हाट बाज़ार (सभी दुकानें)" : t("menuHeading");
+      const MENU_HEADING_HI = state.bazaarMode ? "आपका अपना बाज़ार" : t("menuHeading");
       const MENU_HEADING_EN = state.bazaarMode ? "🛍️ Today's Fair Bazaar (All Shops)" : t("menuHeading");
       document.getElementById("menuHeading").textContent = state.lang === "hi" ? MENU_HEADING_HI : MENU_HEADING_EN;
       const menuSubEl = document.getElementById("menuSubHeading");
       if (menuSubEl) {
         menuSubEl.textContent = state.bazaarMode
           ? (state.lang === "hi"
-              ? "रोटेशन फ़ेयरनेस: हर दुकान के ताज़ा आइटम बराबर मौके के साथ दिखते हैं"
+              ? "स्थानीय दुकानें • सभी को बराबर मौका"
               : "Fair rotation: every local shop gets equal visibility")
           : (state.lang === "hi"
               ? `${state.settings.shopNameHi || ""} का पूरा मेनू`
@@ -7373,7 +7376,7 @@
                   ? "bg-orange-600 text-white border-orange-600 shadow-sm"
                   : "bg-orange-50 hover:bg-orange-100 text-orange-700 border-orange-300"
               } border text-xs font-extrabold transition active:scale-95">
-              ${totalQty > 0 ? `${isHi ? "विकल्प" : "Options"} (${totalQty}) +` : isHi ? "साइज़/विकल्प चुनें" : "Choose Size"}
+              ${totalQty > 0 ? `${isHi ? "विकल्प" : "Options"} (${totalQty}) +` : isHi ? "विकल्प +" : "Options +"}
             </button>`;
           } else if (directQty === 0) {
             actionHtml = `<button type="button" data-add="${item._id}"
@@ -7389,10 +7392,10 @@
           }
 
           return `<div data-open-item="${item._id}" role="button" tabindex="0"
-            class="bg-white rounded-2xl p-3 border border-orange-100/80 hover:border-orange-300 shadow-sm flex gap-3 items-start cursor-pointer transition ${
+            class="hl-product bg-white rounded-2xl p-3 border border-orange-100/80 hover:border-orange-300 shadow-sm flex gap-3 items-start cursor-pointer transition ${
             !item.inStock ? "opacity-65" : ""
           }">
-            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-white border border-orange-100/80 shrink-0 relative">
+            <div class="hl-product-media w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-white border border-orange-100/80 shrink-0 relative">
               ${mediaHtml}
               ${
                 savePct >= 5
@@ -7400,14 +7403,14 @@
                   : ""
               }
             </div>
-            <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch">
+            <div class="hl-product-info flex-1 min-w-0 flex flex-col justify-between self-stretch">
               <div>
-                ${shopBadgeHtml ? `<div class="mb-1">${shopBadgeHtml}</div>` : ""}
+                ${shopBadgeHtml ? `<div class="hl-product-shop mb-1">${shopBadgeHtml}</div>` : ""}
                 <div class="flex items-start gap-1.5">
                   ${vegDot ? `<span class="mt-1 shrink-0">${vegDot}</span>` : ""}
                   <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug break-words flex-1">${escapeHtml(primaryName)}</h4>
                 </div>
-                <div class="flex items-center gap-1.5 flex-wrap mt-0.5">
+                <div class="hl-product-secondary flex items-center gap-1.5 flex-wrap mt-0.5">
                   <p class="text-[11px] font-semibold text-slate-400 leading-snug break-words">${escapeHtml(secondaryName)}</p>
                   ${unitBadgeHtml}
                   ${item.isPopular ? `<span class="inline-flex items-center bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0">${escapeHtml(t("popularBadge"))}</span>` : ""}
@@ -7416,11 +7419,11 @@
                   varPreviewText
                     ? `<p class="text-[11px] font-bold text-orange-700 mt-1 truncate">📏 ${escapeHtml(varPreviewText)}</p>`
                     : desc
-                    ? `<p class="text-xs text-slate-500 mt-1 line-clamp-2 leading-snug">${escapeHtml(desc)}</p>`
+                    ? `<p class="hl-product-description text-xs text-slate-500 mt-1 line-clamp-2 leading-snug">${escapeHtml(desc)}</p>`
                     : ""
                 }
               </div>
-              <div class="flex items-center justify-between gap-2 mt-2 pt-1">
+              <div class="hl-product-buy flex items-center justify-between gap-2 mt-2 pt-1">
                 <div class="flex items-baseline gap-1.5 flex-wrap">
                   <span class="text-base font-extrabold text-slate-900">${hasVars ? `<span class="text-[10px] font-bold text-slate-500 mr-0.5">${isHi ? "शुरू" : "From"}</span>` : ""}₹${displayPrice}</span>
                   ${displayMrp > displayPrice ? `<span class="text-xs font-semibold text-slate-400 line-through">₹${displayMrp}</span>` : ""}
@@ -15454,18 +15457,8 @@
         }
       }
 
-      // 2. Centered Popup: Starts on a new customer's VERY FIRST VISIT (Day 1), then strictly ONCE every 7 days
-      if (now >= downloadedUntil && now >= popupNextAt && !safeStorageGet(sessionStorage, "gr_app_popup_session")) {
-        setTimeout(() => {
-          const shown = tryShowAppInstallPopup();
-          // If another modal was briefly open at 3.5s, retry once gently at 11s
-          if (!shown && !safeStorageGet(sessionStorage, "gr_app_popup_session")) {
-            setTimeout(() => {
-              tryShowAppInstallPopup();
-            }, 7500);
-          }
-        }, 3500);
-      }
+      // Non-interrupting storefront: installation stays available in the account panel.
+
     }
 
     document.getElementById("appBannerCloseBtn").addEventListener("click", () => {
@@ -17477,6 +17470,6 @@
       window.addEventListener("hashchange", function () { if (/^#rider$/i.test(location.hash || "")) openApp(); });
     })();
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script src="./assets/haatlo-design.js" defer></script>
 </body>
 </html>
