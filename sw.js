@@ -7,7 +7,8 @@
  *   with zero open tabs, the Service Worker auto-resubscribes on the spot!
  * ============================================================================ */
 
-const SW_VERSION = 'haatlo-sw-v6-design-20261208';
+const SW_VERSION = 'haatlo-sw-v7-soundbox-20261210';
+const DEFAULT_API_BASE_URL = 'https://gaonrasoi-github-io.onrender.com';
 const DB_NAME = 'gaonrasoi_sw_lifetime_db';
 const STORE_NAME = 'push_ctx';
 
@@ -82,7 +83,7 @@ self.addEventListener('message', (event) => {
   if (d && d.__grSyncPushContext) {
     event.waitUntil(
       savePushCtx({
-        apiBaseUrl: d.apiBaseUrl || 'https://gaon-rasoi-api.onrender.com',
+        apiBaseUrl: d.apiBaseUrl || DEFAULT_API_BASE_URL,
         vapidPublicKey: d.vapidPublicKey || '',
         role: d.role || '',
         pulseToken: d.pulseToken || '',
@@ -99,7 +100,7 @@ self.addEventListener('pushsubscriptionchange', (event) => {
     (async () => {
       try {
         const ctx = (await loadPushCtx()) || {};
-        const apiBase = ctx.apiBaseUrl || 'https://gaon-rasoi-api.onrender.com';
+        const apiBase = ctx.apiBaseUrl || DEFAULT_API_BASE_URL;
         let pubKey = ctx.vapidPublicKey || '';
         if (!pubKey) {
           const pkRes = await fetch(`${apiBase}/api/push/public-key`).then((r) => (r.ok ? r.json() : null));
@@ -184,7 +185,6 @@ self.addEventListener('push', (event) => {
   const notifOptions = {
     body: payload.body,
     icon: ICON_SVG_DATA_URI,
-    badge: ICON_SVG_DATA_URI,
     tag: uniqueTag,
     silent: false,
     renotify: true,

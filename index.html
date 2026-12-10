@@ -548,7 +548,7 @@
           <p class="text-[11px] text-slate-500 font-semibold">⚖️ हर नई व छोटी दुकान को बराबर मौका (Fair Rotation)</p>
         </div>
       </div>
-      <div id="bazaarAllShopsDirectoryGrid" class="grid grid-cols-2 gap-3"></div>
+      <div id="bazaarAllShopsDirectoryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
     </section>
 
     <section id="bazaarTabProfilePanel" class="hidden bg-white rounded-3xl border border-orange-100 p-4 sm:p-5 shadow-sm space-y-3.5">
@@ -599,6 +599,21 @@
 
     <!-- MAIN HOME FEED WRAPPER -->
     <div id="bazaarHomeFeedWrap" class="space-y-3">
+      <!-- Live Active Order + 4-Digit Delivery OTP Sticky Card (Zero-Hunt Customer Visibility!) -->
+      <div id="homeLiveActiveOrderBar" class="hidden rounded-2xl bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-900 text-white px-3.5 py-2.5 shadow-md border border-indigo-700/80 flex items-center justify-between gap-2.5">
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="homeActiveOrderStatusLbl" class="text-xs sm:text-sm font-extrabold text-amber-300 truncate">📦 लाइव ऑर्डर</span>
+            <span id="homeActiveOrderOtpPill" class="hidden px-2 py-0.5 rounded-md bg-white text-indigo-950 font-mono text-xs font-black tracking-wider">OTP: 0000</span>
+          </div>
+          <div id="homeActiveOrderSubLbl" class="text-[11px] text-indigo-200 font-semibold truncate"></div>
+        </div>
+        <button id="homeActiveOrderTrackBtn" type="button" class="shrink-0 px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
+          ट्रैक करें →
+        </button>
+      </div>
+
       <div id="announcementBanner" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-3.5 py-2.5 text-amber-900 text-xs sm:text-sm font-bold flex items-center gap-2">
         <span>📢</span>
         <span id="announcementText"></span>
@@ -851,23 +866,96 @@
           </div>
         </div>
 
-        <!-- Bill Summary -->
-        <div class="bg-orange-50/70 border border-orange-100 rounded-2xl p-3.5 space-y-1.5 text-sm">
-          <div class="flex justify-between text-slate-600">
-            <span id="billSubtotalLabel">सामान का कुल मूल्य</span>
-            <span id="billSubtotalVal" class="font-bold text-slate-900">₹0</span>
+        <!-- Swiggy / Zomato / Instamart-Style Smart Bill Summary (Zero GST!) -->
+        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <!-- Free Delivery / Small Cart Smart Upsell Progress Bar -->
+          <div id="billFreeDeliveryProgressWrap" class="hidden bg-emerald-50/90 border-b border-emerald-200/80 px-3.5 py-2 space-y-1">
+            <div id="billFreeDeliveryProgressText" class="text-[11px] font-extrabold text-emerald-900"></div>
+            <div class="w-full h-1.5 rounded-full bg-emerald-200/70 overflow-hidden">
+              <div id="billFreeDeliveryProgressBar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
           </div>
-          <div id="billDiscountRow" class="hidden flex justify-between text-emerald-700">
-            <span id="billDiscountLabel">कूपन छूट</span>
-            <span id="billDiscountVal" class="font-bold">-₹0</span>
+
+          <div class="p-3.5 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-400 pb-0.5">
+              <span id="billDetailsHeaderText">🧾 बिल का विवरण (Bill Summary)</span>
+              <button id="toggleBillFeeInfoBtn" type="button" class="text-[11px] font-bold text-orange-600 hover:underline normal-case">ⓘ शुल्क जानकारी</button>
+            </div>
+
+            <div id="billFeeExplainBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
+              <div>• <b>पैकेजिंग चार्ज:</b> साफ-सुथरे डिब्बे/थैली में ताज़ा पैक करने का खर्च (केवल चुनिंदा दुकानों पर)।</div>
+              <div>• <b>हैंडलिंग व प्लेटफ़ॉर्म शुल्क:</b> ऑर्डर ट्रैकिंग, 24×7 ऐप व ऑर्डर सेवा का मामूली शुल्क — <b>0% GST (कोई टैक्स नहीं)</b>!</div>
+              <div>• <b>छोटा ऑर्डर शुल्क:</b> न्यूनतम कार्ट सीमा पूरा करते ही यह ₹0 हो जाता है।</div>
+            </div>
+
+            <!-- Item Total (with MRP strikethrough if applicable) -->
+            <div class="flex justify-between items-center text-slate-700">
+              <span id="billSubtotalLabel" class="font-semibold">सामान का कुल मूल्य (Item Total)</span>
+              <span class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span id="billMrpStrikeVal" class="hidden line-through text-xs text-slate-400 font-semibold">₹0</span>
+                <span id="billSubtotalVal">₹0</span>
+              </span>
+            </div>
+
+            <!-- Coupon Discount -->
+            <div id="billDiscountRow" class="hidden flex justify-between items-center text-emerald-700">
+              <span id="billDiscountLabel" class="font-bold">🎟️ कूपन छूट (Coupon Discount)</span>
+              <span id="billDiscountVal" class="font-extrabold">-₹0</span>
+            </div>
+
+            <!-- Shop Packaging Charge (shown only when > 0) -->
+            <div id="billPackagingRow" class="hidden flex justify-between items-center text-slate-600">
+              <span id="billPackagingLabel">📦 दुकान पैकेजिंग चार्ज</span>
+              <span id="billPackagingVal" class="font-bold text-slate-800">₹0</span>
+            </div>
+
+            <!-- Handling Fee -->
+            <div id="billHandlingRow" class="hidden flex justify-between items-center text-slate-600">
+              <span id="billHandlingLabel">🛍️ हैंडलिंग चार्ज (Handling Fee)</span>
+              <span class="font-bold text-slate-800 flex items-center gap-1">
+                <span id="billHandlingStrikeVal" class="line-through text-[11px] text-slate-400 font-normal">₹7</span>
+                <span id="billHandlingVal">₹3</span>
+              </span>
+            </div>
+
+            <!-- Small Cart Fee (shown only when triggered) -->
+            <div id="billSmallCartRow" class="hidden flex justify-between items-center text-amber-800">
+              <span id="billSmallCartLabel">🧺 छोटा ऑर्डर शुल्क (Small Cart Fee)</span>
+              <span id="billSmallCartVal" class="font-bold">₹10</span>
+            </div>
+
+            <!-- Platform Fee with Strikethrough Anchor -->
+            <div id="billPlatformRow" class="hidden flex justify-between items-center text-slate-600">
+              <span id="billPlatformLabel">⚡ प्लेटफ़ॉर्म शुल्क (Platform Fee)</span>
+              <span class="font-bold text-slate-800 flex items-center gap-1">
+                <span id="billPlatformStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">₹10</span>
+                <span id="billPlatformVal">₹3</span>
+              </span>
+            </div>
+
+            <!-- Delivery Partner Fee -->
+            <div class="flex justify-between items-center text-slate-600">
+              <span id="billDeliveryLabel">🛵 डिलीवरी पार्टनर शुल्क</span>
+              <span class="font-bold text-slate-900 flex items-center gap-1">
+                <span id="billDeliveryStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">₹15</span>
+                <span id="billDeliveryVal">₹15</span>
+              </span>
+            </div>
+
+            <!-- Grand Total To Pay -->
+            <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
+              <div>
+                <span id="billTotalLabel">कुल देय राशि (To Pay)</span>
+                <div class="text-[10px] font-bold text-emerald-700">✅ 0% GST • कैश / दरवाज़े पर UPI</div>
+              </div>
+              <span id="billTotalVal" class="text-lg font-black text-orange-600">₹0</span>
+            </div>
           </div>
-          <div class="flex justify-between text-slate-600">
-            <span id="billDeliveryLabel">डिलीवरी चार्ज</span>
-            <span id="billDeliveryVal" class="font-bold text-slate-900">₹15</span>
-          </div>
-          <div class="border-t border-orange-200 pt-2 mt-1 flex justify-between text-base font-extrabold text-slate-900">
-            <span id="billTotalLabel">कुल देय राशि (COD)</span>
-            <span id="billTotalVal" class="text-orange-600">₹0</span>
+
+          <!-- Zomato / Swiggy Green Savings Celebration Footer -->
+          <div id="billSavingsBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3.5 py-2 text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>🎉</span>
+            <span id="billSavingsBannerText">आपने इस ऑर्डर पर ₹0 की बचत की!</span>
           </div>
         </div>
 
@@ -1418,9 +1506,34 @@
                 <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tagline (English)</label>
                 <input id="sbBrandTagEn" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="Every local shop in your town, in one app!" />
               </div>
+              <div class="sm:col-span-2 rounded-xl bg-orange-50/70 border border-orange-200/80 p-2.5 space-y-2">
+                <div class="text-[11px] font-extrabold text-orange-900">🧾 ग्लोबल बिल शुल्क डिफ़ॉल्ट (0% GST — गाँव/कस्बे के लिए उचित दरें)</div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-0.5">प्लेटफ़ॉर्म ₹</label>
+                    <input id="sbCustPlatFee" type="number" min="0" value="3" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-0.5">प्लेटफ़ॉर्म MRP ₹</label>
+                    <input id="sbCustPlatMrp" type="number" min="0" value="10" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-0.5">हैंडलिंग ₹</label>
+                    <input id="sbCustHandling" type="number" min="0" value="3" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-0.5">स्मॉल कार्ट ₹</label>
+                    <input id="sbCustSmallFee" type="number" min="0" value="10" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold" />
+                  </div>
+                  <div class="col-span-2 sm:col-span-1">
+                    <label class="block text-[10px] font-bold text-slate-600 mb-0.5">₹ से कम पर</label>
+                    <input id="sbCustSmallBelow" type="number" min="0" value="99" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-bold" />
+                  </div>
+                </div>
+              </div>
               <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
                 <span class="text-[10px] font-semibold text-slate-400">नोट: साइट डोमेन/URL आप अलग से बदल सकते हैं</span>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">💾 ब्रांड नाम अपडेट करें</button>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">💾 ब्रांड व बिल शुल्क सेव करें</button>
               </div>
             </form>
           </div>
@@ -1501,6 +1614,7 @@
                 </div>
                 <input id="ssDeliveryCharge" type="number" min="0" value="15" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="डिलीवरी चार्ज ₹ (15)" />
                 <input id="ssMinOrder" type="number" min="0" value="60" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="न्यूनतम ऑर्डर ₹ (60)" />
+                <input id="ssPackagingCharge" type="number" min="0" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="पैकेजिंग चार्ज ₹ (खाना=5, किराना=0)" />
                 <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
               </div>
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">🏪 दुकान बनाएँ और चालू करें</button>
@@ -1617,44 +1731,18 @@
               <input id="itemUnitText" type="text" maxlength="40" placeholder="जैसे 1 kg, 500 ml, 1 जोड़ी" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
-              <label id="lblItemCategory" class="block text-xs font-bold text-slate-700 mb-1">कैटेगरी (सभी प्रकार की दुकानें)</label>
+              <label id="lblItemCategory" class="block text-xs font-bold text-slate-700 mb-1">मुख्य कैटेगरी (केवल 10 सीधी कैटेगरी — कोई सब-कैटेगरी नहीं)</label>
               <select id="itemCategory" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-semibold">
-                <optgroup label="🍔 खाना, नाश्ता व पेय">
-                  <option value="Snacks">Snacks (नाश्ता)</option>
-                  <option value="Fast Food">Fast Food (फ़ास्ट फ़ूड)</option>
-                  <option value="Chinese">Chinese (चाइनीज़)</option>
-                  <option value="Meals">Meals (भोजन/थाली)</option>
-                  <option value="Combos">Combo Packs (कॉम्बो)</option>
-                  <option value="Cold Drinks">Cold Drinks (कोल्ड ड्रिंक्स)</option>
-                  <option value="Beverages">Beverages (चाय/जूस/एनर्जी)</option>
-                </optgroup>
-                <optgroup label="🍬 मिठाई व डेयरी">
-                  <option value="Sweets">Sweets (मिठाई)</option>
-                  <option value="Dairy">Dairy (दूध/पनीर/दही)</option>
-                </optgroup>
-                <optgroup label="🛒 किराना व रोज़मर्रा">
-                  <option value="Atta Rice Dal">Atta, Rice &amp; Dal (आटा/चावल/दाल)</option>
-                  <option value="Oil Masala">Oil, Ghee &amp; Masala (तेल/मसाला)</option>
-                  <option value="Biscuits Namkeen">Biscuits &amp; Namkeen (बिस्किट/नमकीन)</option>
-                  <option value="Daily Essentials">Daily Essentials (साबुन/चायपत्ती)</option>
-                </optgroup>
-                <optgroup label="🥦 सब्ज़ी व फल">
-                  <option value="Vegetables">Vegetables (ताज़ा सब्ज़ी)</option>
-                  <option value="Fruits">Fruits (ताज़ा फल)</option>
-                </optgroup>
-                <optgroup label="👕 कपड़े, इनरवियर व जूते">
-                  <option value="Mens Wear">Mens Wear (शर्ट/टी-शर्ट/जींस)</option>
-                  <option value="Womens Wear">Womens Wear (साड़ी/सूट/कुर्ती)</option>
-                  <option value="Kids Wear">Kids Wear (बच्चों के कपड़े)</option>
-                  <option value="Innerwear">Innerwear (बनियान/अंडरवियर)</option>
-                  <option value="Footwear">Footwear (जूते/चप्पल/सैंडल)</option>
-                </optgroup>
-                <optgroup label="🔌 इलेक्ट्रॉनिक्स, मेडिकल व अन्य">
-                  <option value="Electronics">Electronics (चार्जर/केबल/बल्ब)</option>
-                  <option value="Medical">Medical &amp; Wellness (मेडिकल)</option>
-                  <option value="Stationery">Stationery (कॉपी/पेन/स्कूल)</option>
-                  <option value="General">General Store (जनरल सामान)</option>
-                </optgroup>
+                <option value="KIRANA">🛒 किराना (Kirana &amp; Daily Needs — आटा, चावल, दाल, तेल, बिस्किट)</option>
+                <option value="FOOD_BAKERY">🍔 खाना/नाश्ता (Food &amp; Snacks — समोसा, चाउमीन, बर्गर, कोल्ड ड्रिंक)</option>
+                <option value="SWEETS_DAIRY">🍬 मिठाई/डेयरी (Sweets &amp; Dairy — मिठाई, दूध, पनीर, दही)</option>
+                <option value="VEG_FRUITS">🥦 सब्ज़ी/फल (Sabzi &amp; Fruits — ताज़ा सब्ज़ी व फल)</option>
+                <option value="CLOTHING">👕 कपड़े/इनरवियर (Clothes &amp; Innerwear — शर्ट, साड़ी, सूट, इनरवियर)</option>
+                <option value="FOOTWEAR">👟 जूते-चप्पल (Footwear — जूते, चप्पल, सैंडल)</option>
+                <option value="ELECTRONICS">🔌 मोबाइल/चार्जर (Electronics — चार्जर, केबल, ईयरफ़ोन, बल्ब)</option>
+                <option value="MEDICAL">💊 मेडिकल (Medical &amp; Wellness — दवाइयाँ व हेल्थकेयर)</option>
+                <option value="STATIONERY">📚 स्टेशनरी/गिफ़्ट (Stationery &amp; Books — कॉपी, पेन, स्कूल, खिलौने)</option>
+                <option value="GENERAL">🛍️ अन्य/जनरल (General Store — घर व जनरल सामान)</option>
               </select>
             </div>
             <div>
@@ -1878,13 +1966,16 @@
             <div id="couponCategoryTargetWrap" class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
               <div class="text-[11px] font-extrabold text-slate-700">5. किन आइटम्स पर लागू हो? (खाली छोड़ें = सभी आइटम्स पर लागू)</div>
               <div id="couponCatCheckboxes" class="flex flex-wrap gap-2 text-xs font-bold">
-                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="Snacks" class="cp-cat-cb accent-orange-600" /> Snacks</label>
-                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="Fast Food" class="cp-cat-cb accent-orange-600" /> Fast Food</label>
-                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="Chinese" class="cp-cat-cb accent-orange-600" /> Chinese</label>
-                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="Meals" class="cp-cat-cb accent-orange-600" /> Meals</label>
-                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="Combos" class="cp-cat-cb accent-orange-600" /> Combos</label>
-                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="Cold Drinks" class="cp-cat-cb accent-orange-600" /> Cold Drinks</label>
-                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="Beverages" class="cp-cat-cb accent-orange-600" /> Energy Drinks</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="KIRANA" class="cp-cat-cb accent-orange-600" /> 🛒 किराना</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="FOOD_BAKERY" class="cp-cat-cb accent-orange-600" /> 🍔 खाना/नाश्ता</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="SWEETS_DAIRY" class="cp-cat-cb accent-orange-600" /> 🍬 मिठाई/डेयरी</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="VEG_FRUITS" class="cp-cat-cb accent-orange-600" /> 🥦 सब्ज़ी/फल</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="CLOTHING" class="cp-cat-cb accent-orange-600" /> 👕 कपड़े/इनरवियर</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="FOOTWEAR" class="cp-cat-cb accent-orange-600" /> 👟 जूते-चप्पल</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="ELECTRONICS" class="cp-cat-cb accent-orange-600" /> 🔌 मोबाइल/चार्जर</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="MEDICAL" class="cp-cat-cb accent-orange-600" /> 💊 मेडिकल</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="STATIONERY" class="cp-cat-cb accent-orange-600" /> 📚 स्टेशनरी</label>
+                <label class="inline-flex items-center gap-1 bg-white border border-slate-200 rounded-lg px-2 py-1 cursor-pointer"><input type="checkbox" value="GENERAL" class="cp-cat-cb accent-orange-600" /> 🛍️ अन्य/जनरल</label>
               </div>
             </div>
 
@@ -2027,6 +2118,27 @@
                 <div>
                   <label id="lblSupportPhone" class="block text-xs font-bold text-slate-700 mb-1">सहायता नंबर (Call)</label>
                   <input id="settingSupportPhone" type="tel" maxlength="10" placeholder="9876543210" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+              </div>
+              <div class="rounded-xl bg-orange-50/60 border border-orange-200/80 p-3 space-y-2">
+                <div class="text-xs font-extrabold text-orange-900">🧾 ग्राहक बिल शुल्क (0% GST — खाली/डिफ़ॉल्ट रख सकते हैं)</div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">पैकेजिंग चार्ज (₹)</label>
+                    <input id="settingPackagingCharge" type="number" min="0" placeholder="0 या 5" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">हैंडलिंग शुल्क (₹)</label>
+                    <input id="settingHandlingFee" type="number" min="0" placeholder="3" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">छोटा ऑर्डर शुल्क (₹)</label>
+                    <input id="settingSmallCartFee" type="number" min="0" placeholder="10 (0=बंद)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">कितने ₹ से कम पर?</label>
+                    <input id="settingSmallCartThreshold" type="number" min="0" placeholder="99" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
+                  </div>
                 </div>
               </div>
               <div>
@@ -3434,16 +3546,63 @@
 
     const BAZAAR_SUPER_CATEGORIES = [
       { id: "ALL", icon: "🛍️", labelHi: "सब कुछ", labelEn: "All Bazaar", shopTypes: [], itemCats: [] },
-      { id: "KIRANA", icon: "🛒", labelHi: "किराना", labelEn: "Kirana", shopTypes: ["KIRANA"], itemCats: ["Atta Rice Dal", "Oil Masala", "Biscuits Namkeen", "Daily Essentials"] },
-      { id: "FOOD_BAKERY", icon: "🍔", labelHi: "खाना/नाश्ता", labelEn: "Food & Snacks", shopTypes: ["FOOD_BAKERY"], itemCats: ["Snacks", "Fast Food", "Chinese", "Meals", "Combos", "Cold Drinks", "Beverages"] },
-      { id: "SWEETS_DAIRY", icon: "🍬", labelHi: "मिठाई/डेयरी", labelEn: "Sweets & Dairy", shopTypes: ["SWEETS_DAIRY"], itemCats: ["Sweets", "Dairy"] },
-      { id: "VEG_FRUITS", icon: "🥦", labelHi: "सब्ज़ी/फल", labelEn: "Sabzi & Fruits", shopTypes: ["VEG_FRUITS"], itemCats: ["Vegetables", "Fruits"] },
-      { id: "CLOTHING", icon: "👕", labelHi: "कपड़े/इनरवियर", labelEn: "Clothes & Innerwear", shopTypes: ["CLOTHING"], itemCats: ["Mens Wear", "Womens Wear", "Kids Wear", "Innerwear"] },
-      { id: "FOOTWEAR", icon: "👟", labelHi: "जूते-चप्पल", labelEn: "Footwear", shopTypes: ["FOOTWEAR"], itemCats: ["Footwear"] },
-      { id: "ELECTRONICS", icon: "🔌", labelHi: "मोबाइल/चार्जर", labelEn: "Electronics", shopTypes: ["ELECTRONICS"], itemCats: ["Electronics"] },
-      { id: "MEDICAL", icon: "💊", labelHi: "मेडिकल", labelEn: "Medical", shopTypes: ["MEDICAL"], itemCats: ["Medical"] },
-      { id: "STATIONERY_GEN", icon: "📚", labelHi: "स्टेशनरी/जनरल", labelEn: "Stationery & More", shopTypes: ["STATIONERY", "GENERAL"], itemCats: ["Stationery", "General"] },
+      { id: "KIRANA", icon: "🛒", labelHi: "किराना", labelEn: "Kirana", shopTypes: ["KIRANA"], itemCats: ["KIRANA", "Atta Rice Dal", "Oil Masala", "Biscuits Namkeen", "Daily Essentials"] },
+      { id: "FOOD_BAKERY", icon: "🍔", labelHi: "खाना/नाश्ता", labelEn: "Food/Snacks", shopTypes: ["FOOD_BAKERY"], itemCats: ["FOOD_BAKERY", "Snacks", "Fast Food", "Chinese", "Meals", "Combos", "Cold Drinks", "Beverages"] },
+      { id: "SWEETS_DAIRY", icon: "🍬", labelHi: "मिठाई/डेयरी", labelEn: "Sweets/Dairy", shopTypes: ["SWEETS_DAIRY"], itemCats: ["SWEETS_DAIRY", "Sweets", "Dairy"] },
+      { id: "VEG_FRUITS", icon: "🥦", labelHi: "सब्ज़ी/फल", labelEn: "Veg/Fruits", shopTypes: ["VEG_FRUITS"], itemCats: ["VEG_FRUITS", "Vegetables", "Fruits"] },
+      { id: "CLOTHING", icon: "👕", labelHi: "कपड़े/इनरवियर", labelEn: "Clothes", shopTypes: ["CLOTHING"], itemCats: ["CLOTHING", "Mens Wear", "Womens Wear", "Kids Wear", "Innerwear"] },
+      { id: "FOOTWEAR", icon: "👟", labelHi: "जूते-चप्पल", labelEn: "Footwear", shopTypes: ["FOOTWEAR"], itemCats: ["FOOTWEAR", "Footwear"] },
+      { id: "ELECTRONICS", icon: "🔌", labelHi: "मोबाइल/चार्जर", labelEn: "Electronics", shopTypes: ["ELECTRONICS"], itemCats: ["ELECTRONICS", "Electronics"] },
+      { id: "MEDICAL", icon: "💊", labelHi: "मेडिकल", labelEn: "Medical", shopTypes: ["MEDICAL"], itemCats: ["MEDICAL", "Medical"] },
+      { id: "STATIONERY", icon: "📚", labelHi: "स्टेशनरी", labelEn: "Stationery", shopTypes: ["STATIONERY"], itemCats: ["STATIONERY", "Stationery"] },
+      { id: "GENERAL", icon: "🛍️", labelHi: "अन्य/जनरल", labelEn: "General", shopTypes: ["GENERAL"], itemCats: ["GENERAL", "General"] },
     ];
+
+    const LEGACY_ITEM_CAT_MAP = {
+      SNACKS: "FOOD_BAKERY",
+      "FAST FOOD": "FOOD_BAKERY",
+      CHINESE: "FOOD_BAKERY",
+      MEALS: "FOOD_BAKERY",
+      COMBOS: "FOOD_BAKERY",
+      "COLD DRINKS": "FOOD_BAKERY",
+      BEVERAGES: "FOOD_BAKERY",
+      FOOD_BAKERY: "FOOD_BAKERY",
+      KIRANA: "KIRANA",
+      GROCERY_KIRANA: "KIRANA",
+      "ATTA RICE DAL": "KIRANA",
+      "OIL MASALA": "KIRANA",
+      "BISCUITS NAMKEEN": "KIRANA",
+      "DAILY ESSENTIALS": "KIRANA",
+      SWEETS_DAIRY: "SWEETS_DAIRY",
+      SWEETS: "SWEETS_DAIRY",
+      DAIRY: "SWEETS_DAIRY",
+      VEG_FRUITS: "VEG_FRUITS",
+      VEGETABLES: "VEG_FRUITS",
+      FRUITS: "VEG_FRUITS",
+      CLOTHING: "CLOTHING",
+      CLOTHING_FASHION: "CLOTHING",
+      "MENS WEAR": "CLOTHING",
+      "WOMENS WEAR": "CLOTHING",
+      "KIDS WEAR": "CLOTHING",
+      INNERWEAR: "CLOTHING",
+      FOOTWEAR: "FOOTWEAR",
+      ELECTRONICS: "ELECTRONICS",
+      ELECTRONICS_MOBILE: "ELECTRONICS",
+      MEDICAL: "MEDICAL",
+      MEDICAL_HEALTH: "MEDICAL",
+      STATIONERY: "STATIONERY",
+      STATIONERY_GIFT: "STATIONERY",
+      GENERAL: "GENERAL",
+      GENERAL_HOME: "GENERAL",
+    };
+
+    function normalizeMainCategoryUi(rawCat, shopType = "") {
+      const clean = String(rawCat || "").trim().replace(/\s+/g, " ").toUpperCase();
+      if (LEGACY_ITEM_CAT_MAP[clean]) return LEGACY_ITEM_CAT_MAP[clean];
+      const st = String(shopType || "").trim().toUpperCase();
+      if (LEGACY_ITEM_CAT_MAP[st]) return LEGACY_ITEM_CAT_MAP[st];
+      return "FOOD_BAKERY";
+    }
 
     const SHOP_TYPE_LABELS = {
       FOOD_BAKERY: { hi: "🍔 खाना व बेकरी", en: "🍔 Food & Bakery" },
@@ -4006,10 +4165,34 @@
     let _silentKeepAliveBlobUrl = "";
     let _hindiMp3PlayerEl = null;
     let _bgRepeatLeft = 0;
-    const _bgWebSeenOrders = new Set();
+    const _bgWebSeenOrders = new Set(
+      (() => {
+        try {
+          const arr = JSON.parse(localStorage.getItem("gr_sb_seen_admin_orders_v1") || "[]");
+          return Array.isArray(arr) ? arr.slice(-80) : [];
+        } catch {
+          return [];
+        }
+      })()
+    );
     let _bgWebSeenInit = false;
-    const _bgWebSeenRiderOrders = new Set();
+    const _bgWebSeenRiderOrders = new Set(
+      (() => {
+        try {
+          const arr = JSON.parse(localStorage.getItem("gr_sb_seen_rider_orders_v1") || "[]");
+          return Array.isArray(arr) ? arr.slice(-80) : [];
+        } catch {
+          return [];
+        }
+      })()
+    );
     let _bgWebSeenRiderInit = false;
+
+    function persistSeenSoundboxSet(key, setObj) {
+      try {
+        localStorage.setItem(key, JSON.stringify([...setObj].slice(-80)));
+      } catch {}
+    }
 
     function getSilentWavBlobUrl() {
       if (_silentKeepAliveBlobUrl) return _silentKeepAliveBlobUrl;
@@ -4189,17 +4372,20 @@
         const data = await resp.json();
         if (!data || !data.ok || data.shopOpen === false) return;
         const orders = Array.isArray(data.orders) ? data.orders : [];
+        const recentCutoffMs = Date.now() - 35 * 60 * 1000;
         let newestUnseen = null;
         for (const o of orders) {
           if (o && o.orderNumber && !_bgWebSeenOrders.has(o.orderNumber)) {
             _bgWebSeenOrders.add(o.orderNumber);
-            if (!newestUnseen) newestUnseen = o;
+            const ordMs = o.createdAt ? new Date(o.createdAt).getTime() : Date.now();
+            // Even on first poll after tab wake/open, announce fresh Pending orders placed in the last 35 minutes!
+            if (!newestUnseen && (!_bgWebSeenInit ? ordMs >= recentCutoffMs : true)) {
+              newestUnseen = o;
+            }
           }
         }
-        if (!_bgWebSeenInit) {
-          _bgWebSeenInit = true;
-          return;
-        }
+        persistSeenSoundboxSet("gr_sb_seen_admin_orders_v1", _bgWebSeenOrders);
+        _bgWebSeenInit = true;
         if (newestUnseen) {
           const amt = Number(newestUnseen.totalAmount || 0);
           const vTxt = buildVendorVoiceTextHi(amt);
@@ -4246,17 +4432,19 @@
         const data = await resp.json();
         if (!data || !data.ok) return;
         const orders = Array.isArray(data.orders) ? data.orders : [];
+        const recentCutoffMs = Date.now() - 35 * 60 * 1000;
         let newestUnseen = null;
         for (const o of orders) {
           if (o && o.orderNumber && !_bgWebSeenRiderOrders.has(o.orderNumber)) {
             _bgWebSeenRiderOrders.add(o.orderNumber);
-            if (!newestUnseen) newestUnseen = o;
+            const ordMs = o.createdAt ? new Date(o.createdAt).getTime() : Date.now();
+            if (!newestUnseen && (!_bgWebSeenRiderInit ? ordMs >= recentCutoffMs : true)) {
+              newestUnseen = o;
+            }
           }
         }
-        if (!_bgWebSeenRiderInit) {
-          _bgWebSeenRiderInit = true;
-          return;
-        }
+        persistSeenSoundboxSet("gr_sb_seen_rider_orders_v1", _bgWebSeenRiderOrders);
+        _bgWebSeenRiderInit = true;
         if (newestUnseen) {
           const amt = Number(newestUnseen.totalAmount || 0);
           const rTxt = buildRiderVoiceTextHi(amt);
@@ -4665,6 +4853,7 @@
     function getCartSummary() {
       let totalItems = 0;
       let subtotal = 0;
+      let mrpSubtotal = 0;
       const detailedItems = [];
       let activeCartShopId = state.cartShopId || "";
 
@@ -4678,12 +4867,14 @@
         const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
         let chosenVar = null;
         let unitPrice = Number(item.sellingPrice || 0);
+        let unitMrp = Number(item.mrpPrice || 0);
         let maxStock = item.stockCount;
 
         if (hasVars) {
           chosenVar = item.variants.find((v) => String(v.vid) === String(variantId)) || item.variants[0];
           if (!chosenVar || chosenVar.inStock === false || chosenVar.stockCount === 0) continue;
           unitPrice = Number(chosenVar.sellingPrice ?? item.sellingPrice ?? 0);
+          unitMrp = Number(chosenVar.mrpPrice || item.mrpPrice || 0);
           maxStock = chosenVar.stockCount;
         } else if (item.stockCount === 0) {
           continue;
@@ -4692,6 +4883,7 @@
         if (item.shopId && !activeCartShopId) activeCartShopId = String(item.shopId);
         totalItems += qty;
         subtotal += unitPrice * qty;
+        mrpSubtotal += Math.max(unitPrice, unitMrp) * qty;
         detailedItems.push({
           cartKey,
           item,
@@ -4700,6 +4892,7 @@
           variantLabelHi: chosenVar ? chosenVar.labelHi || chosenVar.size || "" : "",
           variantLabelEn: chosenVar ? chosenVar.labelEn || chosenVar.labelHi || chosenVar.size || "" : "",
           unitPrice,
+          unitMrp: Math.max(unitPrice, unitMrp),
           maxStock,
           qty,
         });
@@ -4721,6 +4914,71 @@
       const effectiveMinOrder = Number(
         cartShopMeta ? cartShopMeta.minOrderAmount ?? 60 : state.settings.minOrderAmount || 0
       );
+      const effectiveShopType = normalizeMainCategoryUi(
+        cartShopMeta ? cartShopMeta.shopType : state.settings.shopType,
+        "FOOD_BAKERY"
+      );
+      const defaultPack = effectiveShopType === "FOOD_BAKERY" || effectiveShopType === "SWEETS_DAIRY" ? 5 : 0;
+      const effectivePackaging = Math.max(
+        0,
+        Math.round(
+          Number(
+            cartShopMeta && cartShopMeta.packagingCharge !== undefined
+              ? cartShopMeta.packagingCharge
+              : state.settings.packagingCharge ?? defaultPack
+          ) || 0
+        )
+      );
+      const effectiveHandling = Math.max(
+        0,
+        Math.round(
+          Number(
+            cartShopMeta && cartShopMeta.handlingFee !== undefined
+              ? cartShopMeta.handlingFee
+              : state.settings.handlingFee ?? state.brand?.customerHandlingFee ?? 3
+          ) || 0
+        )
+      );
+      const effectiveSmallCartFee = Math.max(
+        0,
+        Math.round(
+          Number(
+            cartShopMeta && cartShopMeta.smallCartFee !== undefined
+              ? cartShopMeta.smallCartFee
+              : state.settings.smallCartFee ?? state.brand?.customerSmallCartFee ?? 10
+          ) || 0
+        )
+      );
+      const effectiveSmallCartThreshold = Math.max(
+        0,
+        Math.round(
+          Number(
+            cartShopMeta && cartShopMeta.smallCartThreshold !== undefined
+              ? cartShopMeta.smallCartThreshold
+              : state.settings.smallCartThreshold ?? state.brand?.customerSmallCartBelow ?? 99
+          ) || 0
+        )
+      );
+      const effectivePlatformFee = Math.max(
+        0,
+        Math.round(
+          Number(
+            cartShopMeta && cartShopMeta.customerPlatformFee !== undefined
+              ? cartShopMeta.customerPlatformFee
+              : state.settings.customerPlatformFee ?? state.brand?.customerPlatformFee ?? 3
+          ) || 0
+        )
+      );
+      const effectivePlatformFeeMrp = Math.max(
+        effectivePlatformFee,
+        Math.round(
+          Number(
+            cartShopMeta && cartShopMeta.customerPlatformFeeMrp !== undefined
+              ? cartShopMeta.customerPlatformFeeMrp
+              : state.settings.customerPlatformFeeMrp ?? state.brand?.customerPlatformFeeMrp ?? 10
+          ) || 10
+        )
+      );
       const effectiveIsOpen = cartShopMeta ? Boolean(cartShopMeta.isOpen) : Boolean(state.settings.isOpen);
 
       let deliveryCharge = 0;
@@ -4740,11 +4998,14 @@
           couponWarning = state.lang === "hi" ? "यह कूपन दूसरी दुकान का है" : "Coupon belongs to another shop";
         } else if (subtotal >= (cp.minOrderAmount || 0)) {
           const cats = Array.isArray(cp.applicableCategories) ? cp.applicableCategories.filter(Boolean) : [];
+          const normalizedCpCats = cats.map((c) => normalizeMainCategoryUi(c));
           const itemIds = Array.isArray(cp.applicableItemIds) ? cp.applicableItemIds.map(String).filter(Boolean) : [];
           let eligibleSubtotal = subtotal;
           if (cats.length > 0 || itemIds.length > 0) {
             eligibleSubtotal = detailedItems.reduce((sum, { item, unitPrice, qty }) => {
-              const matchCat = cats.length > 0 && cats.includes(item.category || "Snacks");
+              const itemMainCat = normalizeMainCategoryUi(item.category, item.shopType);
+              const matchCat =
+                cats.length > 0 && (cats.includes(item.category || "") || normalizedCpCats.includes(itemMainCat));
               const matchItem = itemIds.length > 0 && itemIds.includes(String(item._id));
               return matchCat || matchItem ? sum + unitPrice * qty : sum;
             }, 0);
@@ -4776,12 +5037,48 @@
         }
       }
 
-      const total = Math.max(0, subtotal - discountAmount) + deliveryCharge;
+      const packagingCharge = totalItems > 0 ? effectivePackaging : 0;
+      const handlingFee = totalItems > 0 ? effectiveHandling : 0;
+      const smallCartFee =
+        totalItems > 0 && effectiveSmallCartThreshold > 0 && subtotal < effectiveSmallCartThreshold
+          ? effectiveSmallCartFee
+          : 0;
+      const customerPlatformFee = totalItems > 0 ? effectivePlatformFee : 0;
+      const customerPlatformFeeMrp = totalItems > 0 ? effectivePlatformFeeMrp : 0;
+
+      const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
+      const deliverySavings = totalItems > 0 && deliveryCharge === 0 && effectiveDelFee > 0 ? effectiveDelFee : 0;
+      const platformSavings =
+        totalItems > 0 && customerPlatformFeeMrp > customerPlatformFee
+          ? customerPlatformFeeMrp - customerPlatformFee
+          : 0;
+      const handlingSavings = totalItems > 0 && handlingFee > 0 && handlingFee < 7 ? 7 - handlingFee : 0;
+      const totalSavings = mrpSavings + discountAmount + deliverySavings + platformSavings + handlingSavings;
+
+      const total =
+        Math.max(0, subtotal - discountAmount) +
+        packagingCharge +
+        handlingFee +
+        smallCartFee +
+        customerPlatformFee +
+        deliveryCharge;
       return {
         totalItems,
         subtotal,
+        mrpSubtotal,
+        mrpSavings,
         discountAmount,
+        packagingCharge,
+        handlingFee,
+        smallCartFee,
+        smallCartThreshold: effectiveSmallCartThreshold,
+        rawSmallCartFee: effectiveSmallCartFee,
+        customerPlatformFee,
+        customerPlatformFeeMrp,
         deliveryCharge,
+        baseDeliveryCharge: effectiveDelFee,
+        freeDeliveryAbove: effectiveFreeAbove,
+        totalSavings,
         total,
         detailedItems,
         couponWarning,
@@ -5890,6 +6187,12 @@
     }
 
     const NON_FOOD_ITEM_CATEGORIES = new Set([
+      "CLOTHING",
+      "FOOTWEAR",
+      "ELECTRONICS",
+      "MEDICAL",
+      "STATIONERY",
+      "GENERAL",
       "Mens Wear",
       "Womens Wear",
       "Kids Wear",
@@ -5903,57 +6206,29 @@
     ]);
 
     const CATEGORY_PRIORITY = {
-      Snacks: 1,
-      "Fast Food": 2,
-      Chinese: 3,
-      Meals: 4,
-      Combos: 5,
-      "Cold Drinks": 6,
-      Beverages: 7,
-      Sweets: 8,
-      Dairy: 9,
-      "Atta Rice Dal": 10,
-      "Oil Masala": 11,
-      "Biscuits Namkeen": 12,
-      "Daily Essentials": 13,
-      Vegetables: 14,
-      Fruits: 15,
-      "Mens Wear": 16,
-      "Womens Wear": 17,
-      "Kids Wear": 18,
-      Innerwear: 19,
-      Footwear: 20,
-      Electronics: 21,
-      Medical: 22,
-      Stationery: 23,
-      General: 24,
+      KIRANA: 1,
+      FOOD_BAKERY: 2,
+      SWEETS_DAIRY: 3,
+      VEG_FRUITS: 4,
+      CLOTHING: 5,
+      FOOTWEAR: 6,
+      ELECTRONICS: 7,
+      MEDICAL: 8,
+      STATIONERY: 9,
+      GENERAL: 10,
     };
 
     const CATEGORY_DEFAULT_SORT = {
-      Snacks: 10,
-      "Fast Food": 20,
-      Chinese: 30,
-      Meals: 40,
-      Combos: 50,
-      "Cold Drinks": 60,
-      Beverages: 70,
-      Sweets: 80,
-      Dairy: 90,
-      "Atta Rice Dal": 100,
-      "Oil Masala": 110,
-      "Biscuits Namkeen": 120,
-      "Daily Essentials": 130,
-      Vegetables: 140,
-      Fruits: 150,
-      "Mens Wear": 160,
-      "Womens Wear": 170,
-      "Kids Wear": 180,
-      Innerwear: 190,
-      Footwear: 200,
-      Electronics: 210,
-      Medical: 220,
-      Stationery: 230,
-      General: 240,
+      KIRANA: 10,
+      FOOD_BAKERY: 20,
+      SWEETS_DAIRY: 30,
+      VEG_FRUITS: 40,
+      CLOTHING: 50,
+      FOOTWEAR: 60,
+      ELECTRONICS: 70,
+      MEDICAL: 80,
+      STATIONERY: 90,
+      GENERAL: 100,
     };
 
     const SEARCH_SYNONYM_GROUPS = [
@@ -6042,6 +6317,10 @@
       ["charger", "charjar", "cable", "data cable", "type c", "earphone", "lead", "airpods", "buds", "bulb", "led", "battery", "cell", "torch", "extension", "चार्जर", "केबल", "लीड", "बल्ब", "ईयरफ़ोन", "बैटरी", "सेल", "टॉर्च"],
       ["medicine", "dawai", "dawa", "medical", "tablet", "goli", "syrup", "ors", "eno", "bandage", "dettol", "pad", "sanitary", "diaper", "दवाई", "दवा", "मेडिकल", "गोली", "सिरप", "डायपर", "पैड"],
       ["notebook", "copy", "kopi", "pen", "pencil", "rubber", "eraser", "sharpener", "register", "bag", "school", "fevicol", "tape", "कॉपी", "पेन", "पेंसिल", "रबर", "रजिस्टर", "बैग", "फेविकोल"],
+      ["kirana", "grocery", "groceries", "rashan", "ration", "general store", "किराना", "राशन", "जनरल"],
+      ["restaurant", "restorent", "restorant", "resturent", "restaurent", "hotel", "dhaba", "रेस्टोरेंट", "ढाबा", "होटल"],
+      ["shyam", "syam", "shyaam", "श्याम", "स्याम"],
+      ["shiv", "siv", "shiva", "शिव"],
     ];
 
     function normalizeSearchText(str) {
@@ -6328,12 +6607,54 @@
       return entry;
     }
 
+    function toIndianPhoneticKey(word) {
+      if (!word || HAS_DEVANAGARI_RE.test(word) || /^\d/.test(word) || word.length < 3) return "";
+      return word
+        .toLowerCase()
+        .replace(/sh/g, "s")
+        .replace(/bh/g, "b")
+        .replace(/dh/g, "d")
+        .replace(/gh/g, "g")
+        .replace(/kh/g, "k")
+        .replace(/ph/g, "f")
+        .replace(/th/g, "t")
+        .replace(/chh/g, "ch")
+        .replace(/aa/g, "a")
+        .replace(/ee/g, "i")
+        .replace(/oo/g, "u")
+        .replace(/au|ow|ou/g, "o")
+        .replace(/ai|ei/g, "e")
+        .replace(/ce/g, "se")
+        .replace(/v/g, "w")
+        .replace(/z/g, "j")
+        .replace(/([a-z])\1+/g, "$1");
+    }
+
+    const PURE_STAPLE_VEG_UI_RE =
+      /\b(rice|rise|chawal|basmati|atta|aata|wheat|gehu|gehun|maida|suji|sooji|besan|poha|daliya|dal|daal|toor|arhar|moong|masoor|chana|rajma|sugar|cheeni|chini|jaggery|gur|salt|namak|turmeric|haldi|mirch|dhaniya|jeera|oil|ghee|milk|doodh|paneer|curd|dahi|tea|chai|coffee|potato|aloo|onion|pyaz|tomato|tamatar)\b|(चावल|बासमती|आटा|गेहूँ|गेहूं|मैदा|सूजी|बेसन|पोहा|दलिया|दाल|चीनी|गुड़|नमक|हल्दी|मिर्च|धनिया|जीरा|तेल|घी|दूध|पनीर|दही|आलू|प्याज|टमाटर)/i;
+    const GENUINE_NON_VEG_UI_RE =
+      /\b(chicken|mutton|fish|prawn|meat|murga|gosht|keema|egg|anda|omelette)\b|(चिकन|मटन|मछली|गोश्त|मुर्गा|कीमा|अंडा|अंडे|ऑमलेट)/i;
+
+    function resolveItemDietUi(item) {
+      if (!item) return { dietType: "VEG", isVeg: true };
+      const mainCat = normalizeMainCategoryUi(item.category, item.shopType || state.settings?.shopType);
+      if (NON_FOOD_ITEM_CATEGORIES.has(mainCat)) return { dietType: "NA", isVeg: true };
+      const combined = `${item.nameHi || ""} ${item.nameEn || ""}`;
+      let dt = String(item.dietType || "").toUpperCase();
+      if (!dt) dt = item.isVeg === false ? "NON_VEG" : "VEG";
+      if ((dt === "NON_VEG" || item.isVeg === false) && PURE_STAPLE_VEG_UI_RE.test(combined) && !GENUINE_NON_VEG_UI_RE.test(combined)) {
+        dt = "VEG";
+      }
+      return { dietType: dt, isVeg: dt !== "NON_VEG" && dt !== "EGG" };
+    }
+
     function fastWordMatch(words, wordSet, tok, allowFuzzy = true, minPrefixLen = 3) {
       if (!tok) return false;
       if (wordSet && wordSet.has(tok)) return true;
       if (/^\d/.test(tok)) return false;
       const isDeva = HAS_DEVANAGARI_RE.test(tok);
       const canPrefix = tok.length >= minPrefixLen;
+      const tokPhon = !isDeva && tok.length >= 4 ? toIndianPhoneticKey(tok) : "";
       // Strict fuzzy rules: prevent false positives like ठंडा<->अंडा, fries<->fried, party<->patty, dosa<->dost
       const canFuzzy = allowFuzzy && !isDeva && tok.length >= 5;
       for (let i = 0; i < words.length; i++) {
@@ -6342,6 +6663,10 @@
         if (/^\d/.test(w)) continue;
         if (tok === "egg" && w.startsWith("eggless")) continue;
         if (canPrefix && w.startsWith(tok)) return true;
+        if (tokPhon && w.length >= 4 && !HAS_DEVANAGARI_RE.test(w)) {
+          const wPhon = toIndianPhoneticKey(w);
+          if (wPhon && (wPhon === tokPhon || (tokPhon.length >= 4 && wPhon.startsWith(tokPhon)))) return true;
+        }
         if (canFuzzy && w.length >= 5 && !HAS_DEVANAGARI_RE.test(w) && tok[0] === w[0]) {
           // Safe guard against 5-char food/retail collisions (party/patty, fries/fried, pasta/nasta)
           if (tok.length === 5 && (tok === "party" || tok === "patty" || tok === "fries" || tok === "fried")) continue;
@@ -6486,8 +6811,8 @@
         }
 
         if (byCategoryOrder) {
-          const aCat = CATEGORY_PRIORITY[a.category || "Snacks"] || 99;
-          const bCat = CATEGORY_PRIORITY[b.category || "Snacks"] || 99;
+          const aCat = CATEGORY_PRIORITY[normalizeMainCategoryUi(a.category, a.shopType)] || 99;
+          const bCat = CATEGORY_PRIORITY[normalizeMainCategoryUi(b.category, b.shopType)] || 99;
           if (aCat !== bCat) return aCat - bCat;
         }
 
@@ -6536,8 +6861,9 @@
       const { intent, q, tokens, hasDrinkBrand, tokenPlans, fullExpanded } = plan;
       const idx = getItemSearchIndex(item);
       if (intent.maxPrice !== null && idx.minEffectivePrice > intent.maxPrice) return false;
-      if (intent.requireVeg && (isNonFoodItem(item) || item.isVeg === false)) return false;
-      if (intent.requireNonVeg && (isNonFoodItem(item) || item.isVeg !== false)) return false;
+      const itemDiet = resolveItemDietUi(item);
+      if (intent.requireVeg && (isNonFoodItem(item) || !itemDiet.isVeg)) return false;
+      if (intent.requireNonVeg && (isNonFoodItem(item) || itemDiet.isVeg)) return false;
       if (intent.requireFreeDelivery) {
         const freeThreshold = Number(item.shopFreeDeliveryAbove ?? (state.settings && state.settings.freeDeliveryAbove)) || 199;
         const maxItemPrice = Math.max(...idx.prices, 0);
@@ -6576,34 +6902,21 @@
 
     function getCategoryLabel(cat) {
       const isHi = state.lang === "hi";
+      if (!cat || cat === "All") return t("allCategories");
+      const mainKey = normalizeMainCategoryUi(cat);
       const map = {
-        All: t("allCategories"),
-        Snacks: t("catSnacks"),
-        "Fast Food": t("catFastFood"),
-        Chinese: t("catChinese"),
-        Meals: t("catMeals"),
-        Combos: t("catCombos"),
-        "Cold Drinks": t("catColdDrinks"),
-        Beverages: t("catBeverages"),
-        Sweets: isHi ? "🍬 मिठाई" : "🍬 Sweets",
-        Dairy: isHi ? "🥛 डेयरी" : "🥛 Dairy",
-        "Atta Rice Dal": isHi ? "🌾 आटा/चावल/दाल" : "🌾 Atta/Rice/Dal",
-        "Oil Masala": isHi ? "🫙 तेल व मसाला" : "🫙 Oil & Masala",
-        "Biscuits Namkeen": isHi ? "🍪 बिस्किट/नमकीन" : "🍪 Biscuits & Namkeen",
-        "Daily Essentials": isHi ? "🧼 रोज़मर्रा सामान" : "🧼 Daily Essentials",
-        Vegetables: isHi ? "🥦 ताज़ा सब्ज़ी" : "🥦 Vegetables",
-        Fruits: isHi ? "🍎 ताज़ा फल" : "🍎 Fruits",
-        "Mens Wear": isHi ? "👕 जेंट्स कपड़े" : "👕 Mens Wear",
-        "Womens Wear": isHi ? "👗 लेडीज़ कपड़े" : "👗 Womens Wear",
-        "Kids Wear": isHi ? "🧒 बच्चों के कपड़े" : "🧒 Kids Wear",
-        Innerwear: isHi ? "🩲 इनरवियर/बनियान" : "🩲 Innerwear",
-        Footwear: isHi ? "👟 जूते-चप्पल" : "👟 Footwear",
-        Electronics: isHi ? "🔌 इलेक्ट्रॉनिक्स" : "🔌 Electronics",
-        Medical: isHi ? "💊 मेडिकल" : "💊 Medical",
-        Stationery: isHi ? "📚 स्टेशनरी" : "📚 Stationery",
-        General: isHi ? "🛍️ जनरल स्टोर" : "🛍️ General",
+        KIRANA: isHi ? "🛒 किराना" : "🛒 Kirana",
+        FOOD_BAKERY: isHi ? "🍔 खाना/नाश्ता" : "🍔 Food & Snacks",
+        SWEETS_DAIRY: isHi ? "🍬 मिठाई/डेयरी" : "🍬 Sweets & Dairy",
+        VEG_FRUITS: isHi ? "🥦 सब्ज़ी/फल" : "🥦 Veg & Fruits",
+        CLOTHING: isHi ? "👕 कपड़े/इनरवियर" : "👕 Clothes & Innerwear",
+        FOOTWEAR: isHi ? "👟 जूते-चप्पल" : "👟 Footwear",
+        ELECTRONICS: isHi ? "🔌 मोबाइल/चार्जर" : "🔌 Electronics",
+        MEDICAL: isHi ? "💊 मेडिकल" : "💊 Medical",
+        STATIONERY: isHi ? "📚 स्टेशनरी" : "📚 Stationery",
+        GENERAL: isHi ? "🛍️ अन्य/जनरल" : "🛍️ General",
       };
-      return map[cat] || cat;
+      return map[mainKey] || cat;
     }
 
     const QUICK_SEARCH_PRESETS = [
@@ -6655,28 +6968,35 @@
 
     function itemMatchesSuperCat(item, superCatId) {
       if (!superCatId || superCatId === "ALL") return true;
+      const mainCat = normalizeMainCategoryUi(item.category, item.shopType);
+      if (mainCat === superCatId) return true;
       const sc = BAZAAR_SUPER_CATEGORIES.find((x) => x.id === superCatId);
       if (!sc) return true;
-      const cat = item.category || "Snacks";
-      if (sc.itemCats && sc.itemCats.includes(cat)) return true;
+      if (sc.itemCats && sc.itemCats.includes(item.category || "")) return true;
       if (item.shopType && sc.shopTypes && sc.shopTypes.includes(item.shopType)) return true;
       return false;
     }
 
     function renderCategoryPills() {
-      const pool =
-        state.bazaarMode && state.selectedSuperCat !== "ALL"
-          ? state.menu.filter((m) => itemMatchesSuperCat(m, state.selectedSuperCat))
-          : state.menu;
-      const uniqueCats = [...new Set(pool.map((m) => m.category || "Snacks"))].sort((a, b) => {
-        const pa = CATEGORY_PRIORITY[a] || 99;
-        const pb = CATEGORY_PRIORITY[b] || 99;
-        if (pa !== pb) return pa - pb;
-        return a.localeCompare(b);
-      });
-      const cats = ["All", ...uniqueCats];
       const container = document.getElementById("categoryPills");
       if (!container) return;
+      // In Bazaar mode, the top 10 Super-Category tiles ARE the sole category system (zero sub-categories!).
+      if (state.bazaarMode) {
+        container.innerHTML = "";
+        container.classList.add("hidden");
+        return;
+      }
+      const uniqueCats = [...new Set(state.menu.map((m) => normalizeMainCategoryUi(m.category, m.shopType || state.settings.shopType)))].sort(
+        (a, b) => (CATEGORY_PRIORITY[a] || 99) - (CATEGORY_PRIORITY[b] || 99)
+      );
+      if (uniqueCats.length <= 1) {
+        state.selectedCategory = "All";
+        container.innerHTML = "";
+        container.classList.add("hidden");
+        return;
+      }
+      container.classList.remove("hidden");
+      const cats = ["All", ...uniqueCats];
       container.innerHTML = cats
         .map((cat) => {
           const active = state.selectedCategory === cat;
@@ -6881,7 +7201,9 @@
           ? state.menu.filter((m) => itemMatchesSuperCat(m, state.selectedSuperCat))
           : state.menu;
       const inSelectedCat = baseItems.filter(
-        (m) => state.selectedCategory === "All" || (m.category || "Snacks") === state.selectedCategory
+        (m) =>
+          state.selectedCategory === "All" ||
+          normalizeMainCategoryUi(m.category, m.shopType || state.settings.shopType) === state.selectedCategory
       );
       let matched = q ? inSelectedCat.filter((m) => itemMatchesSearch(m, q)) : inSelectedCat;
       let usedCrossCategoryFallback = false;
@@ -7036,13 +7358,14 @@
       document.getElementById("pdCategoryBadge").textContent = getCategoryLabel(item.category || "Snacks");
 
       const vegEl = document.getElementById("pdVegBadge");
-      if (isNonFoodItem(item)) {
+      const pdDiet = resolveItemDietUi(item);
+      if (isNonFoodItem(item) || pdDiet.dietType === "NA") {
         vegEl.classList.add("hidden");
-      } else if (item.dietType === "EGG") {
+      } else if (pdDiet.dietType === "EGG") {
         vegEl.className = "inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border bg-amber-50 text-amber-800 border-amber-200";
         vegEl.textContent = isHi ? "🥚 अंडा" : "🥚 Egg";
         vegEl.classList.remove("hidden");
-      } else if (item.isVeg !== false) {
+      } else if (pdDiet.isVeg) {
         vegEl.className = "inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border bg-emerald-50 text-emerald-800 border-emerald-200";
         vegEl.textContent = t("pdVegLabel");
         vegEl.classList.remove("hidden");
@@ -7321,14 +7644,14 @@
           const mediaHtml = renderItemMediaHtml(item.imageUrl, primaryName, { lazy: true });
 
           let vegDot = "";
-          if (!isNonFoodItem(item)) {
-            if (item.dietType === "EGG") {
+          const cardDiet = resolveItemDietUi(item);
+          if (!isNonFoodItem(item) && cardDiet.dietType !== "NA") {
+            if (cardDiet.dietType === "EGG") {
               vegDot = `<span class="inline-flex items-center justify-center w-3.5 h-3.5 border border-amber-600 rounded-[3px] shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span></span>`;
             } else {
-              vegDot =
-                item.isVeg !== false
-                  ? `<span class="inline-flex items-center justify-center w-3.5 h-3.5 border border-emerald-600 rounded-[3px] shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span></span>`
-                  : `<span class="inline-flex items-center justify-center w-3.5 h-3.5 border border-red-600 rounded-[3px] shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span></span>`;
+              vegDot = cardDiet.isVeg
+                ? `<span class="inline-flex items-center justify-center w-3.5 h-3.5 border border-emerald-600 rounded-[3px] shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span></span>`
+                : `<span class="inline-flex items-center justify-center w-3.5 h-3.5 border border-red-600 rounded-[3px] shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-red-600"></span></span>`;
             }
           }
 
@@ -7839,7 +8162,18 @@
       document.getElementById("successOrderNumVal").textContent = ord.orderNumber || "GR-0000";
       document.getElementById("successCustVal").textContent = `${ord.customerName || "-"}${ord.phone ? ` (${ord.phone})` : ""}`;
       document.getElementById("successAddrVal").textContent = ord.address || "-";
-      document.getElementById("successTotalVal").textContent = `₹${ord.totalAmount ?? 0} (COD)`;
+      const ordExtraFees =
+        Number(ord.packagingCharge || 0) +
+        Number(ord.handlingFee || 0) +
+        Number(ord.smallCartFee || 0) +
+        Number(ord.customerPlatformFee || 0);
+      const feeNote =
+        ord.subtotal !== undefined
+          ? ` (₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${
+              ordExtraFees > 0 ? ` + ₹${ordExtraFees} शुल्क` : ""
+            } + ${Number(ord.deliveryCharge || 0) === 0 ? "FREE Del" : `₹${ord.deliveryCharge} Del`} • 0% GST)`
+          : "";
+      document.getElementById("successTotalVal").textContent = `₹${ord.totalAmount ?? 0} (COD)${feeNote}`;
 
       const itemsEl = document.getElementById("successItemsSummary");
       if (itemsEl) {
@@ -8033,6 +8367,51 @@
           if (orders.length > 1) subParts.push(`${orders.length} ${t("custOrdersLbl")}`);
           document.getElementById("checkoutActiveOrderSub").textContent = subParts.join(" • ");
           cartStrip.classList.remove("hidden");
+        }
+      }
+
+      const homeLiveBar = document.getElementById("homeLiveActiveOrderBar");
+      if (homeLiveBar) {
+        const liveOrd = activeOrders[0] || null;
+        if (!liveOrd) {
+          homeLiveBar.classList.add("hidden");
+        } else {
+          const isHi = state.lang === "hi";
+          const stTxt = TRANSLATIONS[state.lang].statuses[liveOrd.status || "Pending"] || liveOrd.status;
+          const statusEl = document.getElementById("homeActiveOrderStatusLbl");
+          const otpEl = document.getElementById("homeActiveOrderOtpPill");
+          const subEl = document.getElementById("homeActiveOrderSubLbl");
+          const trkBtn = document.getElementById("homeActiveOrderTrackBtn");
+          if (statusEl) {
+            statusEl.textContent =
+              activeOrders.length > 1
+                ? `📦 ${activeOrders.length} ${isHi ? "लाइव ऑर्डर" : "Active Orders"} • ${stTxt}`
+                : `📦 ${liveOrd.orderNumber} • ${stTxt}`;
+          }
+          if (otpEl) {
+            if (liveOrd.deliveryCode) {
+              otpEl.textContent = `🔐 OTP: ${liveOrd.deliveryCode}`;
+              otpEl.classList.remove("hidden");
+            } else {
+              otpEl.classList.add("hidden");
+            }
+          }
+          if (subEl) {
+            const sTitle = (isHi ? liveOrd.shopNameHi : liveOrd.shopNameEn) || liveOrd.shopNameHi || "";
+            subEl.textContent = `${sTitle ? `🏪 ${sTitle} • ` : ""}₹${liveOrd.totalAmount ?? 0} (COD) • ${
+              isHi ? "डिलीवरी पर यही OTP बताएँ" : "Share OTP at delivery"
+            }`;
+          }
+          if (trkBtn) {
+            trkBtn.textContent = isHi ? "ट्रैक करें →" : "Track →";
+            if (!trkBtn.dataset.bound) {
+              trkBtn.dataset.bound = "1";
+              trkBtn.addEventListener("click", () => {
+                document.getElementById("headerOrdersBtn")?.click();
+              });
+            }
+          }
+          homeLiveBar.classList.remove("hidden");
         }
       }
 
@@ -8389,8 +8768,19 @@
       const {
         totalItems,
         subtotal,
+        mrpSubtotal,
         discountAmount,
+        packagingCharge,
+        handlingFee,
+        smallCartFee,
+        smallCartThreshold,
+        rawSmallCartFee,
+        customerPlatformFee,
+        customerPlatformFeeMrp,
         deliveryCharge,
+        baseDeliveryCharge,
+        freeDeliveryAbove,
+        totalSavings,
         total,
         detailedItems,
         couponWarning,
@@ -8473,6 +8863,29 @@
       }
 
       document.getElementById("billSubtotalVal").textContent = `₹${subtotal}`;
+      const mrpStrikeEl = document.getElementById("billMrpStrikeVal");
+      if (mrpStrikeEl) {
+        if (mrpSubtotal > subtotal) {
+          mrpStrikeEl.textContent = `₹${mrpSubtotal}`;
+          mrpStrikeEl.classList.remove("hidden");
+        } else {
+          mrpStrikeEl.classList.add("hidden");
+        }
+      }
+
+      const hdrTxt = document.getElementById("billDetailsHeaderText");
+      const infoBtn = document.getElementById("toggleBillFeeInfoBtn");
+      if (hdrTxt) hdrTxt.textContent = isHi ? "🧾 बिल का विवरण (Bill Summary)" : "🧾 Bill Summary (0% GST)";
+      if (infoBtn) {
+        infoBtn.textContent = isHi ? "ⓘ शुल्क जानकारी" : "ⓘ Fee Info";
+        if (!infoBtn.dataset.bound) {
+          infoBtn.dataset.bound = "1";
+          infoBtn.addEventListener("click", () => {
+            document.getElementById("billFeeExplainBox")?.classList.toggle("hidden");
+          });
+        }
+      }
+
       const discRow = document.getElementById("billDiscountRow");
       if (discountAmount > 0) {
         document.getElementById("billDiscountVal").textContent = `-₹${discountAmount}`;
@@ -8481,9 +8894,134 @@
         discRow.classList.add("hidden");
       }
 
+      const packRow = document.getElementById("billPackagingRow");
+      if (packRow) {
+        if (packagingCharge > 0) {
+          document.getElementById("billPackagingLabel").textContent = isHi
+            ? "📦 दुकान पैकेजिंग चार्ज"
+            : "📦 Shop Packaging Charge";
+          document.getElementById("billPackagingVal").textContent = `₹${packagingCharge}`;
+          packRow.classList.remove("hidden");
+        } else {
+          packRow.classList.add("hidden");
+        }
+      }
+
+      const handRow = document.getElementById("billHandlingRow");
+      if (handRow) {
+        if (handlingFee > 0) {
+          document.getElementById("billHandlingLabel").textContent = isHi
+            ? "🛍️ हैंडलिंग चार्ज (Handling Fee)"
+            : "🛍️ Handling Charge";
+          const hStrike = document.getElementById("billHandlingStrikeVal");
+          if (hStrike) {
+            if (handlingFee < 7) {
+              hStrike.textContent = "₹7";
+              hStrike.classList.remove("hidden");
+            } else {
+              hStrike.classList.add("hidden");
+            }
+          }
+          document.getElementById("billHandlingVal").textContent = `₹${handlingFee}`;
+          handRow.classList.remove("hidden");
+        } else {
+          handRow.classList.add("hidden");
+        }
+      }
+
+      const scRow = document.getElementById("billSmallCartRow");
+      if (scRow) {
+        if (smallCartFee > 0) {
+          document.getElementById("billSmallCartLabel").textContent = isHi
+            ? `🧺 छोटा ऑर्डर शुल्क (₹${smallCartThreshold} पर ₹0)`
+            : `🧺 Small Cart Fee (₹0 above ₹${smallCartThreshold})`;
+          document.getElementById("billSmallCartVal").textContent = `₹${smallCartFee}`;
+          scRow.classList.remove("hidden");
+        } else {
+          scRow.classList.add("hidden");
+        }
+      }
+
+      const platRow = document.getElementById("billPlatformRow");
+      if (platRow) {
+        if (customerPlatformFee > 0) {
+          document.getElementById("billPlatformLabel").textContent = isHi
+            ? "⚡ प्लेटफ़ॉर्म शुल्क (Platform Fee)"
+            : "⚡ Platform Fee";
+          const pStrike = document.getElementById("billPlatformStrikeVal");
+          if (pStrike) {
+            if (customerPlatformFeeMrp > customerPlatformFee) {
+              pStrike.textContent = `₹${customerPlatformFeeMrp}`;
+              pStrike.classList.remove("hidden");
+            } else {
+              pStrike.classList.add("hidden");
+            }
+          }
+          document.getElementById("billPlatformVal").textContent = `₹${customerPlatformFee}`;
+          platRow.classList.remove("hidden");
+        } else {
+          platRow.classList.add("hidden");
+        }
+      }
+
+      const delStrike = document.getElementById("billDeliveryStrikeVal");
+      if (delStrike) {
+        if (deliveryCharge === 0 && baseDeliveryCharge > 0) {
+          delStrike.textContent = `₹${baseDeliveryCharge}`;
+          delStrike.classList.remove("hidden");
+        } else {
+          delStrike.classList.add("hidden");
+        }
+      }
       document.getElementById("billDeliveryVal").textContent =
         deliveryCharge === 0 ? t("freeDeliveryApplied") : `₹${deliveryCharge}`;
       document.getElementById("billTotalVal").textContent = `₹${total}`;
+
+      // Free Delivery / Small Cart Upsell Progress Bar
+      const progWrap = document.getElementById("billFreeDeliveryProgressWrap");
+      const progText = document.getElementById("billFreeDeliveryProgressText");
+      const progBar = document.getElementById("billFreeDeliveryProgressBar");
+      if (progWrap && progText && progBar) {
+        if (smallCartFee > 0 && smallCartThreshold > subtotal) {
+          const diffSc = smallCartThreshold - subtotal;
+          const pct = Math.min(96, Math.max(12, Math.round((subtotal / smallCartThreshold) * 100)));
+          progText.textContent = isHi
+            ? `🧺 ₹${diffSc} का सामान और जोड़ें और ₹${rawSmallCartFee} छोटा ऑर्डर शुल्क बचाएँ!`
+            : `🧺 Add ₹${diffSc} more to waive ₹${rawSmallCartFee} Small Cart Fee!`;
+          progBar.style.width = `${pct}%`;
+          progWrap.classList.remove("hidden");
+        } else if (freeDeliveryAbove > 0 && deliveryCharge > 0 && subtotal < freeDeliveryAbove) {
+          const diffDel = freeDeliveryAbove - subtotal;
+          const pct = Math.min(96, Math.max(15, Math.round((subtotal / freeDeliveryAbove) * 100)));
+          progText.textContent = isHi
+            ? `🛵 ₹${diffDel} का सामान और जोड़ें और पाएँ बिल्कुल FREE डिलीवरी (₹${baseDeliveryCharge} बचत)!`
+            : `🛵 Add ₹${diffDel} more to unlock FREE Delivery (Save ₹${baseDeliveryCharge})!`;
+          progBar.style.width = `${pct}%`;
+          progWrap.classList.remove("hidden");
+        } else if (freeDeliveryAbove > 0 && deliveryCharge === 0) {
+          progText.textContent = isHi
+            ? "🥳 बधाई हो! इस ऑर्डर पर आपकी डिलीवरी बिल्कुल FREE है!"
+            : "🥳 Yay! You unlocked FREE Delivery on this order!";
+          progBar.style.width = "100%";
+          progWrap.classList.remove("hidden");
+        } else {
+          progWrap.classList.add("hidden");
+        }
+      }
+
+      // Zomato/Swiggy Savings Banner
+      const savBanner = document.getElementById("billSavingsBanner");
+      const savTxt = document.getElementById("billSavingsBannerText");
+      if (savBanner && savTxt) {
+        if (totalSavings > 0) {
+          savTxt.textContent = isHi
+            ? `आपने इस ऑर्डर पर कुल ₹${totalSavings} की शानदार बचत की!`
+            : `You saved ₹${totalSavings} on this order!`;
+          savBanner.classList.remove("hidden");
+        } else {
+          savBanner.classList.add("hidden");
+        }
+      }
       renderCheckoutAvailableCoupons(subtotal);
 
       const minWarn = document.getElementById("minOrderWarning");
@@ -10220,7 +10758,24 @@
             localStorage.setItem("gr_sb_saved_shop_id", state.adminScopedShopId);
           }
           localStorage.setItem("gr_sb_saved_admin_role", state.adminRole);
+          // Enable 24x7 soundbox + background order alert by default on login unless user explicitly turned it off ("0")
+          if (localStorage.getItem("gr_admin_soundbox_enabled") !== "0") {
+            localStorage.setItem("gr_admin_soundbox_enabled", "1");
+          }
+          if (localStorage.getItem("gr_admin_bg_order_notif") !== "0") {
+            localStorage.setItem("gr_admin_bg_order_notif", "1");
+          }
         } catch (_) {}
+        // Unlock audio context & auto-mint 180-day pulse token + Web Push subscription right from login gesture!
+        fetchOrReusePulseToken("ADMIN", res.token)
+          .then(() => {
+            syncSwLifetimePushContext();
+            syncBrowserBgOrderPulseLoop();
+            if ("Notification" in window && Notification.permission !== "denied" && localStorage.getItem("gr_admin_bg_order_notif") !== "0") {
+              subscribeDeviceWebPush(state.adminRole === "SUPER_ADMIN" ? "SUPER_ADMIN" : "VENDOR").catch(() => {});
+            }
+          })
+          .catch(() => {});
         document.getElementById("adminLoginModal").classList.add("hidden");
         openAdminDashboard();
       } catch (err) {
@@ -10352,6 +10907,22 @@
         state.adminToken,
         state.adminScopedShopId || ""
       );
+      // Auto-mint 180-day pulseToken + sync SW IndexedDB + start browser background heartbeat whenever dashboard opens!
+      fetchOrReusePulseToken("ADMIN", state.adminToken)
+        .then(() => {
+          syncSwLifetimePushContext();
+          syncBrowserBgOrderPulseLoop();
+          if (
+            "Notification" in window &&
+            Notification.permission === "granted" &&
+            localStorage.getItem("gr_admin_bg_order_notif") !== "0"
+          ) {
+            subscribeDeviceWebPush(state.adminRole === "SUPER_ADMIN" ? "SUPER_ADMIN" : "VENDOR", {
+              silentAutoHeal: true,
+            }).catch(() => {});
+          }
+        })
+        .catch(() => {});
       syncPushButtonsUI();
       const ok = await refreshAdminData(false);
       if (ok) {
@@ -10454,10 +11025,24 @@
 
         const newOrders = ordersRes.orders || [];
         const initPending = newOrders.filter((o) => o.status === "Pending");
+        const freshCutoff = Date.now() - 30 * 60 * 1000;
+        let freshUnseenPending = null;
         initPending.forEach((o) => {
-          if (o.orderNumber) _announcedAdminOrderNums.add(o.orderNumber);
+          if (o.orderNumber) {
+            const wasSeen = _announcedAdminOrderNums.has(o.orderNumber) || _bgWebSeenOrders.has(o.orderNumber);
+            _announcedAdminOrderNums.add(o.orderNumber);
+            _bgWebSeenOrders.add(o.orderNumber);
+            const cMs = o.createdAt ? new Date(o.createdAt).getTime() : 0;
+            if (!wasSeen && cMs >= freshCutoff && !freshUnseenPending) {
+              freshUnseenPending = o;
+            }
+          }
         });
+        persistSeenSoundboxSet("gr_sb_seen_admin_orders_v1", _bgWebSeenOrders);
         state.lastPendingCount = initPending.length;
+        if (freshUnseenPending && isAdminSoundboxEnabled()) {
+          startLoudOrderSiren(buildVendorVoiceTextHi(freshUnseenPending.totalAmount || 0));
+        }
 
         state.adminOrders = newOrders;
         state.adminBlockedSet = new Set(ordersRes.blockedNumbers || []);
@@ -10710,7 +11295,14 @@
               </div>
               <div class="text-right">
                 <div class="text-base font-extrabold text-slate-900">₹${ord.totalAmount}</div>
-                <div class="text-[11px] text-slate-500">₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""} + ₹${ord.deliveryCharge} Del</div>
+                ${(() => {
+                  const exFee =
+                    Number(ord.packagingCharge || 0) +
+                    Number(ord.handlingFee || 0) +
+                    Number(ord.smallCartFee || 0) +
+                    Number(ord.customerPlatformFee || 0);
+                  return `<div class="text-[11px] text-slate-500">₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${exFee > 0 ? ` + ₹${exFee} Fee` : ""} + ₹${ord.deliveryCharge} Del</div>`;
+                })()}
               </div>
             </div>
 
@@ -11133,13 +11725,20 @@
     }
 
     function openReceiptModal(ord) {
-      const shopName = String(
-        (state.lang === "hi" ? state.settings?.shopNameHi : state.settings?.shopNameEn) ||
-          state.settings?.shopNameHi ||
-          state.settings?.shopNameEn ||
-          "GaonRasoi"
+      const brandLabel = String(
+        (state.lang === "hi" ? state.brand?.brandNameHi : state.brand?.brandNameEn) ||
+          state.brand?.brandNameEn ||
+          "HaatLo"
       );
-      const siteUrl = "gaonrasoi.pages.dev";
+      const shopName = String(
+        (state.lang === "hi" ? ord.shopNameHi || state.settings?.shopNameHi : ord.shopNameEn || state.settings?.shopNameEn) ||
+          ord.shopNameHi ||
+          state.settings?.shopNameHi ||
+          brandLabel
+      );
+      const siteUrl = (window.location.host && !window.location.host.includes("localhost"))
+        ? window.location.host
+        : `${state.brand?.brandNameEn || "HaatLo"} Bazaar`;
       const safeOrderId = escapeHtml(String(ord._id || ord.orderNumber || "rcpt").replace(/[^a-zA-Z0-9_-]/g, ""));
       const patternId = `grWmPattern_${safeOrderId}`;
       const sealFontSize = shopName.length > 12 ? 12.5 : 15.5;
@@ -11216,10 +11815,14 @@
 
             <!-- Totals -->
             <div class="space-y-1 text-xs sm:text-[13px]">
-              <div class="receipt-summary-row flex justify-between text-slate-700"><span>Subtotal</span><span class="font-mono font-bold">₹${ord.subtotal}</span></div>
-              ${ord.discountAmount ? `<div class="receipt-summary-row flex justify-between text-emerald-700 font-bold"><span>Discount</span><span class="font-mono">-₹${ord.discountAmount}</span></div>` : ""}
-              <div class="receipt-summary-row flex justify-between text-slate-700"><span>Delivery</span><span class="font-mono font-bold">₹${ord.deliveryCharge}</span></div>
-              <div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TOTAL (COD)</span><span class="font-mono">₹${ord.totalAmount}</span></div>
+              <div class="receipt-summary-row flex justify-between text-slate-700"><span>Item Total</span><span class="font-mono font-bold">₹${ord.subtotal}</span></div>
+              ${ord.discountAmount ? `<div class="receipt-summary-row flex justify-between text-emerald-700 font-bold"><span>Coupon Discount</span><span class="font-mono">-₹${ord.discountAmount}</span></div>` : ""}
+              ${ord.packagingCharge ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Packaging</span><span class="font-mono font-bold">₹${ord.packagingCharge}</span></div>` : ""}
+              ${ord.handlingFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Handling Fee</span><span class="font-mono font-bold">₹${ord.handlingFee}</span></div>` : ""}
+              ${ord.smallCartFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Small Cart Fee</span><span class="font-mono font-bold">₹${ord.smallCartFee}</span></div>` : ""}
+              ${ord.customerPlatformFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Platform Fee</span><span class="font-mono font-bold">₹${ord.customerPlatformFee}</span></div>` : ""}
+              <div class="receipt-summary-row flex justify-between text-slate-700"><span>Delivery</span><span class="font-mono font-bold">${Number(ord.deliveryCharge || 0) === 0 ? "FREE" : `₹${ord.deliveryCharge}`}</span></div>
+              <div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (0% GST • COD)</span><span class="font-mono">₹${ord.totalAmount}</span></div>
             </div>
 
             ${state.settings.upiId ? `<div class="text-center font-mono text-[11px] font-semibold text-slate-700">UPI: ${escapeHtml(state.settings.upiId)}</div>` : ""}
@@ -11273,10 +11876,14 @@
         `------------------------------`,
         ...(ord.items || []).map((it) => `${it.nameEn} x${it.quantity} — ₹${it.sellingPrice * it.quantity}`),
         `------------------------------`,
-        `Subtotal: ₹${ord.subtotal}`,
+        `Item Total: ₹${ord.subtotal}`,
         ...(ord.discountAmount ? [`Discount: -₹${ord.discountAmount}`] : []),
-        `Delivery: ₹${ord.deliveryCharge}`,
-        `TOTAL (COD): ₹${ord.totalAmount}`,
+        ...(ord.packagingCharge ? [`Packaging: ₹${ord.packagingCharge}`] : []),
+        ...(ord.handlingFee ? [`Handling Fee: ₹${ord.handlingFee}`] : []),
+        ...(ord.smallCartFee ? [`Small Cart Fee: ₹${ord.smallCartFee}`] : []),
+        ...(ord.customerPlatformFee ? [`Platform Fee: ₹${ord.customerPlatformFee}`] : []),
+        `Delivery: ${Number(ord.deliveryCharge || 0) === 0 ? "FREE" : `₹${ord.deliveryCharge}`}`,
+        `TO PAY (0% GST • COD): ₹${ord.totalAmount}`,
         ...(state.settings.upiId ? [`UPI: ${state.settings.upiId}`] : []),
         ``,
         `✂️ ---- KITCHEN KOT ----`,
@@ -11524,7 +12131,10 @@
         state.adminMenu.filter((m) => {
           if (state.adminMenuCategory === "__DUPLICATES__") {
             if (!dupIds.has(m._id)) return false;
-          } else if (state.adminMenuCategory !== "All" && (m.category || "Snacks") !== state.adminMenuCategory) {
+          } else if (
+            state.adminMenuCategory !== "All" &&
+            normalizeMainCategoryUi(m.category, state.settings.shopType) !== state.adminMenuCategory
+          ) {
             return false;
           }
           if (!q) return true;
@@ -12968,6 +13578,14 @@
         document.getElementById("settingDeliveryCharge").value = s.deliveryCharge ?? 15;
         document.getElementById("settingFreeDeliveryAbove").value = s.freeDeliveryAbove ?? 0;
         document.getElementById("settingMinOrder").value = s.minOrderAmount ?? 50;
+        const packInp = document.getElementById("settingPackagingCharge");
+        if (packInp) packInp.value = s.packagingCharge ?? "";
+        const handInp = document.getElementById("settingHandlingFee");
+        if (handInp) handInp.value = s.handlingFee ?? "";
+        const scFeeInp = document.getElementById("settingSmallCartFee");
+        if (scFeeInp) scFeeInp.value = s.smallCartFee ?? "";
+        const scThInp = document.getElementById("settingSmallCartThreshold");
+        if (scThInp) scThInp.value = s.smallCartThreshold ?? "";
         document.getElementById("settingSupportPhone").value = s.supportPhone || "";
         document.getElementById("settingUpiId").value = s.upiId || "";
         document.getElementById("settingHoursHi").value = s.openHoursHi || "";
@@ -13023,6 +13641,10 @@
         deliveryCharge: Number(document.getElementById("settingDeliveryCharge").value),
         freeDeliveryAbove: Number(document.getElementById("settingFreeDeliveryAbove").value || 0),
         minOrderAmount: Number(document.getElementById("settingMinOrder").value),
+        packagingCharge: document.getElementById("settingPackagingCharge")?.value ?? "",
+        handlingFee: document.getElementById("settingHandlingFee")?.value ?? "",
+        smallCartFee: document.getElementById("settingSmallCartFee")?.value ?? "",
+        smallCartThreshold: document.getElementById("settingSmallCartThreshold")?.value ?? "",
         supportPhone: document.getElementById("settingSupportPhone").value.trim(),
         upiId: document.getElementById("settingUpiId").value.trim(),
         openHoursHi: document.getElementById("settingHoursHi").value.trim(),
@@ -14444,10 +15066,20 @@
         const sbEn = document.getElementById("sbBrandNameEn");
         const stHi = document.getElementById("sbBrandTagHi");
         const stEn = document.getElementById("sbBrandTagEn");
+        const sbPf = document.getElementById("sbCustPlatFee");
+        const sbPm = document.getElementById("sbCustPlatMrp");
+        const sbHf = document.getElementById("sbCustHandling");
+        const sbSf = document.getElementById("sbCustSmallFee");
+        const sbSb = document.getElementById("sbCustSmallBelow");
         if (sbHi && document.activeElement !== sbHi) sbHi.value = ov.brand.brandNameHi || "हाटलो";
         if (sbEn && document.activeElement !== sbEn) sbEn.value = ov.brand.brandNameEn || "HaatLo";
         if (stHi && document.activeElement !== stHi) stHi.value = ov.brand.brandTaglineHi || "";
         if (stEn && document.activeElement !== stEn) stEn.value = ov.brand.brandTaglineEn || "";
+        if (sbPf && document.activeElement !== sbPf) sbPf.value = ov.brand.customerPlatformFee ?? 3;
+        if (sbPm && document.activeElement !== sbPm) sbPm.value = ov.brand.customerPlatformFeeMrp ?? 10;
+        if (sbHf && document.activeElement !== sbHf) sbHf.value = ov.brand.customerHandlingFee ?? 3;
+        if (sbSf && document.activeElement !== sbSf) sbSf.value = ov.brand.customerSmallCartFee ?? 10;
+        if (sbSb && document.activeElement !== sbSb) sbSb.value = ov.brand.customerSmallCartBelow ?? 99;
       }
       if (updateSelects) {
         const villageOpts = villages
@@ -14978,6 +15610,11 @@
               brandNameEn: document.getElementById("sbBrandNameEn").value.trim(),
               brandTaglineHi: document.getElementById("sbBrandTagHi").value.trim(),
               brandTaglineEn: document.getElementById("sbBrandTagEn").value.trim(),
+              customerPlatformFee: Number(document.getElementById("sbCustPlatFee")?.value ?? 3),
+              customerPlatformFeeMrp: Number(document.getElementById("sbCustPlatMrp")?.value ?? 10),
+              customerHandlingFee: Number(document.getElementById("sbCustHandling")?.value ?? 3),
+              customerSmallCartFee: Number(document.getElementById("sbCustSmallFee")?.value ?? 10),
+              customerSmallCartBelow: Number(document.getElementById("sbCustSmallBelow")?.value ?? 99),
             }),
           },
           true
@@ -15034,6 +15671,7 @@
             walletMinLimit: Number(document.getElementById("ssWalletMinLimit").value),
             deliveryCharge: Number(document.getElementById("ssDeliveryCharge").value),
             minOrderAmount: Number(document.getElementById("ssMinOrder").value),
+            packagingCharge: document.getElementById("ssPackagingCharge")?.value ?? "",
             taglineHi: document.getElementById("ssTaglineHi").value.trim(),
           }),
         }, true);
@@ -15983,7 +16621,7 @@
           kind: n.senderRole === "SUPER_ADMIN" ? "SUPER_NOTICE" : "SHOP_NOTICE",
           sender:
             n.senderRole === "SUPER_ADMIN"
-              ? (isHi ? "👑 गाँव रसोई ऑफ़िशियल" : "👑 Gaon Rasoi Official")
+              ? (isHi ? `👑 ${getBrandName("hi")} ऑफ़िशियल` : `👑 ${getBrandName("en")} Official`)
               : (isHi ? n.shopNameHi || s.shopNameHi || "दुकान" : n.shopNameEn || s.shopNameEn || "Shop"),
           title: n.title,
           body: n.body || "",
@@ -16401,14 +17039,14 @@
             window.GaonRasoiNative.requestSoundboxPermissions();
           }
           playNewOrderChime();
-          speakHindiOrderSoundbox("गाँव रसोई दुकानदार साउंडबॉक्स चालू हो गया है!");
+          speakHindiOrderSoundbox(`${getBrandName("hi")} दुकानदार साउंडबॉक्स चालू हो गया है!`);
           syncPushButtonsUI();
           showToast("✅ दुकानदार साउंडबॉक्स चालू हो गया!");
           return;
         }
 
         playNewOrderChime();
-        speakHindiOrderSoundbox("गाँव रसोई दुकानदार साउंडबॉक्स चालू हो गया है!");
+        speakHindiOrderSoundbox(`${getBrandName("hi")} दुकानदार साउंडबॉक्स चालू हो गया है!`);
         syncPushButtonsUI();
         showToast("✅ दुकानदार साउंडबॉक्स चालू हो गया!");
       } catch (err) {
@@ -17259,6 +17897,14 @@
         if (bnav) bnav.classList.add("hidden");
         if (typeof requestPanelWakeLock === "function") requestPanelWakeLock();
         if (typeof window.__syncRiderSoundboxNative === "function") window.__syncRiderSoundboxNative(token);
+        if (typeof fetchOrReusePulseToken === "function") {
+          fetchOrReusePulseToken("RIDER", token)
+            .then(function () {
+              if (typeof syncSwLifetimePushContext === "function") syncSwLifetimePushContext();
+              if (typeof syncBrowserBgOrderPulseLoop === "function") syncBrowserBgOrderPulseLoop();
+            })
+            .catch(function () {});
+        }
         if (typeof syncPushButtonsUI === "function") syncPushButtonsUI();
         setTab(tab);
         applyLang();
@@ -17275,11 +17921,32 @@
         });
         token = res.token;
         setToken(token);
+        try {
+          if (localStorage.getItem("gr_rider_soundbox_enabled") !== "0") {
+            localStorage.setItem("gr_rider_soundbox_enabled", "1");
+          }
+          if (localStorage.getItem("gr_rider_bg_order_notif") !== "0") {
+            localStorage.setItem("gr_rider_bg_order_notif", "1");
+          }
+        } catch (e) {}
         lastActiveCount = null;
         lastData = null;
         $("riderApp").classList.remove("hidden");
+        var bnavLogin = document.getElementById("customerBottomNav");
+        if (bnavLogin) bnavLogin.classList.add("hidden");
         if (typeof requestPanelWakeLock === "function") requestPanelWakeLock();
         if (typeof window.__syncRiderSoundboxNative === "function") window.__syncRiderSoundboxNative(token);
+        if (typeof fetchOrReusePulseToken === "function") {
+          fetchOrReusePulseToken("RIDER", token)
+            .then(function () {
+              if (typeof syncSwLifetimePushContext === "function") syncSwLifetimePushContext();
+              if (typeof syncBrowserBgOrderPulseLoop === "function") syncBrowserBgOrderPulseLoop();
+              if ("Notification" in window && Notification.permission !== "denied" && typeof subscribeDeviceWebPush === "function") {
+                subscribeDeviceWebPush("RIDER").catch(function () {});
+              }
+            })
+            .catch(function () {});
+        }
         if (typeof syncPushButtonsUI === "function") syncPushButtonsUI();
         setTab("orders");
         applyLang();
@@ -17472,5 +18139,5 @@
   </script>
 <script src="./haatlo-design.js" defer></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67cef1e6f444bda',t:'MTc5NjkxMjg4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67cef1e6f444bda',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
