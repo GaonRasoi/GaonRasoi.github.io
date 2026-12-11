@@ -559,6 +559,44 @@
           <p id="profilePhoneSub" class="text-xs text-slate-500 font-semibold">ऑर्डर ट्रैक करें, भाषा बदलें या अपनी दुकान जोड़ें</p>
         </div>
       </div>
+      <div id="customerAccountSummaryCard" class="hidden rounded-2xl border border-orange-200 bg-orange-50 p-3 flex items-center gap-3">
+        <img id="customerProfileAvatar" alt="Profile photo" class="hidden w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm" />
+        <div id="customerProfileAvatarFallback" class="w-14 h-14 rounded-full bg-orange-200 flex items-center justify-center text-2xl">👤</div>
+        <div class="min-w-0 flex-1">
+          <div id="customerAccountDisplayName" class="font-extrabold text-slate-900 truncate">ग्राहक खाता</div>
+          <div id="customerAccountEmail" class="text-[11px] text-slate-600 truncate"></div>
+          <div id="customerAccountPhone" class="text-[11px] text-slate-600"></div>
+        </div>
+        <button id="openCustomerSettingsBtn" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold">⚙️ सेटिंग्स</button>
+      </div>
+      <section id="customerSettingsPanel" class="hidden rounded-2xl border border-slate-200 bg-white p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900">⚙️ प्रोफ़ाइल और सेटिंग्स</h4><button id="closeCustomerSettingsBtn" type="button" class="text-xs font-bold text-slate-500">बंद करें</button></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <label class="text-[11px] font-bold text-slate-600">Google Login Email (बदल नहीं सकते)<input id="customerSettingsEmail" readonly class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm" /></label>
+          <label class="text-[11px] font-bold text-slate-600">Google Real Name (सिर्फ़ पढ़ने के लिए)<input id="customerSettingsGoogleName" readonly class="mt-1 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm" /></label>
+        </div>
+        <div class="flex items-end gap-2">
+          <label class="flex-1 text-[11px] font-bold text-slate-600">Display Name<input id="customerSettingsDisplayName" maxlength="100" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" /></label>
+          <button id="saveCustomerDisplayNameBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">सेव करें</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-extrabold cursor-pointer">फोटो बदलें<input id="customerLocalPhotoInput" type="file" accept="image/*" class="hidden" /></label>
+          <span class="text-[10px] text-slate-500">फोटो सिर्फ़ इसी browser/device के localStorage में रहेगी; दूसरे डिवाइस/बैकएंड पर नहीं जाएगी।</span>
+        </div>
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
+          <div class="text-xs font-extrabold text-slate-800">रजिस्टर्ड checkout मोबाइल</div>
+          <div id="customerSettingsPhones" class="text-xs text-slate-700"></div>
+          <div id="customerPhoneChangeUsedNote" class="hidden text-[11px] font-bold text-amber-800"></div>
+          <div id="customerPhoneChangeForm" class="hidden flex gap-2">
+            <input id="customerSecondPhoneRequest" type="tel" inputmode="numeric" maxlength="14" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="नया 10 अंकों का नंबर" />
+            <button id="submitCustomerPhoneRequestBtn" type="button" class="rounded-xl bg-orange-600 px-3 py-2 text-white text-xs font-extrabold">Super Admin को भेजें</button>
+          </div>
+          <div id="customerPhoneChangeStatus" class="text-[11px] text-slate-600"></div>
+          <p class="text-[10px] text-slate-500">एक account में अधिकतम 2 नंबर। बदलाव केवल एक बार होगा और Super Admin पहचान जाँचकर approve करेगा। दोनों नंबर login और checkout के लिए चालू रहेंगे।</p>
+        </div>
+        <p class="text-[10px] text-slate-500">सुरक्षा के लिए login 30 दिन निष्क्रिय रहने पर समाप्त होगा और अधिकतम 180 दिन तक चलेगा; फिर दोबारा लॉगिन करें।</p>
+        <button id="customerLogoutBtn" type="button" class="w-full rounded-xl border border-red-200 bg-red-50 py-2.5 text-red-700 text-xs font-extrabold">🚪 लॉगआउट</button>
+      </section>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <button id="profMyOrdersBtn" type="button" class="p-3.5 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-left flex items-center justify-between transition">
           <div>
@@ -969,7 +1007,7 @@
 
           <div>
             <label for="custPhone" id="lblCustPhone" class="block text-xs font-bold text-slate-700 mb-1">10 अंकों का मोबाइल नंबर *</label>
-            <input id="custPhone" type="tel" inputmode="numeric" required maxlength="14" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: 9876543210" />
+            <select id="custPhone" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"><option value="">लॉगिन करके अपना रजिस्टर्ड नंबर चुनें</option></select>
             <p id="phoneErrorMsg" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
           </div>
 
@@ -1905,6 +1943,10 @@
           </form>
           <div id="superCustomerEraseResult" class="hidden"></div>
           <p class="text-[10px] text-red-700">ℹ️ ग्राहक का Blocked Number नियम सुरक्षा/नीति के लिए जस का तस रहेगा। यह सुविधा कोई डेटा अपने-आप नहीं हटाती; अंतिम पुष्टि आवश्यक है।</p>
+        </div>
+        <div id="superCustomerPhoneRequestsPanel" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50 p-4 space-y-2">
+          <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-indigo-950 text-sm">📱 एक-बार मोबाइल बदलाव requests</h4><button id="loadCustomerPhoneRequestsBtn" type="button" class="rounded-lg bg-indigo-700 px-3 py-1.5 text-white text-xs font-bold">Requests देखें</button></div>
+          <div id="customerPhoneRequestsList" class="space-y-2 text-xs text-slate-700"></div>
         </div>
         <div id="adminCustomersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </section>
@@ -5198,6 +5240,19 @@
       const session = state.customerSession || safeStorageJson("haatlo_customer_session_v1", null);
       return session && typeof session.token === "string" ? session.token : "";
     }
+    function syncCheckoutRegisteredPhones(profile = state.customerProfile) {
+      const select = document.getElementById("custPhone");
+      if (!select) return;
+      const prior = select.value;
+      const phones = [...new Set([profile?.phone, profile?.secondaryPhone].map((p) => normalizeIndianPhone(String(p || ""))).filter(Boolean))];
+      select.innerHTML = "";
+      if (!phones.length) {
+        const option = document.createElement("option"); option.value = ""; option.textContent = "लॉगिन करके अपना रजिस्टर्ड नंबर चुनें"; select.appendChild(option);
+        return;
+      }
+      phones.forEach((phone) => { const option = document.createElement("option"); option.value = phone; option.textContent = phone; select.appendChild(option); });
+      select.value = phones.includes(prior) ? prior : phones[0];
+    }
     function saveCustomerSession(token, profile) {
       state.customerSession = { token, savedAt: Date.now() };
       state.customerProfile = profile || {};
@@ -5207,6 +5262,8 @@
       } catch {}
       if (profile?.phone) document.getElementById("custPhone").value = profile.phone;
       if (profile?.customerName) document.getElementById("custName").value = profile.customerName;
+      syncCheckoutRegisteredPhones(profile);
+      renderCustomerAccountSummary(profile);
     }
     async function getCustomerDeviceKey(googleSub = "") {
       if (window.HaatLoNative && typeof window.HaatLoNative.getDeviceKey === "function") {
@@ -5349,6 +5406,110 @@
         showToast("पता हटाया गया।", "info");
       } catch (err) { showToast(err.message || "पता हटाया नहीं जा सका।", true); }
     });
+
+    function customerAvatarStorageKey(profile = state.customerProfile) {
+      const phone = normalizeIndianPhone(String(profile?.phone || ""));
+      return phone ? `haatlo_customer_avatar_v1_${phone}` : "";
+    }
+    function renderCustomerAccountSummary(profile = state.customerProfile) {
+      const card = document.getElementById("customerAccountSummaryCard");
+      const token = getCustomerSessionToken();
+      if (!card) return;
+      card.classList.toggle("hidden", !token || !profile?.phone);
+      if (!token || !profile?.phone) return;
+      document.getElementById("customerAccountDisplayName").textContent = profile.customerName || profile.googleName || "HaatLo ग्राहक";
+      document.getElementById("customerAccountEmail").textContent = profile.email || profile.googleEmail || "";
+      const phones = [profile.phone, profile.secondaryPhone].filter(Boolean);
+      document.getElementById("customerAccountPhone").textContent = `📱 ${phones.join(" / ")}`;
+      const img = document.getElementById("customerProfileAvatar"), fallback = document.getElementById("customerProfileAvatarFallback");
+      let avatar = "";
+      try { avatar = localStorage.getItem(customerAvatarStorageKey(profile)) || ""; } catch {}
+      if (avatar && img) { img.src = avatar; img.classList.remove("hidden"); fallback?.classList.add("hidden"); }
+      else { img?.classList.add("hidden"); fallback?.classList.remove("hidden"); }
+    }
+    function renderCustomerSettings(profile = state.customerProfile) {
+      if (!profile?.phone) return;
+      document.getElementById("customerSettingsEmail").value = profile.email || profile.googleEmail || "";
+      document.getElementById("customerSettingsGoogleName").value = profile.googleName || "";
+      document.getElementById("customerSettingsDisplayName").value = profile.customerName || "";
+      document.getElementById("customerSettingsPhones").textContent = [profile.phone, profile.secondaryPhone].filter(Boolean).join("  •  ") || "—";
+      const used = Boolean(profile.mobileChangeUsed || profile.secondaryPhone);
+      const pending = profile.mobileChangeRequest?.status === "PENDING";
+      document.getElementById("customerPhoneChangeForm").classList.toggle("hidden", used || pending);
+      const note = document.getElementById("customerPhoneChangeUsedNote");
+      note.classList.toggle("hidden", !used);
+      note.textContent = used ? "इस खाते का एक बार वाला नंबर बदलाव इस्तेमाल हो चुका है; अब नंबर नहीं बदला जा सकता।" : "";
+      document.getElementById("customerPhoneChangeStatus").textContent = pending
+        ? `अनुरोध Super Admin की पहचान जाँच में है: ${profile.mobileChangeRequest.requestedPhone || ""}`
+        : profile.mobileChangeRequest?.status === "REJECTED" ? "पिछला अनुरोध अस्वीकृत हुआ। यदि गलती है तो सहायता से संपर्क करें।" : "";
+    }
+    async function loadCustomerAccountProfile() {
+      if (!getCustomerSessionToken()) { showCustomerAuthModal(false); return null; }
+      const result = await refreshCustomerSession();
+      state.customerProfile = result.profile || {};
+      try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+      syncCheckoutRegisteredPhones(state.customerProfile);
+      renderCustomerAccountSummary(state.customerProfile);
+      renderCustomerSettings(state.customerProfile);
+      return state.customerProfile;
+    }
+    async function refreshCustomerSession() {
+      if (!getCustomerSessionToken()) return false;
+      const result = await apiFetch("/api/customers/session/refresh", { method: "POST", body: "{}" });
+      saveCustomerSession(result.customerSession, result.profile || state.customerProfile || {});
+      return result;
+    }
+    function clearCustomerSessionLocal() {
+      state.customerSession = null; state.customerProfile = null;
+      try { localStorage.removeItem("haatlo_customer_session_v1"); localStorage.removeItem("haatlo_customer_profile_v1"); } catch {}
+      syncCheckoutRegisteredPhones(null);
+      renderCustomerAccountSummary(null);
+      document.getElementById("customerSettingsPanel")?.classList.add("hidden");
+    }
+    async function logoutCustomer() {
+      const ok = await showConfirmDialog({ icon: "🚪", title: "ग्राहक खाते से लॉगआउट?", message: "इस खाते के मौजूदा login sessions बंद होंगे। अगला ऑर्डर करने के लिए फिर लॉगिन करना होगा।", confirmText: "लॉगआउट", cancelText: "रद्द करें", tone: "warning" });
+      if (!ok) return;
+      try { await apiFetch("/api/customers/logout", { method: "POST", body: "{}" }); } catch {}
+      clearCustomerSessionLocal();
+      showToast("आप लॉगआउट हो गए हैं।", "info");
+    }
+    async function saveCustomerDisplayName() {
+      try {
+        const customerName = document.getElementById("customerSettingsDisplayName").value.trim();
+        const result = await apiFetch("/api/customers/profile", { method: "PATCH", body: JSON.stringify({ customerName }) });
+        state.customerProfile = { ...(state.customerProfile || {}), ...(result.profile || {}) };
+        try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+        if (document.getElementById("custName")) document.getElementById("custName").value = customerName;
+        renderCustomerSettings(state.customerProfile); renderCustomerAccountSummary(state.customerProfile);
+        showToast("आपका नाम अपडेट हो गया।", "info");
+      } catch (err) { showToast(err.message || "नाम अपडेट नहीं हुआ।", true); }
+    }
+    async function submitCustomerPhoneChangeRequest() {
+      try {
+        const phone = normalizeIndianPhone(document.getElementById("customerSecondPhoneRequest").value);
+        if (!phone) throw new Error("सही 10 अंकों का मोबाइल नंबर लिखें।");
+        const result = await apiFetch("/api/customers/phone-change-request", { method: "POST", body: JSON.stringify({ phone }) });
+        state.customerProfile.mobileChangeRequest = { status: result.status, requestedPhone: result.requestedPhone };
+        document.getElementById("customerSecondPhoneRequest").value = "";
+        renderCustomerSettings(state.customerProfile);
+        showToast("नंबर बदलाव अनुरोध Super Admin को भेजा गया।", "info");
+      } catch (err) { showToast(err.message || "अनुरोध नहीं भेजा जा सका।", true); }
+    }
+    async function saveCustomerLocalAvatar(file) {
+      if (!file || !String(file.type || "").startsWith("image/")) return showToast("कृपया image फ़ाइल चुनें।", true);
+      try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, 384 / Math.max(bitmap.width, bitmap.height));
+        const canvas = document.createElement("canvas"); canvas.width = Math.max(1, Math.round(bitmap.width * scale)); canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height); bitmap.close?.();
+        const data = canvas.toDataURL("image/jpeg", 0.72);
+        if (data.length > 300000) throw new Error("फोटो बहुत बड़ी है; छोटी फ़ाइल चुनें।");
+        const key = customerAvatarStorageKey(); if (!key) throw new Error("पहले लॉगिन करें।");
+        localStorage.setItem(key, data);
+        renderCustomerAccountSummary();
+        showToast("फोटो इस डिवाइस पर सेव हुई।", "info");
+      } catch (err) { showToast(err.message || "फ़ोटो इस browser में सेव नहीं हो सकी।", true); }
+    }
 
     async function finishCustomerAuth(token, profile) {
       saveCustomerSession(token, profile);
@@ -8669,6 +8830,8 @@
         Pending: "bg-amber-100 text-amber-800",
         Accepted: "bg-teal-100 text-teal-800",
         Cooking: "bg-blue-100 text-blue-800",
+        Packing: "bg-indigo-100 text-indigo-800",
+        "Ready for Pickup": "bg-cyan-100 text-cyan-800",
         "Out for Delivery": "bg-purple-100 text-purple-800",
         Delivered: "bg-emerald-100 text-emerald-800",
         Cancelled: "bg-red-100 text-red-800",
@@ -10022,6 +10185,7 @@
       }
       state.activeBottomTab = tabName || "home";
       renderBazaarSubTabPanels();
+      if (state.activeBottomTab === "profile" && getCustomerSessionToken()) loadCustomerAccountProfile().catch(() => {});
       if (state.activeBottomTab === "home") {
         renderBazaarSuperCategoryPills();
         renderNearbyFairShopsStrip();
@@ -10762,6 +10926,15 @@
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!getCustomerSessionToken()) { showCustomerAuthModal(true); return; }
+      try {
+        await refreshCustomerSession();
+      } catch (sessionErr) {
+        if (sessionErr.status === 401 || sessionErr.code === "CUSTOMER_LOGIN_REQUIRED") {
+          clearCustomerSessionLocal();
+          showCustomerAuthModal(true);
+        } else showToast(sessionErr.message || "लॉगिन सत्यापित नहीं हो सका; फिर कोशिश करें।", true);
+        return;
+      }
       const errBox = document.getElementById("checkoutErrorBox");
       const phoneErr = document.getElementById("phoneErrorMsg");
       errBox.classList.add("hidden");
@@ -11146,6 +11319,10 @@
           localStorage.setItem("gr_admin_token", res.token);
           localStorage.setItem("gr_admin_role", state.adminRole);
           localStorage.setItem("gr_admin_shop_id", state.adminScopedShopId || "");
+          if (state.adminRole === "VENDOR") {
+            localStorage.removeItem(`gr_admin_pulse_token_v1_${state.adminScopedShopId || "all"}`);
+            localStorage.removeItem("gr_sb_active_admin_pulse_token_v1");
+          }
           if (state.adminScopedShopId) {
             localStorage.setItem("gr_sb_saved_shop_id", state.adminScopedShopId);
           }
@@ -11205,6 +11382,7 @@
       const roleBadge = document.getElementById("adminRoleBadge");
       const headerTitle = document.getElementById("adminHeaderTitle");
       const networkTabBtn = document.getElementById("tabBtnNetwork");
+      document.querySelector('[data-admin-tab="customers"]')?.classList.toggle("hidden", !isSuper);
       const switcherBar = document.getElementById("superShopSwitcherBar");
       const walletBanner = document.getElementById("vendorWalletBanner");
 
@@ -11217,6 +11395,8 @@
       if (networkTabBtn) networkTabBtn.classList.toggle("hidden", !isSuper);
       const customerErasePanel = document.getElementById("superCustomerErasePanel");
       if (customerErasePanel) customerErasePanel.classList.toggle("hidden", !isSuper);
+      const phoneRequestsPanel = document.getElementById("superCustomerPhoneRequestsPanel");
+      if (phoneRequestsPanel) phoneRequestsPanel.classList.toggle("hidden", !isSuper);
       if (switcherBar) switcherBar.classList.toggle("hidden", !isSuper);
       const syncBanner = document.getElementById("adminMenuSyncBanner");
       if (syncBanner) syncBanner.classList.toggle("hidden", !isSuper);
@@ -11265,6 +11445,32 @@
       }
     }
 
+    let _vendorSessionGuardTimer = null;
+    function stopVendorSessionGuard() {
+      if (_vendorSessionGuardTimer) clearInterval(_vendorSessionGuardTimer);
+      _vendorSessionGuardTimer = null;
+    }
+    function startVendorSessionGuard() {
+      stopVendorSessionGuard();
+      if (state.adminRole !== "VENDOR" || !state.adminToken) return;
+      _vendorSessionGuardTimer = setInterval(async () => {
+        if (state.adminRole !== "VENDOR" || !state.adminToken) return stopVendorSessionGuard();
+        try {
+          await apiFetch("/api/vendor/session-check", {}, true);
+        } catch (err) {
+          if (err.status === 401 || err.status === 403 || err.code === "VENDOR_SESSION_REPLACED") {
+            logoutAdmin(true);
+            openLoginModal("VENDOR");
+            const loginErr = document.getElementById("adminLoginError");
+            if (loginErr) {
+              loginErr.textContent = "इस वेंडर अकाउंट में दूसरे फोन से लॉगिन हुआ है। इस डिवाइस का पैनल बंद कर दिया गया।";
+              loginErr.classList.remove("hidden");
+            }
+          }
+        }
+      }, 60000);
+    }
+
     async function openAdminDashboard() {
       document.getElementById("adminDashboard").classList.remove("hidden");
       document.getElementById("customerBottomNav")?.classList.add("hidden");
@@ -11293,6 +11499,7 @@
         state.activeAdminTab = "orders";
       }
       updateAdminRoleChrome();
+      startVendorSessionGuard();
       switchAdminTab(state.activeAdminTab);
       requestPanelWakeLock();
       // Automatically start 24x7 Native APK PhonePe-style Soundbox Foreground Service when inside HaatLo APK!
@@ -11395,7 +11602,7 @@
           apiFetch("/api/admin/analytics", {}, true),
           apiFetch("/api/admin/expenses", {}, true),
           apiFetch("/api/admin/riders", {}, true),
-          apiFetch("/api/admin/customers", {}, true),
+          state.adminRole === "SUPER_ADMIN" ? apiFetch("/api/admin/customers", {}, true) : Promise.resolve({ customers: [] }),
           apiFetch("/api/admin/coupons", {}, true),
           apiFetch("/api/admin/settings", {}, true),
           apiFetch("/api/admin/verify", {}, true),
@@ -11481,7 +11688,8 @@
       }
     }
 
-    function logoutAdmin() {
+    function logoutAdmin(forceLogout = false) {
+      stopVendorSessionGuard();
       stopAdminAutoRefresh();
       stopLoudOrderSiren();
       releasePanelWakeLock();
@@ -11496,9 +11704,13 @@
       const keepSoundboxAlive =
         safeStorageGet(localStorage, "gr_admin_bg_order_notif") === "1" ||
         safeStorageGet(localStorage, "gr_admin_soundbox_enabled") === "1";
-      if (!keepSoundboxAlive) {
+      if (forceLogout || !keepSoundboxAlive) {
         stopNativeApkSoundboxSession("VENDOR");
         stopNativeApkSoundboxSession("SUPER_ADMIN");
+      }
+      if (forceLogout) {
+        const pulseShop = state.adminScopedShopId || "all";
+        try { localStorage.removeItem(`gr_admin_pulse_token_v1_${pulseShop}`); localStorage.removeItem("gr_sb_active_admin_pulse_token_v1"); } catch {}
       }
       clearPendingItemPhoto();
       cleanupUploadedUnattachedPhoto();
@@ -11520,12 +11732,12 @@
     }
 
     function switchAdminTab(tab) {
-      if (tab === "network" && state.adminRole !== "SUPER_ADMIN") tab = "orders";
+      if (["network", "customers"].includes(tab) && state.adminRole !== "SUPER_ADMIN") tab = "orders";
       if (tab !== "menu") closeMenuItemFormSafely();
       state.activeAdminTab = tab;
       document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
         const isActive = btn.dataset.adminTab === tab;
-        const hiddenCls = btn.id === "tabBtnNetwork" && state.adminRole !== "SUPER_ADMIN" ? "hidden " : "";
+        const hiddenCls = (["tabBtnNetwork"].includes(btn.id) || btn.dataset.adminTab === "customers") && state.adminRole !== "SUPER_ADMIN" ? "hidden " : "";
         btn.className = `${hiddenCls}admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap ${
           isActive ? "bg-orange-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
         }`;
@@ -11539,7 +11751,7 @@
 
     // --- ADMIN TAB 1: LIVE ORDERS + KOT + BILL + RIDER + CASH/UPI ---
     function renderAdminOrders() {
-      const filters = ["All", "Pending", "Accepted", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
+      const filters = ["All", "Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery", "Delivered", "Cancelled"];
       const counts = { All: state.adminOrders.length };
       filters.slice(1).forEach((st) => {
         counts[st] = state.adminOrders.filter((o) => o.status === st).length;
@@ -11603,7 +11815,7 @@
           const isBlocked = state.adminBlockedSet.has(ord.phone);
           const hasGps = ord.gpsLocation && ord.gpsLocation.mapLink && ord.gpsLocation.mapLink.startsWith("https://maps.google.com/");
           const mins = getElapsedMinutes(ord.createdAt);
-          const isActive = ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(ord.status);
+          const isActive = ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(ord.status);
           const timerClass =
             isActive && mins >= 25
               ? "bg-red-100 text-red-800"
@@ -11654,11 +11866,13 @@
           const isPendingDecision = ord.status === "Pending";
           const isMaskedPending = state.adminRole !== "SUPER_ADMIN" && (ord.contactMasked || (ord.source === "Website" && ord.status === "Pending"));
           const isVendorFeeSettledActive = state.adminRole !== "SUPER_ADMIN" && ord.platformFeeDeducted && ord.status !== "Delivered";
-          const allowedStatusOpts = isVendorFeeSettledActive
-            ? ["Accepted", "Cooking", "Out for Delivery", "Delivered"]
-            : state.adminRole === "SUPER_ADMIN"
-            ? ["Pending", "Accepted", "Cooking", "Out for Delivery", "Delivered", "Cancelled"]
-            : ["Accepted", "Cooking", "Out for Delivery", "Delivered", "Cancelled"];
+          const prepStatus = (state.adminShopInfo?.shopType || state.settings?.shopType || ord.shopType) === "FOOD_BAKERY" ? "Cooking" : "Packing";
+          const allowedStatusOpts = state.adminRole === "SUPER_ADMIN"
+            ? ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery", "Delivered", "Cancelled"]
+            : ord.status === "Accepted" ? ["Accepted", prepStatus]
+            : ["Cooking", "Packing"].includes(ord.status) ? [ord.status]
+            : ord.status === "Out for Delivery" ? ["Out for Delivery", "Delivered"]
+            : [ord.status];
 
           return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -11778,6 +11992,16 @@
                             .join("")}
                         </select>`;
                       })()}
+                      ${
+                        state.adminRole !== "SUPER_ADMIN" && ord.status === prepStatus
+                          ? `<button type="button" data-send-to-rider="${ord._id}" class="px-3 py-1.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-extrabold">🛵 ${state.lang === "hi" ? "राइडर को भेजें / Pickup Ready" : "Send to Rider / Ready for Pickup"}</button>`
+                          : ""
+                      }
+                      ${
+                        ord.status === "Ready for Pickup" && !ord.assignedRider?.riderId
+                          ? `<span class="px-2 py-1 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-800 text-[11px] font-bold">Pool riders notified • pickup pending</span>`
+                          : ""
+                      }
                       ${
                         ord.status === "Cancelled"
                           ? ""
@@ -12013,6 +12237,18 @@
             showToast(err.message, true);
             btn.disabled = false;
           }
+        });
+      });
+
+      list.querySelectorAll("[data-send-to-rider]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const order = state.adminOrders.find((o) => String(o._id) === String(btn.dataset.sendToRider));
+          const assignedName = state.adminRiders.find((r) => String(r._id) === String(order?.assignedRider?.riderId))?.name;
+          const ok = await showConfirmDialog({ icon: "🛵", title: "ऑर्डर राइडर को भेजें?", message: assignedName ? `${assignedName} को Ready for Pickup सूचना भेजी जाएगी।` : "यह ऑर्डर Ready for Pickup होगा और आपके गाँव के pool riders इसे claim कर सकेंगे।", confirmText: "भेजें", tone: "warning" });
+          if (!ok) return;
+          btn.disabled = true;
+          try { await apiFetch(`/api/admin/orders/${encodeURIComponent(btn.dataset.sendToRider)}/send-to-rider`, { method: "POST", body: "{}" }, true); showToast("ऑर्डर Ready for Pickup करके राइडर को भेजा गया।", "info"); await refreshAdminData(); }
+          catch (err) { showToast(err.message || "राइडर को भेजना विफल हुआ।", true); btn.disabled = false; }
         });
       });
 
@@ -13586,16 +13822,16 @@
           (c) => `<div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <div class="font-extrabold text-slate-900 text-sm">👤 ${escapeHtml(c.customerName)}</div>
-                <div class="text-xs text-slate-500">🏠 ${escapeHtml(c.lastAddress)}</div>
+                <div class="font-extrabold text-slate-900 text-sm">👤 ${escapeHtml(c.displayName || c.customerName || "ग्राहक")}</div>
+                ${state.adminRole === "SUPER_ADMIN" ? `<div class="text-[11px] text-slate-600">Google नाम: ${escapeHtml(c.googleName || "—")}</div><div class="text-[11px] text-slate-600">Login email: ${escapeHtml(c.loginEmail || "—")}</div><div class="text-[11px] text-slate-600">नंबर: ${escapeHtml([c.phone, c.secondaryPhone].filter(Boolean).join(" / ") || "—")}</div><div class="text-[10px] text-slate-500">Password: ${c.passwordSet ? "सेट (गोपनीय; दिखाया नहीं जाता)" : "सेट नहीं"} • PIN: ${c.hasPin ? "सेट (reset-only)" : "सेट नहीं"}</div>` : ""}
+                <div class="text-xs text-slate-500">🏠 ${escapeHtml(c.lastAddress || "")}</div>
               </div>
               <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-extrabold">₹${c.totalSpent}</span>
             </div>
             <div class="flex items-center justify-between text-xs border-t border-slate-100 pt-2">
-              <span class="font-bold ${c.hasPin ? "text-emerald-700" : "text-slate-400"}">${c.hasPin ? `🔑 PIN: <b>${escapeHtml(c.pin || "••••")}</b>` : `🔑 ${escapeHtml(t("adminPinNotSet"))}`}${c.pinLocked ? " 🔒" : ""}</span>
+              <span class="font-bold ${c.hasPin ? "text-emerald-700" : "text-slate-400"}">${c.hasPin ? "🔐 Credential configured; value is never displayed" : "🔐 No legacy PIN configured"}${c.pinLocked ? " 🔒" : ""}</span>
               <div class="flex gap-1.5">
-                ${c.hasPin ? `<button type="button" data-copy-pin="${escapeHtml(c.phone)}" class="px-2 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold">📋 ${escapeHtml(t("copyPinBtn"))}</button>` : ""}
-                <button type="button" data-pin-reset="${escapeHtml(c.phone)}" class="px-2 py-1 rounded-lg bg-amber-500 text-white font-bold">${escapeHtml(t(c.hasPin ? "adminPinChangeBtn" : "adminPinSetBtn"))}</button>
+                ${state.adminRole === "SUPER_ADMIN" ? `<button type="button" data-pin-reset="${escapeHtml(c.phone)}" class="px-2 py-1 rounded-lg bg-amber-500 text-white font-bold">Secure reset</button>` : ""}
               </div>
             </div>
             <div class="flex items-center justify-between text-xs text-slate-500">
@@ -14496,22 +14732,30 @@
       });
     }
 
+    async function loadCustomerPhoneChangeRequests() {
+      const box = document.getElementById("customerPhoneRequestsList");
+      if (state.adminRole !== "SUPER_ADMIN" || !box) return;
+      box.innerHTML = `<div class="text-slate-500">लोड हो रहा है…</div>`;
+      try {
+        const result = await apiFetch("/api/super/customer-phone-change-requests", {}, true);
+        const requests = Array.isArray(result.requests) ? result.requests : [];
+        if (!requests.length) { box.innerHTML = `<div class="rounded-lg bg-white p-3 text-slate-500">कोई pending request नहीं।</div>`; return; }
+        box.innerHTML = requests.map((r) => `<div class="rounded-xl border border-indigo-200 bg-white p-3 space-y-2"><div class="font-bold">${escapeHtml(r.googleName || r.displayName || "ग्राहक")} • ${escapeHtml(r.email || "—")}</div><div>मौजूदा: ${escapeHtml(r.primaryPhone)} → अनुरोधित: <b>${escapeHtml(r.requestedPhone)}</b></div><div class="flex gap-2"><button data-phone-review="${escapeHtml(r.accountId)}" data-decision="APPROVE" class="rounded-lg bg-emerald-700 px-3 py-1.5 text-white font-bold">Approve (दूसरा नंबर)</button><button data-phone-review="${escapeHtml(r.accountId)}" data-decision="REJECT" class="rounded-lg bg-red-600 px-3 py-1.5 text-white font-bold">Reject</button></div></div>`).join("");
+      } catch (err) { box.innerHTML = `<div class="rounded-lg bg-white p-3 text-red-700">${escapeHtml(err.message || "Requests लोड नहीं हुए।")}</div>`; }
+    }
+    document.getElementById("loadCustomerPhoneRequestsBtn")?.addEventListener("click", loadCustomerPhoneChangeRequests);
+    document.getElementById("customerPhoneRequestsList")?.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-phone-review]"); if (!btn || state.adminRole !== "SUPER_ADMIN") return;
+      const decision = btn.dataset.decision;
+      const ok = await showConfirmDialog({ icon: decision === "APPROVE" ? "📱" : "⚠️", title: decision === "APPROVE" ? "दूसरा नंबर approve करें?" : "नंबर अनुरोध reject करें?", message: `मौजूदा नंबर से पहचान और अनुरोधित नंबर की पुष्टि कर लें: ${btn.closest("div.rounded-xl")?.innerText || ""}`, confirmText: decision === "APPROVE" ? "Approve" : "Reject", tone: decision === "APPROVE" ? "warning" : "danger" });
+      if (!ok) return;
+      try { await apiFetch(`/api/super/customer-phone-change-requests/${encodeURIComponent(btn.dataset.phoneReview)}/review`, { method: "POST", body: JSON.stringify({ decision }) }, true); await Promise.all([loadCustomerPhoneChangeRequests(), refreshAdminData()]); showToast(decision === "APPROVE" ? "दूसरा नंबर approve हुआ।" : "अनुरोध reject हुआ।", "info"); }
+      catch (err) { showToast(err.message || "Review सेव नहीं हुआ।", true); }
+    });
+
     document.getElementById("adminCustomersList").addEventListener("click", async (e) => {
-      const copyBtn = e.target.closest("[data-copy-pin]");
-      if (copyBtn) {
-        const cust = state.adminCustomers.find((c) => c.phone === copyBtn.dataset.copyPin);
-        if (cust && cust.pin) {
-          try {
-            await navigator.clipboard.writeText(cust.pin);
-            showToast(t("copiedToast"));
-          } catch {
-            showToast(cust.pin, "info");
-          }
-        }
-        return;
-      }
       const resetBtn = e.target.closest("[data-pin-reset]");
-      if (resetBtn) {
+      if (resetBtn && state.adminRole === "SUPER_ADMIN") {
         const phone = resetBtn.dataset.pinReset;
         const cust = (state.adminCustomers || []).find((c) => c.phone === phone);
         openAdminPinResetModal(phone, cust, resetBtn);
@@ -15423,6 +15667,18 @@
     document.querySelectorAll("#customerBottomNav [data-bnav]").forEach((btn) => {
       btn.addEventListener("click", () => switchCustomerBottomTab(btn.dataset.bnav));
     });
+    document.getElementById("openCustomerSettingsBtn")?.addEventListener("click", async () => {
+      try { await loadCustomerAccountProfile(); renderCustomerSettings(); document.getElementById("customerSettingsPanel").classList.remove("hidden"); }
+      catch (err) {
+        if (err.status === 401 || err.code === "CUSTOMER_LOGIN_REQUIRED") { clearCustomerSessionLocal(); showCustomerAuthModal(false); }
+        else showToast(err.message || "प्रोफ़ाइल लोड नहीं हुई।", true);
+      }
+    });
+    document.getElementById("closeCustomerSettingsBtn")?.addEventListener("click", () => document.getElementById("customerSettingsPanel")?.classList.add("hidden"));
+    document.getElementById("saveCustomerDisplayNameBtn")?.addEventListener("click", saveCustomerDisplayName);
+    document.getElementById("submitCustomerPhoneRequestBtn")?.addEventListener("click", submitCustomerPhoneChangeRequest);
+    document.getElementById("customerLogoutBtn")?.addEventListener("click", logoutCustomer);
+    document.getElementById("customerLocalPhotoInput")?.addEventListener("change", (e) => { const file = e.target.files?.[0]; saveCustomerLocalAvatar(file); e.target.value = ""; });
     document.getElementById("profMyOrdersBtn")?.addEventListener("click", openOrderTrackModal);
     document.getElementById("profNotifOffersBtn")?.addEventListener("click", () => {
       document.getElementById("headerNotifBtn")?.click();
@@ -17874,6 +18130,9 @@
         }, 550);
       } catch {}
     })();
+
+    syncCheckoutRegisteredPhones(state.customerProfile);
+    renderCustomerAccountSummary(state.customerProfile);
 
     if (document.readyState === "complete" || document.readyState === "interactive") {
       setTimeout(window.__notifyAppReady, 120);
