@@ -403,7 +403,7 @@
       <div class="flex items-center gap-1 shrink-0">
         <a
           id="appBannerDownloadBtn"
-          href="https://github.com/GaonRasoi/GaonRasoi.github.io/releases/latest/download/GaonRasoi.apk"
+          href="https://github.com/GaonRasoi/GaonRasoi.github.io/releases/latest/download/HaatLo.apk"
           rel="noopener noreferrer"
           class="px-3.5 py-2 rounded-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-[11px] sm:text-xs font-extrabold shadow-sm whitespace-nowrap transition active:scale-95"
         >ऐप डाउनलोड करें</a>
@@ -759,7 +759,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-[10px] text-slate-400 font-semibold">
-        <span id="footerCopyrightText">© 2026 Khoh गाँव रसोई (Gaon Rasoi) • सर्वाधिकार सुरक्षित • Developed by Pawan Verma</span>
+        <span id="footerCopyrightText">© 2026 HaatLo (हाटलो) • सर्वाधिकार सुरक्षित</span>
         <span id="footerPaymentText">💵 कैश (COD) एवं 📲 UPI उपलब्ध</span>
       </div>
     </footer>
@@ -866,7 +866,7 @@
           </div>
         </div>
 
-        <!-- Swiggy / Zomato / Instamart-Style Smart Bill Summary (Zero GST!) -->
+        <!-- Swiggy / Zomato / Instamart-Style Smart Bill Summary (No additional tax wording) -->
         <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
           <!-- Free Delivery / Small Cart Smart Upsell Progress Bar -->
           <div id="billFreeDeliveryProgressWrap" class="hidden bg-emerald-50/90 border-b border-emerald-200/80 px-3.5 py-2 space-y-1">
@@ -884,7 +884,7 @@
 
             <div id="billFeeExplainBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
               <div>• <b>पैकेजिंग चार्ज:</b> साफ-सुथरे डिब्बे/थैली में ताज़ा पैक करने का खर्च (केवल चुनिंदा दुकानों पर)।</div>
-              <div>• <b>हैंडलिंग व प्लेटफ़ॉर्म शुल्क:</b> ऑर्डर ट्रैकिंग, 24×7 ऐप व ऑर्डर सेवा का मामूली शुल्क — <b>0% GST (कोई टैक्स नहीं)</b>!</div>
+              <div>• <b>हैंडलिंग व प्लेटफ़ॉर्म शुल्क:</b> ऑर्डर ट्रैकिंग, 24×7 ऐप व ऑर्डर सेवा का मामूली शुल्क — <b>बिना किसी अतिरिक्त टैक्स के (कोई टैक्स नहीं)</b>!</div>
               <div>• <b>छोटा ऑर्डर शुल्क:</b> न्यूनतम कार्ट सीमा पूरा करते ही यह ₹0 हो जाता है।</div>
             </div>
 
@@ -946,7 +946,7 @@
             <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
               <div>
                 <span id="billTotalLabel">कुल देय राशि (To Pay)</span>
-                <div class="text-[10px] font-bold text-emerald-700">✅ 0% GST • कैश / दरवाज़े पर UPI</div>
+                <div class="text-[10px] font-bold text-emerald-700">✅ बिना किसी अतिरिक्त टैक्स के • कैश / दरवाज़े पर UPI</div>
               </div>
               <span id="billTotalVal" class="text-lg font-black text-orange-600">₹0</span>
             </div>
@@ -973,35 +973,43 @@
             <p id="phoneErrorMsg" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
           </div>
 
-          <div id="checkoutPinWrap">
-            <label for="custPin" id="lblCustPin" class="block text-xs font-bold text-slate-700 mb-1">अपना 4-अंकों का ऑर्डर पासकोड 🔑 * <span class="text-[10px] font-semibold text-amber-700">(बैंक/UPI पिन नहीं डालें)</span></label>
+          <div id="checkoutPinWrap" class="hidden">
+            <label for="custPin" id="lblCustPin" class="block text-xs font-bold text-slate-700 mb-1">अपना 4-अंकों का ऑर्डर पासकोड 🔑 * <span class="text-[10px] font-semibold text-amber-700"></span></label>
             <input id="custPin" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm tracking-[0.4em] font-bold focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: 2005" />
             <p id="custPinHint" class="text-[11px] text-slate-500 mt-1">पहली बार? कोई भी 4 अंक लिखें (जैसे जन्म-साल 2005) — इससे आपके ऑर्डर की हिस्ट्री सुरक्षित रहेगी।</p>
             <p id="custPinError" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
             <div id="custPinVerifiedBox" class="hidden mt-1 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-800">✅ पासकोड वेरिफाइड — अब पासकोड डालने की ज़रूरत नहीं।</div>
           </div>
 
+          <div id="savedAddressWrap" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-1.5">
+            <label for="savedAddressSelect" class="block text-xs font-extrabold text-indigo-900">📍 सेव किया हुआ पता चुनें</label>
+            <select id="savedAddressSelect" class="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2.5 text-sm font-bold"><option value="new">नई लोकेशन चुनें</option></select>
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[10px] text-indigo-800">पुराना पता चुनने पर दोबारा GPS लेने की जरूरत नहीं।</p>
+              <button id="removeSavedAddressBtn" type="button" class="hidden shrink-0 text-[10px] font-extrabold text-red-700 underline">यह पता हटाएँ</button>
+            </div>
+          </div>
           <div>
             <label for="custAddress" id="lblCustAddress" class="block text-xs font-bold text-slate-700 mb-1">गाँव का पता (मोहल्ला / गली / पास की पहचान) *</label>
             <textarea id="custAddress" rows="2" required maxlength="250" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला"></textarea>
           </div>
 
           <div>
-            <label for="custNote" id="lblCustNote" class="block text-xs font-bold text-slate-700 mb-1">खाना बनाने का विशेष निर्देश (वैकल्पिक)</label>
+            <label for="custNote" id="lblCustNote" class="block text-xs font-bold text-slate-700 mb-1">ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)</label>
             <input id="custNote" type="text" maxlength="160" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: कम तीखा, एक्स्ट्रा हरी चटनी" />
           </div>
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button id="shareGpsBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                <span id="shareGpsBtnText">📍 5–10m लाइव GPS लें</span>
+                <span id="shareGpsBtnText">📍 अपनी सही लोकेशन ऑटो-पकड़ें</span>
               </button>
               <button id="openMapPinModalBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
                 <span>🛰️</span>
-                <span id="openMapPinBtnText">Esri सैटेलाइट मैप देखें</span>
+                <span id="openMapPinBtnText">🗺 नक्शे (Map) पर अपना घर चुनें</span>
               </button>
             </div>
-            <p id="gpsStatusText" class="text-[11px] text-slate-600 font-semibold text-center">🎯 ऑर्डर लगाने के लिए 5 से 10 मीटर की सटीक GPS लोकेशन अनिवार्य है!</p>
+            <p id="gpsStatusText" class="text-[11px] text-slate-600 font-semibold text-center">नई लोकेशन के लिए अपनी सही जगह चुनें; सेव पता हो तो उसे चुनें।</p>
 
             <!-- Live GPS Refining / Accuracy Meter -->
             <div id="gpsLiveAccuracyBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 space-y-2 text-xs">
@@ -1024,7 +1032,7 @@
                 <div class="font-black text-xs sm:text-sm leading-snug">🌤️ कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!</div>
                 <div id="gpsOpenSky30sSub" class="text-[11px] font-semibold text-red-100 leading-snug">30 सेकंड हो गए हैं और अभी 5 से 10 मीटर की सटीकता नहीं आई है। केवल 10 सेकंड बाहर खुले आसमान के नीचे खड़े होते ही तुरंत 5–10m GPS लॉक हो जाएगा!</div>
               </div>
-              <button id="gpsPickRooftopDuringScanBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">🛰️ Esri World Imagery सैटेलाइट मैप खोलें</button>
+              <button id="gpsPickRooftopDuringScanBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">🗺️ नक्शे पर घर चुनें</button>
               <p id="gpsSkyTipText" class="hidden text-[11px] font-semibold text-amber-900 bg-white/80 border border-amber-200 rounded-lg px-2 py-1.5 leading-snug"></p>
             </div>
 
@@ -1044,6 +1052,11 @@
                 </div>
                 <button id="clearGpsBtn" type="button" class="text-red-600 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-red-50">✕</button>
               </div>
+            </div>
+            <div id="saveNewAddressWrap" class="hidden rounded-xl bg-white border border-emerald-200 p-2.5">
+              <label for="saveNewAddressLabel" class="block text-[11px] font-extrabold text-emerald-900">इस जगह को सेव करें (वैकल्पिक)</label>
+              <input id="saveNewAddressLabel" type="text" maxlength="32" class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 text-sm" placeholder="घर, दुकान, खेत या ऑफिस" />
+              <p class="text-[10px] text-slate-500 mt-1">आप अधिकतम 3 पसंदीदा पते सेव कर सकते हैं।</p>
             </div>
           </div>
 
@@ -1080,7 +1093,7 @@
             <span>🛵</span>
             <span id="successEtaHeadline">20 से 35 मिनट में डिलीवरी!</span>
           </div>
-          <p id="successSubtitle" class="text-xs text-emerald-50 font-semibold leading-snug">आपका ताज़ा खाना अभी तैयार हो रहा है और लगभग 20 से 35 मिनट के भीतर आपके घर पहुँचा दिया जाएगा।</p>
+          <p id="successSubtitle" class="text-xs text-emerald-50 font-semibold leading-snug">आपका सामान दुकान पर पैक हो रहा है और लगभग 20 से 35 मिनट में पहुँच जाएगा।</p>
         </div>
 
         <!-- Order Summary Details -->
@@ -1285,8 +1298,8 @@
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-100 bg-white shrink-0 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <h3 id="legalModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">गाँव रसोई — जानकारी</h3>
-            <p id="legalModalSubtitle" class="text-[11px] text-slate-500 font-medium">Khoh गाँव रसोई • आधिकारिक जानकारी व नीतियाँ</p>
+            <h3 id="legalModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">हाटलो (HaatLo) — जानकारी</h3>
+            <p id="legalModalSubtitle" class="text-[11px] text-slate-500 font-medium">हाटलो (HaatLo) • आधिकारिक जानकारी व नीतियाँ</p>
           </div>
           <button id="closeLegalPageBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
         </div>
@@ -1303,12 +1316,12 @@
     </div>
   </div>
 
-  <!-- 5D. SATELLITE + STREET DRAGGABLE ROOFTOP PIN MODAL (Esri World Imagery + Strict 5–10m GPS) -->
+  <!-- 5D. SATELLITE + STREET DRAGGABLE ROOFTOP PIN MODAL (Satellite map for choosing your home location) -->
   <div id="mapPinModal" class="hidden fixed inset-0 z-[55] bg-slate-900/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl h-[92vh] h-[92dvh] sm:h-[86vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
-          <h3 id="mapPinModalTitle" class="text-sm sm:text-base font-extrabold truncate">🛰️ Esri World Imagery सैटेलाइट मैप</h3>
+          <h3 id="mapPinModalTitle" class="text-sm sm:text-base font-extrabold truncate">🗺️ नक्शे पर अपना घर चुनें</h3>
           <p id="mapPinModalSub" class="text-[11px] text-amber-300 font-semibold truncate">ऑर्डर लॉक करने के लिए 5–10 मीटर सटीक लाइव GPS ज़रूरी है</p>
         </div>
         <button id="closeMapPinModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold shrink-0">✕</button>
@@ -1316,10 +1329,10 @@
 
       <div class="px-3 py-2 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between gap-2 shrink-0 flex-wrap">
         <div class="flex items-center gap-1.5">
-          <button id="mapLayerSatBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold shadow-sm">🛰️ Esri World Imagery</button>
+          <button id="mapLayerSatBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-extrabold shadow-sm">🛰️ सैटेलाइट नक्शा</button>
           <button id="mapLayerStreetBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 text-[11px] font-bold">🗺️ सड़क मैप</button>
         </div>
-        <button id="mapRecenterLiveBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm">📍 5–10m लाइव GPS लें</button>
+        <button id="mapRecenterLiveBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold shadow-sm">📍 अपनी सही लोकेशन ऑटो-पकड़ें</button>
       </div>
 
       <!-- Interactive Map Canvas with Center Crosshair Pin -->
@@ -1394,7 +1407,7 @@
       <div class="max-w-6xl mx-auto flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="adminRoleBadge" class="px-2 py-0.5 rounded-md bg-orange-500 text-xs font-extrabold shrink-0">👑 SUPER ADMIN</span>
-          <h2 id="adminHeaderTitle" class="font-extrabold text-base sm:text-lg truncate">गाँव रसोई - एडमिन पैनल</h2>
+          <h2 id="adminHeaderTitle" class="font-extrabold text-base sm:text-lg truncate">हाटलो (HaatLo) — एडमिन पैनल</h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <!-- Soundbox ON / OFF Toggle Switch -->
@@ -1447,7 +1460,7 @@
 
       <!-- 8 Admin Tabs (Network tab visible only for Super Admin) -->
       <div class="max-w-6xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button id="tabBtnNetwork" data-admin-tab="network" class="hidden admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">🌐 <span id="tabNetworkText">गाँव व दुकानें (₹5 नेटवर्क)</span></button>
+        <button id="tabBtnNetwork" data-admin-tab="network" class="hidden admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">🏪 <span id="tabNetworkText">दुकानें (Shops)</span></button>
         <button data-admin-tab="orders" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-orange-500 text-white">📋 <span id="tabOrdersText">लाइव ऑर्डर</span></button>
         <button data-admin-tab="menu" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">🍔 <span id="tabMenuText">मेनू और स्टॉक</span></button>
         <button data-admin-tab="analytics" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">📈 <span id="tabAnalyticsText">लाभ और ख़र्च</span></button>
@@ -1507,7 +1520,7 @@
                 <input id="sbBrandTagEn" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="Every local shop in your town, in one app!" />
               </div>
               <div class="sm:col-span-2 rounded-xl bg-orange-50/70 border border-orange-200/80 p-2.5 space-y-2">
-                <div class="text-[11px] font-extrabold text-orange-900">🧾 ग्लोबल बिल शुल्क डिफ़ॉल्ट (0% GST — गाँव/कस्बे के लिए उचित दरें)</div>
+                <div class="text-[11px] font-extrabold text-orange-900">🧾 ग्लोबल बिल शुल्क डिफ़ॉल्ट (केवल Super Admin के नियंत्रण में)</div>
                 <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   <div>
                     <label class="block text-[10px] font-bold text-slate-600 mb-0.5">प्लेटफ़ॉर्म ₹</label>
@@ -2120,27 +2133,6 @@
                   <input id="settingSupportPhone" type="tel" maxlength="10" placeholder="9876543210" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
                 </div>
               </div>
-              <div class="rounded-xl bg-orange-50/60 border border-orange-200/80 p-3 space-y-2">
-                <div class="text-xs font-extrabold text-orange-900">🧾 ग्राहक बिल शुल्क (0% GST — खाली/डिफ़ॉल्ट रख सकते हैं)</div>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">पैकेजिंग चार्ज (₹)</label>
-                    <input id="settingPackagingCharge" type="number" min="0" placeholder="0 या 5" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">हैंडलिंग शुल्क (₹)</label>
-                    <input id="settingHandlingFee" type="number" min="0" placeholder="3" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">छोटा ऑर्डर शुल्क (₹)</label>
-                    <input id="settingSmallCartFee" type="number" min="0" placeholder="10 (0=बंद)" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-bold text-slate-700 mb-0.5">कितने ₹ से कम पर?</label>
-                    <input id="settingSmallCartThreshold" type="number" min="0" placeholder="99" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs sm:text-sm font-bold" />
-                  </div>
-                </div>
-              </div>
               <div>
                 <label id="lblUpiId" class="block text-xs font-bold text-slate-700 mb-1">दुकान UPI ID (बिल/पेमेंट के लिए)</label>
                 <input id="settingUpiId" type="text" placeholder="जैसे: gaonrasoi@okicici" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
@@ -2462,7 +2454,7 @@
           </svg>
         </div>
         <div class="min-w-0 pt-0.5">
-          <h3 id="appPopupTitle" class="text-[17px] font-extrabold text-slate-900 leading-snug">Gaon Rasoi ऐप इंस्टॉल करें</h3>
+          <h3 id="appPopupTitle" class="text-[17px] font-extrabold text-slate-900 leading-snug">HaatLo ऐप इंस्टॉल करें</h3>
           <p id="appPopupDesc" class="text-[13px] font-semibold text-slate-600 leading-snug mt-0.5">ऑर्डर करना होगा और भी आसान!</p>
           <div class="w-36 h-[2.5px] rounded-full bg-orange-500 mt-2"></div>
         </div>
@@ -2498,9 +2490,9 @@
 
       <!-- Shown ONLY after tapping Download/Install to guide Android APK install -->
       <div id="appInstallStepsBox" class="hidden mt-4 rounded-2xl bg-emerald-50 border border-emerald-200 p-3 space-y-1 text-xs text-emerald-900">
-        <div id="appInstallStepsTitle" class="font-extrabold">✅ डाउनलोड शुरू हो गया! (GaonRasoi.apk)</div>
+        <div id="appInstallStepsTitle" class="font-extrabold">✅ डाउनलोड शुरू हो गया! (HaatLo.apk)</div>
         <p id="appInstallStepsDesc" class="font-semibold text-[11px] leading-relaxed">
-          1. ऊपर नोटिफिकेशन या <b>Downloads</b> में <b>GaonRasoi.apk</b> पर टैप करें → 2. <b>Allow from this source</b> चालू करके <b>Install</b> दबाएँ।
+          1. ऊपर नोटिफिकेशन या <b>Downloads</b> में <b>HaatLo.apk</b> पर टैप करें → 2. <b>Allow from this source</b> चालू करके <b>Install</b> दबाएँ।
         </p>
       </div>
 
@@ -2508,7 +2500,7 @@
       <div class="mt-5 text-center">
         <a
           id="appPopupDownloadBtn"
-          href="https://github.com/GaonRasoi/GaonRasoi.github.io/releases/latest/download/GaonRasoi.apk"
+          href="https://github.com/GaonRasoi/GaonRasoi.github.io/releases/latest/download/HaatLo.apk"
           rel="noopener noreferrer"
           class="block w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white text-center text-[15px] font-extrabold shadow-md shadow-orange-200 transition active:scale-[0.98]"
         >ऐप इंस्टॉल करें</a>
@@ -2694,6 +2686,56 @@
     </div>
   </div>
 
+  <div id="customerAuthModal" class="hidden fixed inset-0 z-[200] bg-slate-950/70 p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="customerAuthTitle">
+    <div class="max-w-md mx-auto mt-8 rounded-3xl bg-white shadow-2xl border border-orange-100 overflow-hidden">
+      <div class="bg-gradient-to-r from-orange-600 to-amber-500 text-white p-4 flex items-start justify-between gap-3">
+        <div><h2 id="customerAuthTitle" class="font-black text-lg">HaatLo में सुरक्षित लॉगिन</h2><p class="text-xs text-orange-50 mt-1">ऑर्डर और आपकी हिस्ट्री सुरक्षित रखने के लिए</p></div>
+        <button id="customerAuthCloseBtn" type="button" class="rounded-lg bg-white/15 px-3 py-1 text-xl leading-none" aria-label="Close">×</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3">
+        <div id="customerAuthError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-bold p-3"></div>
+        <div id="customerGooglePanel" class="space-y-3">
+          <p class="text-sm text-slate-700 font-semibold">पहली बार ऑर्डर करने से पहले Google खाते से जारी रखें।</p>
+          <button id="customerNativeGoogleBtn" type="button" class="hidden w-full rounded-xl border border-slate-300 bg-white py-3 font-extrabold text-slate-800">Continue with Google</button>
+          <div id="customerGoogleButton" class="min-h-11 flex justify-center"></div>
+          <button id="customerShowLoginBtn" type="button" class="w-full text-sm font-bold text-orange-700 underline">पहले से अकाउंट है? मोबाइल नंबर और पासवर्ड से लॉगिन</button>
+        </div>
+        <div id="customerProfilePanel" class="hidden space-y-3">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-800"><span id="customerGoogleProfileLabel"></span></div>
+          <label class="block text-xs font-extrabold text-slate-700">आपका नाम<input id="customerAuthName" maxlength="100" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="पूरा नाम" /></label>
+          <label class="block text-xs font-extrabold text-slate-700">10 अंकों का मोबाइल नंबर<input id="customerAuthPhone" inputmode="numeric" type="tel" maxlength="14" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="मोबाइल नंबर" /></label>
+          <button id="customerPhoneHintBtn" type="button" class="hidden w-full rounded-xl border border-emerald-300 bg-emerald-50 py-2.5 text-sm font-extrabold text-emerald-800">📱 SIM से नंबर चुनें</button>
+          <label class="block text-xs font-extrabold text-slate-700">सुरक्षा पासवर्ड<input id="customerAuthPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="कम से कम 8 अक्षर" /></label>
+          <label class="block text-xs font-extrabold text-slate-700">पासवर्ड दोबारा लिखें<input id="customerAuthPassword2" type="password" autocomplete="new-password" minlength="8" maxlength="72" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="पासवर्ड की पुष्टि" /></label>
+          <button id="customerCompleteProfileBtn" type="button" class="w-full rounded-xl bg-orange-600 hover:bg-orange-700 py-3 text-white font-black">अकाउंट बनाएं और आगे बढ़ें</button>
+          <button id="customerBackGoogleBtn" type="button" class="w-full text-sm font-bold text-slate-500">वापस</button>
+        </div>
+        <div id="customerLoginPanel" class="hidden space-y-3">
+          <h3 class="font-black text-slate-900">मोबाइल नंबर से लॉगिन</h3>
+          <input id="customerLoginPhone" inputmode="numeric" type="tel" maxlength="14" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="10 अंकों का मोबाइल नंबर" />
+          <button id="customerLoginPhoneHintBtn" type="button" class="hidden w-full rounded-xl border border-emerald-300 bg-emerald-50 py-2.5 text-sm font-extrabold text-emerald-800">📱 SIM से नंबर चुनें</button>
+          <input id="customerLoginPassword" type="password" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="पासवर्ड" />
+          <button id="customerLoginBtn" type="button" class="w-full rounded-xl bg-slate-900 py-3 text-white font-black">लॉगिन करें</button>
+          <button id="customerForgotBtn" type="button" class="w-full text-sm font-bold text-orange-700 underline">पासवर्ड भूल गए?</button>
+          <button id="customerBackLoginBtn" type="button" class="w-full text-sm font-bold text-slate-500">Google से लॉगिन पर वापस</button>
+        </div>
+        <div id="customerForgotPanel" class="hidden space-y-3">
+          <h3 class="font-black text-slate-900">मूल डिवाइस से पासवर्ड रीसेट</h3>
+          <input id="customerForgotPhone" inputmode="numeric" type="tel" maxlength="14" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="रजिस्टर्ड मोबाइल नंबर" />
+          <button id="customerForgotPhoneHintBtn" type="button" class="hidden w-full rounded-xl border border-emerald-300 bg-emerald-50 py-2.5 text-sm font-extrabold text-emerald-800">📱 SIM से नंबर चुनें</button>
+          <button id="customerCaptchaRequestBtn" type="button" class="w-full rounded-xl bg-slate-100 py-2.5 font-bold">सिक्योरिटी कोड लें</button>
+          <div id="customerCaptchaWrap" class="hidden space-y-2">
+            <div id="customerCaptchaQuestion" class="rounded-lg bg-amber-50 p-2 text-center font-black"></div>
+            <input id="customerCaptchaAnswer" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="सिक्योरिटी कोड का जवाब" />
+            <input id="customerResetPassword" type="password" minlength="8" maxlength="72" class="w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="नया पासवर्ड (कम से कम 8 अक्षर)" />
+            <button id="customerResetPasswordBtn" type="button" class="w-full rounded-xl bg-orange-600 py-2.5 text-white font-black">पासवर्ड बदलें</button>
+          </div>
+          <button id="customerBackForgotBtn" type="button" class="w-full text-sm font-bold text-slate-500">लॉगिन पर वापस</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* Storage safety shim: if localStorage/sessionStorage is blocked (private mode, some WebViews), fall back to in-memory storage so the app never crashes at load. */
     (function () {
@@ -2844,9 +2886,9 @@
         footerBrandSub: "खोह और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।",
         footerCallLabel: "कॉल करें",
         footerLinksTitle: "महत्वपूर्ण जानकारी व नीतियाँ",
-        footerCopyrightText: "© 2026 Khoh गाँव रसोई (Gaon Rasoi) • सर्वाधिकार सुरक्षित • Developed by Pawan Verma",
+        footerCopyrightText: "© 2026 HaatLo (हाटलो) • सर्वाधिकार सुरक्षित",
         footerPaymentText: "💵 कैश (COD) एवं 📲 UPI उपलब्ध",
-        legalModalSubtitle: "Khoh गाँव रसोई • आधिकारिक जानकारी व नीतियाँ",
+        legalModalSubtitle: "हाटलो (HaatLo) • आधिकारिक जानकारी व नीतियाँ",
         legalDoneBtnText: "बंद करें",
         legalTabAbout: "🏠 हमारे बारे में",
         legalTabContact: "📞 संपर्क करें",
@@ -2905,14 +2947,14 @@
         phPhone: "जैसे: 9876543210",
         lblAddress: "गाँव का पता (मोहल्ला / गली / पास की पहचान) *",
         phAddress: "उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला",
-        lblCustNote: "खाना बनाने का विशेष निर्देश (वैकल्पिक)",
+        lblCustNote: "ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)",
         phCustNote: "जैसे: कम तीखा, एक्स्ट्रा हरी चटनी",
         errInvalidName: "कृपया सही नाम लिखें (कम से कम 2 अक्षर)।",
         errInvalidPhone: "कृपया 6, 7, 8 या 9 से शुरू होने वाला 10 अंकों का सही भारतीय मोबाइल नंबर डालें।",
         errInvalidAddress: "कृपया अपना पूरा मोहल्ला / गली / पास की पहचान लिखें।",
         errShopClosed: "दुकान अभी बंद है, इसलिए ऑर्डर नहीं लिया जा सकता।",
         errBlocked: "इस मोबाइल नंबर को ऑर्डर करने से ब्लॉक किया गया है।",
-        lblCustPin: "अपना 4-अंकों का ऑर्डर पासकोड 🔑 * (बैंक/UPI पिन नहीं)",
+        lblCustPin: "ऑर्डर पासकोड",
         custPinHintNew: "पहली बार? कोई भी 4 अंक लिखें (जैसे जन्म-साल 2005) — इससे आपके ऑर्डर की हिस्ट्री सुरक्षित रहेगी।",
         custPinHintVerify: "इस नंबर का 4-अंकों का पासकोड पहले से बना है — वही 4 अंक लिखें।",
         custPinVerified: "✅ पासकोड वेरिफाइड — अब पासकोड डालने की ज़रूरत नहीं।",
@@ -2936,12 +2978,12 @@
         adminPinPrompt: "इस ग्राहक के लिए नया 4-अंकों का पासकोड डालें (खाली छोड़ने पर रैंडम बनेगा):",
         adminPinUpdated: (pin) => `✅ ग्राहक पासकोड सेट: ${pin}`,
         copyPinBtn: "कॉपी",
-        shareGps: "📍 5–10m लाइव GPS लें",
+        shareGps: "📍 अपनी सही लोकेशन ऑटो-पकड़ें",
         gpsFetching: "📡 5 से 10 मीटर सटीक सैटेलाइट GPS लॉक किया जा रहा है...",
-        gpsHint: "🎯 ऑर्डर लगाने के लिए 5 से 10 मीटर की सटीक GPS लोकेशन अनिवार्य है!",
+        gpsHint: "नई लोकेशन के लिए अपनी सही जगह चुनें; सेव पता हो तो उसे चुनें।",
         gpsSkyTip2: "📡 5–10 मीटर की सटीक लोकेशन नहीं आ रही? कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!",
         gpsOpenSky30sMsg: "🌤️ कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए! (जब तक 5 से 10 मीटर की एक्यूरेसी नहीं आती, ऑर्डर नहीं लगेगा)",
-        gpsNeededToOrder: "📍 ऑर्डर लगाने के लिए 5 से 10 मीटर की सटीक लोकेशन ज़रूरी है — नीचे लाइव GPS जाँचा जा रहा है...",
+        gpsNeededToOrder: "📍 नई लोकेशन चुनने के लिए नीचे अपनी जगह की पुष्टि करें।",
         gpsSuccess: "✅ 5–10m पक्की लोकेशन लॉक:",
         gpsUnsupported: "आपके ब्राउज़र में GPS लोकेशन उपलब्ध नहीं है।",
         gpsDenied: "GPS अनुमति बंद है। कृपया फ़ोन/ब्राउज़र में Location चालू (Allow) करें।",
@@ -2980,7 +3022,7 @@
         successCancelledTitle: "ऑर्डर कैंसल कर दिया गया",
         successGreeting: (name) => `धन्यवाद ${name} जी! 🙏`,
         successEtaHeadline: "20 से 35 मिनट में डिलीवरी!",
-        successSubtitle: "आपका ऑर्डर तैयार हो रहा है और लगभग 20 से 35 मिनट के भीतर आपके पते पर पहुँचा दिया जाएगा।",
+        successSubtitle: "आपका सामान दुकान पर पैक हो रहा है और लगभग 20 से 35 मिनट में पहुँच जाएगा.",
         successCancelledSubtitle: "यह ऑर्डर 5 मिनट के भीतर आपकी रिक्वेस्ट पर कैंसल कर दिया गया है।",
         recentEtaLine: "🛵 आपका ऑर्डर लगभग 20 से 35 मिनट में डिलीवर कर दिया जाएगा",
         orderNumber: "ऑर्डर नंबर",
@@ -3008,7 +3050,7 @@
         adminLoginDesc: "डैशबोर्ड खोलने के लिए एडमिन पासवर्ड दर्ज करें।",
         adminLoginBtn: "लॉगिन करें",
         adminLoginChecking: "जाँच हो रही है...",
-        adminHeaderTitle: "गाँव रसोई - एडमिन पैनल",
+        adminHeaderTitle: "हाटलो (HaatLo) — एडमिन पैनल",
         autoRefreshOn: "ऑटो-अलर्ट: चालू",
         autoRefreshOff: "ऑटो-अलर्ट: बंद",
         logout: "लॉगआउट",
@@ -3239,9 +3281,9 @@
         footerBrandSub: "Fast, reliable & affordable home food delivery in Khoh and nearby areas.",
         footerCallLabel: "Call Us",
         footerLinksTitle: "Essential Pages & Policies",
-        footerCopyrightText: "© 2026 Khoh Gaon Rasoi • All Rights Reserved • Developed by Pawan Verma",
+        footerCopyrightText: "© 2026 HaatLo (हाटलो) • All Rights Reserved",
         footerPaymentText: "💵 Cash on Delivery (COD) & 📲 UPI",
-        legalModalSubtitle: "Khoh Gaon Rasoi • Official Information & Policies",
+        legalModalSubtitle: "HaatLo (हाटलो) • Official Information & Policies",
         legalDoneBtnText: "Close",
         legalTabAbout: "🏠 About Us",
         legalTabContact: "📞 Contact Us",
@@ -3300,14 +3342,14 @@
         phPhone: "e.g., 9876543210",
         lblAddress: "Village Address (Mohalla / Gali / Near Landmark) *",
         phAddress: "e.g., Near Shiv Mandir, Bada Mohalla",
-        lblCustNote: "Special Cooking Note (Optional)",
+        lblCustNote: "Order instructions (Optional)",
         phCustNote: "e.g., Less spicy, extra green chutney",
         errInvalidName: "Please enter a valid name (at least 2 characters).",
         errInvalidPhone: "Please enter a valid 10-digit Indian mobile number starting with 6-9.",
         errInvalidAddress: "Please enter your Mohalla / Gali / Landmark address.",
         errShopClosed: "Shop is currently closed. Orders cannot be placed right now.",
         errBlocked: "This phone number has been blocked from placing orders.",
-        lblCustPin: "Your 4-Digit Order Passcode 🔑 * (Never enter Bank/UPI PIN)",
+        lblCustPin: "Order passcode",
         custPinHintNew: "First time? Pick any 4 digits (e.g. birth year 2005) — keeps your order history private.",
         custPinHintVerify: "A 4-digit passcode is set for this number — enter the same 4 digits.",
         custPinVerified: "✅ Passcode verified — no need to enter again.",
@@ -3331,12 +3373,12 @@
         adminPinPrompt: "Enter new 4-digit passcode for customer (leave blank for random):",
         adminPinUpdated: (pin) => `✅ Customer passcode set: ${pin}`,
         copyPinBtn: "Copy",
-        shareGps: "📍 Get 5–10m Live GPS",
+        shareGps: "📍 Automatically detect my location",
         gpsFetching: "📡 Locking strict 5–10m satellite GPS accuracy...",
-        gpsHint: "🎯 Strict 5–10 meter GPS accuracy is mandatory before an order can be placed!",
+        gpsHint: "Choose your location for a new address, or select a saved address.",
         gpsSkyTip2: "📡 Accuracy not 5–10m yet? Please step outside under open sky for just 10 seconds!",
         gpsOpenSky30sMsg: "🌤️ Please step outside under open sky for just 10 seconds! (Orders require 5–10m GPS accuracy)",
-        gpsNeededToOrder: "📍 Strict 5–10 meter GPS accuracy is required to place an order — locking live GPS below...",
+        gpsNeededToOrder: "📍 Confirm your location below to use a new address.",
         gpsSuccess: "✅ 5–10m Exact Location Locked:",
         gpsUnsupported: "GPS Geolocation is not supported in your browser.",
         gpsDenied: "GPS permission denied. Please allow Location in phone/browser settings.",
@@ -3375,7 +3417,7 @@
         successCancelledTitle: "Order Cancelled",
         successGreeting: (name) => `Thank you, ${name}! 🙏`,
         successEtaHeadline: "Delivery in 20 to 35 Minutes!",
-        successSubtitle: "Your fresh food is being prepared and will be delivered to your doorstep in approximately 20 to 35 minutes.",
+        successSubtitle: "Your items are being packed at the shop and should arrive in approximately 20 to 35 minutes.",
         successCancelledSubtitle: "This order was cancelled at your request within the 5-minute window.",
         recentEtaLine: "🛵 Your order will be delivered in approximately 20 to 35 minutes",
         orderNumber: "Order Number",
@@ -3403,7 +3445,7 @@
         adminLoginDesc: "Enter the admin password to access the store dashboard.",
         adminLoginBtn: "Login",
         adminLoginChecking: "Verifying...",
-        adminHeaderTitle: "Gaon Rasoi - Admin Panel",
+        adminHeaderTitle: "HaatLo Admin Panel",
         autoRefreshOn: "Auto-Alert: ON",
         autoRefreshOff: "Auto-Alert: OFF",
         logout: "Logout",
@@ -3700,6 +3742,8 @@
       customerOrders: safeStorageJson("gr_customer_orders", []),
       customerPhone: localStorage.getItem("gr_customer_phone") || "",
       customerPinSession: safeStorageJson("gr_customer_pin_session_v1", null),
+      customerSession: safeStorageJson("haatlo_customer_session_v1", null),
+      customerProfile: safeStorageJson("haatlo_customer_profile_v1", null),
       needsPin: false,
       pinHasPin: false,
       pinLocked: false,
@@ -3861,7 +3905,7 @@
       const lazyAttr = opts.lazy ? ' loading="lazy" fetchpriority="low"' : "";
       const imgAttrs = `${lazyAttr} decoding="async"`;
       const imgIdAttr = opts.singleId ? ` id="${escapeHtml(opts.singleId)}"` : "";
-      const safeAlt = escapeHtml(altText || "GaonRasoi");
+      const safeAlt = escapeHtml(altText || "HaatLo");
       const imgCls = (u) => {
         if (isPackagedProductImg(u)) {
           return isModal ? "w-full h-full object-contain p-2 bg-white" : "w-full h-full object-contain p-1 bg-white";
@@ -3996,7 +4040,7 @@
     // -------------------------------------------------------------------------
     // PHONEPE-STYLE HINDI VOICE SOUNDBOX + HIGH-POWER SIREN + WAKELOCK ENGINE
     // Speaks exact ₹ amount in Hindi ("ध्यान दीजिए! 60 रुपये का नया ऑर्डर आया है...")
-    // Works in Chrome (speechSynthesis + WebPush) AND GaonRasoi APK (24x7 Native Foreground TTS)!
+    // Works in Chrome (speechSynthesis + WebPush) AND HaatLo APK (24x7 Native Foreground TTS)!
     // -------------------------------------------------------------------------
     let _sirenIntervalId = null;
     let _sirenAudioCtx = null;
@@ -4092,7 +4136,7 @@
       if (explicitPref === "0") return false;
       if (explicitPref === "1") return true;
       if (isAdminBgOrderNotifEnabled()) return true;
-      if (hasNativeSoundbox) return true; // Default ON inside GaonRasoi APK once logged in
+      if (hasNativeSoundbox) return true; // Default ON inside HaatLo APK once logged in
       return true; // Dashboard soundbox voice ON by default when panel open
     }
 
@@ -4298,7 +4342,7 @@
         if ("mediaSession" in navigator && window.MediaMetadata) {
           try {
             navigator.mediaSession.metadata = new MediaMetadata({
-              title: "गाँव रसोई 24×7 ऑर्डर साउंडबॉक्स सक्रिय",
+              title: "हाटलो 24×7 ऑर्डर साउंडबॉक्स सक्रिय",
               artist: "नया ऑर्डर आते ही हिंदी आवाज़ बोलेगी",
             });
           } catch {}
@@ -4624,7 +4668,7 @@
     function speakHindiOrderSoundbox(hindiText) {
       const cleanTxt = String(hindiText || "").trim();
       if (!cleanTxt) return;
-      // 1) Inside GaonRasoi APK -> use Native Android TextToSpeech on USAGE_ALARM stream
+      // 1) Inside HaatLo APK -> use Native Android TextToSpeech on USAGE_ALARM stream
       try {
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.speakHindiLoud === "function") {
           window.GaonRasoiNative.speakHindiLoud(cleanTxt);
@@ -4789,6 +4833,8 @@
           deliveryCharge: state.settings.deliveryCharge,
           freeDeliveryAbove: state.settings.freeDeliveryAbove,
           minOrderAmount: state.settings.minOrderAmount,
+          openHoursHi: state.settings.openHoursHi,
+          openHoursEn: state.settings.openHoursEn,
         };
       }
       return null;
@@ -5053,7 +5099,7 @@
           ? customerPlatformFeeMrp - customerPlatformFee
           : 0;
       const handlingSavings = totalItems > 0 && handlingFee > 0 && handlingFee < 7 ? 7 - handlingFee : 0;
-      const totalSavings = mrpSavings + discountAmount + deliverySavings + platformSavings + handlingSavings;
+      const totalSavings = mrpSavings + discountAmount + deliverySavings + platformSavings;
 
       const total =
         Math.max(0, subtotal - discountAmount) +
@@ -5118,6 +5164,245 @@
         localStorage.setItem("gr_customer_pin_session_v1", JSON.stringify(state.customerPinSession));
       } catch {}
     }
+
+    const CUSTOMER_GOOGLE_WEB_CLIENT_ID = "635477919114-gg70nvjh5okalcsmuspd6uo1c4qiemhg.apps.googleusercontent.com";
+    let pendingCustomerGoogleCredential = "";
+    let pendingCustomerGoogleNonce = "";
+    let pendingCustomerDeviceKey = "";
+    let pendingCustomerGoogleProfile = null;
+    let pendingCheckoutAfterAuth = false;
+    let resetChallengeId = "";
+    let selectedSavedAddressId = "";
+    let useLastDeliveredLocation = false;
+
+    function getCustomerSessionToken() {
+      const session = state.customerSession || safeStorageJson("haatlo_customer_session_v1", null);
+      return session && typeof session.token === "string" ? session.token : "";
+    }
+    function saveCustomerSession(token, profile) {
+      state.customerSession = { token, savedAt: Date.now() };
+      state.customerProfile = profile || {};
+      try {
+        localStorage.setItem("haatlo_customer_session_v1", JSON.stringify(state.customerSession));
+        localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile));
+      } catch {}
+      if (profile?.phone) document.getElementById("custPhone").value = profile.phone;
+      if (profile?.customerName) document.getElementById("custName").value = profile.customerName;
+    }
+    async function getCustomerDeviceKey(googleSub = "") {
+      if (window.HaatLoNative && typeof window.HaatLoNative.getDeviceKey === "function") {
+        const nativeKey = String(window.HaatLoNative.getDeviceKey() || "").toLowerCase();
+        if (/^[a-f0-9]{64}$/.test(nativeKey)) return nativeKey;
+      }
+      let seed = "";
+      try {
+        seed = localStorage.getItem("haatlo_device_seed_v1") || "";
+        if (!seed) { seed = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random()}_${Math.random()}`; localStorage.setItem("haatlo_device_seed_v1", seed); }
+      } catch { seed = `${navigator.userAgent}|${screen.width}x${screen.height}|${Intl.DateTimeFormat().resolvedOptions().timeZone}`; }
+      const material = `${seed}|${navigator.userAgent}|${navigator.language}|${screen.width}x${screen.height}|${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+      const bytes = new TextEncoder().encode(material);
+      const digest = await crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest)).map((x) => x.toString(16).padStart(2, "0")).join("");
+    }
+    function setCustomerAuthError(message) {
+      const el = document.getElementById("customerAuthError");
+      if (!el) return;
+      el.textContent = message || "";
+      el.classList.toggle("hidden", !message);
+    }
+    function showCustomerAuthPanel(panel) {
+      ["customerGooglePanel", "customerProfilePanel", "customerLoginPanel", "customerForgotPanel"].forEach((id) => document.getElementById(id)?.classList.toggle("hidden", id !== panel));
+      setCustomerAuthError("");
+    }
+    function showCustomerAuthModal(continueCheckout = false) {
+      pendingCheckoutAfterAuth = Boolean(continueCheckout);
+      document.getElementById("customerAuthModal")?.classList.remove("hidden");
+      const nativeGoogle = !!(window.HaatLoNative && typeof window.HaatLoNative.startGoogleSignIn === "function");
+      document.getElementById("customerNativeGoogleBtn")?.classList.toggle("hidden", !nativeGoogle);
+      document.getElementById("customerGoogleButton")?.classList.toggle("hidden", nativeGoogle);
+      ["customerPhoneHintBtn", "customerLoginPhoneHintBtn", "customerForgotPhoneHintBtn"].forEach((id) => document.getElementById(id)?.classList.toggle("hidden", !window.HaatLoNative));
+      const phoneInputs = ["customerAuthPhone", "customerLoginPhone", "customerForgotPhone", "custPhone"].map((id) => document.getElementById(id)).filter(Boolean);
+      if (window.HaatLoNative) phoneInputs.forEach((input) => { input.readOnly = true; input.inputMode = "none"; input.placeholder = "SIM से नंबर चुनें"; });
+      showCustomerAuthPanel("customerGooglePanel");
+      if (!nativeGoogle) loadGoogleIdentityButton();
+    }
+    function hideCustomerAuthModal() { document.getElementById("customerAuthModal")?.classList.add("hidden"); }
+    async function loadGoogleIdentityButton() {
+      const draw = async () => {
+        if (!window.google?.accounts?.id) return;
+        try {
+          pendingCustomerDeviceKey = await getCustomerDeviceKey();
+          const challenge = await apiFetch("/api/customers/google-nonce", { method: "POST", body: JSON.stringify({ deviceKey: pendingCustomerDeviceKey }) });
+          pendingCustomerGoogleNonce = challenge.nonce;
+          window.google.accounts.id.initialize({ client_id: CUSTOMER_GOOGLE_WEB_CLIENT_ID, nonce: pendingCustomerGoogleNonce, callback: onCustomerGoogleCredential, auto_select: true, cancel_on_tap_outside: false });
+          const mount = document.getElementById("customerGoogleButton");
+          if (mount) { mount.innerHTML = ""; window.google.accounts.id.renderButton(mount, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", width: Math.min(320, window.innerWidth - 56) }); }
+        } catch (err) { setCustomerAuthError(err.message || "सुरक्षित Google साइन-इन तैयार नहीं हुआ।"); }
+      };
+      if (window.google?.accounts?.id) return draw();
+      if (!document.getElementById("google-identity-services-script")) {
+        const script = document.createElement("script"); script.id = "google-identity-services-script"; script.src = "https://accounts.google.com/gsi/client"; script.async = true; script.defer = true; script.onload = draw; script.onerror = () => setCustomerAuthError("Google लॉगिन लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।"); document.head.appendChild(script);
+      } else setTimeout(draw, 300);
+    }
+    async function startNativeCustomerGoogleSignIn() {
+      try {
+        pendingCustomerDeviceKey = await getCustomerDeviceKey();
+        const challenge = await apiFetch("/api/customers/google-nonce", { method: "POST", body: JSON.stringify({ deviceKey: pendingCustomerDeviceKey }) });
+        pendingCustomerGoogleNonce = challenge.nonce;
+        window.HaatLoNative?.startGoogleSignIn?.(pendingCustomerGoogleNonce);
+      } catch (err) { setCustomerAuthError(err.message || "सुरक्षित Google साइन-इन तैयार नहीं हुआ।"); }
+    }
+    async function onCustomerGoogleCredential(response) {
+      const credential = response?.credential || "";
+      if (!credential) return setCustomerAuthError("Google से पहचान नहीं मिली। फिर कोशिश करें।");
+      await finishGoogleCredential(credential, pendingCustomerGoogleNonce);
+    }
+    async function finishGoogleCredential(credential, nonce = "") {
+      try {
+        setCustomerAuthError("");
+        pendingCustomerGoogleCredential = credential;
+        pendingCustomerGoogleNonce = nonce || pendingCustomerGoogleNonce;
+        pendingCustomerDeviceKey = await getCustomerDeviceKey();
+        const result = await apiFetch("/api/customers/google-auth", { method: "POST", body: JSON.stringify({ credential, nonce: pendingCustomerGoogleNonce, deviceKey: pendingCustomerDeviceKey }) });
+        if (result.customerSession) return await finishCustomerAuth(result.customerSession, result.profile);
+        pendingCustomerGoogleProfile = result.googleProfile || {};
+        document.getElementById("customerAuthName").value = pendingCustomerGoogleProfile.name || "";
+        document.getElementById("customerGoogleProfileLabel").textContent = `${pendingCustomerGoogleProfile.name || "Google उपयोगकर्ता"} • ${pendingCustomerGoogleProfile.email || ""}`;
+        showCustomerAuthPanel("customerProfilePanel");
+        if (window.HaatLoNative) window.HaatLoNative.requestPhoneNumberHint?.();
+      } catch (err) { setCustomerAuthError(err.message || "Google लॉगिन पूरा नहीं हो सका।"); }
+    }
+    function renderCustomerSavedAddresses(profile, selectLast = false) {
+      const wrap = document.getElementById("savedAddressWrap");
+      const select = document.getElementById("savedAddressSelect");
+      if (!wrap || !select) return;
+      const saved = Array.isArray(profile?.savedAddresses) ? profile.savedAddresses : [];
+      const last = profile?.lastDelivered;
+      const opts = ['<option value="new">नई लोकेशन चुनें</option>'];
+      if (last?.gpsLocation?.lat != null && last?.gpsLocation?.lng != null) opts.push(`<option value="last">पिछली डिलीवर लोकेशन${last.address ? ` — ${escapeHtml(last.address)}` : ""}</option>`);
+      saved.forEach((a) => opts.push(`<option value="addr:${escapeHtml(String(a._id || ""))}">${escapeHtml(a.label || "सेव किया पता")} — ${escapeHtml(a.address || "")}</option>`));
+      select.innerHTML = opts.join("");
+      wrap.classList.toggle("hidden", !(last?.gpsLocation || saved.length));
+      if (selectLast && last?.gpsLocation?.lat != null) select.value = "last";
+      if (select.value && select.value !== "new") select.dispatchEvent(new Event("change"));
+    }
+    function selectCheckoutSavedAddress(value) {
+      selectedSavedAddressId = ""; useLastDeliveredLocation = false;
+      const profile = state.customerProfile || {};
+      const last = profile.lastDelivered;
+      if (value === "last" && last?.gpsLocation?.lat != null && last?.gpsLocation?.lng != null) {
+        useLastDeliveredLocation = true;
+        document.getElementById("custName").value = last.customerName || profile.customerName || "";
+        document.getElementById("custPhone").value = last.phone || profile.phone || "";
+        document.getElementById("custAddress").value = last.address || "";
+        state.gps = { lat: Number(last.gpsLocation.lat), lng: Number(last.gpsLocation.lng), accuracy: 10, lockedAt: Date.now(), mapLink: last.gpsLocation.mapLink || `https://maps.google.com/?q=${last.gpsLocation.lat},${last.gpsLocation.lng}`, savedLocation: true };
+      } else if (String(value || "").startsWith("addr:")) {
+        const id = String(value).slice(5);
+        const address = (profile.savedAddresses || []).find((a) => String(a._id) === id);
+        if (address) {
+          selectedSavedAddressId = id;
+          document.getElementById("custName").value = profile.customerName || document.getElementById("custName").value;
+          document.getElementById("custPhone").value = profile.phone || document.getElementById("custPhone").value;
+          document.getElementById("custAddress").value = address.address || "";
+          state.gps = { lat: Number(address.lat), lng: Number(address.lng), accuracy: 10, lockedAt: Date.now(), mapLink: `https://maps.google.com/?q=${address.lat},${address.lng}`, savedLocation: true };
+        }
+      } else {
+        if (state.gps?.savedLocation) state.gps = null;
+      }
+      syncConfirmedGpsUI();
+    }
+    document.getElementById("savedAddressSelect")?.addEventListener("change", (event) => {
+      selectCheckoutSavedAddress(event.target.value);
+      document.getElementById("removeSavedAddressBtn")?.classList.toggle("hidden", !String(event.target.value || "").startsWith("addr:"));
+    });
+    document.getElementById("removeSavedAddressBtn")?.addEventListener("click", async () => {
+      try {
+        if (!selectedSavedAddressId) return;
+        const result = await apiFetch(`/api/customers/addresses/${encodeURIComponent(selectedSavedAddressId)}`, { method: "DELETE" });
+        state.customerProfile.savedAddresses = result.savedAddresses || (state.customerProfile?.savedAddresses || []).filter((a) => String(a._id) !== String(selectedSavedAddressId));
+        selectedSavedAddressId = ""; state.gps = null;
+        renderCustomerSavedAddresses(state.customerProfile, false);
+        syncConfirmedGpsUI();
+        showToast("पता हटाया गया।", "info");
+      } catch (err) { showToast(err.message || "पता हटाया नहीं जा सका।", true); }
+    });
+
+    async function finishCustomerAuth(token, profile) {
+      saveCustomerSession(token, profile);
+      hideCustomerAuthModal();
+      try {
+        const p = await apiFetch("/api/customers/profile");
+        state.customerProfile = p.profile || profile || {};
+        try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+        renderCustomerSavedAddresses(state.customerProfile, true);
+        const last = state.customerProfile.lastDelivered;
+        if (last) {
+          document.getElementById("custName").value = last.customerName || state.customerProfile.customerName || "";
+          document.getElementById("custPhone").value = last.phone || state.customerProfile.phone || "";
+          if (!document.getElementById("custAddress").value.trim()) document.getElementById("custAddress").value = last.address || "";
+          if (last.gpsLocation?.lat != null && last.gpsLocation?.lng != null) {
+            state.gps = { lat: Number(last.gpsLocation.lat), lng: Number(last.gpsLocation.lng), accuracy: Number(last.gpsLocation.accuracy || 10), lockedAt: Date.now(), mapLink: last.gpsLocation.mapLink || `https://maps.google.com/?q=${last.gpsLocation.lat},${last.gpsLocation.lng}`, savedLocation: true };
+            syncConfirmedGpsUI();
+          }
+        }
+      } catch {}
+      if (pendingCheckoutAfterAuth) { pendingCheckoutAfterAuth = false; document.getElementById("checkoutForm")?.requestSubmit(); }
+    }
+    async function finishCustomerProfile() {
+      try {
+        const name = document.getElementById("customerAuthName").value.trim();
+        const phone = normalizeIndianPhone(document.getElementById("customerAuthPhone").value);
+        const password = document.getElementById("customerAuthPassword").value;
+        const password2 = document.getElementById("customerAuthPassword2").value;
+        if (!name || !phone) throw new Error("नाम और सही मोबाइल नंबर आवश्यक हैं।");
+        if (password.length < 8) throw new Error("पासवर्ड कम से कम 8 अक्षरों का रखें।");
+        if (password !== password2) throw new Error("दोनों पासवर्ड मेल नहीं खाते।");
+        const result = await apiFetch("/api/customers/register", { method: "POST", body: JSON.stringify({ credential: pendingCustomerGoogleCredential, nonce: pendingCustomerGoogleNonce, deviceKey: pendingCustomerDeviceKey || await getCustomerDeviceKey(), customerName: name, phone, password }) });
+        await finishCustomerAuth(result.customerSession, result.profile);
+      } catch (err) { setCustomerAuthError(err.message || "अकाउंट सेटअप नहीं हो सका।"); }
+    }
+    async function loginCustomerWithPassword() {
+      try {
+        const phone = normalizeIndianPhone(document.getElementById("customerLoginPhone").value);
+        const password = document.getElementById("customerLoginPassword").value;
+        if (!phone || !password) throw new Error("मोबाइल नंबर और पासवर्ड भरें।");
+        const deviceKey = await getCustomerDeviceKey();
+        const result = await apiFetch("/api/customers/login", { method: "POST", body: JSON.stringify({ phone, password, deviceKey }) });
+        await finishCustomerAuth(result.customerSession, result.profile);
+      } catch (err) { setCustomerAuthError(err.message || "लॉगिन नहीं हो सका।"); }
+    }
+    async function requestCustomerResetChallenge() {
+      try {
+        const phone = normalizeIndianPhone(document.getElementById("customerForgotPhone").value);
+        if (!phone) throw new Error("रजिस्टर्ड मोबाइल नंबर भरें।");
+        const deviceKey = await getCustomerDeviceKey();
+        const result = await apiFetch("/api/customers/password-reset/challenge", { method: "POST", body: JSON.stringify({ phone, deviceKey }) });
+        resetChallengeId = result.challengeId;
+        document.getElementById("customerCaptchaQuestion").textContent = `सिक्योरिटी कोड: ${result.question}`;
+        document.getElementById("customerCaptchaWrap").classList.remove("hidden");
+        setCustomerAuthError("");
+      } catch (err) { setCustomerAuthError(err.message || "रीसेट केवल रजिस्टर्ड मूल डिवाइस से संभव है।"); }
+    }
+    async function resetCustomerPassword() {
+      try {
+        const phone = normalizeIndianPhone(document.getElementById("customerForgotPhone").value);
+        const newPassword = document.getElementById("customerResetPassword").value;
+        const captchaAnswer = document.getElementById("customerCaptchaAnswer").value;
+        const deviceKey = await getCustomerDeviceKey();
+        await apiFetch("/api/customers/password-reset", { method: "POST", body: JSON.stringify({ phone, deviceKey, challengeId: resetChallengeId, captchaAnswer, newPassword }) });
+        resetChallengeId = ""; document.getElementById("customerLoginPhone").value = phone; showCustomerAuthPanel("customerLoginPanel"); setCustomerAuthError("पासवर्ड बदल गया। अब लॉगिन करें।");
+      } catch (err) { setCustomerAuthError(err.message || "पासवर्ड रीसेट नहीं हुआ।"); }
+    }
+    function requestNativePhoneHint() { window.HaatLoNative?.requestPhoneNumberHint?.(); }
+    window.HaatLoCallbacks = {
+      onPhonePicked(phone) {
+        const picked = normalizeIndianPhone(phone) || phone;
+        ["customerAuthPhone", "customerLoginPhone", "customerForgotPhone", "custPhone"].forEach((id) => { const input = document.getElementById(id); if (input) input.value = picked; });
+      },
+      onPhoneHintError() { setCustomerAuthError("SIM नंबर नहीं मिला। SIM चुनें या इस डिवाइस में Google Play सेवाएँ उपलब्ध हैं, यह जाँचें।"); },
+      onGoogleIdToken(token, nonce) { finishGoogleCredential(token, nonce || ""); },
+      onGoogleAuthError() { setCustomerAuthError("Google लॉगिन रद्द या असफल हुआ। फिर कोशिश करें।"); },
+    };
 
     function getCustomerPinSessionToken() {
       const sess = state.customerPinSession;
@@ -5293,6 +5578,8 @@
         if (tokVal) headers["X-Order-Token"] = tokVal;
         const pinTok = getCustomerPinSessionToken();
         if (pinTok) headers["X-Customer-Pin-Token"] = pinTok;
+        const customerTok = getCustomerSessionToken();
+        if (customerTok) headers["X-Customer-Session"] = customerTok;
       }
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 55000);
@@ -6058,6 +6345,8 @@
       document.getElementById("lblCustNote").textContent = t("lblCustNote");
       document.getElementById("custNote").placeholder = t("phCustNote");
       document.getElementById("shareGpsBtnText").textContent = t("shareGps");
+      const mapBtnTxt = document.getElementById("openMapPinBtnText");
+      if (mapBtnTxt) mapBtnTxt.textContent = state.lang === "hi" ? "🗺 नक्शे (Map) पर अपना घर चुनें" : "🗺 Choose your home on the map";
       if (!state.gpsWatchId) {
         document.getElementById("gpsStatusText").textContent = t("gpsHint");
       }
@@ -7326,6 +7615,9 @@
 
       const activeCartKey = makeCartKey(item._id, activeVar ? activeVar.vid : "");
       const qty = Number(state.cart[activeCartKey] || 0);
+      const detailShopMeta = item.shopId ? getShopMetaForCart(item.shopId) : state.settings;
+      const detailShopClosed = detailShopMeta && detailShopMeta.isOpen === false;
+      const detailOpenHours = (isHi ? detailShopMeta?.openHoursHi : detailShopMeta?.openHoursEn) || detailShopMeta?.openHoursHi || detailShopMeta?.openHoursEn || "";
       const primaryName = isHi ? item.nameHi : item.nameEn;
       const secondaryName = isHi ? item.nameEn : item.nameHi;
       const primaryDesc = (isHi ? item.descHi : item.descEn) || (isHi ? item.descEn : item.descHi) || t("pdNoDesc");
@@ -7501,7 +7793,9 @@
       }
 
       const actionWrap = document.getElementById("pdActionWrap");
-      if (!effInStock) {
+      if (detailShopClosed) {
+        actionWrap.innerHTML = `<span class="inline-flex flex-col items-center gap-1 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-500 text-sm font-bold opacity-75" aria-disabled="true">${state.lang === "hi" ? "दुकान बंद है" : "Shop is closed"}${detailOpenHours ? `<small class="font-semibold">${escapeHtml(detailOpenHours)}</small>` : ""}</span>`;
+      } else if (!effInStock) {
         actionWrap.innerHTML = `<span class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-500 text-sm font-bold">${escapeHtml(
           t("outOfStock")
         )}</span>`;
@@ -7688,7 +7982,12 @@
             : "";
 
           let actionHtml = "";
-          if (!item.inStock || (item.stockCount !== null && item.stockCount === 0)) {
+          const itemShopMeta = item.shopId ? getShopMetaForCart(item.shopId) : state.settings;
+          const itemShopClosed = itemShopMeta && itemShopMeta.isOpen === false;
+          const shopOpenHours = (state.lang === "hi" ? itemShopMeta?.openHoursHi : itemShopMeta?.openHoursEn) || itemShopMeta?.openHoursHi || itemShopMeta?.openHoursEn || "";
+          if (itemShopClosed) {
+            actionHtml = `<span class="inline-flex flex-col items-end gap-0.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-[10px] font-extrabold opacity-75" aria-disabled="true">${state.lang === "hi" ? "दुकान बंद" : "Shop closed"}${shopOpenHours ? `<small class="font-semibold">${escapeHtml(shopOpenHours)}</small>` : ""}</span>`;
+          } else if (!item.inStock || (item.stockCount !== null && item.stockCount === 0)) {
             actionHtml = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-xs font-bold">${escapeHtml(
               t("outOfStock")
             )}</span>`;
@@ -7716,7 +8015,7 @@
 
           return `<div data-open-item="${item._id}" role="button" tabindex="0"
             class="hl-product bg-white rounded-2xl p-3 border border-orange-100/80 hover:border-orange-300 shadow-sm flex gap-3 items-start cursor-pointer transition ${
-            !item.inStock ? "opacity-65" : ""
+            (!item.inStock || itemShopClosed) ? "opacity-60" : ""
           }">
             <div class="hl-product-media w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-white border border-orange-100/80 shrink-0 relative">
               ${mediaHtml}
@@ -8143,13 +8442,16 @@
         iconEl.textContent = "✅";
         document.getElementById("successTitle").textContent = t("successTitle");
         document.getElementById("successEtaHeadline").textContent = t("successEtaHeadline");
-        document.getElementById("successSubtitle").textContent = t("successSubtitle");
+        const successIsFood = String(ord.shopType || state.settings.shopType || "").toUpperCase() === "FOOD_BAKERY";
+        document.getElementById("successSubtitle").textContent = successIsFood
+          ? (state.lang === "hi" ? "आपका ताज़ा खाना तैयार हो रहा है और लगभग 20 से 35 मिनट में पहुँच जाएगा।" : "Your fresh food is being prepared and should arrive in 20 to 35 minutes.")
+          : (state.lang === "hi" ? "आपका सामान दुकान पर पैक हो रहा है और लगभग 20 से 35 मिनट में पहुँच जाएगा।" : "Your items are being packed at the shop and should arrive in 20 to 35 minutes.");
         etaBox.classList.remove("hidden");
       }
 
       const dcBox = document.getElementById("successDeliveryCodeBox");
       if (dcBox) {
-        const dcOk = !!ord.deliveryCode && ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(ord.status || "Pending");
+        const dcOk = !!ord.deliveryCode && ord.status === "Out for Delivery";
         dcBox.classList.toggle("hidden", !dcOk);
         if (dcOk) {
           const dcTxt = deliveryCodeText();
@@ -8171,7 +8473,7 @@
         ord.subtotal !== undefined
           ? ` (₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${
               ordExtraFees > 0 ? ` + ₹${ordExtraFees} शुल्क` : ""
-            } + ${Number(ord.deliveryCharge || 0) === 0 ? "FREE Del" : `₹${ord.deliveryCharge} Del`} • 0% GST)`
+            } + ${Number(ord.deliveryCharge || 0) === 0 ? "FREE Del" : `₹${ord.deliveryCharge} Del`} • बिना किसी अतिरिक्त टैक्स के)`
           : "";
       document.getElementById("successTotalVal").textContent = `₹${ord.totalAmount ?? 0} (COD)${feeNote}`;
 
@@ -8389,7 +8691,7 @@
                 : `📦 ${liveOrd.orderNumber} • ${stTxt}`;
           }
           if (otpEl) {
-            if (liveOrd.deliveryCode) {
+            if (liveOrd.deliveryCode && liveOrd.status === "Out for Delivery") {
               otpEl.textContent = `🔐 OTP: ${liveOrd.deliveryCode}`;
               otpEl.classList.remove("hidden");
             } else {
@@ -8398,9 +8700,10 @@
           }
           if (subEl) {
             const sTitle = (isHi ? liveOrd.shopNameHi : liveOrd.shopNameEn) || liveOrd.shopNameHi || "";
-            subEl.textContent = `${sTitle ? `🏪 ${sTitle} • ` : ""}₹${liveOrd.totalAmount ?? 0} (COD) • ${
-              isHi ? "डिलीवरी पर यही OTP बताएँ" : "Share OTP at delivery"
-            }`;
+            const deliveryHint = liveOrd.status === "Out for Delivery"
+              ? (isHi ? "राइडर को पहुँचने पर OTP बताएँ" : "Share OTP when the rider arrives")
+              : (isHi ? "ऑर्डर की स्थिति यहाँ देखें" : "Track your order status here");
+            subEl.textContent = `${sTitle ? `🏪 ${sTitle} • ` : ""}₹${liveOrd.totalAmount ?? 0} (COD) • ${deliveryHint}`;
           }
           if (trkBtn) {
             trkBtn.textContent = isHi ? "ट्रैक करें →" : "Track →";
@@ -8605,9 +8908,33 @@
                 : ""
             }
 
+            <details class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
+              <summary class="cursor-pointer select-none font-extrabold text-orange-700">🧾 पूरा बिल विवरण देखें</summary>
+              <div class="mt-2 space-y-1.5">
+                <div class="font-bold text-slate-700">${(ord.items || []).map((it) => {
+                  const qty = Number(it.quantity || 0), sell = Number(it.sellingPrice || 0), mrp = Math.max(sell, Number(it.mrpPrice || sell));
+                  const itemName = escapeHtml(state.lang === "hi" ? (it.nameHi || it.nameEn) : (it.nameEn || it.nameHi));
+                  return `${itemName} × ${qty} — ₹${sell * qty}${mrp > sell ? ` <span class="font-medium text-emerald-700">(MRP ₹${mrp * qty}, बचत ₹${(mrp - sell) * qty})</span>` : ""}`;
+                }).join("<br>") || "आइटम विवरण उपलब्ध नहीं"}</div>
+                <div class="border-t border-slate-100 pt-1.5 space-y-1">
+                  <div class="flex justify-between"><span>सामान का मूल्य</span><b>₹${Number(ord.subtotal || 0)}</b></div>
+                  ${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>MRP पर बचत</span><b>−₹${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0)}</b></div>` : ""}
+                  ${Number(ord.discountAmount || 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>कूपन छूट${ord.couponCode ? ` (${escapeHtml(ord.couponCode)})` : ""}</span><b>−₹${Number(ord.discountAmount || 0)}</b></div>` : ""}
+                  ${Number(ord.packagingCharge || 0) > 0 ? `<div class="flex justify-between"><span>पैकेजिंग</span><b>₹${Number(ord.packagingCharge || 0)}</b></div>` : ""}
+                  ${Number(ord.handlingFee || 0) > 0 ? `<div class="flex justify-between"><span>हैंडलिंग</span><b>₹${Number(ord.handlingFee || 0)}</b></div>` : ""}
+                  ${Number(ord.smallCartFee || 0) > 0 ? `<div class="flex justify-between"><span>छोटा ऑर्डर शुल्क</span><b>₹${Number(ord.smallCartFee || 0)}</b></div>` : ""}
+                  ${Number(ord.customerPlatformFee || 0) > 0 ? `<div class="flex justify-between"><span>प्लेटफ़ॉर्म शुल्क</span><b>₹${Number(ord.customerPlatformFee || 0)}</b></div>` : ""}
+                  ${Number(ord.customerPlatformFeeMrp || 0) > Number(ord.customerPlatformFee || 0) ? `<div class="flex justify-between text-emerald-700"><span>प्लेटफ़ॉर्म शुल्क पर बचत</span><b>−₹${Number(ord.customerPlatformFeeMrp || 0) - Number(ord.customerPlatformFee || 0)}</b></div>` : ""}
+                  <div class="flex justify-between"><span>डिलीवरी</span><b>${Number(ord.deliveryCharge || 0) ? `₹${Number(ord.deliveryCharge || 0)}` : "FREE"}</b></div>
+                  ${Number(ord.baseDeliveryCharge || 0) > Number(ord.deliveryCharge || 0) ? `<div class="flex justify-between text-emerald-700"><span>डिलीवरी पर बचत</span><b>−₹${Number(ord.baseDeliveryCharge || 0) - Number(ord.deliveryCharge || 0)}</b></div>` : ""}
+                  <div class="flex justify-between border-t border-slate-200 pt-1 font-black text-slate-900"><span>कुल देय</span><b>₹${Number(ord.totalAmount || 0)}</b></div>
+                </div>
+              </div>
+            </details>
+
             ${
-              isActive && ord.deliveryCode
-                ? `<div class="rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-center">
+                ord.status === "Out for Delivery" && ord.deliveryCode
+                  ? `<div class="rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-center">
                     <div class="text-[11px] font-extrabold text-indigo-800">${escapeHtml(deliveryCodeText().title)}</div>
                     <div class="text-3xl font-black tracking-[0.35em] text-indigo-900 font-mono pl-[0.35em]">${escapeHtml(String(ord.deliveryCode))}</div>
                     <div class="text-[10px] font-semibold text-indigo-700 leading-snug">${escapeHtml(deliveryCodeText().hint)}</div>
@@ -8801,6 +9128,11 @@
       if (filledBody) filledBody.classList.remove("hidden");
 
       const isHi = state.lang === "hi";
+      const checkoutShopType = String(cartShopMeta?.shopType || state.settings.shopType || "").toUpperCase();
+      const noteLabel = document.getElementById("lblCustNote");
+      if (noteLabel) noteLabel.textContent = checkoutShopType === "FOOD_BAKERY"
+        ? (isHi ? "खाना बनाने का विशेष निर्देश (वैकल्पिक)" : "Special food instructions (Optional)")
+        : (isHi ? "ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)" : "Order instructions (Optional)");
       const cartShopBannerHtml = cartShopMeta
         ? `<div class="rounded-xl bg-orange-50/80 border border-orange-200 px-3 py-1.5 text-xs font-extrabold text-orange-900 flex items-center justify-between gap-2">
             <span class="truncate">🏪 ${escapeHtml((isHi ? cartShopMeta.nameHi : cartShopMeta.nameEn) || cartShopMeta.nameHi || "")}</span>
@@ -8875,7 +9207,7 @@
 
       const hdrTxt = document.getElementById("billDetailsHeaderText");
       const infoBtn = document.getElementById("toggleBillFeeInfoBtn");
-      if (hdrTxt) hdrTxt.textContent = isHi ? "🧾 बिल का विवरण (Bill Summary)" : "🧾 Bill Summary (0% GST)";
+      if (hdrTxt) hdrTxt.textContent = isHi ? "🧾 बिल का विवरण (Bill Summary)" : "🧾 Bill Summary";
       if (infoBtn) {
         infoBtn.textContent = isHi ? "ⓘ शुल्क जानकारी" : "ⓘ Fee Info";
         if (!infoBtn.dataset.bound) {
@@ -8982,20 +9314,20 @@
       const progText = document.getElementById("billFreeDeliveryProgressText");
       const progBar = document.getElementById("billFreeDeliveryProgressBar");
       if (progWrap && progText && progBar) {
-        if (smallCartFee > 0 && smallCartThreshold > subtotal) {
-          const diffSc = smallCartThreshold - subtotal;
-          const pct = Math.min(96, Math.max(12, Math.round((subtotal / smallCartThreshold) * 100)));
-          progText.textContent = isHi
-            ? `🧺 ₹${diffSc} का सामान और जोड़ें और ₹${rawSmallCartFee} छोटा ऑर्डर शुल्क बचाएँ!`
-            : `🧺 Add ₹${diffSc} more to waive ₹${rawSmallCartFee} Small Cart Fee!`;
-          progBar.style.width = `${pct}%`;
-          progWrap.classList.remove("hidden");
-        } else if (freeDeliveryAbove > 0 && deliveryCharge > 0 && subtotal < freeDeliveryAbove) {
+        if (freeDeliveryAbove > 0 && deliveryCharge > 0 && subtotal < freeDeliveryAbove) {
           const diffDel = freeDeliveryAbove - subtotal;
           const pct = Math.min(96, Math.max(15, Math.round((subtotal / freeDeliveryAbove) * 100)));
           progText.textContent = isHi
-            ? `🛵 ₹${diffDel} का सामान और जोड़ें और पाएँ बिल्कुल FREE डिलीवरी (₹${baseDeliveryCharge} बचत)!`
-            : `🛵 Add ₹${diffDel} more to unlock FREE Delivery (Save ₹${baseDeliveryCharge})!`;
+            ? `🛵 ₹${diffDel} का सामान और जोड़ें (₹${freeDeliveryAbove} का सामान कुल) और पाएँ FREE डिलीवरी!`
+            : `🛵 Add ₹${diffDel} more (₹${freeDeliveryAbove} cart total) to unlock FREE delivery!`;
+          progBar.style.width = `${pct}%`;
+          progWrap.classList.remove("hidden");
+        } else if (smallCartFee > 0 && smallCartThreshold > subtotal) {
+          const diffSc = smallCartThreshold - subtotal;
+          const pct = Math.min(96, Math.max(12, Math.round((subtotal / smallCartThreshold) * 100)));
+          progText.textContent = isHi
+            ? `🧺 ₹${diffSc} का सामान और जोड़ें (₹${smallCartThreshold} का सामान कुल) और छोटा ऑर्डर शुल्क बचाएँ।`
+            : `🧺 Add ₹${diffSc} more (₹${smallCartThreshold} cart total) to avoid the small-cart fee.`;
           progBar.style.width = `${pct}%`;
           progWrap.classList.remove("hidden");
         } else if (freeDeliveryAbove > 0 && deliveryCharge === 0) {
@@ -9807,6 +10139,7 @@
       ) {
         state.gps = null;
         confBox.classList.add("hidden");
+        document.getElementById("saveNewAddressWrap")?.classList.add("hidden");
         if (statusEl && state.gpsWatchId === null) {
           statusEl.className = "text-[11px] text-slate-600 font-semibold text-center";
           statusEl.textContent = t("gpsHint");
@@ -9816,6 +10149,7 @@
         return;
       }
       if (statusEl) statusEl.classList.add("hidden");
+      document.getElementById("saveNewAddressWrap")?.classList.toggle("hidden", Boolean(state.gps.savedLocation));
       const link = document.getElementById("gpsPreviewLink");
       const accBadge = document.getElementById("gpsConfirmedAccBadge");
       const pinBadge = document.getElementById("gpsPinAdjustedBadge");
@@ -10268,8 +10602,16 @@
       }
     }
 
-    document.getElementById("shareGpsBtn").addEventListener("click", startGpsSearch);
-    document.getElementById("openMapPinModalBtn")?.addEventListener("click", openRooftopMapModal);
+    document.getElementById("shareGpsBtn").addEventListener("click", () => {
+      selectedSavedAddressId = ""; useLastDeliveredLocation = false;
+      if (document.getElementById("savedAddressSelect")) document.getElementById("savedAddressSelect").value = "new";
+      startGpsSearch();
+    });
+    document.getElementById("openMapPinModalBtn")?.addEventListener("click", () => {
+      selectedSavedAddressId = ""; useLastDeliveredLocation = false;
+      if (document.getElementById("savedAddressSelect")) document.getElementById("savedAddressSelect").value = "new";
+      openRooftopMapModal();
+    });
     document.getElementById("gpsPickRooftopDuringScanBtn")?.addEventListener("click", () => {
       openRooftopMapModal();
     });
@@ -10318,14 +10660,14 @@
       const errEl = document.getElementById("mapPinErrorMsg");
       if (_rooftopAnchorLat === null || _rooftopAnchorLng === null) {
         if (errEl) {
-          errEl.textContent = "📍 पहले ऊपर '📍 5–10m लाइव GPS लें' दबाकर फ़ोन का GPS चालू करें।";
+          errEl.textContent = "📍 पहले ऊपर '📍 अपनी सही लोकेशन ऑटो-पकड़ें' दबाकर फ़ोन का GPS चालू करें।";
           errEl.classList.remove("hidden");
         }
         return;
       }
       if (!Number.isFinite(_rooftopAnchorAcc) || _rooftopAnchorAcc > GPS_STRICT_MAX_ACCURACY_M) {
         if (errEl) {
-          errEl.textContent = `🌤️ अभी आपकी GPS एक्यूरेसी ±${Math.round(_rooftopAnchorAcc || 99)}m है (ऑर्डर के लिए 5 से 10 मीटर ज़रूरी है)। कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए और ऊपर '📍 5–10m लाइव GPS लें' दबाएँ!`;
+          errEl.textContent = `🌤️ अभी आपकी GPS एक्यूरेसी ±${Math.round(_rooftopAnchorAcc || 99)}m है (ऑर्डर के लिए 5 से 10 मीटर ज़रूरी है)। कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए और ऊपर '📍 अपनी सही लोकेशन ऑटो-पकड़ें' दबाएँ!`;
           errEl.classList.remove("hidden");
         }
         return;
@@ -10375,8 +10717,22 @@
       syncConfirmedGpsUI();
     });
 
+    document.getElementById("customerAuthCloseBtn")?.addEventListener("click", hideCustomerAuthModal);
+    document.getElementById("customerNativeGoogleBtn")?.addEventListener("click", startNativeCustomerGoogleSignIn);
+    ["customerPhoneHintBtn", "customerLoginPhoneHintBtn", "customerForgotPhoneHintBtn"].forEach((id) => document.getElementById(id)?.addEventListener("click", requestNativePhoneHint));
+    document.getElementById("customerCompleteProfileBtn")?.addEventListener("click", finishCustomerProfile);
+    document.getElementById("customerLoginBtn")?.addEventListener("click", loginCustomerWithPassword);
+    document.getElementById("customerShowLoginBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerLoginPanel"));
+    document.getElementById("customerBackGoogleBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerGooglePanel"));
+    document.getElementById("customerBackLoginBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerGooglePanel"));
+    document.getElementById("customerForgotBtn")?.addEventListener("click", () => { document.getElementById("customerForgotPhone").value = document.getElementById("customerLoginPhone").value; showCustomerAuthPanel("customerForgotPanel"); });
+    document.getElementById("customerBackForgotBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerLoginPanel"));
+    document.getElementById("customerCaptchaRequestBtn")?.addEventListener("click", requestCustomerResetChallenge);
+    document.getElementById("customerResetPasswordBtn")?.addEventListener("click", resetCustomerPassword);
+
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (!getCustomerSessionToken()) { showCustomerAuthModal(true); return; }
       const errBox = document.getElementById("checkoutErrorBox");
       const phoneErr = document.getElementById("phoneErrorMsg");
       errBox.classList.add("hidden");
@@ -10404,20 +10760,7 @@
         return;
       }
 
-      const pinErrEl = document.getElementById("custPinError");
-      const pinInputEl = document.getElementById("custPin");
-      pinErrEl.classList.add("hidden");
-      let customerPinToSend = "";
-      if (!(state.checkoutPinStatus && state.checkoutPinStatus.verified && isPinSessionValidForPhone(cleanPhone))) {
-        const rawPin = ((pinInputEl && pinInputEl.value) || "").replace(/\D/g, "");
-        if (!/^\d{4}$/.test(rawPin)) {
-          pinErrEl.textContent = t("errInvalidPin");
-          pinErrEl.classList.remove("hidden");
-          if (pinInputEl) pinInputEl.focus();
-          return;
-        }
-        customerPinToSend = rawPin;
-      }
+      const customerPinToSend = ""; // Customer authentication is handled by Google + account password.
 
       const { detailedItems, couponWarning } = getCartSummary();
       if (detailedItems.length === 0) return;
@@ -10481,6 +10824,9 @@
             phone: cleanPhone,
             address,
             customerNote,
+            savedAddressId: selectedSavedAddressId || undefined,
+            useLastDeliveredLocation: Boolean(useLastDeliveredLocation),
+            saveAddressLabel: state.gps && !state.gps.savedLocation ? (document.getElementById("saveNewAddressLabel")?.value || "").trim() : "",
             gpsLocation: state.gps
               ? {
                   lat: state.gps.lat,
@@ -10509,6 +10855,8 @@
         if (!res || !res.order || !res.order.orderNumber) {
           throw new Error("Order response invalid. Please check your order history before ordering again.");
         }
+        if (res.savedAddressSaved) showToast("पता आपके अकाउंट में सेव कर दिया गया।", "info");
+        else if (res.savedAddressLimitReached) showToast("आपके 3 पते पहले से सेव हैं। नया पता जोड़ने से पहले एक हटाएँ।", true);
         if (res.order && res.order.accessToken) {
           saveOrderToken(res.order.orderNumber, res.order.accessToken);
         }
@@ -10528,12 +10876,24 @@
           customerName: res.order.customerName || name,
           phone: cleanPhone,
           address: res.order.address || address,
+          shopType: res.order.shopType || "",
+          subtotal: res.order.subtotal || 0,
+          discountAmount: res.order.discountAmount || 0,
+          couponCode: res.order.couponCode || "",
+          packagingCharge: res.order.packagingCharge || 0,
+          handlingFee: res.order.handlingFee || 0,
+          smallCartFee: res.order.smallCartFee || 0,
+          customerPlatformFee: res.order.customerPlatformFee || 0,
+          customerPlatformFeeMrp: res.order.customerPlatformFeeMrp || 0,
+          deliveryCharge: res.order.deliveryCharge || 0,
+          baseDeliveryCharge: res.order.baseDeliveryCharge || 0,
           totalAmount: res.order.totalAmount,
           items: res.order.items || detailedItems.map(({ item, qty }) => ({
             nameHi: item.nameHi,
             nameEn: item.nameEn,
             quantity: qty,
             sellingPrice: item.sellingPrice,
+            mrpPrice: item.mrpPrice || item.sellingPrice,
           })),
           status: res.order.status,
           cancelDeadlineAt: res.order.cancelDeadlineAt || new Date(Date.now() - (state.clockOffsetMs || 0) + 5 * 60 * 1000).toISOString(),
@@ -10551,6 +10911,9 @@
         // Cleanly reset coupon UI, live GPS watch & note field for next order
         stopGpsWatch(false);
         state.gps = null;
+        selectedSavedAddressId = ""; useLastDeliveredLocation = false;
+        if (document.getElementById("savedAddressSelect")) document.getElementById("savedAddressSelect").value = "new";
+        if (document.getElementById("saveNewAddressLabel")) document.getElementById("saveNewAddressLabel").value = "";
         syncConfirmedGpsUI();
         document.getElementById("custNote").value = "";
         document.getElementById("couponCodeInput").value = "";
@@ -10901,7 +11264,7 @@
       updateAdminRoleChrome();
       switchAdminTab(state.activeAdminTab);
       requestPanelWakeLock();
-      // Automatically start 24x7 Native APK PhonePe-style Soundbox Foreground Service when inside GaonRasoi APK!
+      // Automatically start 24x7 Native APK PhonePe-style Soundbox Foreground Service when inside HaatLo APK!
       syncNativeApkSoundboxSession(
         state.adminRole || "VENDOR",
         state.adminToken,
@@ -11822,7 +12185,7 @@
               ${ord.smallCartFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Small Cart Fee</span><span class="font-mono font-bold">₹${ord.smallCartFee}</span></div>` : ""}
               ${ord.customerPlatformFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Platform Fee</span><span class="font-mono font-bold">₹${ord.customerPlatformFee}</span></div>` : ""}
               <div class="receipt-summary-row flex justify-between text-slate-700"><span>Delivery</span><span class="font-mono font-bold">${Number(ord.deliveryCharge || 0) === 0 ? "FREE" : `₹${ord.deliveryCharge}`}</span></div>
-              <div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (0% GST • COD)</span><span class="font-mono">₹${ord.totalAmount}</span></div>
+              <div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (Cash / UPI at doorstep)</span><span class="font-mono">₹${ord.totalAmount}</span></div>
             </div>
 
             ${state.settings.upiId ? `<div class="text-center font-mono text-[11px] font-semibold text-slate-700">UPI: ${escapeHtml(state.settings.upiId)}</div>` : ""}
@@ -11883,7 +12246,7 @@
         ...(ord.smallCartFee ? [`Small Cart Fee: ₹${ord.smallCartFee}`] : []),
         ...(ord.customerPlatformFee ? [`Platform Fee: ₹${ord.customerPlatformFee}`] : []),
         `Delivery: ${Number(ord.deliveryCharge || 0) === 0 ? "FREE" : `₹${ord.deliveryCharge}`}`,
-        `TO PAY (0% GST • COD): ₹${ord.totalAmount}`,
+        `TO PAY (Cash / UPI at doorstep): ₹${ord.totalAmount}`,
         ...(state.settings.upiId ? [`UPI: ${state.settings.upiId}`] : []),
         ``,
         `✂️ ---- KITCHEN KOT ----`,
@@ -11898,7 +12261,7 @@
       try {
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.printReceipt === "function") {
           const ordMatch = (state.lastReceiptCopyText || "").match(/Order:\s*([A-Za-z0-9_-]+)/);
-          const jobTitle = ordMatch ? `GaonRasoi_${ordMatch[1]}` : "GaonRasoi_Bill_KOT";
+          const jobTitle = ordMatch ? `HaatLo_${ordMatch[1]}` : "HaatLo_Bill_KOT";
           window.GaonRasoiNative.printReceipt(jobTitle);
           return;
         }
@@ -13641,10 +14004,6 @@
         deliveryCharge: Number(document.getElementById("settingDeliveryCharge").value),
         freeDeliveryAbove: Number(document.getElementById("settingFreeDeliveryAbove").value || 0),
         minOrderAmount: Number(document.getElementById("settingMinOrder").value),
-        packagingCharge: document.getElementById("settingPackagingCharge")?.value ?? "",
-        handlingFee: document.getElementById("settingHandlingFee")?.value ?? "",
-        smallCartFee: document.getElementById("settingSmallCartFee")?.value ?? "",
-        smallCartThreshold: document.getElementById("settingSmallCartThreshold")?.value ?? "",
         supportPhone: document.getElementById("settingSupportPhone").value.trim(),
         upiId: document.getElementById("settingUpiId").value.trim(),
         openHoursHi: document.getElementById("settingHoursHi").value.trim(),
@@ -13752,6 +14111,19 @@
         if (addrEl && !addrEl.value.trim() && savedCust.address) addrEl.value = savedCust.address;
       }
 
+      if (getCustomerSessionToken()) {
+        apiFetch("/api/customers/profile").then((p) => {
+          state.customerProfile = p.profile || state.customerProfile || {};
+          try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+          renderCustomerSavedAddresses(state.customerProfile, false);
+          const last = state.customerProfile.lastDelivered;
+          if (last && !document.getElementById("custAddress").value.trim()) {
+            document.getElementById("custName").value = last.customerName || state.customerProfile.customerName || "";
+            document.getElementById("custPhone").value = last.phone || state.customerProfile.phone || "";
+            document.getElementById("custAddress").value = last.address || "";
+          }
+        }).catch(() => {});
+      }
       renderRecentOrderCard();
       document.getElementById("checkoutErrorBox").classList.add("hidden");
       document.getElementById("phoneErrorMsg").classList.add("hidden");
@@ -15970,12 +16342,12 @@
       setTxt("appPopupDownloadBtn", "ऐप इंस्टॉल करें", "Install App");
       const stepsVisible = !document.getElementById("appInstallStepsBox")?.classList.contains("hidden");
       setTxt("appPopupLaterBtn", stepsVisible ? "बंद करें" : "अभी नहीं", stepsVisible ? "Close" : "Not now");
-      setTxt("appInstallStepsTitle", "✅ डाउनलोड शुरू हो गया! (GaonRasoi.apk)", "✅ Download started! (GaonRasoi.apk)");
+      setTxt("appInstallStepsTitle", "✅ डाउनलोड शुरू हो गया! (HaatLo.apk)", "✅ Download started! (HaatLo.apk)");
       const stepsDesc = document.getElementById("appInstallStepsDesc");
       if (stepsDesc) {
         stepsDesc.innerHTML = isHi
-          ? "1. ऊपर नोटिफिकेशन या <b>Downloads</b> में <b>GaonRasoi.apk</b> पर टैप करें → 2. <b>Allow from this source</b> चालू करके <b>Install</b> दबाएँ।"
-          : "1. Tap <b>GaonRasoi.apk</b> in notifications or Chrome <b>Downloads</b> → 2. Turn on <b>Allow from this source</b> and tap <b>Install</b>.";
+          ? "1. ऊपर नोटिफिकेशन या <b>Downloads</b> में <b>HaatLo.apk</b> पर टैप करें → 2. <b>Allow from this source</b> चालू करके <b>Install</b> दबाएँ।"
+          : "1. Tap <b>HaatLo.apk</b> in notifications or Chrome <b>Downloads</b> → 2. Turn on <b>Allow from this source</b> and tap <b>Install</b>.";
       }
     }
 
@@ -16036,7 +16408,7 @@
       if (laterBtn) laterBtn.textContent = state.lang === "hi" ? "बंद करें" : "Close";
       if (popup) popup.classList.remove("hidden");
       showToast(
-        state.lang === "hi" ? "📲 GaonRasoi.apk डाउनलोड शुरू हो गया है!" : "📲 Downloading GaonRasoi.apk...",
+        state.lang === "hi" ? "📲 HaatLo.apk डाउनलोड शुरू हो गया है!" : "📲 Downloading HaatLo.apk...",
         "info"
       );
     }
@@ -17084,7 +17456,7 @@
         safeStorageSet(localStorage, "gr_admin_soundbox_enabled", "1");
         await fetchOrReusePulseToken("ADMIN", state.adminToken);
 
-        // 1) Inside GaonRasoi APK -> start 180-day Native Foreground Soundbox + Battery Optimization exemption
+        // 1) Inside HaatLo APK -> start 180-day Native Foreground Soundbox + Battery Optimization exemption
         if (window.GaonRasoiNative && typeof window.GaonRasoiNative.startOrderSoundbox === "function") {
           await syncNativeApkSoundboxSession(roleToSub, state.adminToken, state.adminScopedShopId || "");
           if (typeof window.GaonRasoiNative.requestSoundboxPermissions === "function") {
@@ -17147,14 +17519,14 @@
             window.GaonRasoiNative.requestSoundboxPermissions();
           }
           playNewOrderChime();
-          speakHindiOrderSoundbox("गाँव रसोई राइडर साउंडबॉक्स चालू हो गया है!");
+          speakHindiOrderSoundbox("हाटलो राइडर साउंडबॉक्स चालू हो गया है!");
           syncPushButtonsUI();
           showToast("✅ राइडर साउंडबॉक्स चालू हो गया!");
           return;
         }
 
         playNewOrderChime();
-        speakHindiOrderSoundbox("गाँव रसोई राइडर साउंडबॉक्स चालू हो गया है!");
+        speakHindiOrderSoundbox("हाटलो राइडर साउंडबॉक्स चालू हो गया है!");
         syncPushButtonsUI();
         showToast("✅ राइडर साउंडबॉक्स चालू हो गया!");
       } catch (err) {
@@ -17239,7 +17611,7 @@
           bEl.value = "सीमित समय के लिए बिना डिलीवरी चार्ज के अपना पसंदीदा नाश्ता घर मँगाएँ!";
         } else if (k === "evening") {
           tEl.value = "🍔 शाम की भूख? बर्गर, चाउमीन व मोमोज़ तैयार हैं!";
-          bEl.value = "गाँव रसोई पर अभी टैप करें और गरमा-गरम शाम का नाश्ता घर बैठे पाएँ!";
+          bEl.value = "हाटलो (HaatLo) पर अभी टैप करें और अपनी पसंद का सामान घर बैठे पाएँ!";
         }
       });
     });
@@ -18138,6 +18510,5 @@
     })();
   </script>
 <script src="./haatlo-design.js" defer></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a67cef1e6f444bda',t:'MTc5NjkxMjg4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a67cef1e6f444bda',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
