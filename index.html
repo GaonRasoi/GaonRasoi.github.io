@@ -1894,6 +1894,18 @@
           <h3 id="customersHeading" class="font-extrabold text-slate-900 text-base">👥 ग्राहक खाता और इतिहास</h3>
           <input id="adminCustomerSearch" type="search" class="rounded-xl bg-white border border-slate-200 px-3.5 py-2 text-sm min-w-[220px]" placeholder="🔍 नाम, फोन या मोहल्ला खोजें..." />
         </div>
+        <div id="superCustomerErasePanel" class="hidden bg-red-50 border border-red-200 rounded-2xl p-4 space-y-3">
+          <div>
+            <h4 class="font-extrabold text-red-900 text-sm">👑 Super Admin: ग्राहक खाता स्थायी रूप से हटाएँ</h4>
+            <p class="text-[11px] text-red-800 mt-1">किसी भी ग्राहक का मोबाइल नंबर खोजें। हटाने पर लॉगिन/सेव की गई जानकारी, डिवाइस लिंक और सभी दुकानों का ऑर्डर इतिहास मिटेगा। यह वापस नहीं किया जा सकता।</p>
+          </div>
+          <form id="superCustomerEraseLookupForm" class="flex flex-col sm:flex-row gap-2">
+            <input id="superCustomerErasePhone" type="tel" inputmode="numeric" autocomplete="off" maxlength="14" class="flex-1 rounded-xl border border-red-300 bg-white px-3 py-2 text-sm" placeholder="ग्राहक का 10 अंकों का मोबाइल नंबर" />
+            <button type="submit" class="rounded-xl bg-slate-800 hover:bg-slate-900 text-white px-4 py-2 text-xs font-extrabold">ग्राहक खोजें</button>
+          </form>
+          <div id="superCustomerEraseResult" class="hidden"></div>
+          <p class="text-[10px] text-red-700">ℹ️ ग्राहक का Blocked Number नियम सुरक्षा/नीति के लिए जस का तस रहेगा। यह सुविधा कोई डेटा अपने-आप नहीं हटाती; अंतिम पुष्टि आवश्यक है।</p>
+        </div>
         <div id="adminCustomersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       </section>
 
@@ -2686,7 +2698,7 @@
     </div>
   </div>
 
-  <div id="customerAuthModal" class="hidden fixed inset-0 z-[200] bg-slate-950/70 p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="customerAuthTitle">
+  <div id="customerAuthModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 p-3 sm:p-5 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="customerAuthTitle">
     <div class="max-w-md mx-auto mt-8 rounded-3xl bg-white shadow-2xl border border-orange-100 overflow-hidden">
       <div class="bg-gradient-to-r from-orange-600 to-amber-500 text-white p-4 flex items-start justify-between gap-3">
         <div><h2 id="customerAuthTitle" class="font-black text-lg">HaatLo में सुरक्षित लॉगिन</h2><p class="text-xs text-orange-50 mt-1">ऑर्डर और आपकी हिस्ट्री सुरक्षित रखने के लिए</p></div>
@@ -2694,11 +2706,16 @@
       </div>
       <div class="p-4 sm:p-5 space-y-3">
         <div id="customerAuthError" class="hidden rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs font-bold p-3"></div>
-        <div id="customerGooglePanel" class="space-y-3">
-          <p class="text-sm text-slate-700 font-semibold">पहली बार ऑर्डर करने से पहले Google खाते से जारी रखें।</p>
-          <button id="customerNativeGoogleBtn" type="button" class="hidden w-full rounded-xl border border-slate-300 bg-white py-3 font-extrabold text-slate-800">Continue with Google</button>
+        <div id="customerAuthChoicePanel" class="space-y-3">
+          <p class="text-sm text-slate-700 font-semibold">ऑर्डर करने के लिए इनमें से एक विकल्प चुनें:</p>
+          <button id="customerStartGoogleSignupBtn" type="button" class="w-full rounded-xl bg-white border border-slate-300 hover:bg-slate-50 py-3 font-extrabold text-slate-800">Google से साइन अप करें</button>
+          <button id="customerShowLoginBtn" type="button" class="w-full rounded-xl bg-orange-600 hover:bg-orange-700 py-3 text-white font-extrabold">मोबाइल नंबर और पासवर्ड से लॉगिन करें</button>
+        </div>
+        <div id="customerGooglePanel" class="hidden space-y-3">
+          <p class="text-sm text-slate-700 font-semibold">Google खाते से साइन अप या जारी रखें।</p>
+          <button id="customerNativeGoogleBtn" type="button" class="hidden w-full rounded-xl border border-slate-300 bg-white py-3 font-extrabold text-slate-800">Google से जारी रखें</button>
           <div id="customerGoogleButton" class="min-h-11 flex justify-center"></div>
-          <button id="customerShowLoginBtn" type="button" class="w-full text-sm font-bold text-orange-700 underline">पहले से अकाउंट है? मोबाइल नंबर और पासवर्ड से लॉगिन</button>
+          <button id="customerGoogleBackChoiceBtn" type="button" class="w-full text-sm font-bold text-slate-500">विकल्पों पर वापस</button>
         </div>
         <div id="customerProfilePanel" class="hidden space-y-3">
           <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-800"><span id="customerGoogleProfileLabel"></span></div>
@@ -2708,7 +2725,7 @@
           <label class="block text-xs font-extrabold text-slate-700">सुरक्षा पासवर्ड<input id="customerAuthPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="कम से कम 8 अक्षर" /></label>
           <label class="block text-xs font-extrabold text-slate-700">पासवर्ड दोबारा लिखें<input id="customerAuthPassword2" type="password" autocomplete="new-password" minlength="8" maxlength="72" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="पासवर्ड की पुष्टि" /></label>
           <button id="customerCompleteProfileBtn" type="button" class="w-full rounded-xl bg-orange-600 hover:bg-orange-700 py-3 text-white font-black">अकाउंट बनाएं और आगे बढ़ें</button>
-          <button id="customerBackGoogleBtn" type="button" class="w-full text-sm font-bold text-slate-500">वापस</button>
+          <button id="customerBackGoogleBtn" type="button" class="w-full text-sm font-bold text-slate-500">लॉगिन विकल्पों पर वापस</button>
         </div>
         <div id="customerLoginPanel" class="hidden space-y-3">
           <h3 class="font-black text-slate-900">मोबाइल नंबर से लॉगिन</h3>
@@ -2717,7 +2734,7 @@
           <input id="customerLoginPassword" type="password" autocomplete="current-password" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="पासवर्ड" />
           <button id="customerLoginBtn" type="button" class="w-full rounded-xl bg-slate-900 py-3 text-white font-black">लॉगिन करें</button>
           <button id="customerForgotBtn" type="button" class="w-full text-sm font-bold text-orange-700 underline">पासवर्ड भूल गए?</button>
-          <button id="customerBackLoginBtn" type="button" class="w-full text-sm font-bold text-slate-500">Google से लॉगिन पर वापस</button>
+          <button id="customerBackLoginBtn" type="button" class="w-full text-sm font-bold text-slate-500">लॉगिन विकल्पों पर वापस</button>
         </div>
         <div id="customerForgotPanel" class="hidden space-y-3">
           <h3 class="font-black text-slate-900">मूल डिवाइस से पासवर्ड रीसेट</h3>
@@ -3009,6 +3026,7 @@
         gpsPinConfirmedToast: "✅ मैप पिन आपके दरवाज़े पर सेट हो गया!",
         codOnly: "भुगतान का तरीका: कैश ऑन डिलीवरी (Cash / UPI at Door)",
         placeOrderBtn: "ऑर्डर कन्फर्म करें (COD)",
+        loginToOrder: "ऑर्डर के लिए लॉगिन करें",
         placingOrderBtn: "ऑर्डर कन्फर्म हो रहा है, कृपया प्रतीक्षा करें...",
         coldStartNote: "मुफ़्त सर्वर शुरू होने में 15–30 सेकंड लग सकते हैं, कृपया पेज बंद न करें।",
         serverWaking: "⏳ दुकान का सर्वर शुरू हो रहा है, कृपया कुछ सेकंड प्रतीक्षा करें...",
@@ -3404,6 +3422,7 @@
         gpsPinConfirmedToast: "✅ Delivery pin confirmed at your doorstep!",
         codOnly: "Payment Mode: Cash on Delivery (Cash / UPI at Door)",
         placeOrderBtn: "Confirm Order (COD)",
+        loginToOrder: "Log in to order",
         placingOrderBtn: "Confirming your order, please wait...",
         coldStartNote: "Free server wake-up may take 15–30 seconds. Please do not close this page.",
         serverWaking: "⏳ Waking up shop server, please wait a few seconds...",
@@ -5211,7 +5230,7 @@
       el.classList.toggle("hidden", !message);
     }
     function showCustomerAuthPanel(panel) {
-      ["customerGooglePanel", "customerProfilePanel", "customerLoginPanel", "customerForgotPanel"].forEach((id) => document.getElementById(id)?.classList.toggle("hidden", id !== panel));
+      ["customerAuthChoicePanel", "customerGooglePanel", "customerProfilePanel", "customerLoginPanel", "customerForgotPanel"].forEach((id) => document.getElementById(id)?.classList.toggle("hidden", id !== panel));
       setCustomerAuthError("");
     }
     function showCustomerAuthModal(continueCheckout = false) {
@@ -5223,7 +5242,11 @@
       ["customerPhoneHintBtn", "customerLoginPhoneHintBtn", "customerForgotPhoneHintBtn"].forEach((id) => document.getElementById(id)?.classList.toggle("hidden", !window.HaatLoNative));
       const phoneInputs = ["customerAuthPhone", "customerLoginPhone", "customerForgotPhone", "custPhone"].map((id) => document.getElementById(id)).filter(Boolean);
       if (window.HaatLoNative) phoneInputs.forEach((input) => { input.readOnly = true; input.inputMode = "none"; input.placeholder = "SIM से नंबर चुनें"; });
+      showCustomerAuthPanel("customerAuthChoicePanel");
+    }
+    function startGoogleSignup() {
       showCustomerAuthPanel("customerGooglePanel");
+      const nativeGoogle = !!(window.HaatLoNative && typeof window.HaatLoNative.startGoogleSignIn === "function");
       if (!nativeGoogle) loadGoogleIdentityButton();
     }
     function hideCustomerAuthModal() { document.getElementById("customerAuthModal")?.classList.add("hidden"); }
@@ -9388,11 +9411,15 @@
             Date.now() - (state.gps.lockedAt || 0) <= 5 * 60 * 1000
         );
         submitBtn.disabled = false;
-        submitBtnText.textContent = hasValid5to10mGps
-          ? t("placeOrderBtn")
-          : state.lang === "hi"
-          ? "📍 5–10m GPS लॉक करें व ऑर्डर लगाएँ (COD)"
-          : "📍 Lock 5–10m GPS & Place Order (COD)";
+        if (!getCustomerSessionToken()) {
+          submitBtnText.textContent = t("loginToOrder");
+        } else {
+          submitBtnText.textContent = hasValid5to10mGps
+            ? t("placeOrderBtn")
+            : state.lang === "hi"
+            ? "📍 5–10m GPS लॉक करें व ऑर्डर लगाएँ (COD)"
+            : "📍 Lock 5–10m GPS & Place Order (COD)";
+        }
       }
     }
 
@@ -10719,12 +10746,14 @@
 
     document.getElementById("customerAuthCloseBtn")?.addEventListener("click", hideCustomerAuthModal);
     document.getElementById("customerNativeGoogleBtn")?.addEventListener("click", startNativeCustomerGoogleSignIn);
+    document.getElementById("customerStartGoogleSignupBtn")?.addEventListener("click", startGoogleSignup);
+    document.getElementById("customerGoogleBackChoiceBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerAuthChoicePanel"));
     ["customerPhoneHintBtn", "customerLoginPhoneHintBtn", "customerForgotPhoneHintBtn"].forEach((id) => document.getElementById(id)?.addEventListener("click", requestNativePhoneHint));
     document.getElementById("customerCompleteProfileBtn")?.addEventListener("click", finishCustomerProfile);
     document.getElementById("customerLoginBtn")?.addEventListener("click", loginCustomerWithPassword);
     document.getElementById("customerShowLoginBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerLoginPanel"));
-    document.getElementById("customerBackGoogleBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerGooglePanel"));
-    document.getElementById("customerBackLoginBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerGooglePanel"));
+    document.getElementById("customerBackGoogleBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerAuthChoicePanel"));
+    document.getElementById("customerBackLoginBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerAuthChoicePanel"));
     document.getElementById("customerForgotBtn")?.addEventListener("click", () => { document.getElementById("customerForgotPhone").value = document.getElementById("customerLoginPhone").value; showCustomerAuthPanel("customerForgotPanel"); });
     document.getElementById("customerBackForgotBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerLoginPanel"));
     document.getElementById("customerCaptchaRequestBtn")?.addEventListener("click", requestCustomerResetChallenge);
@@ -11186,6 +11215,8 @@
           : "px-2 py-0.5 rounded-md bg-emerald-600 text-xs font-extrabold shrink-0";
       }
       if (networkTabBtn) networkTabBtn.classList.toggle("hidden", !isSuper);
+      const customerErasePanel = document.getElementById("superCustomerErasePanel");
+      if (customerErasePanel) customerErasePanel.classList.toggle("hidden", !isSuper);
       if (switcherBar) switcherBar.classList.toggle("hidden", !isSuper);
       const syncBanner = document.getElementById("adminMenuSyncBanner");
       if (syncBanner) syncBanner.classList.toggle("hidden", !isSuper);
@@ -14392,6 +14423,79 @@
       state.adminCustomerSearch = e.target.value;
       renderAdminCustomers();
     });
+    let _superCustomerEraseSummary = null;
+    const _superCustomerEraseForm = document.getElementById("superCustomerEraseLookupForm");
+    if (_superCustomerEraseForm) {
+      _superCustomerEraseForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const phone = normalizeIndianPhone(document.getElementById("superCustomerErasePhone").value);
+        const box = document.getElementById("superCustomerEraseResult");
+        _superCustomerEraseSummary = null;
+        if (!phone) {
+          box.classList.remove("hidden");
+          box.innerHTML = `<div class="rounded-xl bg-white border border-red-200 p-3 text-xs font-bold text-red-700">कृपया सही 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें।</div>`;
+          return;
+        }
+        box.classList.remove("hidden");
+        box.innerHTML = `<div class="rounded-xl bg-white border border-slate-200 p-3 text-xs text-slate-600">ग्राहक की जानकारी जाँची जा रही है…</div>`;
+        try {
+          const summary = await apiFetch(`/api/super/customers/${encodeURIComponent(phone)}/erase-summary`, {}, true);
+          _superCustomerEraseSummary = summary;
+          box.innerHTML = `<div class="rounded-xl bg-white border border-red-200 p-3 space-y-2">
+            <div class="font-extrabold text-slate-900">${escapeHtml(summary.customerName || "ग्राहक")} · ${escapeHtml(summary.phone)}</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-700">
+              <div class="bg-slate-50 rounded-lg p-2">खाता: <b>${summary.accountExists ? "मौजूद" : "नहीं"}</b></div>
+              <div class="bg-slate-50 rounded-lg p-2">ऑर्डर: <b>${Number(summary.orderCount || 0)}</b></div>
+              <div class="bg-slate-50 rounded-lg p-2">डिवाइस लिंक: <b>${Number(summary.deviceBindingCount || 0)}</b></div>
+              <div class="bg-slate-50 rounded-lg p-2">पुश सदस्यता: <b>${Number(summary.pushSubscriptionCount || 0)}</b></div>
+            </div>
+            <label class="block text-[11px] font-bold text-red-900">पक्का करने के लिए यही मोबाइल नंबर फिर से टाइप करें: ${escapeHtml(summary.phone)}</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="superCustomerEraseConfirmPhone" type="tel" inputmode="numeric" autocomplete="off" maxlength="14" class="flex-1 rounded-xl border border-red-300 px-3 py-2 text-sm" placeholder="मोबाइल नंबर दोबारा लिखें" />
+              <button id="superCustomerEraseConfirmBtn" type="button" disabled class="rounded-xl bg-red-600 disabled:opacity-40 text-white px-4 py-2 text-xs font-extrabold">स्थायी रूप से हटाएँ</button>
+            </div>
+            <p class="text-[10px] text-red-700">इससे account credentials/saved addresses, customer device संबंध, customer push subscription और इस नंबर के सभी shops के orders हटेंगे। वित्तीय/डिलीवरी रिकॉर्ड की ज़रूरत हो तो पहले अपने निर्धारित retention नियम जाँचें।</p>
+          </div>`;
+          const confirmInput = document.getElementById("superCustomerEraseConfirmPhone");
+          const confirmBtn = document.getElementById("superCustomerEraseConfirmBtn");
+          confirmInput.addEventListener("input", () => {
+            confirmBtn.disabled = normalizeIndianPhone(confirmInput.value) !== summary.phone;
+          });
+          confirmBtn.addEventListener("click", async () => {
+            if (normalizeIndianPhone(confirmInput.value) !== summary.phone) return;
+            const ok = await showConfirmDialog({
+              icon: "🗑️",
+              title: "ग्राहक डेटा स्थायी रूप से हटाएँ?",
+              message: "यह कार्रवाई वापस नहीं हो सकती। अकाउंट/लॉगिन और सभी ऑर्डर इतिहास हटेंगे। जारी रखने से पहले ग्राहक के अनुरोध और रिकॉर्ड-रिटेंशन नियम की पुष्टि करें।",
+              highlight: summary.phone,
+              confirmText: "हाँ, स्थायी रूप से हटाएँ",
+              cancelText: "रद्द करें",
+              tone: "danger",
+            });
+            if (!ok) return;
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = "हटाया जा रहा है…";
+            try {
+              const deleted = await apiFetch(`/api/super/customers/${encodeURIComponent(summary.phone)}`, {
+                method: "DELETE",
+                body: JSON.stringify({ confirmPhone: confirmInput.value }),
+              }, true);
+              _superCustomerEraseSummary = null;
+              box.innerHTML = `<div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3 text-xs font-bold text-emerald-800">✅ ${escapeHtml(deleted.phone)} का डेटा हटाया गया। हटे ऑर्डर: ${Number(deleted.deletedOrders || 0)}; खाता: ${Number(deleted.deletedAccount || 0)}; पुश सदस्यता: ${Number(deleted.deletedPushSubscriptions || 0)}; हटे/अपडेट डिवाइस लिंक: ${Number(deleted.deletedDeviceBindings || 0)}/${Number(deleted.detachedDeviceBindings || 0)}। Blocked Number नियम बना रहा।</div>`;
+              document.getElementById("superCustomerErasePhone").value = "";
+              await refreshAdminData();
+            } catch (err) {
+              confirmBtn.disabled = false;
+              confirmBtn.textContent = "स्थायी रूप से हटाएँ";
+              showToast(err.message || "ग्राहक डेटा हटाने में समस्या हुई।", true);
+            }
+          });
+        } catch (err) {
+          box.innerHTML = `<div class="rounded-xl bg-white border border-red-200 p-3 text-xs font-bold text-red-700">${escapeHtml(err.message || "ग्राहक खोजा नहीं जा सका।")}</div>`;
+        }
+      });
+    }
+
     document.getElementById("adminCustomersList").addEventListener("click", async (e) => {
       const copyBtn = e.target.closest("[data-copy-pin]");
       if (copyBtn) {
