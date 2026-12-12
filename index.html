@@ -47,6 +47,56 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Checkout milestone VFX is intentionally scoped to this single incentive strip. */
+    #billFreeDeliveryProgressWrap {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background-image: linear-gradient(105deg, rgba(236,253,245,.98), rgba(209,250,229,.72), rgba(236,253,245,.98));
+      background-size: 220% 100%;
+    }
+    #billFreeDeliveryProgressWrap.cart-milestone-active::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 22%, rgba(255,255,255,.68) 48%, transparent 72%);
+      transform: translateX(-120%);
+      animation: checkoutMilestoneShimmer 4.8s ease-in-out infinite;
+    }
+    #billFreeDeliveryProgressText,
+    #billFreeDeliveryProgressWrap .w-full.h-1\.5 { position: relative; z-index: 1; }
+    #billFreeDeliveryProgressText.cart-milestone-copy-in { animation: checkoutMilestoneCopyIn 340ms cubic-bezier(.2,.8,.2,1) both; }
+    #billFreeDeliveryProgressBar {
+      background-image: linear-gradient(90deg, #059669 0%, #10b981 42%, #6ee7b7 54%, #059669 100%);
+      background-size: 220% 100%;
+      animation: checkoutMilestoneFlow 2.6s linear infinite;
+      transition: width 600ms cubic-bezier(.22,.8,.25,1);
+    }
+    #billFreeDeliveryProgressWrap.cart-milestone-unlocked { animation: checkoutMilestoneUnlock 720ms ease-out; }
+    @keyframes checkoutMilestoneShimmer {
+      0%, 28% { transform: translateX(-120%); opacity: 0; }
+      45% { opacity: .9; }
+      72%, 100% { transform: translateX(120%); opacity: 0; }
+    }
+    @keyframes checkoutMilestoneFlow { to { background-position: -220% 0; } }
+    @keyframes checkoutMilestoneCopyIn {
+      from { opacity: .2; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes checkoutMilestoneUnlock {
+      0% { box-shadow: inset 0 0 0 0 rgba(16,185,129,0); }
+      45% { box-shadow: inset 0 0 0 2px rgba(16,185,129,.42), 0 0 18px rgba(16,185,129,.22); }
+      100% { box-shadow: inset 0 0 0 0 rgba(16,185,129,0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #billFreeDeliveryProgressWrap.cart-milestone-active::after,
+      #billFreeDeliveryProgressText.cart-milestone-copy-in,
+      #billFreeDeliveryProgressBar,
+      #billFreeDeliveryProgressWrap.cart-milestone-unlocked { animation: none !important; }
+      #billFreeDeliveryProgressBar { transition: none !important; }
+    }
     body {
       font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -908,7 +958,7 @@
         <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
           <!-- Free Delivery / Small Cart Smart Upsell Progress Bar -->
           <div id="billFreeDeliveryProgressWrap" class="hidden bg-emerald-50/90 border-b border-emerald-200/80 px-3.5 py-2 space-y-1">
-            <div id="billFreeDeliveryProgressText" class="text-[11px] font-extrabold text-emerald-900"></div>
+            <div id="billFreeDeliveryProgressText" aria-live="polite" class="text-[11px] font-extrabold text-emerald-900"></div>
             <div class="w-full h-1.5 rounded-full bg-emerald-200/70 overflow-hidden">
               <div id="billFreeDeliveryProgressBar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
             </div>
@@ -1628,8 +1678,9 @@
 
           <div id="superShopsList" class="space-y-3"></div>
 
-          <!-- Collapsible Add Shop Form (keeps wallet list at top!) -->
-          <details id="superAddShopDetails" class="scroll-mt-44 rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+          <!-- Add-shop form is also opened as a modal from the sticky Super Admin shortcut. -->
+          <div id="superAddShopPlaceholder"></div>
+          <details id="superAddShopDetails" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
             <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-slate-800 flex items-center justify-between">
               <span>➕ नई पार्टनर दुकान जोड़ें</span>
               <span class="text-[11px] font-bold text-emerald-700">खोलने के लिए टैप करें ▾</span>
@@ -2413,6 +2464,17 @@
         <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow">✅ वॉलेट अपडेट करें</button>
         <button id="swResetZeroBtn" type="button" class="w-full py-2 rounded-xl bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-extrabold text-xs transition">🔄 1-क्लिक में वॉलेट बैलेंस सीधा ₹0 करें</button>
       </form>
+    </div>
+  </div>
+
+  <!-- SUPER ADMIN QUICK ADD SHOP MODAL -->
+  <div id="superAddShopModal" class="hidden fixed inset-0 z-[74] bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" role="dialog" aria-modal="true" aria-labelledby="superAddShopModalTitle">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-2xl">
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <h3 id="superAddShopModalTitle" class="font-extrabold text-slate-900">➕ नई पार्टनर दुकान जोड़ें</h3>
+        <button id="closeSuperAddShopModalBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black" aria-label="Close">✕</button>
+      </div>
+      <div id="superAddShopModalBody"></div>
     </div>
   </div>
 
@@ -9503,30 +9565,47 @@
       const progText = document.getElementById("billFreeDeliveryProgressText");
       const progBar = document.getElementById("billFreeDeliveryProgressBar");
       if (progWrap && progText && progBar) {
-        if (freeDeliveryAbove > 0 && deliveryCharge > 0 && subtotal < freeDeliveryAbove) {
-          const diffDel = freeDeliveryAbove - subtotal;
-          const pct = Math.min(96, Math.max(15, Math.round((subtotal / freeDeliveryAbove) * 100)));
-          progText.textContent = isHi
-            ? `🛵 ₹${diffDel} का सामान और जोड़ें (₹${freeDeliveryAbove} का सामान कुल) और पाएँ FREE डिलीवरी!`
-            : `🛵 Add ₹${diffDel} more (₹${freeDeliveryAbove} cart total) to unlock FREE delivery!`;
-          progBar.style.width = `${pct}%`;
+        const showMilestone = (message, pct, unlocked = false) => {
           progWrap.classList.remove("hidden");
-        } else if (smallCartFee > 0 && smallCartThreshold > subtotal) {
+          progWrap.classList.add("cart-milestone-active");
+          progWrap.classList.toggle("cart-milestone-unlocked", unlocked);
+          if (progText.textContent !== message) {
+            progText.textContent = message;
+            progText.classList.remove("cart-milestone-copy-in");
+            void progText.offsetWidth;
+            progText.classList.add("cart-milestone-copy-in");
+          }
+          progBar.style.width = `${pct}%`;
+        };
+        // First show the fee the customer can save now; only show free-delivery progress after that fee is gone.
+        if (smallCartFee > 0 && smallCartThreshold > subtotal) {
           const diffSc = smallCartThreshold - subtotal;
-          const pct = Math.min(96, Math.max(12, Math.round((subtotal / smallCartThreshold) * 100)));
-          progText.textContent = isHi
-            ? `🧺 ₹${diffSc} का सामान और जोड़ें (₹${smallCartThreshold} का सामान कुल) और छोटा ऑर्डर शुल्क बचाएँ।`
-            : `🧺 Add ₹${diffSc} more (₹${smallCartThreshold} cart total) to avoid the small-cart fee.`;
-          progBar.style.width = `${pct}%`;
-          progWrap.classList.remove("hidden");
+          const pct = Math.min(96, Math.max(8, Math.round((subtotal / smallCartThreshold) * 100)));
+          showMilestone(
+            isHi
+              ? `🧺 ₹${diffSc} का सामान और जोड़ें — छोटा ऑर्डर शुल्क ₹${smallCartFee} बचाएँ!`
+              : `🧺 Add ₹${diffSc} more to save the ₹${smallCartFee} small-cart fee!`,
+            pct
+          );
+        } else if (freeDeliveryAbove > 0 && deliveryCharge > 0 && subtotal < freeDeliveryAbove) {
+          const diffDel = freeDeliveryAbove - subtotal;
+          const pct = Math.min(96, Math.max(8, Math.round((subtotal / freeDeliveryAbove) * 100)));
+          showMilestone(
+            isHi
+              ? `🛵 छोटा ऑर्डर शुल्क बच गया! FREE डिलीवरी के लिए ₹${diffDel} और जोड़ें।`
+              : `🛵 Small-cart fee saved! Add ₹${diffDel} more to unlock FREE delivery.`,
+            pct
+          );
         } else if (freeDeliveryAbove > 0 && deliveryCharge === 0) {
-          progText.textContent = isHi
-            ? "🥳 बधाई हो! इस ऑर्डर पर आपकी डिलीवरी बिल्कुल FREE है!"
-            : "🥳 Yay! You unlocked FREE Delivery on this order!";
-          progBar.style.width = "100%";
-          progWrap.classList.remove("hidden");
+          showMilestone(
+            isHi ? "🥳 बधाई हो! इस ऑर्डर पर आपकी डिलीवरी बिल्कुल FREE है!" : "🥳 Yay! You unlocked FREE delivery!",
+            100,
+            true
+          );
         } else {
           progWrap.classList.add("hidden");
+          progWrap.classList.remove("cart-milestone-active", "cart-milestone-unlocked");
+          progText.classList.remove("cart-milestone-copy-in");
         }
       }
 
@@ -16266,19 +16345,36 @@
       document.getElementById("esNewPassword").value = "";
       document.getElementById("superEditShopModal").classList.remove("hidden");
     }
+    function openSuperAddShopModal() {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      const details = document.getElementById("superAddShopDetails");
+      const modal = document.getElementById("superAddShopModal");
+      const body = document.getElementById("superAddShopModalBody");
+      if (!details || !modal || !body) return showToast("दुकान जोड़ने का फॉर्म नहीं खुला; पेज refresh करें।", true);
+      body.appendChild(details);
+      details.open = true;
+      details.querySelector("summary")?.classList.add("hidden");
+      modal.classList.remove("hidden");
+      window.setTimeout(() => document.getElementById("ssVillageId")?.focus({ preventScroll: true }), 80);
+    }
+    function closeSuperAddShopModal() {
+      const details = document.getElementById("superAddShopDetails");
+      const placeholder = document.getElementById("superAddShopPlaceholder");
+      const modal = document.getElementById("superAddShopModal");
+      if (details && placeholder?.parentNode) {
+        details.open = false;
+        details.querySelector("summary")?.classList.remove("hidden");
+        placeholder.parentNode.insertBefore(details, placeholder.nextSibling);
+      }
+      modal?.classList.add("hidden");
+    }
     function jumpToSuperShopManager(mode) {
       if (state.adminRole !== "SUPER_ADMIN") return;
+      if (mode === "add") return openSuperAddShopModal();
       switchAdminTab("network");
       window.setTimeout(() => {
-        const manager = document.getElementById("superShopManagerSection");
-        const details = document.getElementById("superAddShopDetails");
-        if (mode === "add" && details) details.open = true;
-        manager?.scrollIntoView({ behavior: "smooth", block: "start" });
-        if (mode === "find") {
-          window.setTimeout(() => document.getElementById("superShopSearchInput")?.focus({ preventScroll: true }), 250);
-        } else if (mode === "add") {
-          window.setTimeout(() => document.getElementById("ssVillageId")?.focus({ preventScroll: true }), 250);
-        }
+        document.getElementById("superShopManagerSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.setTimeout(() => document.getElementById("superShopSearchInput")?.focus({ preventScroll: true }), 250);
       }, 80);
     }
 
@@ -16300,6 +16396,10 @@
     });
     document.getElementById("superQuickAddShopBtn").addEventListener("click", () => jumpToSuperShopManager("add"));
     document.getElementById("superQuickFindShopBtn").addEventListener("click", () => jumpToSuperShopManager("find"));
+    document.getElementById("closeSuperAddShopModalBtn").addEventListener("click", closeSuperAddShopModal);
+    document.getElementById("superAddShopModal").addEventListener("click", (e) => {
+      if (e.target?.id === "superAddShopModal") closeSuperAddShopModal();
+    });
     document.getElementById("superQuickEditShopBtn").addEventListener("click", () => {
       const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
       openSuperEditShop(activeId);
@@ -16441,6 +16541,7 @@
         document.getElementById("ssDeliveryCharge").value = "15";
         document.getElementById("ssMinOrder").value = "60";
         await refreshAdminData(false);
+        closeSuperAddShopModal();
         showToast("🏪 नई दुकान ₹0 बैलेंस के साथ बन गई! असली रीचार्ज के बाद ऑर्डर चालू होंगे।", "info");
       } catch (err) {
         showToast(err.message, true);
@@ -18901,6 +19002,6 @@
     })();
   </script>
 <script src="./haatlo-design.js" defer></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a688a9cfeef64e88',t:'MTc5NzAzNTg3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a688a9cfeef64e88',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
