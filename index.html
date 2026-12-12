@@ -1492,6 +1492,9 @@
         <span class="text-[11px] font-bold text-amber-300 shrink-0">🏪 सक्रिय दुकान:</span>
         <select id="superActiveShopSelect" class="flex-1 min-w-[180px] bg-slate-900 text-white text-xs font-bold rounded-lg border border-slate-600 px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
         <button id="superQuickWalletBtn" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-extrabold shadow-sm shrink-0 transition active:scale-95">💰 वॉलेट अपडेट</button>
+        <button id="superQuickAddShopBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white text-[11px] font-extrabold shrink-0">➕ दुकान जोड़ें</button>
+        <button id="superQuickEditShopBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-blue-700 hover:bg-blue-600 text-white text-[11px] font-extrabold shrink-0">✏️ सक्रिय दुकान एडिट</button>
+        <button id="superQuickFindShopBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-slate-100 shrink-0">🔎 दुकान खोजें</button>
         <button id="superQuickLedgerBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-slate-100 shrink-0">📜 खाता</button>
         <button id="superCopyActiveShopLinkBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-[11px] font-bold text-slate-100 shrink-0">🔗 लिंक कॉपी</button>
       </div>
@@ -1607,7 +1610,7 @@
         </div>
 
         <!-- Shop & Prepaid Wallet Manager (Zero-Scroll Priority View) -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
+        <div id="superShopManagerSection" class="scroll-mt-44 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏪 दुकान व ₹5 प्रीपेड वॉलेट मैनेजर (सीधा रीचार्ज)</h3>
@@ -1626,7 +1629,7 @@
           <div id="superShopsList" class="space-y-3"></div>
 
           <!-- Collapsible Add Shop Form (keeps wallet list at top!) -->
-          <details class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+          <details id="superAddShopDetails" class="scroll-mt-44 rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
             <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-slate-800 flex items-center justify-between">
               <span>➕ नई पार्टनर दुकान जोड़ें</span>
               <span class="text-[11px] font-bold text-emerald-700">खोलने के लिए टैप करें ▾</span>
@@ -13823,7 +13826,7 @@
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="font-extrabold text-slate-900 text-sm">👤 ${escapeHtml(c.displayName || c.customerName || "ग्राहक")}</div>
-                ${state.adminRole === "SUPER_ADMIN" ? `<div class="text-[11px] text-slate-600">Google नाम: ${escapeHtml(c.googleName || "—")}</div><div class="text-[11px] text-slate-600">Login email: ${escapeHtml(c.loginEmail || "—")}</div><div class="text-[11px] text-slate-600">नंबर: ${escapeHtml([c.phone, c.secondaryPhone].filter(Boolean).join(" / ") || "—")}</div><div class="text-[10px] text-slate-500">Password: ${c.passwordSet ? "सेट (गोपनीय; दिखाया नहीं जाता)" : "सेट नहीं"} • PIN: ${c.hasPin ? "सेट (reset-only)" : "सेट नहीं"}</div>` : ""}
+                ${state.adminRole === "SUPER_ADMIN" ? `<div class="text-[11px] text-slate-600">Google नाम: ${escapeHtml(c.googleName || "—")}</div><div class="text-[11px] text-slate-600">Login email: ${escapeHtml(c.loginEmail || "—")}</div><div class="text-[11px] text-slate-600">नंबर: ${escapeHtml([c.phone, c.secondaryPhone].filter(Boolean).join(" / ") || "—")}</div><div class="text-[10px] text-slate-500">पासवर्ड: ${c.passwordSet ? "सेट (गोपनीय; दिखाया नहीं जाता)" : "सेट नहीं"} • रीसेट ग्राहक के मूल रजिस्टर्ड device से • PIN: ${c.hasPin ? "सेट (reset-only)" : "सेट नहीं"}</div>` : ""}
                 <div class="text-xs text-slate-500">🏠 ${escapeHtml(c.lastAddress || "")}</div>
               </div>
               <span class="px-2.5 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-extrabold">₹${c.totalSpent}</span>
@@ -16124,23 +16127,7 @@
         );
 
         sList.querySelectorAll("[data-edit-shop]").forEach((btn) =>
-          btn.addEventListener("click", () => {
-            const s = shops.find((x) => x._id === btn.dataset.editShop);
-            if (!s) return;
-            document.getElementById("esShopId").value = s._id;
-            document.getElementById("esVillageId").value = s.villageId;
-            const esType = document.getElementById("esShopType");
-            if (esType) esType.value = s.shopType || "FOOD_BAKERY";
-            document.getElementById("esOwnerPhone").value = s.ownerPhone || "";
-            document.getElementById("esNameHi").value = s.nameHi || "";
-            document.getElementById("esNameEn").value = s.nameEn || "";
-            document.getElementById("esPlatformFee").value = Number(s.platformFeePerOrder ?? 5);
-            document.getElementById("esWalletMinLimit").value = Number(s.walletMinLimit ?? 0);
-            document.getElementById("esOwnerName").value = s.ownerName || "";
-            document.getElementById("esFssai").value = s.fssaiNumber || "";
-            document.getElementById("esNewPassword").value = "";
-            document.getElementById("superEditShopModal").classList.remove("hidden");
-          })
+          btn.addEventListener("click", () => openSuperEditShop(btn.dataset.editShop))
         );
 
         sList.querySelectorAll("[data-copy-shop-slug]").forEach((btn) =>
@@ -16260,6 +16247,41 @@
       document.getElementById("superWalletModal").classList.remove("hidden");
     }
 
+    function openSuperEditShop(shopId) {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      const shops = state.superOverview?.shops || [];
+      const shop = shops.find((x) => String(x._id) === String(shopId));
+      if (!shop) return showToast("पहले दुकान सूची refresh करें।", true);
+      document.getElementById("esShopId").value = shop._id;
+      document.getElementById("esVillageId").value = shop.villageId;
+      const esType = document.getElementById("esShopType");
+      if (esType) esType.value = shop.shopType || "FOOD_BAKERY";
+      document.getElementById("esOwnerPhone").value = shop.ownerPhone || "";
+      document.getElementById("esNameHi").value = shop.nameHi || "";
+      document.getElementById("esNameEn").value = shop.nameEn || "";
+      document.getElementById("esPlatformFee").value = Number(shop.platformFeePerOrder ?? 5);
+      document.getElementById("esWalletMinLimit").value = Number(shop.walletMinLimit ?? 0);
+      document.getElementById("esOwnerName").value = shop.ownerName || "";
+      document.getElementById("esFssai").value = shop.fssaiNumber || "";
+      document.getElementById("esNewPassword").value = "";
+      document.getElementById("superEditShopModal").classList.remove("hidden");
+    }
+    function jumpToSuperShopManager(mode) {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      switchAdminTab("network");
+      window.setTimeout(() => {
+        const manager = document.getElementById("superShopManagerSection");
+        const details = document.getElementById("superAddShopDetails");
+        if (mode === "add" && details) details.open = true;
+        manager?.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (mode === "find") {
+          window.setTimeout(() => document.getElementById("superShopSearchInput")?.focus({ preventScroll: true }), 250);
+        } else if (mode === "add") {
+          window.setTimeout(() => document.getElementById("ssVillageId")?.focus({ preventScroll: true }), 250);
+        }
+      }, 80);
+    }
+
     // Super Admin Form & Switcher Handlers
     document.getElementById("superActiveShopSelect").addEventListener("change", async (e) => {
       state.adminScopedShopId = e.target.value;
@@ -16275,6 +16297,12 @@
     document.getElementById("superQuickWalletBtn").addEventListener("click", () => {
       const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
       openSuperWalletModal(activeId);
+    });
+    document.getElementById("superQuickAddShopBtn").addEventListener("click", () => jumpToSuperShopManager("add"));
+    document.getElementById("superQuickFindShopBtn").addEventListener("click", () => jumpToSuperShopManager("find"));
+    document.getElementById("superQuickEditShopBtn").addEventListener("click", () => {
+      const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
+      openSuperEditShop(activeId);
     });
 
     document.getElementById("bannerQuickWalletBtn").addEventListener("click", () => {
