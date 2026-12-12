@@ -5432,29 +5432,65 @@
       if (select.value && select.value !== "new") select.dispatchEvent(new Event("change"));
     }
     function selectCheckoutSavedAddress(value) {
+      const selection = String(value || "");
+      const selectingSavedLocation = selection === "last" || selection.startsWith("addr:");
+      if (selectingSavedLocation) {
+        // A previously running GPS watch can otherwise overwrite the address chosen below.
+        state.pendingOrderAfterGps = false;
+        stopGpsWatch(false);
+        document.getElementById("gpsOpenSky30sAlert")?.classList.add("hidden");
+        document.getElementById("gpsSkyTipText")?.classList.add("hidden");
+      }
       selectedSavedAddressId = ""; useLastDeliveredLocation = false;
       const profile = state.customerProfile || {};
       const last = profile.lastDelivered;
-      if (value === "last" && last?.gpsLocation?.lat != null && last?.gpsLocation?.lng != null) {
+      const applySavedCoordinates = (gpsLocation) => {
+        const lat = Number(gpsLocation?.lat), lng = Number(gpsLocation?.lng);
+        if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180) {
+          state.gps = null;
+          return false;
+        }
+        state.gps = {
+          lat, lng, accuracy: 10, lockedAt: Date.now(),
+          mapLink: gpsLocation.mapLink || `https://maps.google.com/?q=${lat},${lng}`,
+          savedLocation: true,
+        };
+        return true;
+      };
+      let savedGpsAvailable = true;
+      if (selection === "last") {
         useLastDeliveredLocation = true;
-        document.getElementById("custName").value = last.customerName || profile.customerName || "";
-        document.getElementById("custPhone").value = last.phone || profile.phone || "";
-        document.getElementById("custAddress").value = last.address || "";
-        state.gps = { lat: Number(last.gpsLocation.lat), lng: Number(last.gpsLocation.lng), accuracy: 10, lockedAt: Date.now(), mapLink: last.gpsLocation.mapLink || `https://maps.google.com/?q=${last.gpsLocation.lat},${last.gpsLocation.lng}`, savedLocation: true };
-      } else if (String(value || "").startsWith("addr:")) {
-        const id = String(value).slice(5);
+        if (last) {
+          document.getElementById("custName").value = last.customerName || profile.customerName || "";
+          document.getElementById("custPhone").value = last.phone || profile.phone || "";
+          document.getElementById("custAddress").value = last.address || "";
+        }
+        savedGpsAvailable = applySavedCoordinates(last?.gpsLocation);
+      } else if (selection.startsWith("addr:")) {
+        const id = selection.slice(5);
         const address = (profile.savedAddresses || []).find((a) => String(a._id) === id);
         if (address) {
           selectedSavedAddressId = id;
           document.getElementById("custName").value = profile.customerName || document.getElementById("custName").value;
           document.getElementById("custPhone").value = profile.phone || document.getElementById("custPhone").value;
           document.getElementById("custAddress").value = address.address || "";
-          state.gps = { lat: Number(address.lat), lng: Number(address.lng), accuracy: 10, lockedAt: Date.now(), mapLink: `https://maps.google.com/?q=${address.lat},${address.lng}`, savedLocation: true };
+          savedGpsAvailable = applySavedCoordinates(address);
+        } else {
+          state.gps = null;
+          savedGpsAvailable = false;
         }
-      } else {
-        if (state.gps?.savedLocation) state.gps = null;
+      } else if (state.gps?.savedLocation) {
+        state.gps = null;
       }
       syncConfirmedGpsUI();
+      if (selectingSavedLocation && !savedGpsAvailable) {
+        const statusEl = document.getElementById("gpsStatusText");
+        if (statusEl) {
+          statusEl.className = "text-[11px] text-amber-700 font-semibold text-center";
+          statusEl.textContent = "पुराना पता लोड हुआ, लेकिन उसमें GPS लोकेशन सेव नहीं है। इस पते के लिए एक बार नई लोकेशन चुनें।";
+          statusEl.classList.remove("hidden");
+        }
+      }
     }
     document.getElementById("savedAddressSelect")?.addEventListener("change", (event) => {
       selectCheckoutSavedAddress(event.target.value);
@@ -6596,7 +6632,7 @@
       document.getElementById("shareGpsBtnText").textContent = t("shareGps");
       const mapBtnTxt = document.getElementById("openMapPinBtnText");
       if (mapBtnTxt) mapBtnTxt.textContent = state.lang === "hi" ? "🗺 नक्शे (Map) पर अपना घर चुनें" : "🗺 Choose your home on the map";
-      if (!state.gpsWatchId) {
+      if (state.gpsWatchId === null) {
         document.getElementById("gpsStatusText").textContent = t("gpsHint");
       }
       document.getElementById("gpsSuccessLabel").textContent = t("gpsSuccess");
@@ -10379,7 +10415,11 @@
       }
     }
 
+    let _gpsSearchGeneration = 0;
+
     function stopGpsWatch(keepStatusHint = false) {
+      // Invalidate callbacks already queued by the browser, not just the watch handle.
+      _gpsSearchGeneration += 1;
       if (_gpsOpenSky30sTimer) {
         clearTimeout(_gpsOpenSky30sTimer);
         _gpsOpenSky30sTimer = null;
@@ -10657,6 +10697,7 @@
       }
 
       stopGpsWatch(false);
+      const searchGeneration = ++_gpsSearchGeneration;
       state.gps = null;
       state.gpsBestAcc = null;
       state.gpsWatchStartedAt = Date.now();
@@ -10682,14 +10723,14 @@
 
       // Exact 30-second watchdog: if <= 10m accuracy still hasn't locked after 30s, tell user to step under open sky for 10 seconds!
       _gpsOpenSky30sTimer = setTimeout(() => {
-        if (!state.gps && state.gpsWatchId !== null && !state.gpsOpenSkyAlerted) {
+        if (searchGeneration === _gpsSearchGeneration && !state.gps && state.gpsWatchId !== null && !state.gpsOpenSkyAlerted) {
           state.gpsOpenSkyAlerted = true;
           showOpenSky30sAlert(state.gpsBestAcc);
         }
       }, GPS_OPEN_SKY_TIMEOUT_MS);
 
       const handlePos = (pos) => {
-        if (state.gpsWatchId === null) return;
+        if (searchGeneration !== _gpsSearchGeneration || state.gpsWatchId === null) return;
         const lat = Number(pos.coords.latitude.toFixed(6));
         const lng = Number(pos.coords.longitude.toFixed(6));
         const acc = Number(pos.coords.accuracy);
@@ -10835,6 +10876,7 @@
       };
 
       const handleErr = (err) => {
+        if (searchGeneration !== _gpsSearchGeneration || state.gpsWatchId === null) return;
         if (err && err.code === 1) {
           stopGpsWatch(false);
           statusEl.className = "text-xs text-red-600 font-semibold text-center";
@@ -19002,6 +19044,6 @@
     })();
   </script>
 <script src="./haatlo-design.js" defer></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a688a9cfeef64e88',t:'MTc5NzAzNTg3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a688a9cfeef64e88',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a688c9043fc191ca',t:'MTc5NzAzNzE1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a688c9043fc191ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
