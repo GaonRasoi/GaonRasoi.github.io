@@ -609,6 +609,13 @@
           <p id="profilePhoneSub" class="text-xs text-slate-500 font-semibold">ऑर्डर ट्रैक करें, भाषा बदलें या अपनी दुकान जोड़ें</p>
         </div>
       </div>
+      <div id="customerGuestAuthCard" class="rounded-2xl border border-orange-200 bg-gradient-to-r from-orange-50 to-amber-50 p-3 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h4 class="text-sm font-extrabold text-slate-900">HaatLo ग्राहक खाता</h4>
+          <p class="text-[11px] text-slate-600">ऑर्डर, पता और हिस्ट्री के लिए कभी भी लॉगिन करें या नया खाता बनाएँ।</p>
+        </div>
+        <button id="customerGuestAuthBtn" type="button" class="shrink-0 rounded-xl bg-orange-600 px-3 py-2 text-xs font-extrabold text-white">लॉगिन / साइन अप</button>
+      </div>
       <div id="customerAccountSummaryCard" class="hidden rounded-2xl border border-orange-200 bg-orange-50 p-3 flex items-center gap-3">
         <img id="customerProfileAvatar" alt="Profile photo" class="hidden w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm" />
         <div id="customerProfileAvatarFallback" class="w-14 h-14 rounded-full bg-orange-200 flex items-center justify-center text-2xl">👤</div>
@@ -2796,6 +2803,7 @@
         </div>
         <div id="customerForgotPanel" class="hidden space-y-3">
           <h3 class="font-black text-slate-900">मूल डिवाइस से पासवर्ड रीसेट</h3>
+          <p class="text-[11px] leading-relaxed text-slate-600">यह सुरक्षा जाँच उसी वेबसाइट/ऐप और उसी ब्राउज़र की सुरक्षित पहचान देखती है जिसमें खाता बनाया था। केवल वही मोबाइल होना पर्याप्त नहीं; साइट का पता, ब्राउज़र प्रोफ़ाइल या मिटाया हुआ साइट-डेटा पहचान बदल सकता है। नीचे मिलने वाला कोड SMS नहीं, एक सुरक्षा प्रश्न है।</p>
           <input id="customerForgotPhone" inputmode="numeric" type="tel" maxlength="14" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="रजिस्टर्ड मोबाइल नंबर" />
           <button id="customerForgotPhoneHintBtn" type="button" class="hidden w-full rounded-xl border border-emerald-300 bg-emerald-50 py-2.5 text-sm font-extrabold text-emerald-800">📱 SIM से नंबर चुनें</button>
           <button id="customerCaptchaRequestBtn" type="button" class="w-full rounded-xl bg-slate-100 py-2.5 font-bold">सिक्योरिटी कोड लें</button>
@@ -5427,10 +5435,13 @@
     }
     function renderCustomerAccountSummary(profile = state.customerProfile) {
       const card = document.getElementById("customerAccountSummaryCard");
+      const guestCard = document.getElementById("customerGuestAuthCard");
       const token = getCustomerSessionToken();
+      const signedIn = Boolean(token && profile?.phone);
       if (!card) return;
-      card.classList.toggle("hidden", !token || !profile?.phone);
-      if (!token || !profile?.phone) return;
+      card.classList.toggle("hidden", !signedIn);
+      guestCard?.classList.toggle("hidden", signedIn);
+      if (!signedIn) return;
       document.getElementById("customerAccountDisplayName").textContent = profile.customerName || profile.googleName || "HaatLo ग्राहक";
       document.getElementById("customerAccountEmail").textContent = profile.email || profile.googleEmail || "";
       const phones = [profile.phone, profile.secondaryPhone].filter(Boolean);
@@ -5579,7 +5590,12 @@
         document.getElementById("customerCaptchaQuestion").textContent = `सिक्योरिटी कोड: ${result.question}`;
         document.getElementById("customerCaptchaWrap").classList.remove("hidden");
         setCustomerAuthError("");
-      } catch (err) { setCustomerAuthError(err.message || "रीसेट केवल रजिस्टर्ड मूल डिवाइस से संभव है।"); }
+      } catch (err) {
+        const message = err.code === "REGISTERED_DEVICE_REQUIRED"
+          ? "इस नंबर की पुरानी सुरक्षित पहचान इस वेबसाइट/ऐप के ब्राउज़र में नहीं मिली। खाता जिस साइट-पते और ब्राउज़र/ऐप में बनाया था, वहीं लौटकर कोशिश करें। अगर वहीं भी न चले, तो सहायता से पहचान जाँच करवाएँ; केवल नंबर से पासवर्ड बदलना सुरक्षित नहीं है।"
+          : (err.message || "पासवर्ड रीसेट शुरू नहीं हो सका।");
+        setCustomerAuthError(message);
+      }
     }
     async function resetCustomerPassword() {
       try {
@@ -10868,6 +10884,7 @@
     });
 
     document.getElementById("customerAuthCloseBtn")?.addEventListener("click", hideCustomerAuthModal);
+    document.getElementById("customerGuestAuthBtn")?.addEventListener("click", () => showCustomerAuthModal(false));
     document.getElementById("customerNativeGoogleBtn")?.addEventListener("click", startNativeCustomerGoogleSignIn);
     document.getElementById("customerStartGoogleSignupBtn")?.addEventListener("click", startGoogleSignup);
     document.getElementById("customerGoogleBackChoiceBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerAuthChoicePanel"));
@@ -18949,6 +18966,6 @@
   </script>
 <script src="./haatlo-design.js" defer></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a688c9043fc191ca',t:'MTc5NzAzNzE1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a688c9043fc191ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a5b9589df0c8d9',t:'MTc5NzM0MDU5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a5b9589df0c8d9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
