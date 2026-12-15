@@ -952,7 +952,7 @@
 
             <!-- Delivery Partner Fee -->
             <div class="flex justify-between items-center text-slate-600">
-              <span id="billDeliveryLabel">🛵 डिलीवरी पार्टनर शुल्क</span>
+              <span id="billDeliveryLabel">ग्राहक शुल्क</span>
               <span class="font-bold text-slate-900 flex items-center gap-1">
                 <span id="billDeliveryStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">—</span>
                 <span id="billDeliveryVal">—</span>
@@ -1539,7 +1539,6 @@
                 <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tagline (English)</label>
                 <input id="sbBrandTagEn" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="Every local shop in your town, in one app!" />
               </div>
-              <div class="sm:col-span-2 rounded-xl bg-orange-50/70 border border-orange-200/80 p-2.5 text-xs text-orange-900">ग्राहक शुल्क का कोई ग्लोबल डिफ़ॉल्ट नहीं है। हर दुकान के लिए चारों शुल्क अलग-अलग स्लैब में नीचे दुकान एडिट से सेट करें।</div>
               <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
                 <span class="text-[10px] font-semibold text-slate-400">नोट: साइट डोमेन/URL आप अलग से बदल सकते हैं</span>
                 <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">💾 ब्रांड जानकारी सेव करें</button>
@@ -1563,6 +1562,21 @@
             <div id="superPoolRidersList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
           </div>
         </div>
+
+        <form id="superCustomerFeesForm" class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-300 shadow-sm space-y-3">
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🧾 सभी दुकानों के लिए ग्राहक शुल्क</h3>
+            <p class="text-[11px] text-slate-600">सिर्फ़ तीन मान भरें: न्यूनतम ऑर्डर राशि, अधिकतम ऑर्डर राशि और ग्राहक से लिया जाने वाला शुल्क। सीमा चुनने का आधार कूपन से पहले का सामान-योग है।</p>
+          </div>
+          <div id="superCustomerFeeBandsRows" class="space-y-2"></div>
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <button id="addSuperCustomerFeeBandBtn" type="button" class="px-3 py-1.5 rounded-lg bg-orange-50 border border-orange-300 text-orange-900 text-xs font-extrabold">＋ राशि-सीमा जोड़ें</button>
+            <span class="text-[10px] text-slate-500">खाली अधिकतम राशि का मतलब है कि आगे की कोई सीमा नहीं। जिस राशि का स्लैब नहीं होगा, उस पर ऑर्डर नहीं बनेगा।</span>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm">💾 ग्राहक शुल्क-सारणी सेव करें</button>
+          </div>
+        </form>
 
         <!-- Shop & Prepaid Wallet Manager (Zero-Scroll Priority View) -->
         <div id="superShopManagerSection" class="scroll-mt-44 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
@@ -1611,20 +1625,11 @@
                 <input id="ssOwnerPhone" type="tel" required maxlength="13" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="लॉगिन मोबाइल (10 अंक)*" />
                 <input id="ssPassword" type="text" required minlength="4" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकानदार पासवर्ड (कम से कम 4 अक्षर)*" />
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">प्लेटफ़ॉर्म फ़ीस (₹ / ऑर्डर)</label>
-                  <input id="ssPlatformFee" type="number" min="0" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
-                </div>
-                <div>
                   <label class="block text-[10px] font-bold text-slate-500 mb-0.5">शुरुआती वॉलेट बैलेंस</label>
                   <div class="w-full rounded-xl border border-emerald-200 bg-emerald-50/70 px-3 py-2 text-xs font-extrabold text-emerald-800">₹0 (केवल असली रीचार्ज पर जोड़ें)</div>
                 </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ लिमिट ₹ (0 = असली प्रीपेड)</label>
-                  <input id="ssWalletMinLimit" type="number" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
-                </div>
-                <div class="sm:col-span-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">दुकान पहले बंद स्थिति में बनेगी। सुपर एडमिन संपादन में वास्तविक सेवा-दूरी और सभी शुल्क-स्लैब सेट होने तक सार्वजनिक ऑर्डर उपलब्ध नहीं होंगे।</div>
+                <div class="sm:col-span-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900">दुकान पहले बंद स्थिति में बनेगी। सार्वजनिक ऑर्डर चालू करने के लिए सेवा-दूरी और सुपर एडमिन की वैश्विक शुल्क-सारणी पूरी होनी चाहिए।</div>
                 <input id="ssDeliveryRadius" type="number" min="0.5" step="0.1" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="वास्तविक डिलीवरी सेवा दूरी km (वैकल्पिक)" />
-                <textarea id="ssFeeBands" rows="5" spellcheck="false" class="sm:col-span-3 rounded-xl border border-slate-300 bg-white px-3 py-2 text-[11px] font-mono" placeholder='शुल्क-स्लैब JSON; सेटअप बाद में भी किया जा सकता है, जैसे [{"minSubtotal":0,"maxSubtotal":null,"platformFee":0,"deliveryFee":40,"packagingFee":0,"handlingFee":0}]'></textarea>
                 <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
               </div>
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">🏪 दुकान बनाएँ (सुपर एडमिन सेटअप के बाद चालू करें)</button>
@@ -2406,21 +2411,8 @@
             <input id="esNameEn" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">प्लेटफ़ॉर्म फ़ीस (₹/ऑर्डर; दुकान की आंतरिक फ़ीस)</label>
-            <input id="esPlatformFee" type="number" min="0" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
-          </div>
-          <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">डिलीवरी सेवा क्षेत्र (वास्तविक km; खाली = बंद)</label>
             <input id="esDeliveryRadius" type="number" min="0.5" step="0.1" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="उदा. 3.5" />
-          </div>
-          <div class="sm:col-span-2">
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ग्राहक शुल्क-स्लैब JSON (सभी चार फ़ील्ड हर स्लैब में ज़रूरी; खाली सूची = ऑर्डर बंद)</label>
-            <textarea id="esFeeBands" rows="7" spellcheck="false" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-[11px] font-mono" placeholder='[{"minSubtotal":0,"maxSubtotal":149,"platformFee":0,"deliveryFee":40,"packagingFee":0,"handlingFee":0},{"minSubtotal":150,"maxSubtotal":null,"platformFee":0,"deliveryFee":50,"packagingFee":0,"handlingFee":0}]'></textarea>
-            <p class="mt-1 text-[10px] text-slate-500">सीमाएँ परस्पर न टकराएँ। 0–1,000,000 के पूर्ण रुपये; deliveryFee ₹0 नहीं हो सकती। शुल्क के उदाहरण लागू defaults नहीं हैं।</p>
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ वॉलेट लिमिट (₹)</label>
-            <input id="esWalletMinLimit" type="number" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">मालिक नाम</label>
@@ -3699,7 +3691,7 @@
       settings: {
         brandNameHi: "", brandNameEn: "", brandTaglineHi: "", brandTaglineEn: "",
         shopNameHi: "", shopNameEn: "", shopType: "", isOpen: false,
-        feeBands: [], minOrderAmount: 0, deliveryRadiusKm: null,
+        customerFeeBands: [], minOrderAmount: 0, deliveryRadiusKm: null,
         deliveryCharge: 0, freeDeliveryAbove: 0, openHoursHi: "", openHoursEn: "",
         supportPhone: "", upiId: "", announcementHi: "", announcementEn: "",
         timerTitleHi: "", timerTitleEn: "", timerEndsAt: null,
@@ -4787,6 +4779,17 @@
       document.getElementById("riderSilenceSirenBtn")?.classList.add("hidden");
     }
 
+    function getOrderCustomerFee(order) {
+      if (order && order.customerFee !== undefined && order.customerFee !== null && Number.isFinite(Number(order.customerFee))) {
+        return Math.max(0, Number(order.customerFee));
+      }
+      return Math.max(0,
+        Number(order?.packagingCharge || 0) + Number(order?.handlingFee || 0) +
+        Number(order?.smallCartFee || 0) + Number(order?.customerPlatformFee || 0) +
+        Number(order?.deliveryCharge || 0)
+      );
+    }
+
     function makeCartKey(itemId, variantId = "") {
       const vid = String(variantId || "").trim();
       return vid ? `${itemId}::${vid}` : String(itemId);
@@ -4831,7 +4834,7 @@
           nameHi: state.settings.shopNameHi,
           nameEn: state.settings.shopNameEn,
           isOpen: state.settings.isOpen,
-          feeBands: state.settings.feeBands || [],
+          customerFeeBands: state.settings.customerFeeBands || [],
           deliveryRadiusKm: state.settings.deliveryRadiusKm,
           minOrderAmount: 0,
           openHoursHi: state.settings.openHoursHi,
@@ -4954,9 +4957,11 @@
       const cartShopMeta = getShopMetaForCart(activeCartShopId);
       const effectiveMinOrder = Math.max(0, Number(cartShopMeta?.minOrderAmount ?? 0));
       const effectiveIsOpen = Boolean(cartShopMeta?.isOpen);
-      const feeBands = Array.isArray(cartShopMeta?.feeBands) ? cartShopMeta.feeBands : [];
-      // Fee slab selection is based on the item subtotal before any coupon discount.
-      const appliedFeeBand = feeBands.find((band) => {
+      const customerFeeBands = Array.isArray(cartShopMeta?.customerFeeBands)
+        ? cartShopMeta.customerFeeBands
+        : Array.isArray(state.settings.customerFeeBands) ? state.settings.customerFeeBands : [];
+      // Global Super Admin slab is selected from the item subtotal before coupon discounts.
+      const appliedFeeBand = customerFeeBands.find((band) => {
         const min = Number(band.minSubtotal);
         const max = band.maxSubtotal === null || band.maxSubtotal === undefined || band.maxSubtotal === "" ? null : Number(band.maxSubtotal);
         return Number.isFinite(min) && subtotal >= min && (max === null || (Number.isFinite(max) && subtotal <= max));
@@ -5001,24 +5006,22 @@
         }
       }
 
-      const packagingCharge = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.packagingFee) : 0;
-      const handlingFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.handlingFee) : 0;
+      const customerFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.fee) : 0;
+      const packagingCharge = 0;
+      const handlingFee = 0;
       const smallCartFee = 0;
       const effectiveSmallCartThreshold = 0;
       const effectiveSmallCartFee = 0;
-      const customerPlatformFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.platformFee) : 0;
-      const customerPlatformFeeMrp = customerPlatformFee;
-      const deliveryCharge = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.deliveryFee) : 0;
-      const effectiveDelFee = deliveryCharge;
+      const customerPlatformFee = 0;
+      const customerPlatformFeeMrp = 0;
+      const deliveryCharge = 0;
+      const effectiveDelFee = 0;
       const effectiveFreeAbove = 0;
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
-      const deliverySavings = 0;
-      const platformSavings = 0;
-      const handlingSavings = 0;
       const totalSavings = mrpSavings + discountAmount;
-      const total = Math.max(0, subtotal - discountAmount) + packagingCharge + handlingFee + customerPlatformFee + deliveryCharge;
+      const total = Math.max(0, subtotal - discountAmount) + customerFee;
       return {
-        totalItems, subtotal, mrpSubtotal, mrpSavings, discountAmount, packagingCharge, handlingFee,
+        totalItems, subtotal, mrpSubtotal, mrpSavings, discountAmount, customerFee, packagingCharge, handlingFee,
         smallCartFee, smallCartThreshold: effectiveSmallCartThreshold, rawSmallCartFee: effectiveSmallCartFee,
         customerPlatformFee, customerPlatformFeeMrp, deliveryCharge, baseDeliveryCharge: effectiveDelFee,
         freeDeliveryAbove: effectiveFreeAbove, totalSavings, total, detailedItems, couponWarning,
@@ -5564,7 +5567,7 @@
       state.menu = [];
       state.coupons = [];
       state.bazaarData = { villages: [], shops: [], items: [], coupons: [], notices: [], loaded: false };
-      state.settings = { ...state.settings, isOpen: false, feeBands: [], deliveryRadiusKm: null };
+      state.settings = { ...state.settings, isOpen: false, customerFeeBands: [], deliveryRadiusKm: null };
       return false;
     }
 
@@ -6053,7 +6056,7 @@
             villageNameHi: activeVillageObj ? activeVillageObj.nameHi : "",
             villageNameEn: activeVillageObj ? activeVillageObj.nameEn : "",
             isOpen: Boolean(anyOpenShop?.isOpen),
-            feeBands: anyOpenShop?.feeBands || [],
+            customerFeeBands: anyOpenShop?.customerFeeBands || [],
             deliveryCharge: 0, freeDeliveryAbove: 0,
             minOrderAmount: Number(anyOpenShop?.minOrderAmount || 0),
             deliveryRadiusKm: anyOpenShop?.deliveryRadiusKm ?? null,
@@ -6089,7 +6092,7 @@
 
           const nextBzSig = JSON.stringify({
             b: state.brand,
-            sh: shops.map((s) => [s._id, s.isOpen, (s.feeBands || []).length, s.deliveryRadiusKm]),
+            sh: shops.map((s) => [s._id, s.isOpen, (s.customerFeeBands || []).length, s.deliveryRadiusKm]),
             itLen: items.length,
             it0: items[0]?._id,
             cp: coupons.length,
@@ -6242,7 +6245,7 @@
       } else {
         document.getElementById("headerShopName").textContent = isHi ? s.shopNameHi : s.shopNameEn;
         const hrs = isHi ? s.openHoursHi : s.openHoursEn;
-        const bandCount = Array.isArray(s.feeBands) ? s.feeBands.length : 0;
+        const bandCount = Array.isArray(s.customerFeeBands) ? s.customerFeeBands.length : 0;
         document.getElementById("headerTagline").textContent = s.shopId && bandCount > 0
           ? `${isHi ? "ऑर्डर मूल्य के अनुसार शुल्क" : "Fees by order value"} • ${bandCount} ${isHi ? "स्लैब" : "slabs"}${hrs ? ` • ${hrs}` : ""}`
           : "";
@@ -8452,17 +8455,10 @@
       document.getElementById("successOrderNumVal").textContent = ord.orderNumber || "GR-0000";
       document.getElementById("successCustVal").textContent = `${ord.customerName || "-"}${ord.phone ? ` (${ord.phone})` : ""}`;
       document.getElementById("successAddrVal").textContent = ord.address || "-";
-      const ordExtraFees =
-        Number(ord.packagingCharge || 0) +
-        Number(ord.handlingFee || 0) +
-        Number(ord.smallCartFee || 0) +
-        Number(ord.customerPlatformFee || 0);
-      const feeNote =
-        ord.subtotal !== undefined
-          ? ` (₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${
-              ordExtraFees > 0 ? ` + ₹${ordExtraFees} शुल्क` : ""
-            } + ${Number(ord.deliveryCharge || 0) === 0 ? "FREE Del" : `₹${ord.deliveryCharge} Del`} • बिना किसी अतिरिक्त टैक्स के)`
-          : "";
+      const customerFee = getOrderCustomerFee(ord);
+      const feeNote = ord.subtotal !== undefined
+        ? ` (₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${customerFee > 0 ? ` + ₹${customerFee} ग्राहक शुल्क` : ""} • बिना किसी अतिरिक्त टैक्स के)`
+        : "";
       document.getElementById("successTotalVal").textContent = `₹${ord.totalAmount ?? 0} (COD)${feeNote}`;
 
       const itemsEl = document.getElementById("successItemsSummary");
@@ -8910,13 +8906,7 @@
                   <div class="flex justify-between"><span>सामान का मूल्य</span><b>₹${Number(ord.subtotal || 0)}</b></div>
                   ${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>MRP पर बचत</span><b>−₹${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0)}</b></div>` : ""}
                   ${Number(ord.discountAmount || 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>कूपन छूट${ord.couponCode ? ` (${escapeHtml(ord.couponCode)})` : ""}</span><b>−₹${Number(ord.discountAmount || 0)}</b></div>` : ""}
-                  ${Number(ord.packagingCharge || 0) > 0 ? `<div class="flex justify-between"><span>पैकेजिंग</span><b>₹${Number(ord.packagingCharge || 0)}</b></div>` : ""}
-                  ${Number(ord.handlingFee || 0) > 0 ? `<div class="flex justify-between"><span>हैंडलिंग</span><b>₹${Number(ord.handlingFee || 0)}</b></div>` : ""}
-                  ${Number(ord.smallCartFee || 0) > 0 ? `<div class="flex justify-between"><span>छोटा ऑर्डर शुल्क</span><b>₹${Number(ord.smallCartFee || 0)}</b></div>` : ""}
-                  ${Number(ord.customerPlatformFee || 0) > 0 ? `<div class="flex justify-between"><span>प्लेटफ़ॉर्म शुल्क</span><b>₹${Number(ord.customerPlatformFee || 0)}</b></div>` : ""}
-                  ${Number(ord.customerPlatformFeeMrp || 0) > Number(ord.customerPlatformFee || 0) ? `<div class="flex justify-between text-emerald-700"><span>प्लेटफ़ॉर्म शुल्क पर बचत</span><b>−₹${Number(ord.customerPlatformFeeMrp || 0) - Number(ord.customerPlatformFee || 0)}</b></div>` : ""}
-                  <div class="flex justify-between"><span>डिलीवरी</span><b>₹${Number(ord.deliveryCharge || 0)}</b></div>
-                  ${Number(ord.baseDeliveryCharge || 0) > Number(ord.deliveryCharge || 0) ? `<div class="flex justify-between text-emerald-700"><span>डिलीवरी पर बचत</span><b>−₹${Number(ord.baseDeliveryCharge || 0) - Number(ord.deliveryCharge || 0)}</b></div>` : ""}
+                  ${getOrderCustomerFee(ord) > 0 ? `<div class="flex justify-between"><span>ग्राहक शुल्क</span><b>₹${getOrderCustomerFee(ord)}</b></div>` : ""}
                   <div class="flex justify-between border-t border-slate-200 pt-1 font-black text-slate-900"><span>कुल देय</span><b>₹${Number(ord.totalAmount || 0)}</b></div>
                 </div>
               </div>
@@ -9087,6 +9077,7 @@
         subtotal,
         mrpSubtotal,
         discountAmount,
+        customerFee,
         packagingCharge,
         handlingFee,
         smallCartFee,
@@ -9284,7 +9275,8 @@
           delStrike.classList.add("hidden");
         }
       }
-      document.getElementById("billDeliveryVal").textContent = feeConfigurationMissing ? "—" : `₹${deliveryCharge}`;
+      document.getElementById("billDeliveryLabel").textContent = isHi ? "ग्राहक शुल्क" : "Customer fee";
+      document.getElementById("billDeliveryVal").textContent = feeConfigurationMissing ? "—" : `₹${customerFee}`;
       document.getElementById("billTotalVal").textContent = `₹${total}`;
 
       // Zomato/Swiggy Savings Banner
@@ -9800,7 +9792,7 @@
           )}</div>
             </div>
             <div class="text-[10px] font-bold text-slate-600 pt-1 border-t border-slate-100 flex items-center justify-between">
-              <span>🧾 ${(s.feeBands || []).length} fee slabs</span>
+              <span>🧾 ${(state.superOverview?.brand?.customerFeeBands || []).length} global fee slabs</span>
               <span class="text-orange-700 font-extrabold">${isHi ? "खोलें →" : "Open →"}</span>
             </div>
           </button>`;
@@ -9879,7 +9871,7 @@
                   <div class="text-[11px] font-bold text-slate-500 mt-0.5">${vName ? `📍 ${escapeHtml(vName)} • ` : ""}⏱️ ${escapeHtml(
                 s.deliveryEtaText || ""
               )}</div>
-                  <div class="text-[11px] font-semibold text-slate-600 mt-1">🧾 ${(s.feeBands || []).length} ${isHi ? "शुल्क-स्लैब" : "fee slabs"}</div>
+                  <div class="text-[11px] font-semibold text-slate-600 mt-1">🧾 ${(state.superOverview?.brand?.customerFeeBands || []).length} ${isHi ? "वैश्विक शुल्क-स्लैब" : "global fee slabs"}</div>
                 </div>
                 <button type="button" data-dir-shop="${escapeHtml(String(s._id))}" class="w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">
                   ${isHi ? "पूरी दुकान देखें →" : "Visit Shop →"}
@@ -10829,6 +10821,7 @@
           subtotal: res.order.subtotal || 0,
           discountAmount: res.order.discountAmount || 0,
           couponCode: res.order.couponCode || "",
+          customerFee: Number(res.order.customerFee ?? 0),
           packagingCharge: res.order.packagingCharge || 0,
           handlingFee: res.order.handlingFee || 0,
           smallCartFee: res.order.smallCartFee || 0,
@@ -11651,12 +11644,8 @@
               <div class="text-right">
                 <div class="text-base font-extrabold text-slate-900">₹${ord.totalAmount}</div>
                 ${(() => {
-                  const exFee =
-                    Number(ord.packagingCharge || 0) +
-                    Number(ord.handlingFee || 0) +
-                    Number(ord.smallCartFee || 0) +
-                    Number(ord.customerPlatformFee || 0);
-                  return `<div class="text-[11px] text-slate-500">₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${exFee > 0 ? ` + ₹${exFee} Fee` : ""} + ₹${ord.deliveryCharge} Del</div>`;
+                  const customerFee = getOrderCustomerFee(ord);
+                  return `<div class="text-[11px] text-slate-500">₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${customerFee > 0 ? ` + ₹${customerFee} ग्राहक शुल्क` : ""}</div>`;
                 })()}
               </div>
             </div>
@@ -12194,11 +12183,7 @@
             <div class="space-y-1 text-xs sm:text-[13px]">
               <div class="receipt-summary-row flex justify-between text-slate-700"><span>Item Total</span><span class="font-mono font-bold">₹${ord.subtotal}</span></div>
               ${ord.discountAmount ? `<div class="receipt-summary-row flex justify-between text-emerald-700 font-bold"><span>Coupon Discount</span><span class="font-mono">-₹${ord.discountAmount}</span></div>` : ""}
-              ${ord.packagingCharge ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Packaging</span><span class="font-mono font-bold">₹${ord.packagingCharge}</span></div>` : ""}
-              ${ord.handlingFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Handling Fee</span><span class="font-mono font-bold">₹${ord.handlingFee}</span></div>` : ""}
-              ${ord.smallCartFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Small Cart Fee</span><span class="font-mono font-bold">₹${ord.smallCartFee}</span></div>` : ""}
-              ${ord.customerPlatformFee ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Platform Fee</span><span class="font-mono font-bold">₹${ord.customerPlatformFee}</span></div>` : ""}
-              <div class="receipt-summary-row flex justify-between text-slate-700"><span>Delivery</span><span class="font-mono font-bold">${`₹${Number(ord.deliveryCharge || 0)}`}</span></div>
+              ${getOrderCustomerFee(ord) > 0 ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Customer Fee</span><span class="font-mono font-bold">₹${getOrderCustomerFee(ord)}</span></div>` : ""}
               <div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (Cash / UPI at doorstep)</span><span class="font-mono">₹${ord.totalAmount}</span></div>
             </div>
 
@@ -12255,11 +12240,7 @@
         `------------------------------`,
         `Item Total: ₹${ord.subtotal}`,
         ...(ord.discountAmount ? [`Discount: -₹${ord.discountAmount}`] : []),
-        ...(ord.packagingCharge ? [`Packaging: ₹${ord.packagingCharge}`] : []),
-        ...(ord.handlingFee ? [`Handling Fee: ₹${ord.handlingFee}`] : []),
-        ...(ord.smallCartFee ? [`Small Cart Fee: ₹${ord.smallCartFee}`] : []),
-        ...(ord.customerPlatformFee ? [`Platform Fee: ₹${ord.customerPlatformFee}`] : []),
-        `Delivery: ${`₹${Number(ord.deliveryCharge || 0)}`}`,
+        ...(getOrderCustomerFee(ord) > 0 ? [`Customer Fee: ₹${getOrderCustomerFee(ord)}`] : []),
         `TO PAY (Cash / UPI at doorstep): ₹${ord.totalAmount}`,
         ...(state.settings.upiId ? [`UPI: ${state.settings.upiId}`] : []),
         ``,
@@ -12414,7 +12395,7 @@
     }
 
     document.getElementById("exportOrdersCsvBtn").addEventListener("click", () => {
-      const rows = [["Order #", "Date (IST)", "Source", "Status", "Payment Mode", "Customer", "Phone", "Address", "Subtotal", "Discount", "Delivery", "Total", "Making Cost", "GPS Map Link", "GPS Accuracy (m)"]];
+      const rows = [["Order #", "Date (IST)", "Source", "Status", "Payment Mode", "Customer", "Phone", "Address", "Subtotal", "Discount", "Customer Fee", "Total", "Making Cost", "GPS Map Link", "GPS Accuracy (m)"]];
       state.adminOrders.forEach((o) => {
         rows.push([
           o.orderNumber,
@@ -12427,7 +12408,7 @@
           o.address,
           o.subtotal,
           o.discountAmount || 0,
-          o.deliveryCharge,
+          getOrderCustomerFee(o),
           o.totalAmount,
           o.totalMakingCost || 0,
           (o.gpsLocation && o.gpsLocation.mapLink) || "",
@@ -13249,7 +13230,7 @@
           <h3 class="font-extrabold text-slate-900 text-base">${escapeHtml(title)}</h3>
           <span class="text-xs font-bold text-slate-500">${escapeHtml(t("deliveredOrdersSub"))}: ${stats.deliveredCount}</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
           <div class="bg-blue-50 border border-blue-100 rounded-xl p-3">
             <div class="text-[11px] font-bold text-blue-700">${escapeHtml(t("totalSales"))}</div>
             <div class="text-lg font-extrabold text-blue-900 mt-1">₹${stats.totalSales}</div>
@@ -13262,6 +13243,10 @@
           <div class="bg-purple-50 border border-purple-100 rounded-xl p-3">
             <div class="text-[11px] font-bold text-purple-700">${escapeHtml(t("deliveryCollected"))}</div>
             <div class="text-lg font-extrabold text-purple-900 mt-1">₹${stats.deliveryChargesCollected}</div>
+          </div>
+          <div class="bg-orange-50 border border-orange-100 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-orange-700">ग्राहक शुल्क</div>
+            <div class="text-lg font-extrabold text-orange-900 mt-1">₹${stats.customerFeesCollected || 0}</div>
           </div>
           <div class="bg-red-50 border border-red-100 rounded-xl p-3">
             <div class="text-[11px] font-bold text-red-700">${escapeHtml(t("extraExpenses"))}</div>
@@ -14720,7 +14705,7 @@
         : state.lang === "hi"
         ? s.shopNameHi || getBrandName("hi")
         : s.shopNameEn || getBrandName("en");
-      const isReady = Boolean(s.shopId && Array.isArray(s.feeBands) && s.feeBands.length && s.deliveryRadiusKm);
+      const isReady = Boolean(s.shopId && Array.isArray(s.customerFeeBands) && s.customerFeeBands.length && s.deliveryRadiusKm);
       const minOrd = 0;
       const delFee = 0, freeAbove = 0, radiusKm = Number(s.deliveryRadiusKm || 0);
       const hrs = (state.lang === "hi" ? s.openHoursHi : s.openHoursEn) || "";
@@ -15174,7 +15159,7 @@
                 <div class="text-[11px] font-bold text-orange-700">${escapeHtml(isHi ? tMeta.hi : tMeta.en)} • 📍 ${escapeHtml(vName)} • ⏱️ ${escapeHtml(s.deliveryEtaText || "")}</div>
                 ${tagline ? `<p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(tagline)}</p>` : ""}
                 <div class="text-[10px] font-semibold text-slate-500 pt-0.5">
-                  🧾 ${(s.feeBands || []).length} fee slabs • ${isHi ? "डिलीवरी क्षेत्र" : "Service radius"}: ${s.deliveryRadiusKm ? `${s.deliveryRadiusKm} km` : (isHi ? "सेट नहीं" : "not set")}
+                  🧾 ${(s.customerFeeBands || []).length} fee slabs • ${isHi ? "डिलीवरी क्षेत्र" : "Service radius"}: ${s.deliveryRadiusKm ? `${s.deliveryRadiusKm} km` : (isHi ? "सेट नहीं" : "not set")}
                 </div>
               </div>
               <button type="button" data-select-shop="${escapeHtml(s._id)}" class="w-full py-2 rounded-xl text-xs font-extrabold transition ${
@@ -15361,6 +15346,7 @@
         if (sbEn && document.activeElement !== sbEn) sbEn.value = ov.brand.brandNameEn || "";
         if (stHi && document.activeElement !== stHi) stHi.value = ov.brand.brandTaglineHi || "";
         if (stEn && document.activeElement !== stEn) stEn.value = ov.brand.brandTaglineEn || "";
+        renderSuperCustomerFeeBands(ov.brand.customerFeeBands || []);
       }
       if (updateSelects) {
         const villageOpts = villages
@@ -15793,14 +15779,25 @@
       document.getElementById("superWalletModal").classList.remove("hidden");
     }
 
-    function parseShopFeeBandsInput(id) {
-      const raw = String(document.getElementById(id)?.value || "").trim();
-      if (!raw) return [];
-      let parsed;
-      try { parsed = JSON.parse(raw); }
-      catch { throw new Error("शुल्क-स्लैब JSON सही नहीं है; brackets और commas जाँचें।"); }
-      if (!Array.isArray(parsed)) throw new Error("शुल्क-स्लैब JSON की जड़ सूची [] होनी चाहिए।");
-      return parsed;
+    function renderSuperCustomerFeeBands(rows = []) {
+      const wrap = document.getElementById("superCustomerFeeBandsRows");
+      if (!wrap || wrap.contains(document.activeElement)) return;
+      const bands = Array.isArray(rows) && rows.length ? rows : [{ minSubtotal: 0, maxSubtotal: null, fee: "" }];
+      wrap.innerHTML = bands.map((band, i) => `
+        <div data-customer-fee-band class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end rounded-xl bg-white border border-orange-200 p-2.5">
+          <label class="text-[10px] font-bold text-slate-600">कम से कम (₹)<input data-fee-min type="number" min="0" max="1000000" step="1" required value="${escapeHtml(band.minSubtotal ?? "")}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="0" /></label>
+          <label class="text-[10px] font-bold text-slate-600">अधिकतम (₹)<input data-fee-max type="number" min="0" max="1000000" step="1" value="${band.maxSubtotal === null || band.maxSubtotal === undefined ? "" : escapeHtml(band.maxSubtotal)}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="कोई सीमा नहीं" /></label>
+          <label class="text-[10px] font-bold text-slate-600">ग्राहक शुल्क (₹)<input data-fee-amount type="number" min="0" max="1000000" step="1" required value="${escapeHtml(band.fee ?? "")}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="जैसे 20" /></label>
+          <button data-remove-fee-band type="button" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-extrabold text-red-700">हटाएँ</button>
+        </div>`).join("");
+    }
+
+    function collectSuperCustomerFeeBands() {
+      return Array.from(document.querySelectorAll("#superCustomerFeeBandsRows [data-customer-fee-band]")).map((row) => ({
+        minSubtotal: row.querySelector("[data-fee-min]")?.value ?? "",
+        maxSubtotal: row.querySelector("[data-fee-max]")?.value === "" ? null : row.querySelector("[data-fee-max]")?.value,
+        fee: row.querySelector("[data-fee-amount]")?.value ?? "",
+      }));
     }
 
     function openSuperEditShop(shopId) {
@@ -15815,10 +15812,7 @@
       document.getElementById("esOwnerPhone").value = shop.ownerPhone || "";
       document.getElementById("esNameHi").value = shop.nameHi || "";
       document.getElementById("esNameEn").value = shop.nameEn || "";
-      document.getElementById("esPlatformFee").value = Number(shop.platformFeePerOrder ?? 0);
       document.getElementById("esDeliveryRadius").value = shop.deliveryRadiusKm ?? "";
-      document.getElementById("esFeeBands").value = JSON.stringify(Array.isArray(shop.feeBands) ? shop.feeBands : [], null, 2);
-      document.getElementById("esWalletMinLimit").value = Number(shop.walletMinLimit ?? 0);
       document.getElementById("esOwnerName").value = shop.ownerName || "";
       document.getElementById("esFssai").value = shop.fssaiNumber || "";
       document.getElementById("esNewPassword").value = "";
@@ -15937,6 +15931,40 @@
       }
     });
 
+    document.getElementById("addSuperCustomerFeeBandBtn")?.addEventListener("click", () => {
+      const rows = collectSuperCustomerFeeBands();
+      const last = rows[rows.length - 1];
+      const nextMin = last?.maxSubtotal !== null && last?.maxSubtotal !== undefined && last?.maxSubtotal !== ""
+        ? Number(last.maxSubtotal) + 1 : 0;
+      rows.push({ minSubtotal: nextMin, maxSubtotal: null, fee: "" });
+      renderSuperCustomerFeeBands(rows);
+      const inputs = document.querySelectorAll("#superCustomerFeeBandsRows [data-fee-min]");
+      inputs[inputs.length - 1]?.focus();
+    });
+    document.getElementById("superCustomerFeeBandsRows")?.addEventListener("click", (event) => {
+      const remove = event.target.closest("[data-remove-fee-band]");
+      if (!remove) return;
+      const rows = collectSuperCustomerFeeBands();
+      rows.splice(Array.from(document.querySelectorAll("#superCustomerFeeBandsRows [data-customer-fee-band]")).indexOf(remove.closest("[data-customer-fee-band]")), 1);
+      renderSuperCustomerFeeBands(rows);
+    });
+
+    document.getElementById("superCustomerFeesForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const result = await apiFetch("/api/super/customer-fees", {
+          method: "PUT",
+          body: JSON.stringify({ customerFeeBands: collectSuperCustomerFeeBands() }),
+        }, true);
+        if (state.superOverview?.brand) state.superOverview.brand.customerFeeBands = result.customerFeeBands || [];
+        await refreshAdminData(false);
+        await loadStoreData(0, true);
+        showToast("✅ सभी दुकानों की ग्राहक शुल्क-सारणी सेव हो गई।", "info");
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    });
+
     document.getElementById("superBrandingForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
@@ -16000,22 +16028,17 @@
             ownerName: document.getElementById("ssOwnerName").value.trim(),
             ownerPhone: document.getElementById("ssOwnerPhone").value.trim(),
             password: document.getElementById("ssPassword").value.trim(),
-            platformFeePerOrder: Number(document.getElementById("ssPlatformFee").value),
-            feeBands: parseShopFeeBandsInput("ssFeeBands"),
             deliveryRadiusKm: document.getElementById("ssDeliveryRadius").value === "" ? null : Number(document.getElementById("ssDeliveryRadius").value),
             openingWalletBalance: 0,
-            walletMinLimit: Number(document.getElementById("ssWalletMinLimit").value),
             deliveryCharge: 0,
             minOrderAmount: 0,
             taglineHi: document.getElementById("ssTaglineHi").value.trim(),
           }),
         }, true);
         e.target.reset();
-        document.getElementById("ssPlatformFee").value = "0";
-        document.getElementById("ssWalletMinLimit").value = "0";
         await refreshAdminData(false);
         closeSuperAddShopModal();
-        showToast("🏪 दुकान बंद स्थिति में बनी है। सार्वजनिक ऑर्डर चालू करने से पहले सही सेवा-दूरी, शुल्क-स्लैब, ब्रांड और दुकान जानकारी पूरी करें।", "info");
+        showToast("🏪 दुकान बंद स्थिति में बनी है। चालू करने से पहले सेवा-दूरी और सुपर एडमिन की वैश्विक शुल्क-सारणी पूरी करें।", "info");
       } catch (err) {
         showToast(err.message, true);
       }
@@ -16221,10 +16244,7 @@
         ownerPhone: document.getElementById("esOwnerPhone").value.trim(),
         nameHi: document.getElementById("esNameHi").value.trim(),
         nameEn: document.getElementById("esNameEn").value.trim(),
-        platformFeePerOrder: Number(document.getElementById("esPlatformFee").value),
-        feeBands: parseShopFeeBandsInput("esFeeBands"),
         deliveryRadiusKm: document.getElementById("esDeliveryRadius").value === "" ? null : Number(document.getElementById("esDeliveryRadius").value),
-        walletMinLimit: Number(document.getElementById("esWalletMinLimit").value),
         ownerName: document.getElementById("esOwnerName").value.trim(),
         fssaiNumber: document.getElementById("esFssai").value.trim(),
       };
@@ -18478,6 +18498,6 @@
     })();
   </script>
 <script src="./haatlo-design.js" defer></script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a411a90af95484',t:'MTc5NzMyMzI0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a411a90af95484',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
