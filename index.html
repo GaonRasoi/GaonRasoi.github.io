@@ -972,8 +972,8 @@
 
             <div id="billFeeExplainBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
               <div>• <b>पैकेजिंग चार्ज:</b> साफ-सुथरे डिब्बे/थैली में ताज़ा पैक करने का खर्च (केवल चुनिंदा दुकानों पर)।</div>
-              <div>• <b>हैंडलिंग व प्लेटफ़ॉर्म शुल्क:</b> ऑर्डर ट्रैकिंग, 24×7 ऐप व ऑर्डर सेवा का मामूली शुल्क — <b>बिना किसी अतिरिक्त टैक्स के (कोई टैक्स नहीं)</b>!</div>
-              <div>• <b>छोटा ऑर्डर शुल्क:</b> न्यूनतम कार्ट सीमा पूरा करते ही यह ₹0 हो जाता है।</div>
+              <div>• <b>राइडर और प्लेटफ़ॉर्म शुल्क:</b> हर ऑर्डर पर ₹35 राइडर डिलीवरी शुल्क और ₹15 प्लेटफ़ॉर्म शुल्क।</div>
+              <div>• <b>छोटा ऑर्डर शुल्क:</b> ₹199+ या लागू कूपन पर यह माफ़ हो सकता है; ₹35 डिलीवरी और ₹15 प्लेटफ़ॉर्म शुल्क फिर भी लागू रहेंगे।</div>
             </div>
 
             <!-- Item Total (with MRP strikethrough if applicable) -->
@@ -1017,7 +1017,7 @@
               <span id="billPlatformLabel">⚡ प्लेटफ़ॉर्म शुल्क (Platform Fee)</span>
               <span class="font-bold text-slate-800 flex items-center gap-1">
                 <span id="billPlatformStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">₹10</span>
-                <span id="billPlatformVal">₹3</span>
+                <span id="billPlatformVal">₹15</span>
               </span>
             </div>
 
@@ -1026,7 +1026,7 @@
               <span id="billDeliveryLabel">🛵 डिलीवरी पार्टनर शुल्क</span>
               <span class="font-bold text-slate-900 flex items-center gap-1">
                 <span id="billDeliveryStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">₹15</span>
-                <span id="billDeliveryVal">₹15</span>
+                <span id="billDeliveryVal">₹35</span>
               </span>
             </div>
 
@@ -1034,7 +1034,7 @@
             <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
               <div>
                 <span id="billTotalLabel">कुल देय राशि (To Pay)</span>
-                <div class="text-[10px] font-bold text-emerald-700">✅ बिना किसी अतिरिक्त टैक्स के • कैश / दरवाज़े पर UPI</div>
+                <div class="text-[10px] font-bold text-slate-600">राइडर ₹35 + प्लेटफ़ॉर्म ₹15 • कैश / दरवाज़े पर UPI</div>
               </div>
               <span id="billTotalVal" class="text-lg font-black text-orange-600">₹0</span>
             </div>
@@ -1717,7 +1717,7 @@
                   <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ लिमिट ₹ (0 = असली प्रीपेड)</label>
                   <input id="ssWalletMinLimit" type="number" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
                 </div>
-                <input id="ssDeliveryCharge" type="number" min="0" value="15" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="डिलीवरी चार्ज ₹ (15)" />
+                <input id="ssDeliveryCharge" type="number" min="35" value="35" readonly class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="डिलीवरी शुल्क ₹ (35 निश्चित)" />
                 <input id="ssMinOrder" type="number" min="0" value="60" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="न्यूनतम ऑर्डर ₹ (60)" />
                 <input id="ssPackagingCharge" type="number" min="0" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="पैकेजिंग चार्ज ₹ (खाना=5, किराना=0)" />
                 <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
@@ -2011,7 +2011,7 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <h3 id="couponFormTitle" class="font-extrabold text-slate-900 text-base">🎟️ अपना खुद का कूपन कोड बनाएं</h3>
-              <p class="text-[11px] text-slate-500 font-medium">कूपन कोड, पेमेंट/छूट, फ़्री डिलीवरी या आइटम्स, और कितने लोग इस्तेमाल कर सकें — सब आप खुद तय करें।</p>
+              <p class="text-[11px] text-slate-500 font-medium">कूपन से आइटम छूट या छोटा ऑर्डर शुल्क माफ़ कर सकते हैं; हर ऑर्डर पर ₹35 डिलीवरी और ₹15 प्लेटफ़ॉर्म शुल्क लागू रहेंगे।</p>
             </div>
             <button id="cancelCouponEditBtn" type="button" class="hidden px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">✕ Edit रद्द करें</button>
           </div>
@@ -2029,8 +2029,8 @@
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">2. यह कूपन किसके लिए है? *</label>
                 <select id="couponApplyTarget" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-bold text-slate-800">
                   <option value="ITEMS">🍔 केवल आइटम्स पर छूट (Items Only)</option>
-                  <option value="FREE_DELIVERY">🛵 केवल फ़्री डिलीवरी (Free Delivery Only)</option>
-                  <option value="BOTH">🎁 आइटम्स छूट + फ़्री डिलीवरी दोनों (Both)</option>
+                  <option value="FREE_DELIVERY">🧺 छोटा ऑर्डर शुल्क माफ़ (Small-cart fee waiver)</option>
+                  <option value="BOTH">🎁 आइटम्स छूट + छोटा ऑर्डर शुल्क माफ़ (Both)</option>
                 </select>
               </div>
               <div>
@@ -2144,7 +2144,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div class="sm:col-span-2">
                 <label class="block text-[11px] font-bold text-indigo-200 mb-1">नोटिफिकेशन शीर्षक (Title) *</label>
-                <input id="pushPromoTitle" type="text" required maxlength="80" class="w-full rounded-xl bg-slate-800/90 border border-indigo-600 px-3 py-2 text-xs sm:text-sm text-white font-bold placeholder-slate-400" placeholder="जैसे: 🔥 आज शाम गरमा-गरम समोसे + फ़्री डिलीवरी!" />
+                <input id="pushPromoTitle" type="text" required maxlength="80" class="w-full rounded-xl bg-slate-800/90 border border-indigo-600 px-3 py-2 text-xs sm:text-sm text-white font-bold placeholder-slate-400" placeholder="जैसे: 🔥 आज शाम गरमा-गरम समोसे + छोटा शुल्क माफ़!" />
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-indigo-200 mb-1">कूपन कोड (वैकल्पिक)</label>
@@ -2158,7 +2158,7 @@
             <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-push-tpl="samosa" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-amber-200">🥟 गरमा-गरम समोसा</button>
-                <button type="button" data-push-tpl="freedel" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-emerald-200">🛵 फ़्री डिलीवरी ऑफ़र</button>
+                <button type="button" data-push-tpl="freedel" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-emerald-200">🧺 छोटा शुल्क माफ़ ऑफ़र</button>
                 <button type="button" data-push-tpl="evening" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-pink-200">🍔 शाम का स्पेशल नाश्ता</button>
               </div>
               <button id="sendBroadcastPushBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition active:scale-95">
@@ -2224,10 +2224,10 @@
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label id="lblDeliveryCharge" class="block text-xs font-bold text-slate-700 mb-1">डिलीवरी चार्ज (₹)</label>
-                  <input id="settingDeliveryCharge" type="number" min="0" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                  <input id="settingDeliveryCharge" type="number" min="35" value="35" readonly required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
                 </div>
                 <div>
-                  <label id="lblFreeDeliveryAbove" class="block text-xs font-bold text-slate-700 mb-1">फ़्री डिलीवरी (₹ से ऊपर, 0=बंद)</label>
+                  <label id="lblFreeDeliveryAbove" class="block text-xs font-bold text-slate-700 mb-1">₹ से ऊपर छोटा ऑर्डर शुल्क माफ़ (0=बंद)</label>
                   <input id="settingFreeDeliveryAbove" type="number" min="0" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
                 </div>
               </div>
@@ -2333,7 +2333,7 @@
         <input id="moAddress" type="text" required placeholder="पता / मोहल्ला *" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         <input id="moNote" type="text" placeholder="रसोई नोट (जैसे: कम मिर्च)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="moDelivery" type="number" min="0" placeholder="डिलीवरी चार्ज (₹)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          <input id="moDelivery" type="number" min="35" value="35" readonly aria-label="डिलीवरी शुल्क ₹35 निश्चित" placeholder="डिलीवरी शुल्क ₹35 निश्चित" class="rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm" />
           <select id="moStatus" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
             <option value="Accepted">Accepted (स्वीकार किया गया)</option>
             <option value="Cooking">Cooking</option>
@@ -2913,12 +2913,12 @@
         langBtn: "EN",
         open: "खुला है",
         closed: "बंद है",
-        tagline: "ताज़ा खाना • ₹199+ पर फ़्री डिलीवरी • न्यूनतम ₹60",
+        tagline: "ताज़ा खाना • हर ऑर्डर पर ₹35 राइडर + ₹15 प्लेटफ़ॉर्म शुल्क • न्यूनतम ₹60",
         shopClosedBanner: "दुकान अभी बंद है। कृपया खुलने के समय पर ऑर्डर करें।",
         themeSwitched: (m) => `🎨 थीम बदली गई: ${m}`,
         themeNames: { light: "लाइट", dark: "डार्क", warm: "वॉर्म" },
-        freeDeliveryBanner: (amt) => `₹${amt}+ के ऑर्डर पर फ़्री डिलीवरी`,
-        freeDeliveryApplied: "फ़्री!",
+        freeDeliveryBanner: (amt) => `₹${amt}+ पर छोटा ऑर्डर शुल्क माफ़ • ₹35 डिलीवरी शुल्क लागू`,
+        freeDeliveryApplied: "माफ़",
         recentOrderTitle: "आपका ऑर्डर",
         orderTrackModalTitle: "📦 मेरे ऑर्डर व हिस्ट्री",
         emptyCartTitle: "आपका कार्ट अभी खाली है",
@@ -2981,10 +2981,10 @@
         catBeverages: "एनर्जी ड्रिंक / पेय",
         searchCrossCatHint: (q) => `🔎 "${q}" के परिणाम पूरे मेनू से दिखाए जा रहे हैं`,
         syncBannerTitle: "✨ 1-क्लिक पूरा मेनू साफ व अपडेट करें (Zero Duplicates)",
-        syncBannerDesc: "सभी 100 सही आइटम (नाश्ता, फास्ट फूड, चाइनीज़, भोजन, वैल्यू पैक, कॉम्बो, कोल्ड ड्रिंक, एनर्जी ड्रिंक) + ₹199 फ़्री डिलीवरी और ₹60 न्यूनतम ऑर्डर के साथ एक साथ सेट करें — सारे डुप्लीकेट अपने आप हट जाएंगे।",
+        syncBannerDesc: "सभी 100 सही आइटम (नाश्ता, फास्ट फूड, चाइनीज़, भोजन, वैल्यू पैक, कॉम्बो, कोल्ड ड्रिंक, एनर्जी ड्रिंक) + ₹199 पर छोटा ऑर्डर शुल्क माफ़ और ₹60 न्यूनतम ऑर्डर के साथ एक साथ सेट करें — सारे डुप्लीकेट अपने आप हट जाएंगे।",
         syncCleanBtn: "पूरा मेनू ऑटो-सेट करें (100)",
         syncRunning: (done, total) => `⏳ मेनू सिंक हो रहा है... (${done}/${total})`,
-        syncConfirm: "क्या आप पूरा मेनू ऑटो-सेट करना चाहते हैं? इससे सभी डुप्लीकेट हट जाएंगे, ₹199 फ़्री डिलीवरी व ₹60 न्यूनतम ऑर्डर सेट होगा, और 100 मुनाफ़े वाले आइटम सही कीमत व फोटो के साथ सेव हो जाएंगे।",
+        syncConfirm: "क्या आप पूरा मेनू ऑटो-सेट करना चाहते हैं? इससे सभी डुप्लीकेट हट जाएंगे, ₹199 पर छोटा ऑर्डर शुल्क माफ़ व ₹60 न्यूनतम ऑर्डर सेट होगा, और 100 आइटम सही कीमत व फोटो के साथ सेव हो जाएंगे।",
         syncDone: (total, removed) => `✅ पूरा मेनू सिंक हो गया! ${total} साफ आइटम सेट और ${removed} डुप्लीकेट हटाए गए।`,
         dupItemError: "⚠️ यह आइटम पहले से मेनू में मौजूद है! डुप्लीकेट से बचने के लिए मौजूदा आइटम को Edit करें।",
         dupBadge: "⚠️ डुप्लीकेट",
@@ -3046,21 +3046,21 @@
         couponNeedMore: (diff) => `₹${diff} और जोड़ें`,
         couponFirstOrderBadge: "1st Order",
         couponPerUserBadge: (n) => `${n}x/Mobile`,
-        couponFreeDeliveryBadge: "फ़्री डिलीवरी",
-        couponBothFreeDel: (disc) => `${disc} + फ़्री डिलीवरी`,
-        couponFreeDelOnMin: (amt) => `₹${amt}+ पर फ़्री डिलीवरी`,
-        couponFreeDelAll: "सभी ऑर्डर पर फ़्री डिलीवरी",
+        couponFreeDeliveryBadge: "छोटा ऑर्डर शुल्क माफ़",
+        couponBothFreeDel: (disc) => `${disc} + छोटा ऑर्डर शुल्क माफ़`,
+        couponFreeDelOnMin: (amt) => `₹${amt}+ पर छोटा ऑर्डर शुल्क माफ़`,
+        couponFreeDelAll: "छोटा ऑर्डर शुल्क माफ़",
         couponMinOrderLabel: (amt) => `₹${amt}+ ऑर्डर पर`,
         couponAllOrdersLabel: "सभी ऑर्डर पर",
         couponEndsIn: (timeStr) => `⏳ ${timeStr} में समाप्त`,
         couponExpiredToast: (code) => `⏳ कूपन ${code} का समय समाप्त हो गया।`,
         couponAppliedMsg: (code, disc) => `✅ कूपन ${code} लागू! ₹${disc} की बचत हुई।`,
-        couponBothAppliedMsg: (code, disc) => `✅ कूपन ${code} लागू! ₹${disc} आइटम छूट + डिलीवरी फ़्री!`,
-        couponFreeDelMsg: (code) => `✅ कूपन ${code} लागू! डिलीवरी फ़्री हो गई।`,
+        couponBothAppliedMsg: (code, disc) => `✅ कूपन ${code} लागू! ₹${disc} आइटम छूट + छोटा ऑर्डर शुल्क माफ़!`,
+        couponFreeDelMsg: (code) => `✅ कूपन ${code} लागू! छोटा ऑर्डर शुल्क माफ़ हुआ; ₹35 डिलीवरी शुल्क लागू है।`,
         couponMinFail: (code, min) => `⚠️ कूपन ${code} के लिए न्यूनतम ₹${min} का ऑर्डर ज़रूरी है।`,
         couponCatFail: (code, cats) => `⚠️ कूपन ${code} केवल (${cats}) आइटम्स पर लागू है।`,
         subtotal: "सामान का कुल मूल्य",
-        deliveryCharge: "डिलीवरी चार्ज",
+        deliveryCharge: "राइडर डिलीवरी शुल्क",
         discountLabel: "कूपन छूट",
         totalCod: "कुल देय राशि (COD)",
         minOrderWarn: (min, diff, sub) => `न्यूनतम खाने का मूल्य (डिलीवरी चार्ज छोड़कर) ₹${min} होना ज़रूरी है। अभी ₹${sub} है — कृपया ₹${diff} का और सामान जोड़ें।`,
@@ -3280,8 +3280,8 @@
         lblShopOpenSub: "बंद करने पर ग्राहक ऑर्डर नहीं कर पाएंगे",
         lblShopNameHi: "दुकान का नाम (हिंदी)",
         lblShopNameEn: "Shop Name (English)",
-        lblDeliveryCharge: "डिलीवरी चार्ज (₹)",
-        lblFreeDeliveryAbove: "फ़्री डिलीवरी (₹ से ऊपर, 0=बंद)",
+        lblDeliveryCharge: "राइडर डिलीवरी शुल्क (निश्चित ₹35)",
+        lblFreeDeliveryAbove: "₹ से ऊपर छोटा ऑर्डर शुल्क माफ़ (0=बंद)",
         lblMinOrder: "न्यूनतम ऑर्डर (₹)",
         lblSupportPhone: "सहायता नंबर (Call)",
         lblUpiId: "दुकान UPI ID (बिल के लिए)",
@@ -3309,12 +3309,12 @@
         langBtn: "HI",
         open: "OPEN",
         closed: "CLOSED",
-        tagline: "Fresh Food • Free Delivery ₹199+ • Min Order ₹60",
+        tagline: "Fresh Food • ₹35 rider + ₹15 platform fee per order • Min Order ₹60",
         shopClosedBanner: "Shop is currently closed. Please order during open hours.",
         themeSwitched: (m) => `🎨 Theme switched: ${m}`,
         themeNames: { light: "Light", dark: "Dark", warm: "Warm" },
-        freeDeliveryBanner: (amt) => `🎉 FREE Delivery on orders ₹${amt} & above!`,
-        freeDeliveryApplied: "FREE!",
+        freeDeliveryBanner: (amt) => `Small-cart fee waived at ₹${amt}+ • ₹35 delivery fee still applies`,
+        freeDeliveryApplied: "Waived",
         recentOrderTitle: "Your Order",
         orderTrackModalTitle: "📦 My Orders & History",
         emptyCartTitle: "Your Cart is Empty",
@@ -3377,10 +3377,10 @@
         catBeverages: "Energy & Beverages",
         searchCrossCatHint: (q) => `🔎 Showing "${q}" results across the full menu`,
         syncBannerTitle: "✨ 1-Click Clean Menu Sync (Zero Duplicates)",
-        syncBannerDesc: "Set all 100 profit-safe items (Snacks, Fast Food, Chinese, Meals, Value Packs, Combos, Cold Drinks, Energy Drinks) plus ₹199 Free Delivery & ₹60 Min Order in one tap — duplicates are automatically removed.",
+        syncBannerDesc: "Set all 100 profit-safe items (Snacks, Fast Food, Chinese, Meals, Value Packs, Combos, Cold Drinks, Energy Drinks) plus small-cart fee waived at ₹199+ & ₹60 Min Order in one tap — duplicates are automatically removed.",
         syncCleanBtn: "Auto-Sync Full Menu (100)",
         syncRunning: (done, total) => `⏳ Syncing menu... (${done}/${total})`,
-        syncConfirm: "Auto-sync the full 100-item clean catalog? This removes duplicates, sets Free Delivery above ₹199 & Min Order ₹60, and applies margin-safe prices & verified photos.",
+        syncConfirm: "Auto-sync the full 100-item clean catalog? This removes duplicates, waives the small-cart fee above ₹199 & sets Min Order ₹60, and applies margin-safe prices & verified photos.",
         syncDone: (total, removed) => `✅ Menu synced! ${total} clean items active and ${removed} duplicates removed.`,
         dupItemError: "⚠️ This item already exists in your menu! Please edit the existing item instead of creating a duplicate.",
         dupBadge: "⚠️ Duplicate",
@@ -3442,21 +3442,21 @@
         couponNeedMore: (diff) => `Add ₹${diff} more`,
         couponFirstOrderBadge: "1st Order",
         couponPerUserBadge: (n) => `${n}x/Mobile`,
-        couponFreeDeliveryBadge: "Free Delivery",
-        couponBothFreeDel: (disc) => `${disc} + Free Delivery`,
-        couponFreeDelOnMin: (amt) => `Free Delivery on ₹${amt}+`,
-        couponFreeDelAll: "Free Delivery on All Orders",
+        couponFreeDeliveryBadge: "Small-cart fee waived",
+        couponBothFreeDel: (disc) => `${disc} + small-cart fee waived`,
+        couponFreeDelOnMin: (amt) => `Small-cart fee waived on ₹${amt}+`,
+        couponFreeDelAll: "Small-cart fee waived",
         couponMinOrderLabel: (amt) => `Min ₹${amt}`,
         couponAllOrdersLabel: "All Orders",
         couponEndsIn: (timeStr) => `⏳ Ends in ${timeStr}`,
         couponExpiredToast: (code) => `⏳ Coupon ${code} has expired.`,
         couponAppliedMsg: (code, disc) => `✅ Coupon ${code} applied! You save ₹${disc}.`,
-        couponBothAppliedMsg: (code, disc) => `✅ Coupon ${code} applied! ₹${disc} item discount + FREE delivery!`,
-        couponFreeDelMsg: (code) => `✅ Coupon ${code} applied! Delivery is FREE.`,
+        couponBothAppliedMsg: (code, disc) => `✅ Coupon ${code} applied! ₹${disc} item discount + small-cart fee waived!`,
+        couponFreeDelMsg: (code) => `✅ Coupon ${code} applied! Small-cart fee waived; the ₹35 delivery fee still applies.`,
         couponMinFail: (code, min) => `⚠️ Min order ₹${min} required for coupon ${code}.`,
         couponCatFail: (code, cats) => `⚠️ Coupon ${code} is valid only on (${cats}) items.`,
         subtotal: "Items Subtotal",
-        deliveryCharge: "Delivery Charge",
+        deliveryCharge: "Rider Delivery Fee",
         discountLabel: "Coupon Discount",
         totalCod: "Total Payable (COD)",
         minOrderWarn: (min, diff, sub) => `Minimum items subtotal is ₹${min} (excluding delivery fee). Current items total is ₹${sub} — please add ₹${diff} more.`,
@@ -3676,8 +3676,8 @@
         lblShopOpenSub: "Customers cannot place orders when closed",
         lblShopNameHi: "Shop Name (Hindi)",
         lblShopNameEn: "Shop Name (English)",
-        lblDeliveryCharge: "Delivery Charge (₹)",
-        lblFreeDeliveryAbove: "Free Delivery Above ₹ (0 = off)",
+        lblDeliveryCharge: "Rider Delivery Fee (fixed ₹35)",
+        lblFreeDeliveryAbove: "Waive small-cart fee above ₹ (0 = off)",
         lblMinOrder: "Minimum Order Amount (₹)",
         lblSupportPhone: "Support Phone (Call)",
         lblUpiId: "Shop UPI ID (for Bills)",
@@ -3815,7 +3815,7 @@
         shopNameEn: "HaatLo",
         shopType: "FOOD_BAKERY",
         isOpen: true,
-        deliveryCharge: 15,
+        deliveryCharge: 35,
         freeDeliveryAbove: 199,
         minOrderAmount: 60,
         deliveryRadiusKm: 2,
@@ -5080,9 +5080,10 @@
       const effectiveFreeAbove = Number(
         cartShopMeta ? cartShopMeta.freeDeliveryAbove ?? 0 : state.settings.freeDeliveryAbove || 0
       );
-      const effectiveDelFee = Number(
-        cartShopMeta ? cartShopMeta.deliveryCharge ?? 15 : state.settings.deliveryCharge || 0
-      );
+      // FIXED rider/delivery fee = ₹35 per order (non-waivable; recovers rider cost exactly)
+      const RIDER_FEE = 35;
+      const PLATFORM_FEE = 15;
+      const effectiveDelFee = RIDER_FEE;
       const effectiveMinOrder = Number(
         cartShopMeta ? cartShopMeta.minOrderAmount ?? 60 : state.settings.minOrderAmount || 0
       );
@@ -5131,32 +5132,15 @@
           ) || 0
         )
       );
-      const effectivePlatformFee = Math.max(
-        0,
-        Math.round(
-          Number(
-            cartShopMeta && cartShopMeta.customerPlatformFee !== undefined
-              ? cartShopMeta.customerPlatformFee
-              : state.settings.customerPlatformFee ?? state.brand?.customerPlatformFee ?? 3
-          ) || 0
-        )
-      );
-      const effectivePlatformFeeMrp = Math.max(
-        effectivePlatformFee,
-        Math.round(
-          Number(
-            cartShopMeta && cartShopMeta.customerPlatformFeeMrp !== undefined
-              ? cartShopMeta.customerPlatformFeeMrp
-              : state.settings.customerPlatformFeeMrp ?? state.brand?.customerPlatformFeeMrp ?? 10
-          ) || 10
-        )
-      );
+      // Fixed platform recovery charge: exactly ₹15 per order, independent of shop settings.
+      const effectivePlatformFee = PLATFORM_FEE;
+      const effectivePlatformFeeMrp = PLATFORM_FEE;
       const effectiveIsOpen = cartShopMeta ? Boolean(cartShopMeta.isOpen) : Boolean(state.settings.isOpen);
 
-      let deliveryCharge = 0;
-      if (totalItems > 0) {
-        deliveryCharge = effectiveFreeAbove > 0 && subtotal >= effectiveFreeAbove ? 0 : effectiveDelFee;
-      }
+      // Fixed non-waivable rider/delivery fee: ALWAYS ₹35 per order
+      const freeByThreshold = effectiveFreeAbove > 0 && subtotal >= effectiveFreeAbove;
+      let smallCartWaived = false;
+      const deliveryCharge = totalItems > 0 ? effectiveDelFee : 0;
 
       const candidateCoupons = state.bazaarMode
         ? (state.bazaarData?.coupons || []).filter((c) => !activeCartShopId || String(c.shopId || "") === activeCartShopId)
@@ -5190,7 +5174,7 @@
               cp.applyTarget ||
               (cp.discountType === "FREE_DELIVERY" ? "FREE_DELIVERY" : cp.freeDeliveryIncluded ? "BOTH" : "ITEMS");
             if (target === "FREE_DELIVERY" || cp.discountType === "FREE_DELIVERY") {
-              deliveryCharge = 0;
+              smallCartWaived = true; // waive small-cart fee (rider ₹35 never waived)
             } else {
               if (cp.discountType === "FLAT") {
                 discountAmount = Math.min(eligibleSubtotal, Math.round(cp.discountValue ?? cp.discountAmount ?? 0));
@@ -5200,7 +5184,7 @@
                 discountAmount = Math.min(eligibleSubtotal, calc);
               }
               if (target === "BOTH" || cp.freeDeliveryIncluded) {
-                deliveryCharge = 0;
+                smallCartWaived = true; // waive small-cart fee (rider ₹35 never waived)
               }
             }
           }
@@ -5211,10 +5195,12 @@
 
       const packagingCharge = totalItems > 0 ? effectivePackaging : 0;
       const handlingFee = totalItems > 0 ? effectiveHandling : 0;
-      const smallCartFee =
+      let smallCartFee =
         totalItems > 0 && effectiveSmallCartThreshold > 0 && subtotal < effectiveSmallCartThreshold
           ? effectiveSmallCartFee
           : 0;
+      // "Free delivery" (coupon or ₹__+ threshold) waives ONLY the small-cart surcharge; rider+platform stay
+      if (freeByThreshold || smallCartWaived) smallCartFee = 0;
       const customerPlatformFee = totalItems > 0 ? effectivePlatformFee : 0;
       const customerPlatformFeeMrp = totalItems > 0 ? effectivePlatformFeeMrp : 0;
 
@@ -5822,7 +5808,7 @@
           state.settings = {
             ...state.settings,
             isOpen: state.bazaarData.shops.length === 0 ? true : state.bazaarData.shops.some((s) => s.isOpen),
-            deliveryCharge: openCachedShop ? Number(openCachedShop.deliveryCharge || 15) : state.settings.deliveryCharge,
+            deliveryCharge: openCachedShop ? Number(openCachedShop.deliveryCharge || 35) : state.settings.deliveryCharge,
             freeDeliveryAbove: openCachedShop ? Number(openCachedShop.freeDeliveryAbove || 199) : state.settings.freeDeliveryAbove,
             minOrderAmount: openCachedShop ? Number(openCachedShop.minOrderAmount || 60) : state.settings.minOrderAmount,
           };
@@ -6332,7 +6318,7 @@
             villageNameHi: activeVillageObj ? activeVillageObj.nameHi : "सभी क्षेत्र",
             villageNameEn: activeVillageObj ? activeVillageObj.nameEn : "All Zones",
             isOpen: shops.length === 0 ? true : shops.some((s) => s.isOpen),
-            deliveryCharge: anyOpenShop ? Number(anyOpenShop.deliveryCharge || 15) : 15,
+            deliveryCharge: anyOpenShop ? Number(anyOpenShop.deliveryCharge || 35) : 35,
             freeDeliveryAbove: anyOpenShop ? Number(anyOpenShop.freeDeliveryAbove || 199) : 199,
             minOrderAmount: anyOpenShop ? Number(anyOpenShop.minOrderAmount || 60) : 60,
             openHoursHi: anyOpenShop?.openHoursHi || state.settings.openHoursHi,
@@ -6519,14 +6505,9 @@
       } else {
         document.getElementById("headerShopName").textContent = isHi ? s.shopNameHi : s.shopNameEn;
         const hrs = isHi ? s.openHoursHi : s.openHoursEn;
-        const freePart =
-          s.freeDeliveryAbove > 0
-            ? isHi
-              ? `₹${s.freeDeliveryAbove}+ पर फ़्री डिलीवरी`
-              : `Free Delivery ₹${s.freeDeliveryAbove}+`
-            : isHi
-            ? `डिलीवरी ₹${s.deliveryCharge}`
-            : `Delivery ₹${s.deliveryCharge}`;
+        const freePart = isHi
+          ? `राइडर डिलीवरी ₹35 • प्लेटफ़ॉर्म ₹15${s.freeDeliveryAbove > 0 ? ` • ₹${s.freeDeliveryAbove}+ पर छोटा ऑर्डर शुल्क माफ़` : ""}`
+          : `Rider delivery ₹35 • Platform ₹15${s.freeDeliveryAbove > 0 ? ` • Small-cart fee waived at ₹${s.freeDeliveryAbove}+` : ""}`;
         const minPart = isHi ? `न्यूनतम ₹${s.minOrderAmount}` : `Min ₹${s.minOrderAmount}`;
         document.getElementById("headerTagline").textContent = `${freePart} • ${minPart}${hrs ? ` • ${hrs}` : ""}`;
       }
@@ -6609,7 +6590,7 @@
       document.getElementById("applyCouponBtn").textContent = t("applyCoupon");
       document.getElementById("billSubtotalLabel").textContent = t("subtotal");
       document.getElementById("billDiscountLabel").textContent = t("discountLabel");
-      document.getElementById("billDeliveryLabel").textContent = t("deliveryCharge");
+      document.getElementById("billDeliveryLabel").textContent = isHi ? "🛵 राइडर डिलीवरी शुल्क" : "🛵 Rider Delivery Fee";
       document.getElementById("billTotalLabel").textContent = t("totalCod");
       document.getElementById("lblCustName").textContent = t("lblName");
       document.getElementById("custName").placeholder = t("phName");
@@ -7024,8 +7005,8 @@
       let requireNonVeg = false;
       let requireFreeDelivery = false;
 
+      // Delivery is never free under the fixed-fee model; ignore the phrase rather than promising it in search.
       if (/(?:^|\s)free delivery(?=\s|$)/.test(q)) {
-        requireFreeDelivery = true;
         q = q.replace(/(?:^|\s)free delivery(?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
       }
 
@@ -7500,7 +7481,7 @@
       { query: "shirt", labelHi: "👕 कपड़े", labelEn: "👕 Clothes" },
       { query: "shoes", labelHi: "👟 जूते-चप्पल", labelEn: "👟 Footwear" },
       { query: "under 99", labelHi: "💸 ₹99 से कम", labelEn: "💸 Under ₹99" },
-      { query: "free delivery", labelHi: "🛵 फ़्री डिलीवरी", labelEn: "🛵 Free Delivery" },
+      { query: "free delivery", labelHi: "🧺 छोटा ऑर्डर शुल्क माफ़", labelEn: "🧺 Small-cart fee waived" },
     ];
 
     function renderQuickSearchChips() {
@@ -8758,7 +8739,7 @@
         ord.subtotal !== undefined
           ? ` (₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${
               ordExtraFees > 0 ? ` + ₹${ordExtraFees} शुल्क` : ""
-            } + ${Number(ord.deliveryCharge || 0) === 0 ? "FREE Del" : `₹${ord.deliveryCharge} Del`} • बिना किसी अतिरिक्त टैक्स के)`
+            } + ${Number(ord.deliveryCharge || 0) === 0 ? "FREE Del" : `₹${ord.deliveryCharge} Del`})`
           : "";
       document.getElementById("successTotalVal").textContent = `₹${ord.totalAmount ?? 0} (COD)${feeNote}`;
 
@@ -9623,21 +9604,6 @@
               : `🧺 Add ₹${diffSc} more to save the ₹${smallCartFee} small-cart fee!`,
             pct
           );
-        } else if (freeDeliveryAbove > 0 && deliveryCharge > 0 && subtotal < freeDeliveryAbove) {
-          const diffDel = freeDeliveryAbove - subtotal;
-          const pct = Math.min(96, Math.max(8, Math.round((subtotal / freeDeliveryAbove) * 100)));
-          showMilestone(
-            isHi
-              ? `🛵 छोटा ऑर्डर शुल्क बच गया! FREE डिलीवरी के लिए ₹${diffDel} और जोड़ें।`
-              : `🛵 Small-cart fee saved! Add ₹${diffDel} more to unlock FREE delivery.`,
-            pct
-          );
-        } else if (freeDeliveryAbove > 0 && deliveryCharge === 0) {
-          showMilestone(
-            isHi ? "🥳 बधाई हो! इस ऑर्डर पर आपकी डिलीवरी बिल्कुल FREE है!" : "🥳 Yay! You unlocked FREE delivery!",
-            100,
-            true
-          );
         } else {
           progWrap.classList.add("hidden");
           progWrap.classList.remove("cart-milestone-active", "cart-milestone-unlocked");
@@ -10174,7 +10140,7 @@
           )}</div>
             </div>
             <div class="text-[10px] font-bold text-slate-600 pt-1 border-t border-slate-100 flex items-center justify-between">
-              <span>🛵 ₹${Number(s.deliveryCharge || 0)} • Min ₹${Number(s.minOrderAmount || 0)}</span>
+              <span>🛵 ₹35 delivery + ₹15 platform • Min ₹${Number(s.minOrderAmount || 0)}</span>
               <span class="text-orange-700 font-extrabold">${isHi ? "खोलें →" : "Open →"}</span>
             </div>
           </button>`;
@@ -10253,7 +10219,7 @@
                   <div class="text-[11px] font-bold text-slate-500 mt-0.5">${vName ? `📍 ${escapeHtml(vName)} • ` : ""}⏱️ ${escapeHtml(
                 s.deliveryEtaText || "20–35 min"
               )}</div>
-                  <div class="text-[11px] font-semibold text-slate-600 mt-1">🛵 ₹${Number(s.deliveryCharge || 0)} • ${
+                  <div class="text-[11px] font-semibold text-slate-600 mt-1">🛵 ${isHi ? "डिलीवरी ₹35 + प्लेटफ़ॉर्म ₹15" : "₹35 delivery + ₹15 platform"} • ${
                 isHi ? "न्यूनतम" : "Min"
               } ₹${Number(s.minOrderAmount || 0)}</div>
                 </div>
@@ -12679,7 +12645,7 @@
     // Manual Phone Order Modal
     document.getElementById("openManualOrderBtn").addEventListener("click", () => {
       document.getElementById("manualOrderForm").reset();
-      document.getElementById("moDelivery").value = state.settings.deliveryCharge ?? 15;
+      document.getElementById("moDelivery").value = 35;
       const picker = document.getElementById("moItemsPicker");
       picker.innerHTML = sortMenuItemsForDisplay(state.adminMenu, true)
         .flatMap((m) => {
@@ -14021,10 +13987,10 @@
       const userLim = Number(document.getElementById("couponPerUserLimit")?.value || 0);
       const cats = Array.from(document.querySelectorAll(".cp-cat-cb:checked")).map((cb) => cb.value);
 
-      let benefitTxt = "फ़्री डिलीवरी";
+      let benefitTxt = "छोटा ऑर्डर शुल्क माफ़";
       if (target !== "FREE_DELIVERY") {
         const discPart = type === "PERCENT" ? `${val}% छूट${maxD > 0 ? ` (अधिकतम ₹${maxD})` : ""}` : `₹${val} छूट`;
-        benefitTxt = target === "BOTH" ? `${discPart} + फ़्री डिलीवरी दोनों` : `${discPart} (केवल आइटम्स पर)`;
+        benefitTxt = target === "BOTH" ? `${discPart} + छोटा ऑर्डर शुल्क माफ़` : `${discPart} (केवल आइटम्स पर)`;
       }
       const minTxt = minOrd > 0 ? `₹${minOrd}+ ऑर्डर पर` : "किसी भी ऑर्डर पर";
       const catTxt = cats.length > 0 ? ` • केवल (${cats.join(", ")}) आइटम्स पर` : " • सभी आइटम्स पर";
@@ -14329,7 +14295,7 @@
         if (fssaiEl) fssaiEl.value = s.fssaiNumber || "";
         document.getElementById("settingShopNameHi").value = s.shopNameHi || "";
         document.getElementById("settingShopNameEn").value = s.shopNameEn || "";
-        document.getElementById("settingDeliveryCharge").value = s.deliveryCharge ?? 15;
+        document.getElementById("settingDeliveryCharge").value = 35;
         document.getElementById("settingFreeDeliveryAbove").value = s.freeDeliveryAbove ?? 0;
         document.getElementById("settingMinOrder").value = s.minOrderAmount ?? 50;
         const packInp = document.getElementById("settingPackagingCharge");
@@ -14392,7 +14358,7 @@
         fssaiNumber: (document.getElementById("settingFssaiNumber")?.value || "").trim(),
         shopNameHi: document.getElementById("settingShopNameHi").value.trim(),
         shopNameEn: document.getElementById("settingShopNameEn").value.trim(),
-        deliveryCharge: Number(document.getElementById("settingDeliveryCharge").value),
+        deliveryCharge: 35,
         freeDeliveryAbove: Number(document.getElementById("settingFreeDeliveryAbove").value || 0),
         minOrderAmount: Number(document.getElementById("settingMinOrder").value),
         supportPhone: document.getElementById("settingSupportPhone").value.trim(),
@@ -15120,7 +15086,8 @@
         ? s.shopNameHi || getBrandName("hi")
         : s.shopNameEn || getBrandName("en");
       const minOrd = Number(s.minOrderAmount ?? 60);
-      const delFee = Number(s.deliveryCharge ?? 15);
+      const delFee = 35;
+      const platformFee = 15;
       const freeAbove = Number(s.freeDeliveryAbove ?? 199);
       const radiusKm = Number(s.deliveryRadiusKm ?? 2);
       const hrs = (state.lang === "hi" ? s.openHoursHi : s.openHoursEn) || (state.lang === "hi" ? "सुबह 9:00 से रात 9:30 बजे तक" : "9:00 AM to 9:30 PM");
@@ -15308,8 +15275,8 @@
       }
 
       if (key === "delivery") {
-        const freeRuleHi = freeAbove > 0 ? `₹${freeAbove}+ के ऑर्डर पर डिलीवरी <b>बिल्कुल फ़्री</b> है (अन्यथा डिलीवरी शुल्क ₹${delFee})।` : `वर्तमान डिलीवरी शुल्क ₹${delFee} है।`;
-        const freeRuleEn = freeAbove > 0 ? `Delivery is <b>FREE</b> on orders of ₹${freeAbove}+ (standard delivery fee is ₹${delFee}).` : `Standard delivery fee is ₹${delFee}.`;
+        const freeRuleHi = `हर ऑर्डर पर राइडर डिलीवरी शुल्क ₹${delFee} और प्लेटफ़ॉर्म शुल्क ₹${platformFee} है।`;
+        const freeRuleEn = `Every order has a ₹${delFee} rider delivery fee and a ₹${platformFee} platform fee.`;
         return isHi
           ? `<div class="space-y-3">
               <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
@@ -15317,7 +15284,7 @@
               </div>
               <div class="space-y-2">
                 <p><b>1. डिलीवरी क्षेत्र:</b> हम मुख्य रूप से खोह (Khoh) और लगभग <b>${radiusKm} किमी</b> के आसपास के मोहल्लों व क्षेत्रों में डिलीवरी करते हैं।</p>
-                <p><b>2. डिलीवरी शुल्क व फ़्री डिलीवरी:</b> ${freeRuleHi} फ़्री डिलीवरी कूपन लगाने पर भी डिलीवरी शुल्क माफ़ हो जाता है।</p>
+                <p><b>2. डिलीवरी और प्लेटफ़ॉर्म शुल्क:</b> ${freeRuleHi} ₹${freeAbove}+ या लागू कूपन पर केवल छोटा ऑर्डर शुल्क माफ़ हो सकता है; ये दोनों शुल्क नहीं।</p>
                 <p><b>3. अनुमानित समय:</b> सामान्यतः ऑर्डर <b>20 से 35 मिनट</b> में पहुँचाया जाता है। भीड़, मौसम या बड़े पार्टी ऑर्डर में थोड़ा अतिरिक्त समय लग सकता है।</p>
                 <p><b>4. तेज़ डिलीवरी के लिए टिप:</b> चेकआउट में सही मोहल्ला/पास की पहचान लिखें या <b>📍 लाइव GPS लोकेशन</b> साझा करें ताकि राइडर बिना रुकावट सीधे घर पहुँच सके।</p>
               </div>
@@ -15328,7 +15295,7 @@
               </div>
               <div class="space-y-2">
                 <p><b>1. Service Coverage:</b> We deliver across Khoh and nearby neighborhoods within approximately <b>${radiusKm} km</b>.</p>
-                <p><b>2. Delivery Charges &amp; Free Delivery:</b> ${freeRuleEn} Valid free-delivery promo coupons also waive the delivery fee.</p>
+                <p><b>2. Delivery and platform fees:</b> ${freeRuleEn} At ₹${freeAbove}+ or with an eligible coupon, only the small-cart fee may be waived; these two fees still apply.</p>
                 <p><b>3. Estimated Delivery Time:</b> Most orders arrive within <b>20 to 35 minutes</b>, depending on kitchen volume, distance, and weather conditions.</p>
                 <p><b>4. Smooth Handover:</b> Provide a clear landmark/Mohalla or share your <b>📍 Live GPS Location</b> at checkout so our rider reaches your doorstep quickly.</p>
               </div>
@@ -15348,8 +15315,8 @@
               <p class="text-xs text-slate-600">ऊपर हेडर में <b>📦 ऑर्डर आइकन</b> पर क्लिक करें — वहाँ आप लाइव स्टेटस देख सकते हैं या 5 मिनट के भीतर कैंसिल कर सकते हैं। ध्यान रखें: खाना बनने/डिलीवर होने पर रिफ़ंड की कोई गारंटी नहीं है।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
-              <div class="font-extrabold text-slate-900">प्र. फ़्री डिलीवरी कब मिलती है?</div>
-              <p class="text-xs text-slate-600">${freeAbove > 0 ? `₹${freeAbove}+ के ऑर्डर पर अपने-आप फ़्री डिलीवरी मिलती है, ` : ""}या आप स्टोरफ्रंट/चेकआउट में उपलब्ध फ़्री डिलीवरी कूपन लगा सकते हैं।</p>
+              <div class="font-extrabold text-slate-900">प्र. डिलीवरी और प्लेटफ़ॉर्म शुल्क कितने हैं?</div>
+              <p class="text-xs text-slate-600">हर ऑर्डर पर राइडर डिलीवरी शुल्क ₹35 और प्लेटफ़ॉर्म शुल्क ₹15 है। ${freeAbove > 0 ? `₹${freeAbove}+ पर छोटा ऑर्डर शुल्क माफ़ होता है।` : ""} लागू कूपन छोटा ऑर्डर शुल्क माफ़ कर सकता है।</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
               <div class="font-extrabold text-slate-900">प्र. पेमेंट कैसे कर सकते हैं और मदद के लिए कहाँ संपर्क करें?</div>
@@ -15367,8 +15334,8 @@
               <p class="text-xs text-slate-600">Tap the <b>📦 Orders icon</b> in the top header to view live status or cancel within 5 minutes. Note: There is strictly no refund guarantee once food is prepared or delivered.</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
-              <div class="font-extrabold text-slate-900">Q. How do I get Free Delivery?</div>
-              <p class="text-xs text-slate-600">${freeAbove > 0 ? `Orders of ₹${freeAbove}+ get Free Delivery automatically, ` : ""}or you can tap &amp; apply an active Free Delivery promo coupon at checkout.</p>
+              <div class="font-extrabold text-slate-900">Q. What are the delivery and platform fees?</div>
+              <p class="text-xs text-slate-600">Each order has a ₹35 rider delivery fee and a ₹15 platform fee. ${freeAbove > 0 ? `The small-cart fee is waived at ₹${freeAbove}+.` : ""} Eligible coupons may waive the small-cart fee.</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
               <div class="font-extrabold text-slate-900">Q. What payment methods are accepted &amp; how do I contact support?</div>
@@ -15739,7 +15706,7 @@
                 <div class="text-[11px] font-bold text-orange-700">${escapeHtml(isHi ? tMeta.hi : tMeta.en)} • 📍 ${escapeHtml(vName)} • ⏱️ ${escapeHtml(s.deliveryEtaText || "20–35 min")}</div>
                 ${tagline ? `<p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(tagline)}</p>` : ""}
                 <div class="text-[10px] font-semibold text-slate-500 pt-0.5">
-                  🛵 ₹${Number(s.deliveryCharge || 0)} ${s.freeDeliveryAbove > 0 ? (isHi ? `(₹${s.freeDeliveryAbove}+ फ्री)` : `(Free ₹${s.freeDeliveryAbove}+)`) : ""} • ${isHi ? "न्यूनतम" : "Min"} ₹${Number(s.minOrderAmount || 0)}
+                  🛵 ${isHi ? "डिलीवरी ₹35 + प्लेटफ़ॉर्म ₹15" : "₹35 delivery + ₹15 platform"}${s.freeDeliveryAbove > 0 ? (isHi ? ` • ₹${s.freeDeliveryAbove}+ पर छोटा शुल्क माफ़` : ` • Small-cart fee waived at ₹${s.freeDeliveryAbove}+`) : ""} • ${isHi ? "न्यूनतम" : "Min"} ₹${Number(s.minOrderAmount || 0)}
                 </div>
               </div>
               <button type="button" data-select-shop="${escapeHtml(s._id)}" class="w-full py-2 rounded-xl text-xs font-extrabold transition ${
@@ -16571,7 +16538,7 @@
             platformFeePerOrder: Number(document.getElementById("ssPlatformFee").value),
             openingWalletBalance: 0,
             walletMinLimit: Number(document.getElementById("ssWalletMinLimit").value),
-            deliveryCharge: Number(document.getElementById("ssDeliveryCharge").value),
+            deliveryCharge: 35,
             minOrderAmount: Number(document.getElementById("ssMinOrder").value),
             packagingCharge: document.getElementById("ssPackagingCharge")?.value ?? "",
             taglineHi: document.getElementById("ssTaglineHi").value.trim(),
@@ -16580,7 +16547,7 @@
         e.target.reset();
         document.getElementById("ssPlatformFee").value = "5";
         document.getElementById("ssWalletMinLimit").value = "0";
-        document.getElementById("ssDeliveryCharge").value = "15";
+        document.getElementById("ssDeliveryCharge").value = "35";
         document.getElementById("ssMinOrder").value = "60";
         await refreshAdminData(false);
         closeSuperAddShopModal();
@@ -19045,5 +19012,6 @@
   </script>
 <script src="./haatlo-design.js" defer></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a688c9043fc191ca',t:'MTc5NzAzNzE1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a688c9043fc191ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a4b3e97e095994',t:'MTc5NzMyOTg5MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a4b3e97e095994',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
