@@ -900,9 +900,8 @@
             </div>
 
             <div id="billFeeExplainBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
-              <div>• <b>पैकेजिंग चार्ज:</b> साफ-सुथरे डिब्बे/थैली में ताज़ा पैक करने का खर्च (केवल चुनिंदा दुकानों पर)।</div>
-              <div>• <b>हैंडलिंग व प्लेटफ़ॉर्म शुल्क:</b> ऑर्डर ट्रैकिंग, 24×7 ऐप व ऑर्डर सेवा का मामूली शुल्क — <b>बिना किसी अतिरिक्त टैक्स के (कोई टैक्स नहीं)</b>!</div>
-              <div>• <b>छोटा ऑर्डर शुल्क:</b> न्यूनतम कार्ट सीमा पूरा करते ही यह ₹0 हो जाता है।</div>
+              <div>शुल्क की हर मद और उसकी रकम नीचे अलग-अलग या सुपर एडमिन द्वारा चुने गए समूह-नाम से दिखाई जाएगी।</div>
+              <div>GST की कोई दर अपने-आप नहीं मानी जाती; दिखाई गई GST रकम वही है जो सुपर एडमिन ने निर्धारित की है।</div>
             </div>
 
             <!-- Item Total (with MRP strikethrough if applicable) -->
@@ -920,50 +919,13 @@
               <span id="billDiscountVal" class="font-extrabold">-₹0</span>
             </div>
 
-            <!-- Shop Packaging Charge (shown only when > 0) -->
-            <div id="billPackagingRow" class="hidden flex justify-between items-center text-slate-600">
-              <span id="billPackagingLabel">📦 दुकान पैकेजिंग चार्ज</span>
-              <span id="billPackagingVal" class="font-bold text-slate-800">₹0</span>
-            </div>
-
-            <!-- Handling Fee -->
-            <div id="billHandlingRow" class="hidden flex justify-between items-center text-slate-600">
-              <span id="billHandlingLabel">🛍️ हैंडलिंग चार्ज (Handling Fee)</span>
-              <span class="font-bold text-slate-800 flex items-center gap-1">
-                <span id="billHandlingStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">—</span>
-                <span id="billHandlingVal">—</span>
-              </span>
-            </div>
-
-            <!-- Small Cart Fee (shown only when triggered) -->
-            <div id="billSmallCartRow" class="hidden flex justify-between items-center text-amber-800">
-              <span id="billSmallCartLabel">🧺 छोटा ऑर्डर शुल्क (Small Cart Fee)</span>
-              <span id="billSmallCartVal" class="font-bold">—</span>
-            </div>
-
-            <!-- Platform Fee with Strikethrough Anchor -->
-            <div id="billPlatformRow" class="hidden flex justify-between items-center text-slate-600">
-              <span id="billPlatformLabel">⚡ प्लेटफ़ॉर्म शुल्क (Platform Fee)</span>
-              <span class="font-bold text-slate-800 flex items-center gap-1">
-                <span id="billPlatformStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">—</span>
-                <span id="billPlatformVal">—</span>
-              </span>
-            </div>
-
-            <!-- Delivery Partner Fee -->
-            <div class="flex justify-between items-center text-slate-600">
-              <span id="billDeliveryLabel">ग्राहक शुल्क</span>
-              <span class="font-bold text-slate-900 flex items-center gap-1">
-                <span id="billDeliveryStrikeVal" class="hidden line-through text-[11px] text-slate-400 font-normal">—</span>
-                <span id="billDeliveryVal">—</span>
-              </span>
-            </div>
+            <div id="billFeeRows" class="space-y-1.5"></div>
 
             <!-- Grand Total To Pay -->
             <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
               <div>
                 <span id="billTotalLabel">कुल देय राशि (To Pay)</span>
-                <div class="text-[10px] font-bold text-emerald-700">✅ बिना किसी अतिरिक्त टैक्स के • कैश / दरवाज़े पर UPI</div>
+                <div class="text-[10px] font-bold text-slate-500">बिल में नीचे दिखाए गए सभी शुल्क शामिल हैं • नकद / दरवाज़े पर UPI</div>
               </div>
               <span id="billTotalVal" class="text-lg font-black text-orange-600">₹0</span>
             </div>
@@ -1566,12 +1528,22 @@
         <form id="superCustomerFeesForm" class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-300 shadow-sm space-y-3">
           <div>
             <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🧾 सभी दुकानों के लिए ग्राहक शुल्क</h3>
-            <p class="text-[11px] text-slate-600">सिर्फ़ तीन मान भरें: न्यूनतम ऑर्डर राशि, अधिकतम ऑर्डर राशि और ग्राहक से लिया जाने वाला शुल्क। सीमा चुनने का आधार कूपन से पहले का सामान-योग है।</p>
+            <p class="text-[11px] text-slate-600">हर स्लैब में डिलीवरी पार्टनर, प्लेटफ़ॉर्म, पैकेजिंग, हैंडलिंग, GST और अन्य शुल्क अलग-अलग भरें। GST की राशि सुपर एडमिन तय करेगा; सिस्टम कोई टैक्स प्रतिशत अपने-आप नहीं मानेगा। सीमा कूपन से पहले के सामान-योग से चुनी जाएगी।</p>
           </div>
           <div id="superCustomerFeeBandsRows" class="space-y-2"></div>
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <button id="addSuperCustomerFeeBandBtn" type="button" class="px-3 py-1.5 rounded-lg bg-orange-50 border border-orange-300 text-orange-900 text-xs font-extrabold">＋ राशि-सीमा जोड़ें</button>
             <span class="text-[10px] text-slate-500">खाली अधिकतम राशि का मतलब है कि आगे की कोई सीमा नहीं। जिस राशि का स्लैब नहीं होगा, उस पर ऑर्डर नहीं बनेगा।</span>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 space-y-2">
+            <div>
+              <h4 class="text-xs font-extrabold text-slate-800">बिल में शुल्क अलग दिखाएँ या जोड़कर?</h4>
+              <p class="text-[10px] text-slate-600">समूह में चुनी गई मदें एक पंक्ति में जुड़कर दिखेंगी; समूह से बाहर की मदें अलग दिखेंगी।</p>
+            </div>
+            <label class="block text-[10px] font-bold text-slate-600">“अन्य शुल्क” का नाम (हिंदी)<input id="otherFeeLabelHi" maxlength="48" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm" placeholder="अन्य शुल्क" /></label>
+            <label class="block text-[10px] font-bold text-slate-600">“Other Charges” का नाम (English)<input id="otherFeeLabelEn" maxlength="48" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm" placeholder="Other Charges" /></label>
+            <div id="superCustomerFeeGroups" class="space-y-2"></div>
+            <button id="addSuperCustomerFeeGroupBtn" type="button" class="rounded-lg bg-white border border-slate-300 px-3 py-1.5 text-[11px] font-extrabold text-slate-700">＋ बिल में जोड़कर दिखाने वाला समूह</button>
           </div>
           <div class="flex justify-end">
             <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm">💾 ग्राहक शुल्क-सारणी सेव करें</button>
@@ -4085,6 +4057,10 @@
         brandNameEn: brandObj.brandNameEn || "",
         brandTaglineHi: brandObj.brandTaglineHi || "",
         brandTaglineEn: brandObj.brandTaglineEn || "",
+        customerFeeBands: Array.isArray(brandObj.customerFeeBands) ? brandObj.customerFeeBands : [],
+        customerFeeDisplayGroups: Array.isArray(brandObj.customerFeeDisplayGroups) ? brandObj.customerFeeDisplayGroups : [],
+        customerOtherFeeLabelHi: brandObj.customerOtherFeeLabelHi || "अन्य शुल्क",
+        customerOtherFeeLabelEn: brandObj.customerOtherFeeLabelEn || "Other Charges",
       };
       try {
         localStorage.setItem("gr_brand_cfg_v1", JSON.stringify(state.brand));
@@ -4790,6 +4766,45 @@
       );
     }
 
+    function buildCustomerFeeItemsUi(components, settings = {}) {
+      const defaults = {
+        deliveryFee: ["डिलीवरी पार्टनर शुल्क", "Delivery Partner Fee"],
+        platformFee: ["प्लेटफ़ॉर्म शुल्क", "Platform Fee"],
+        packagingFee: ["पैकेजिंग शुल्क", "Packaging Fee"],
+        handlingFee: ["हैंडलिंग शुल्क", "Handling Fee"],
+        gstFee: ["GST", "GST"],
+        otherFee: [settings.customerOtherFeeLabelHi || "अन्य शुल्क", settings.customerOtherFeeLabelEn || "Other Charges"],
+      };
+      const groups = Array.isArray(settings.customerFeeDisplayGroups) ? settings.customerFeeDisplayGroups : [];
+      const grouped = new Set();
+      const rows = [];
+      groups.forEach((group) => {
+        const keys = Array.isArray(group.components) ? group.components : [];
+        keys.forEach((key) => grouped.add(key));
+        const amount = keys.reduce((sum, key) => sum + Math.max(0, Number(components[key] || 0)), 0);
+        if (amount > 0) rows.push({ labelHi: group.labelHi, labelEn: group.labelEn, amount, components: keys });
+      });
+      Object.entries(defaults).forEach(([key, labels]) => {
+        const amount = Math.max(0, Number(components[key] || 0));
+        if (!grouped.has(key) && amount > 0) rows.push({ labelHi: labels[0], labelEn: labels[1], amount, components: [key] });
+      });
+      return rows;
+    }
+
+    function orderFeeLinesHtml(order) {
+      const items = Array.isArray(order?.customerFeeItems) ? order.customerFeeItems : [];
+      if (items.length) return items.map((fee) => `<div class="flex justify-between"><span>${escapeHtml(state.lang === "hi" ? fee.labelHi : fee.labelEn)}</span><b>₹${Number(fee.amount || 0)}</b></div>`).join("");
+      const parts = [
+        ["डिलीवरी पार्टनर शुल्क", Number(order?.deliveryCharge || 0)],
+        ["प्लेटफ़ॉर्म शुल्क", Number(order?.customerPlatformFee || 0)],
+        ["पैकेजिंग शुल्क", Number(order?.packagingCharge || 0)],
+        ["हैंडलिंग शुल्क", Number(order?.handlingFee || 0)],
+        ["GST", Number(order?.gstFee || 0)],
+        ["अन्य शुल्क", Number(order?.otherFee || 0)],
+      ].filter(([, amount]) => amount > 0);
+      return parts.map(([label, amount]) => `<div class="flex justify-between"><span>${label}</span><b>₹${amount}</b></div>`).join("");
+    }
+
     function makeCartKey(itemId, variantId = "") {
       const vid = String(variantId || "").trim();
       return vid ? `${itemId}::${vid}` : String(itemId);
@@ -4834,7 +4849,10 @@
           nameHi: state.settings.shopNameHi,
           nameEn: state.settings.shopNameEn,
           isOpen: state.settings.isOpen,
-          customerFeeBands: state.settings.customerFeeBands || [],
+          customerFeeBands: state.brand?.customerFeeBands || state.settings.customerFeeBands || [],
+          customerFeeDisplayGroups: state.brand?.customerFeeDisplayGroups || state.settings.customerFeeDisplayGroups || [],
+          customerOtherFeeLabelHi: state.brand?.customerOtherFeeLabelHi || state.settings.customerOtherFeeLabelHi,
+          customerOtherFeeLabelEn: state.brand?.customerOtherFeeLabelEn || state.settings.customerOtherFeeLabelEn,
           deliveryRadiusKm: state.settings.deliveryRadiusKm,
           minOrderAmount: 0,
           openHoursHi: state.settings.openHoursHi,
@@ -4957,9 +4975,10 @@
       const cartShopMeta = getShopMetaForCart(activeCartShopId);
       const effectiveMinOrder = Math.max(0, Number(cartShopMeta?.minOrderAmount ?? 0));
       const effectiveIsOpen = Boolean(cartShopMeta?.isOpen);
-      const customerFeeBands = Array.isArray(cartShopMeta?.customerFeeBands)
-        ? cartShopMeta.customerFeeBands
-        : Array.isArray(state.settings.customerFeeBands) ? state.settings.customerFeeBands : [];
+      const customerFeeBands = Array.isArray(state.brand?.customerFeeBands) && state.brand.customerFeeBands.length
+        ? state.brand.customerFeeBands
+        : (Array.isArray(cartShopMeta?.customerFeeBands) ? cartShopMeta.customerFeeBands
+          : Array.isArray(state.settings.customerFeeBands) ? state.settings.customerFeeBands : []);
       // Global Super Admin slab is selected from the item subtotal before coupon discounts.
       const appliedFeeBand = customerFeeBands.find((band) => {
         const min = Number(band.minSubtotal);
@@ -5006,22 +5025,26 @@
         }
       }
 
-      const customerFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.fee) : 0;
-      const packagingCharge = 0;
-      const handlingFee = 0;
+      const deliveryCharge = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.deliveryFee) : 0;
+      const packagingCharge = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.packagingFee) : 0;
+      const handlingFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.handlingFee) : 0;
+      const customerPlatformFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.platformFee) : 0;
+      const gstFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.gstFee) : 0;
+      const otherFee = totalItems > 0 && appliedFeeBand ? Number(appliedFeeBand.otherFee) : 0;
+      const customerFee = deliveryCharge + packagingCharge + handlingFee + customerPlatformFee + gstFee + otherFee;
+      const feeSettings = { ...(state.settings || {}), ...(state.brand || {}), ...(cartShopMeta || {}) };
+      const customerFeeItems = buildCustomerFeeItemsUi({ deliveryFee: deliveryCharge, platformFee: customerPlatformFee, packagingFee: packagingCharge, handlingFee, gstFee, otherFee }, feeSettings);
       const smallCartFee = 0;
       const effectiveSmallCartThreshold = 0;
       const effectiveSmallCartFee = 0;
-      const customerPlatformFee = 0;
-      const customerPlatformFeeMrp = 0;
-      const deliveryCharge = 0;
-      const effectiveDelFee = 0;
+      const customerPlatformFeeMrp = customerPlatformFee;
+      const effectiveDelFee = deliveryCharge;
       const effectiveFreeAbove = 0;
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
       const totalSavings = mrpSavings + discountAmount;
       const total = Math.max(0, subtotal - discountAmount) + customerFee;
       return {
-        totalItems, subtotal, mrpSubtotal, mrpSavings, discountAmount, customerFee, packagingCharge, handlingFee,
+        totalItems, subtotal, mrpSubtotal, mrpSavings, discountAmount, customerFee, customerFeeItems, packagingCharge, handlingFee, gstFee, otherFee,
         smallCartFee, smallCartThreshold: effectiveSmallCartThreshold, rawSmallCartFee: effectiveSmallCartFee,
         customerPlatformFee, customerPlatformFeeMrp, deliveryCharge, baseDeliveryCharge: effectiveDelFee,
         freeDeliveryAbove: effectiveFreeAbove, totalSavings, total, detailedItems, couponWarning,
@@ -6057,6 +6080,9 @@
             villageNameEn: activeVillageObj ? activeVillageObj.nameEn : "",
             isOpen: Boolean(anyOpenShop?.isOpen),
             customerFeeBands: anyOpenShop?.customerFeeBands || [],
+            customerFeeDisplayGroups: anyOpenShop?.customerFeeDisplayGroups || [],
+            customerOtherFeeLabelHi: anyOpenShop?.customerOtherFeeLabelHi || "अन्य शुल्क",
+            customerOtherFeeLabelEn: anyOpenShop?.customerOtherFeeLabelEn || "Other Charges",
             deliveryCharge: 0, freeDeliveryAbove: 0,
             minOrderAmount: Number(anyOpenShop?.minOrderAmount || 0),
             deliveryRadiusKm: anyOpenShop?.deliveryRadiusKm ?? null,
@@ -8456,8 +8482,10 @@
       document.getElementById("successCustVal").textContent = `${ord.customerName || "-"}${ord.phone ? ` (${ord.phone})` : ""}`;
       document.getElementById("successAddrVal").textContent = ord.address || "-";
       const customerFee = getOrderCustomerFee(ord);
+      const feeParts = (Array.isArray(ord.customerFeeItems) ? ord.customerFeeItems : []).map((fee) => `${state.lang === "hi" ? fee.labelHi : fee.labelEn} ₹${Number(fee.amount || 0)}`);
+      if (!feeParts.length && customerFee > 0) feeParts.push(`ग्राहक शुल्क ₹${customerFee}`);
       const feeNote = ord.subtotal !== undefined
-        ? ` (₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${customerFee > 0 ? ` + ₹${customerFee} ग्राहक शुल्क` : ""} • बिना किसी अतिरिक्त टैक्स के)`
+        ? ` (₹${ord.subtotal}${ord.discountAmount ? ` − ₹${ord.discountAmount}` : ""}${feeParts.length ? ` + ${feeParts.join(" + ")}` : ""})`
         : "";
       document.getElementById("successTotalVal").textContent = `₹${ord.totalAmount ?? 0} (COD)${feeNote}`;
 
@@ -8906,7 +8934,7 @@
                   <div class="flex justify-between"><span>सामान का मूल्य</span><b>₹${Number(ord.subtotal || 0)}</b></div>
                   ${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>MRP पर बचत</span><b>−₹${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0)}</b></div>` : ""}
                   ${Number(ord.discountAmount || 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>कूपन छूट${ord.couponCode ? ` (${escapeHtml(ord.couponCode)})` : ""}</span><b>−₹${Number(ord.discountAmount || 0)}</b></div>` : ""}
-                  ${getOrderCustomerFee(ord) > 0 ? `<div class="flex justify-between"><span>ग्राहक शुल्क</span><b>₹${getOrderCustomerFee(ord)}</b></div>` : ""}
+                  ${orderFeeLinesHtml(ord)}
                   <div class="flex justify-between border-t border-slate-200 pt-1 font-black text-slate-900"><span>कुल देय</span><b>₹${Number(ord.totalAmount || 0)}</b></div>
                 </div>
               </div>
@@ -9078,6 +9106,9 @@
         mrpSubtotal,
         discountAmount,
         customerFee,
+        customerFeeItems,
+        gstFee,
+        otherFee,
         packagingCharge,
         handlingFee,
         smallCartFee,
@@ -9275,8 +9306,14 @@
           delStrike.classList.add("hidden");
         }
       }
-      document.getElementById("billDeliveryLabel").textContent = isHi ? "ग्राहक शुल्क" : "Customer fee";
-      document.getElementById("billDeliveryVal").textContent = feeConfigurationMissing ? "—" : `₹${customerFee}`;
+      const feeRowsEl = document.getElementById("billFeeRows");
+      if (feeRowsEl) {
+        feeRowsEl.innerHTML = feeConfigurationMissing ? "" : customerFeeItems.map((fee) => `
+          <div class="flex justify-between items-center text-slate-600">
+            <span>${escapeHtml(isHi ? fee.labelHi : fee.labelEn)}</span>
+            <span class="font-bold text-slate-900">₹${Number(fee.amount || 0)}</span>
+          </div>`).join("");
+      }
       document.getElementById("billTotalVal").textContent = `₹${total}`;
 
       // Zomato/Swiggy Savings Banner
@@ -12183,7 +12220,9 @@
             <div class="space-y-1 text-xs sm:text-[13px]">
               <div class="receipt-summary-row flex justify-between text-slate-700"><span>Item Total</span><span class="font-mono font-bold">₹${ord.subtotal}</span></div>
               ${ord.discountAmount ? `<div class="receipt-summary-row flex justify-between text-emerald-700 font-bold"><span>Coupon Discount</span><span class="font-mono">-₹${ord.discountAmount}</span></div>` : ""}
-              ${getOrderCustomerFee(ord) > 0 ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Customer Fee</span><span class="font-mono font-bold">₹${getOrderCustomerFee(ord)}</span></div>` : ""}
+              ${Number(ord.deliveryCharge || 0) ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Delivery Fee</span><span class="font-mono font-bold">₹${Number(ord.deliveryCharge || 0)}</span></div>` : ""}
+              ${Number(ord.packagingCharge || 0) ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Packaging Fee</span><span class="font-mono font-bold">₹${Number(ord.packagingCharge || 0)}</span></div>` : ""}
+              ${Number(ord.handlingFee || 0) ? `<div class="receipt-summary-row flex justify-between text-slate-700"><span>Handling Fee</span><span class="font-mono font-bold">₹${Number(ord.handlingFee || 0)}</span></div>` : ""}
               <div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (Cash / UPI at doorstep)</span><span class="font-mono">₹${ord.totalAmount}</span></div>
             </div>
 
@@ -12240,7 +12279,9 @@
         `------------------------------`,
         `Item Total: ₹${ord.subtotal}`,
         ...(ord.discountAmount ? [`Discount: -₹${ord.discountAmount}`] : []),
-        ...(getOrderCustomerFee(ord) > 0 ? [`Customer Fee: ₹${getOrderCustomerFee(ord)}`] : []),
+        ...(Number(ord.deliveryCharge || 0) ? [`Delivery Fee: ₹${Number(ord.deliveryCharge || 0)}`] : []),
+        ...(Number(ord.packagingCharge || 0) ? [`Packaging Fee: ₹${Number(ord.packagingCharge || 0)}`] : []),
+        ...(Number(ord.handlingFee || 0) ? [`Handling Fee: ₹${Number(ord.handlingFee || 0)}`] : []),
         `TO PAY (Cash / UPI at doorstep): ₹${ord.totalAmount}`,
         ...(state.settings.upiId ? [`UPI: ${state.settings.upiId}`] : []),
         ``,
@@ -12408,7 +12449,9 @@
           o.address,
           o.subtotal,
           o.discountAmount || 0,
-          getOrderCustomerFee(o),
+          Number(o.deliveryCharge || 0),
+          Number(o.packagingCharge || 0),
+          Number(o.handlingFee || 0),
           o.totalAmount,
           o.totalMakingCost || 0,
           (o.gpsLocation && o.gpsLocation.mapLink) || "",
@@ -13230,7 +13273,7 @@
           <h3 class="font-extrabold text-slate-900 text-base">${escapeHtml(title)}</h3>
           <span class="text-xs font-bold text-slate-500">${escapeHtml(t("deliveredOrdersSub"))}: ${stats.deliveredCount}</span>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
+        <div class="grid grid-cols-2 sm:grid-cols-7 gap-2.5">
           <div class="bg-blue-50 border border-blue-100 rounded-xl p-3">
             <div class="text-[11px] font-bold text-blue-700">${escapeHtml(t("totalSales"))}</div>
             <div class="text-lg font-extrabold text-blue-900 mt-1">₹${stats.totalSales}</div>
@@ -13245,8 +13288,12 @@
             <div class="text-lg font-extrabold text-purple-900 mt-1">₹${stats.deliveryChargesCollected}</div>
           </div>
           <div class="bg-orange-50 border border-orange-100 rounded-xl p-3">
-            <div class="text-[11px] font-bold text-orange-700">ग्राहक शुल्क</div>
-            <div class="text-lg font-extrabold text-orange-900 mt-1">₹${stats.customerFeesCollected || 0}</div>
+            <div class="text-[11px] font-bold text-orange-700">पैकेजिंग शुल्क</div>
+            <div class="text-lg font-extrabold text-orange-900 mt-1">₹${stats.packagingFeesCollected || 0}</div>
+          </div>
+          <div class="bg-amber-50 border border-amber-100 rounded-xl p-3">
+            <div class="text-[11px] font-bold text-amber-700">हैंडलिंग शुल्क</div>
+            <div class="text-lg font-extrabold text-amber-900 mt-1">₹${stats.handlingFeesCollected || 0}</div>
           </div>
           <div class="bg-red-50 border border-red-100 rounded-xl p-3">
             <div class="text-[11px] font-bold text-red-700">${escapeHtml(t("extraExpenses"))}</div>
@@ -15347,6 +15394,11 @@
         if (stHi && document.activeElement !== stHi) stHi.value = ov.brand.brandTaglineHi || "";
         if (stEn && document.activeElement !== stEn) stEn.value = ov.brand.brandTaglineEn || "";
         renderSuperCustomerFeeBands(ov.brand.customerFeeBands || []);
+        renderSuperCustomerFeeGroups(ov.brand.customerFeeDisplayGroups || []);
+        const otherHi = document.getElementById("otherFeeLabelHi");
+        const otherEn = document.getElementById("otherFeeLabelEn");
+        if (otherHi && document.activeElement !== otherHi) otherHi.value = ov.brand.customerOtherFeeLabelHi || "अन्य शुल्क";
+        if (otherEn && document.activeElement !== otherEn) otherEn.value = ov.brand.customerOtherFeeLabelEn || "Other Charges";
       }
       if (updateSelects) {
         const villageOpts = villages
@@ -15779,24 +15831,72 @@
       document.getElementById("superWalletModal").classList.remove("hidden");
     }
 
+    const CUSTOMER_FEE_LABELS_UI = {
+      deliveryFee: "डिलीवरी पार्टनर शुल्क",
+      platformFee: "प्लेटफ़ॉर्म शुल्क",
+      packagingFee: "पैकेजिंग शुल्क",
+      handlingFee: "हैंडलिंग शुल्क",
+      gstFee: "GST",
+      otherFee: "अन्य शुल्क",
+    };
+
     function renderSuperCustomerFeeBands(rows = []) {
       const wrap = document.getElementById("superCustomerFeeBandsRows");
       if (!wrap || wrap.contains(document.activeElement)) return;
-      const bands = Array.isArray(rows) && rows.length ? rows : [{ minSubtotal: 0, maxSubtotal: null, fee: "" }];
-      wrap.innerHTML = bands.map((band, i) => `
-        <div data-customer-fee-band class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-end rounded-xl bg-white border border-orange-200 p-2.5">
-          <label class="text-[10px] font-bold text-slate-600">कम से कम (₹)<input data-fee-min type="number" min="0" max="1000000" step="1" required value="${escapeHtml(band.minSubtotal ?? "")}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="0" /></label>
-          <label class="text-[10px] font-bold text-slate-600">अधिकतम (₹)<input data-fee-max type="number" min="0" max="1000000" step="1" value="${band.maxSubtotal === null || band.maxSubtotal === undefined ? "" : escapeHtml(band.maxSubtotal)}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="कोई सीमा नहीं" /></label>
-          <label class="text-[10px] font-bold text-slate-600">ग्राहक शुल्क (₹)<input data-fee-amount type="number" min="0" max="1000000" step="1" required value="${escapeHtml(band.fee ?? "")}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="जैसे 20" /></label>
-          <button data-remove-fee-band type="button" class="rounded-lg bg-red-50 px-3 py-2 text-xs font-extrabold text-red-700">हटाएँ</button>
+      const blank = { minSubtotal: 0, maxSubtotal: null, deliveryFee: "", platformFee: "", packagingFee: "", handlingFee: "", gstFee: "", otherFee: "" };
+      const bands = Array.isArray(rows) && rows.length ? rows : [blank];
+      const fields = [
+        ["deliveryFee", "डिलीवरी पार्टनर शुल्क"], ["platformFee", "प्लेटफ़ॉर्म शुल्क"],
+        ["packagingFee", "पैकेजिंग शुल्क"], ["handlingFee", "हैंडलिंग शुल्क"],
+        ["gstFee", "GST"], ["otherFee", "अन्य शुल्क"],
+      ];
+      wrap.innerHTML = bands.map((band) => `
+        <div data-customer-fee-band class="rounded-xl bg-orange-50/50 border border-orange-200 p-2.5 space-y-2">
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end">
+            <label class="text-[10px] font-bold text-slate-600">ऑर्डर कम से कम (₹)<input data-fee-min type="number" min="0" max="1000000" step="1" required value="${escapeHtml(band.minSubtotal ?? "")}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="0" /></label>
+            <label class="text-[10px] font-bold text-slate-600">ऑर्डर अधिकतम (₹)<input data-fee-max type="number" min="0" max="1000000" step="1" value="${band.maxSubtotal === null || band.maxSubtotal === undefined ? "" : escapeHtml(band.maxSubtotal)}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="कोई सीमा नहीं" /></label>
+            <button data-remove-fee-band type="button" class="rounded-lg bg-white border border-red-200 px-3 py-2 text-xs font-extrabold text-red-700">हटाएँ</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            ${fields.map(([key, label]) => `<label class="text-[10px] font-bold text-slate-600">${label} (₹)<input data-fee-component="${key}" type="number" min="0" max="1000000" step="1" required value="${escapeHtml(band[key] ?? "")}" class="mt-1 w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-bold" placeholder="0" /></label>`).join("")}
+          </div>
+          <div data-fee-total class="text-right text-[11px] font-extrabold text-orange-900">इस सीमा के सभी शुल्कों का कुल: ₹${fields.reduce((sum, [key]) => sum + Number(band[key] || 0), 0)}</div>
         </div>`).join("");
     }
 
     function collectSuperCustomerFeeBands() {
-      return Array.from(document.querySelectorAll("#superCustomerFeeBandsRows [data-customer-fee-band]")).map((row) => ({
-        minSubtotal: row.querySelector("[data-fee-min]")?.value ?? "",
-        maxSubtotal: row.querySelector("[data-fee-max]")?.value === "" ? null : row.querySelector("[data-fee-max]")?.value,
-        fee: row.querySelector("[data-fee-amount]")?.value ?? "",
+      return Array.from(document.querySelectorAll("#superCustomerFeeBandsRows [data-customer-fee-band]")).map((row) => {
+        const band = {
+          minSubtotal: row.querySelector("[data-fee-min]")?.value ?? "",
+          maxSubtotal: row.querySelector("[data-fee-max]")?.value === "" ? null : row.querySelector("[data-fee-max]")?.value,
+        };
+        for (const key of Object.keys(CUSTOMER_FEE_LABELS_UI)) band[key] = row.querySelector(`[data-fee-component="${key}"]`)?.value ?? "";
+        return band;
+      });
+    }
+
+    function renderSuperCustomerFeeGroups(groups = []) {
+      const wrap = document.getElementById("superCustomerFeeGroups");
+      if (!wrap || wrap.contains(document.activeElement)) return;
+      const rows = Array.isArray(groups) ? groups : [];
+      wrap.innerHTML = rows.map((group, index) => `
+        <div data-fee-display-group class="rounded-lg border border-slate-200 bg-white p-2.5 space-y-2">
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2">
+            <input data-group-label-hi maxlength="48" required value="${escapeHtml(group.labelHi || "")}" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" placeholder="समूह का नाम (हिंदी)" />
+            <input data-group-label-en maxlength="48" required value="${escapeHtml(group.labelEn || "")}" class="rounded-lg border border-slate-300 px-2.5 py-2 text-xs" placeholder="Group name (English)" />
+            <button data-remove-fee-group type="button" class="rounded-lg bg-red-50 px-3 py-2 text-[10px] font-extrabold text-red-700">समूह हटाएँ</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${Object.entries(CUSTOMER_FEE_LABELS_UI).map(([key, label]) => `
+            <label class="flex items-center gap-1.5 rounded-lg bg-slate-50 px-2 py-1.5 text-[10px] font-semibold text-slate-700"><input data-group-component="${key}" type="checkbox" ${Array.isArray(group.components) && group.components.includes(key) ? "checked" : ""} class="accent-orange-600" />${label}</label>`).join("")}</div>
+          <p class="text-[10px] text-slate-500">कम से कम दो मद चुनें। चुनी हुई मदें ग्राहक को इसी एक समूह-नाम से दिखेंगी।</p>
+        </div>`).join("");
+    }
+
+    function collectSuperCustomerFeeDisplayGroups() {
+      return Array.from(document.querySelectorAll("#superCustomerFeeGroups [data-fee-display-group]")).map((row) => ({
+        labelHi: row.querySelector("[data-group-label-hi]")?.value.trim() || "",
+        labelEn: row.querySelector("[data-group-label-en]")?.value.trim() || "",
+        components: Array.from(row.querySelectorAll("[data-group-component]:checked")).map((input) => input.dataset.groupComponent),
       }));
     }
 
@@ -15936,7 +16036,7 @@
       const last = rows[rows.length - 1];
       const nextMin = last?.maxSubtotal !== null && last?.maxSubtotal !== undefined && last?.maxSubtotal !== ""
         ? Number(last.maxSubtotal) + 1 : 0;
-      rows.push({ minSubtotal: nextMin, maxSubtotal: null, fee: "" });
+      rows.push({ minSubtotal: nextMin, maxSubtotal: null, deliveryFee: "", platformFee: "", packagingFee: "", handlingFee: "", gstFee: "", otherFee: "" });
       renderSuperCustomerFeeBands(rows);
       const inputs = document.querySelectorAll("#superCustomerFeeBandsRows [data-fee-min]");
       inputs[inputs.length - 1]?.focus();
@@ -15946,7 +16046,34 @@
       if (!remove) return;
       const rows = collectSuperCustomerFeeBands();
       rows.splice(Array.from(document.querySelectorAll("#superCustomerFeeBandsRows [data-customer-fee-band]")).indexOf(remove.closest("[data-customer-fee-band]")), 1);
+      remove.blur();
       renderSuperCustomerFeeBands(rows);
+    });
+    document.getElementById("superCustomerFeeBandsRows")?.addEventListener("input", (event) => {
+      if (!event.target.matches("[data-fee-component]")) return;
+      const row = event.target.closest("[data-customer-fee-band]");
+      const total = row?.querySelector("[data-fee-total]");
+      if (!total) return;
+      const amount = (input) => Number(input.value || 0);
+      const sum = Array.from(row.querySelectorAll("[data-fee-component]")).reduce((value, input) => value + amount(input), 0);
+      total.textContent = `इस सीमा के सभी शुल्कों का कुल: ₹${sum}`;
+    });
+
+    document.getElementById("addSuperCustomerFeeGroupBtn")?.addEventListener("click", () => {
+      const groups = collectSuperCustomerFeeDisplayGroups();
+      groups.push({ labelHi: "", labelEn: "", components: [] });
+      renderSuperCustomerFeeGroups(groups);
+      document.querySelector("#superCustomerFeeGroups [data-group-label-hi]:last-of-type")?.focus();
+    });
+    document.getElementById("superCustomerFeeGroups")?.addEventListener("click", (event) => {
+      const remove = event.target.closest("[data-remove-fee-group]");
+      if (!remove) return;
+      const row = remove.closest("[data-fee-display-group]");
+      const index = Array.from(document.querySelectorAll("#superCustomerFeeGroups [data-fee-display-group]")).indexOf(row);
+      const groups = collectSuperCustomerFeeDisplayGroups();
+      groups.splice(index, 1);
+      remove.blur();
+      renderSuperCustomerFeeGroups(groups);
     });
 
     document.getElementById("superCustomerFeesForm")?.addEventListener("submit", async (e) => {
@@ -15954,9 +16081,19 @@
       try {
         const result = await apiFetch("/api/super/customer-fees", {
           method: "PUT",
-          body: JSON.stringify({ customerFeeBands: collectSuperCustomerFeeBands() }),
+          body: JSON.stringify({
+            customerFeeBands: collectSuperCustomerFeeBands(),
+            customerFeeDisplayGroups: collectSuperCustomerFeeDisplayGroups(),
+            customerOtherFeeLabelHi: document.getElementById("otherFeeLabelHi")?.value.trim() || "अन्य शुल्क",
+            customerOtherFeeLabelEn: document.getElementById("otherFeeLabelEn")?.value.trim() || "Other Charges",
+          }),
         }, true);
-        if (state.superOverview?.brand) state.superOverview.brand.customerFeeBands = result.customerFeeBands || [];
+        if (state.superOverview?.brand) {
+          state.superOverview.brand.customerFeeBands = result.customerFeeBands || [];
+          state.superOverview.brand.customerFeeDisplayGroups = result.customerFeeDisplayGroups || [];
+          state.superOverview.brand.customerOtherFeeLabelHi = result.customerOtherFeeLabelHi || "अन्य शुल्क";
+          state.superOverview.brand.customerOtherFeeLabelEn = result.customerOtherFeeLabelEn || "Other Charges";
+        }
         await refreshAdminData(false);
         await loadStoreData(0, true);
         showToast("✅ सभी दुकानों की ग्राहक शुल्क-सारणी सेव हो गई।", "info");
@@ -18498,6 +18635,6 @@
     })();
   </script>
 <script src="./haatlo-design.js" defer></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a411a90af95484',t:'MTc5NzMyMzI0NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a411a90af95484',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6a434775bb55470',t:'MTc5NzMyNDY3MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a434775bb55470',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
