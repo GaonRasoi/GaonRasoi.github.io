@@ -1373,6 +1373,17 @@
     </div>
   </div>
 
+  <div id="gpsPermissionModal" class="hidden fixed inset-0 z-[70] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="gpsPermissionTitle">
+    <div class="w-full max-w-sm rounded-2xl bg-white p-5 shadow-2xl">
+      <div class="mb-2 text-2xl" aria-hidden="true">📍</div>
+      <h3 id="gpsPermissionTitle" class="text-base font-black text-slate-900">📍 ऑर्डर के लिए लोकेशन अनुमति चाहिए</h3>
+      <p id="gpsPermissionBody" class="mt-2 text-sm font-semibold leading-relaxed text-slate-700"></p>
+      <p id="gpsPermissionHelp" class="mt-2 rounded-xl bg-amber-50 p-3 text-xs font-semibold leading-relaxed text-amber-900"></p>
+      <button id="gpsPermissionAllowBtn" type="button" class="mt-4 w-full rounded-xl bg-emerald-700 px-4 py-3 text-sm font-extrabold text-white shadow hover:bg-emerald-800">📍 लोकेशन की अनुमति दें / फिर कोशिश करें</button>
+      <button id="gpsPermissionCloseBtn" type="button" class="mt-2 w-full rounded-xl py-2 text-sm font-bold text-slate-600">अभी नहीं</button>
+    </div>
+  </div>
+
   <!-- 5D. SATELLITE + STREET DRAGGABLE ROOFTOP PIN MODAL (Satellite map for choosing your home location) -->
   <div id="mapPinModal" class="hidden fixed inset-0 z-[55] bg-slate-900/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl h-[92vh] h-[92dvh] sm:h-[86vh] flex flex-col overflow-hidden shadow-2xl animate-slide-up">
@@ -3084,7 +3095,14 @@
         gpsNeededToOrder: "📍 नई लोकेशन चुनने के लिए नीचे अपनी जगह की पुष्टि करें।",
         gpsSuccess: "✅ 5–10m पक्की लोकेशन लॉक:",
         gpsUnsupported: "आपके ब्राउज़र में GPS लोकेशन उपलब्ध नहीं है।",
-        gpsDenied: "GPS अनुमति बंद है। कृपया फ़ोन/ब्राउज़र में Location चालू (Allow) करें।",
+        gpsDenied: "लोकेशन की अनुमति नहीं मिली। नीचे वाला बटन दबाकर अनुमति दें।",
+        gpsPermissionTitle: "📍 ऑर्डर के लिए लोकेशन अनुमति चाहिए",
+        gpsPermissionBody: "‘लोकेशन की अनुमति दें’ दबाएँ। फ़ोन/ब्राउज़र का अनुमति पॉप-अप आए तो Allow चुनें।",
+        gpsPermissionDeniedBody: "ब्राउज़र में अनुमति पहले Block हुई थी। साइट की सेटिंग में Location → Allow करें, फिर नीचे बटन दबाकर दोबारा जाँचें।",
+        gpsPermissionBlocked: "अगर पहले Block/Don't allow किया है, तो साइट की Browser Settings में Location → Allow करें। फ़ोन की Quick Settings में Location/GPS भी चालू रखें।",
+        gpsPermissionButton: "📍 लोकेशन की अनुमति दें / फिर कोशिश करें",
+        gpsPermissionClose: "अभी नहीं",
+        gpsPermissionUnavailable: "फ़ोन की Location/GPS सेवा बंद या उपलब्ध नहीं लग रही। Quick Settings से Location चालू करके फिर कोशिश करें।",
         gpsTargetHint: "🎯 जब तक 5–10 मीटर की सटीकता नहीं आएगी, ऑर्डर नहीं लगेगा",
         gpsStopWatch: "✖️ रोकें",
         gpsAccuracyReading: (m) => `🎯 सटीकता: ±${m} मीटर`,
@@ -3480,7 +3498,14 @@
         gpsNeededToOrder: "📍 Confirm your location below to use a new address.",
         gpsSuccess: "✅ 5–10m Exact Location Locked:",
         gpsUnsupported: "GPS Geolocation is not supported in your browser.",
-        gpsDenied: "GPS permission denied. Please allow Location in phone/browser settings.",
+        gpsDenied: "Location permission was not granted. Tap the button below to allow it.",
+        gpsPermissionTitle: "📍 Location permission needed to order",
+        gpsPermissionBody: "Tap ‘Allow location permission’. If your phone or browser shows a permission prompt, choose Allow.",
+        gpsPermissionDeniedBody: "Permission was previously blocked in the browser. Open this site’s settings → Location → Allow, then tap the button below to retry.",
+        gpsPermissionBlocked: "If you previously blocked it, open this site’s Browser Settings → Location → Allow. Also turn on Location/GPS in your phone’s Quick Settings.",
+        gpsPermissionButton: "📍 Allow location / Try again",
+        gpsPermissionClose: "Not now",
+        gpsPermissionUnavailable: "Phone Location/GPS appears to be off or unavailable. Turn on Location in Quick Settings, then try again.",
         gpsTargetHint: "🎯 Order cannot be placed until 5–10m GPS accuracy is locked",
         gpsStopWatch: "✖️ Stop",
         gpsAccuracyReading: (m) => `🎯 Accuracy: ±${m} meters`,
@@ -10439,6 +10464,33 @@
 
     let _gpsSearchGeneration = 0;
 
+    function showGpsPermissionPrompt(reason = "order") {
+      const modal = document.getElementById("gpsPermissionModal");
+      if (!modal) return;
+      document.getElementById("gpsPermissionTitle").textContent = t("gpsPermissionTitle");
+      document.getElementById("gpsPermissionBody").textContent =
+        reason === "denied" ? t("gpsPermissionDeniedBody") :
+        reason === "unavailable" ? t("gpsPermissionUnavailable") : t("gpsPermissionBody");
+      document.getElementById("gpsPermissionHelp").textContent = t("gpsPermissionBlocked");
+      document.getElementById("gpsPermissionAllowBtn").textContent = t("gpsPermissionButton");
+      document.getElementById("gpsPermissionCloseBtn").textContent = t("gpsPermissionClose");
+      modal.classList.remove("hidden");
+    }
+
+    function hideGpsPermissionPrompt() {
+      document.getElementById("gpsPermissionModal")?.classList.add("hidden");
+    }
+
+    async function maybeShowGpsPermissionPromptOnCheckout() {
+      if (state.gps || selectedSavedAddressId || useLastDeliveredLocation || !navigator.permissions?.query) return;
+      try {
+        const permission = await navigator.permissions.query({ name: "geolocation" });
+        if (permission.state === "denied" && !document.getElementById("checkoutModal")?.classList.contains("hidden")) {
+          showGpsPermissionPrompt("denied");
+        }
+      } catch {}
+    }
+
     function stopGpsWatch(keepStatusHint = false) {
       // Invalidate callbacks already queued by the browser, not just the watch handle.
       _gpsSearchGeneration += 1;
@@ -10884,6 +10936,7 @@
           lockedAt: Date.now(),
         };
         stopGpsWatch(false);
+        hideGpsPermissionPrompt();
         syncConfirmedGpsUI();
         showToast(t("gpsLockedExact", state.gps.accuracy));
         if (state.pendingOrderAfterGps) {
@@ -10904,8 +10957,10 @@
           statusEl.className = "text-xs text-red-600 font-semibold text-center";
           statusEl.textContent = t("gpsDenied");
           statusEl.classList.remove("hidden");
+          showGpsPermissionPrompt("denied");
           return;
         }
+        if (err && err.code === 2) showGpsPermissionPrompt("unavailable");
         const tipText =
           err && err.code === 3
             ? t("gpsTimeoutTip")
@@ -10943,6 +10998,14 @@
       selectedSavedAddressId = ""; useLastDeliveredLocation = false;
       if (document.getElementById("savedAddressSelect")) document.getElementById("savedAddressSelect").value = "new";
       startGpsSearch();
+    });
+    document.getElementById("gpsPermissionAllowBtn")?.addEventListener("click", () => {
+      hideGpsPermissionPrompt();
+      startGpsSearch();
+    });
+    document.getElementById("gpsPermissionCloseBtn")?.addEventListener("click", () => {
+      state.pendingOrderAfterGps = false;
+      hideGpsPermissionPrompt();
     });
     document.getElementById("openMapPinModalBtn")?.addEventListener("click", () => {
       selectedSavedAddressId = ""; useLastDeliveredLocation = false;
@@ -11143,7 +11206,7 @@
         state.pendingOrderAfterGps = true;
         errBox.textContent = t("gpsNeededToOrder");
         errBox.classList.remove("hidden");
-        if (state.gpsWatchId === null) startGpsSearch();
+        showGpsPermissionPrompt("order");
         return;
       }
 
@@ -14543,6 +14606,7 @@
       updateCheckoutPinUI();
       syncConfirmedGpsUI();
       document.getElementById("checkoutModal").classList.remove("hidden");
+      maybeShowGpsPermissionPromptOnCheckout();
       const { totalItems } = getCartSummary();
       if (totalItems > 0 && state.pendingCouponCode && !state.appliedCoupon) {
         document.getElementById("couponCodeInput").value = state.pendingCouponCode;
@@ -19171,6 +19235,6 @@
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6aa926ae8004025',t:'MTc5NzM5MTQzMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6aa926ae8004025',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
