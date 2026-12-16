@@ -756,6 +756,10 @@
 
         <div id="quickSearchChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <section id="adBannerSection" class="hidden relative overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm" aria-label="विज्ञापन">
+          <div id="adBannerTrack" class="relative w-full overflow-hidden touch-pan-y"></div>
+          <div id="adBannerDots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5"></div>
+        </section>
         <div id="searchResultCountBadge" class="hidden text-[11px] font-bold text-slate-600"></div>
         <div id="searchCrossCatHint" class="hidden text-[11px] font-bold text-orange-700 bg-orange-50 border border-orange-200 rounded-xl px-3 py-1.5"></div>
 
@@ -1527,6 +1531,7 @@
         <button data-admin-tab="riders" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">🛵 <span id="tabRidersText">राइडर व कैश</span></button>
         <button data-admin-tab="customers" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">👥 <span id="tabCustomersText">ग्राहक</span></button>
         <button data-admin-tab="coupons" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">🎟️ <span id="tabCouponsText">कूपन / ऑफर</span></button>
+        <button data-admin-tab="ads" class="hidden admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">📢 <span>विज्ञापन / Ads</span></button>
         <button data-admin-tab="settings" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-slate-800 text-slate-300">⚙️ <span id="tabSettingsText">सेटिंग्स</span></button>
       </div>
     </div>
@@ -1971,6 +1976,42 @@
           <div id="customerPhoneRequestsList" class="space-y-2 text-xs text-slate-700"></div>
         </div>
         <div id="adminCustomersList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+      <!-- SUPER ADMIN: AD & BANNER MANAGER -->
+      <section id="adminTabAds" class="hidden space-y-4">
+        <div class="rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 p-4 text-white shadow-sm">
+          <h3 class="text-base font-black">📢 विज्ञापन / Ads Manager</h3>
+          <p class="mt-1 text-xs text-orange-50">Banner campaigns की एकमुश्त fee सेव/activate करते समय shop prepaid wallet से कटेगी। Schedule बाद में शुरू हो सकता है। Expired campaign स्वतः storefront से हटेगा।</p>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-4">
+          <form id="adminAdForm" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <input id="adEditId" type="hidden" value="" />
+            <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900">नया campaign</h4><button id="adCancelEdit" type="button" class="hidden rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold">रद्द करें</button></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <label class="text-[11px] font-bold text-slate-700">Ad प्रकार<select id="adType" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="BANNER">🖼️ Banner carousel</option><option value="SPONSORED_PRODUCT">⭐ Sponsored product</option></select></label>
+              <label class="text-[11px] font-bold text-slate-700">Campaign नाम<input id="adTitle" required maxlength="100" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="उदाहरण: त्योहार ऑफ़र" /></label>
+              <label id="adBannerImageField" class="sm:col-span-2 text-[11px] font-bold text-slate-700">Banner image<input id="adImageFile" type="file" accept="image/*" class="mt-1 block w-full text-xs" /><div class="mt-2 flex items-center gap-3"><img id="adCropPreview" class="hidden h-16 w-40 rounded-lg border object-cover" alt="Banner crop preview"/><button id="adCropButton" type="button" class="rounded-xl bg-orange-50 border border-orange-200 px-3 py-2 text-xs font-extrabold text-orange-800">✂️ Crop / Adjust</button><span id="adUploadState" class="text-[10px] text-slate-500">पहले फोटो चुनें, फिर crop करें।</span></div></label>
+              <label class="text-[11px] font-bold text-slate-700">Shop<input id="adShopSearch" list="adShopOptions" autocomplete="off" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="दुकान खोजें"/><datalist id="adShopOptions"></datalist><input id="adShopId" type="hidden"/></label>
+              <label id="adLinkField" class="text-[11px] font-bold text-slate-700">Banner खुलने पर<select id="adLinkType" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="SHOP">Shop page</option><option value="PRODUCT">Product</option></select></label>
+              <label id="adProductField" class="text-[11px] font-bold text-slate-700">Linked product<select id="adProductId" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="">पहले दुकान चुनें</option></select></label>
+              <label class="text-[11px] font-bold text-slate-700">Campaign fee (₹)<input id="adFee" type="number" min="0" max="1000000" step="1" value="0" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"/><span class="font-normal text-slate-500">Sponsored fee amount admin तय करेगा।</span></label>
+              <label class="text-[11px] font-bold text-slate-700">क्रम<input id="adSortOrder" type="number" min="0" step="1" value="0" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"/></label>
+              <label class="text-[11px] font-bold text-slate-700">शुरू<input id="adStartAt" type="datetime-local" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"/></label>
+              <label class="text-[11px] font-bold text-slate-700">समाप्त<input id="adEndAt" type="datetime-local" required class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm"/></label>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap"><label class="flex items-center gap-2 text-xs font-bold"><input id="adIsActive" type="checkbox" checked/> सेव करते ही active करें और fee debit करें</label><button id="adSaveButton" type="submit" class="rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-extrabold text-white shadow">💾 Campaign सेव करें</button></div>
+          </form>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3"><h4 class="font-extrabold text-slate-900">Storefront carousel</h4>
+            <label class="block text-[11px] font-bold text-slate-700">Banner height<select id="adBannerPreset" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="80">Slim · 80 px</option><option value="130" selected>Medium · 130 px</option><option value="180">Large · 180 px</option><option value="custom">Custom px…</option></select></label>
+            <input id="adBannerCustomHeight" type="number" min="60" max="400" placeholder="60–400 px" class="hidden w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <label class="block text-[11px] font-bold text-slate-700">Slide interval<select id="adSlideSeconds" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="2">2 सेकंड</option><option value="3">3 सेकंड</option><option value="5" selected>5 सेकंड</option><option value="10">10 सेकंड</option></select></label>
+            <button id="adSaveSettings" type="button" class="w-full rounded-xl bg-slate-900 px-3 py-2 text-xs font-extrabold text-white">सेटिंग सेव करें</button>
+            <p class="text-[10px] leading-relaxed text-slate-500">हर image responsive crop होकर banner में दिखेगी। कोई active campaign न होने पर section छिपा रहेगा।</p>
+          </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="mb-3 flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900">Campaigns · views / clicks</h4><button id="adRefreshButton" type="button" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold">↻ Refresh</button></div><div id="adminAdsList" class="space-y-2"><div class="text-xs text-slate-500">लोड हो रहा है…</div></div></div>
+        <div id="adCropModal" class="hidden fixed inset-0 z-[130] bg-black/70 p-3 sm:p-6 flex items-center justify-center"><div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl space-y-3"><div class="flex items-center justify-between"><h4 class="font-extrabold">Banner crop & zoom</h4><button id="adCropClose" type="button" class="rounded-lg bg-slate-100 px-3 py-1">✕</button></div><p id="adCropRatioHint" class="text-[11px] text-slate-500">Drag to position; use slider to zoom.</p><div id="adCropViewport" class="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-900 touch-none" style="height:180px"><img id="adCropImage" draggable="false" class="absolute max-w-none select-none" alt="Crop image"/></div><label class="block text-xs font-bold">Zoom <input id="adCropZoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full"/></label><div class="flex justify-end gap-2"><button id="adCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द</button><button id="adCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">Crop, compress & upload</button></div></div></div>
       </section>
 
       <!-- TAB 6: CUSTOM COUPONS & PROMO OFFERS BUILDER -->
@@ -8421,7 +8462,7 @@
             </div>`;
           }
 
-          return `<div data-open-item="${item._id}" role="button" tabindex="0"
+          return `<div data-open-item="${item._id}" ${state.bazaarMode && item.isSponsored && item.sponsoredCampaignId ? `data-sponsored-campaign="${escapeHtml(item.sponsoredCampaignId)}"` : ""} role="button" tabindex="0"
             class="hl-product bg-white rounded-2xl p-3 border border-orange-100/80 hover:border-orange-300 shadow-sm flex gap-3 items-start cursor-pointer transition ${
             (!item.inStock || itemShopClosed) ? "opacity-60" : ""
           }">
@@ -8441,6 +8482,7 @@
                   <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug break-words flex-1">${escapeHtml(primaryName)}</h4>
                 </div>
                 <div class="hl-product-secondary flex items-center gap-1.5 flex-wrap mt-0.5">
+                  ${state.bazaarMode && item.isSponsored ? `<span class="inline-flex items-center rounded-md bg-amber-100 border border-amber-300 px-1.5 py-0.5 text-[9px] font-black text-amber-900">⭐ प्रायोजित</span>` : ""}
                   <p class="text-[11px] font-semibold text-slate-400 leading-snug break-words">${escapeHtml(secondaryName)}</p>
                   ${unitBadgeHtml}
                   ${item.isPopular ? `<span class="inline-flex items-center bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0">${escapeHtml(t("popularBadge"))}</span>` : ""}
@@ -8493,8 +8535,23 @@
           updateCartQty(btn.dataset.dec, -1);
         });
       });
+      if (sponsoredViewObserver) sponsoredViewObserver.disconnect();
+      sponsoredViewObserver = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const cid = entry.target.dataset.sponsoredCampaign;
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && cid && !sponsoredViewsRecorded.has(cid)) {
+            sponsoredViewsRecorded.add(cid);
+            apiFetch(`/api/ads/${encodeURIComponent(cid)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {});
+            sponsoredViewObserver.unobserve(entry.target);
+          }
+        }
+      }, { threshold: [0.5] }) : null;
       grid.querySelectorAll("[data-open-item]").forEach((card) => {
-        card.addEventListener("click", () => openProductDetail(card.dataset.openItem));
+        if (card.dataset.sponsoredCampaign && sponsoredViewObserver) sponsoredViewObserver.observe(card);
+        card.addEventListener("click", () => {
+          if (card.dataset.sponsoredCampaign) apiFetch(`/api/ads/${encodeURIComponent(card.dataset.sponsoredCampaign)}/event`, { method: "POST", body: JSON.stringify({ event: "click" }) }).catch(() => {});
+          openProductDetail(card.dataset.openItem);
+        });
         card.addEventListener("keydown", (e) => {
           if (e.target !== card) return;
           if (e.key === "Enter" || e.key === " ") {
@@ -11616,6 +11673,7 @@
       const headerTitle = document.getElementById("adminHeaderTitle");
       const networkTabBtn = document.getElementById("tabBtnNetwork");
       document.querySelector('[data-admin-tab="customers"]')?.classList.toggle("hidden", !isSuper);
+      document.querySelector('[data-admin-tab="ads"]')?.classList.toggle("hidden", !isSuper);
       const switcherBar = document.getElementById("superShopSwitcherBar");
       const walletBanner = document.getElementById("vendorWalletBanner");
 
@@ -11966,8 +12024,239 @@
       syncBrowserBgOrderPulseLoop();
     }
 
+    let adminAdCampaigns = [];
+    let adminAdImageUrl = "";
+    let adminAdObjectUrl = "";
+    let adminAdCropState = null;
+    let storeAdsTimer = null;
+    let storeAdsIndex = 0;
+    let storeAdsInterval = null;
+    let storeAdsExpiryTimer = null;
+    let storeAdVisibilityObserver = null;
+    let storeAdVisible = false;
+    const sponsoredViewsRecorded = new Set();
+    let sponsoredViewObserver = null;
+
+    function adShopName(shop) { return (state.lang === "hi" ? shop.nameHi : shop.nameEn) || shop.nameHi || shop.nameEn || shop.slug || "Shop"; }
+    function adDateInputValue(value) {
+      const d = value ? new Date(value) : new Date(Date.now() + 3600000);
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    }
+    function selectedAdShop() { return document.getElementById("adShopId")?.value || ""; }
+    function adCampaignPayload() {
+      const type = document.getElementById("adType").value;
+      const linkType = type === "BANNER" ? document.getElementById("adLinkType").value : "PRODUCT";
+      return {
+        type, title: document.getElementById("adTitle").value.trim(), imageUrl: type === "BANNER" ? adminAdImageUrl : "",
+        linkedShopId: linkType === "SHOP" ? selectedAdShop() : "",
+        linkedProductId: (linkType === "PRODUCT" || type === "SPONSORED_PRODUCT") ? document.getElementById("adProductId").value : "",
+        linkType, feeAmount: Number(document.getElementById("adFee").value || 0), sortOrder: Number(document.getElementById("adSortOrder").value || 0),
+        startAt: new Date(document.getElementById("adStartAt").value).toISOString(), endAt: new Date(document.getElementById("adEndAt").value).toISOString(),
+        isActive: document.getElementById("adIsActive").checked,
+      };
+    }
+    async function loadAdProducts(shopId, keepId = "") {
+      const select = document.getElementById("adProductId");
+      if (!select) return;
+      if (!shopId) { select.innerHTML = '<option value="">पहले दुकान चुनें</option>'; return; }
+      select.innerHTML = '<option value="">उत्पाद लोड हो रहे हैं…</option>';
+      const data = await apiFetch(`/api/super/ads/products?shopId=${encodeURIComponent(shopId)}`, {}, true);
+      select.innerHTML = '<option value="">उत्पाद चुनें</option>' + (data.products || []).map(p => `<option value="${escapeHtml(p._id)}">${escapeHtml(p.nameHi || p.nameEn || "Product")} · ₹${Number(p.sellingPrice || 0)}${p.inStock === false ? " · Out of stock" : ""}</option>`).join("");
+      if (keepId) select.value = keepId;
+    }
+    async function loadAdminAds() {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      const data = await apiFetch("/api/super/ads", {}, true);
+      adminAdCampaigns = data.campaigns || [];
+      const shops = state.superOverview?.shops || [];
+      document.getElementById("adShopOptions").innerHTML = shops.filter(s => s.isApproved !== false).map(s => `<option value="${escapeHtml(adShopName(s))} · ${escapeHtml(s._id)}"></option>`).join("");
+      const h = Number(data.settings?.bannerHeight || 130);
+      const preset = document.getElementById("adBannerPreset");
+      preset.value = [80, 130, 180].includes(h) ? String(h) : "custom";
+      document.getElementById("adBannerCustomHeight").value = h;
+      document.getElementById("adBannerCustomHeight").classList.toggle("hidden", preset.value !== "custom");
+      document.getElementById("adSlideSeconds").value = String(data.settings?.slideSeconds || 5);
+      renderAdminAdsList();
+    }
+    function renderAdminAdsList() {
+      const host = document.getElementById("adminAdsList");
+      if (!host) return;
+      if (!adminAdCampaigns.length) { host.innerHTML = '<div class="rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">अभी कोई campaign नहीं है।</div>'; return; }
+      const now = Date.now();
+      host.innerHTML = adminAdCampaigns.map(ad => {
+        const start = new Date(ad.startAt).getTime(), end = new Date(ad.endAt).getTime();
+        const status = ad.isArchived ? "Archived" : !ad.isActive ? "Paused" : now < start ? "Scheduled" : now >= end ? "Expired · storefront hidden" : "LIVE";
+        const statusClass = status === "LIVE" ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600";
+        const shop = ad.ownerShopId?.nameHi || ad.ownerShopId?.nameEn || ad.linkedShopId?.nameHi || "Shop";
+        return `<article class="flex flex-col md:flex-row md:items-center gap-3 rounded-xl border border-slate-200 p-3"><div class="flex items-center gap-3 min-w-0 flex-1">${ad.imageUrl ? `<img src="${escapeHtml(ad.imageUrl)}" class="w-20 h-12 rounded-lg object-cover bg-slate-100" alt=""/>` : '<div class="w-20 h-12 rounded-lg bg-amber-50 flex items-center justify-center">⭐</div>'}<div class="min-w-0"><div class="font-extrabold text-xs text-slate-800 truncate">${escapeHtml(ad.title)} <span class="ml-1 rounded-full px-2 py-0.5 text-[9px] ${statusClass}">${status}</span></div><div class="text-[10px] text-slate-500 truncate">${escapeHtml(shop)} · ${ad.type === "BANNER" ? "Banner" : "Sponsored product"} · order ${Number(ad.sortOrder || 0)}</div><div class="text-[10px] font-semibold text-slate-600">₹${Number(ad.chargedAmount || 0)} charged · 👁 ${Number(ad.views || 0)} views · 👆 ${Number(ad.clicks || 0)} clicks · ${new Date(ad.startAt).toLocaleDateString("en-IN")}–${new Date(ad.endAt).toLocaleDateString("en-IN")}</div></div></div><div class="flex gap-2 shrink-0"><button type="button" data-ad-edit="${escapeHtml(ad._id)}" class="rounded-lg bg-orange-50 px-3 py-1.5 text-[11px] font-bold text-orange-800">Edit</button><button type="button" data-ad-archive="${escapeHtml(ad._id)}" class="rounded-lg bg-red-50 px-3 py-1.5 text-[11px] font-bold text-red-700">Archive</button></div></article>`;
+      }).join("");
+      host.querySelectorAll("[data-ad-edit]").forEach(btn => btn.addEventListener("click", async () => {
+        const ad = adminAdCampaigns.find(x => x._id === btn.dataset.adEdit); if (!ad) return;
+        document.getElementById("adEditId").value = ad._id; document.getElementById("adType").value = ad.type;
+        document.getElementById("adTitle").value = ad.title || ""; adminAdImageUrl = ad.imageUrl || "";
+        const preview = document.getElementById("adCropPreview"); preview.src = adminAdImageUrl; preview.classList.toggle("hidden", !adminAdImageUrl);
+        document.getElementById("adFee").value = Number(ad.feeAmount || 0); document.getElementById("adSortOrder").value = Number(ad.sortOrder || 0);
+        document.getElementById("adStartAt").value = adDateInputValue(ad.startAt); document.getElementById("adEndAt").value = adDateInputValue(ad.endAt); document.getElementById("adIsActive").checked = !!ad.isActive;
+        document.getElementById("adLinkType").value = ad.linkType || "SHOP";
+        const sid = String(ad.linkedShopId?._id || ad.linkedShopId || ad.ownerShopId?._id || ad.ownerShopId || "");
+        const shop = (state.superOverview?.shops || []).find(x => String(x._id) === sid);
+        document.getElementById("adShopId").value = sid; document.getElementById("adShopSearch").value = shop ? `${adShopName(shop)} · ${sid}` : sid;
+        await loadAdProducts(sid, String(ad.linkedProductId?._id || ad.linkedProductId || ""));
+        updateAdFormVisibility(); document.getElementById("adSaveButton").textContent = "💾 Campaign अपडेट करें";
+        document.getElementById("adminTabAds").scrollIntoView({ behavior: "smooth", block: "start" });
+      }));
+      host.querySelectorAll("[data-ad-archive]").forEach(btn => btn.addEventListener("click", async () => {
+        const ok = await showConfirmDialog({ icon: "📢", title: "Campaign archive करें?", message: "पहले से काटी गई campaign fee वापस नहीं होगी।", confirmText: "Archive करें", tone: "warning" }); if (!ok) return;
+        await apiFetch(`/api/super/ads/${encodeURIComponent(btn.dataset.adArchive)}`, { method: "DELETE" }, true); showToast("Campaign archive हुआ; कोई refund नहीं किया गया।"); await loadAdminAds();
+      }));
+    }
+    function cleanupAdOrphan(imageUrl) {
+      if (!imageUrl) return;
+      apiFetch("/api/super/ads/cleanup-orphan", { method: "POST", body: JSON.stringify({ imageUrl }) }, true).catch(() => {});
+    }
+    function updateAdFormVisibility() {
+      const type = document.getElementById("adType").value;
+      const banner = type === "BANNER"; const product = !banner || document.getElementById("adLinkType").value === "PRODUCT";
+      document.getElementById("adBannerImageField").classList.toggle("hidden", !banner);
+      document.getElementById("adLinkField").classList.toggle("hidden", !banner);
+      document.getElementById("adProductField").classList.toggle("hidden", !product);
+    }
+    function currentAdCropDimensions() {
+      const box = document.getElementById("adCropViewport"); const h = Number(document.getElementById("adBannerPreset").value === "custom" ? document.getElementById("adBannerCustomHeight").value : document.getElementById("adBannerPreset").value || 130);
+      box.style.height = `${Math.max(60, Math.min(400, h || 130))}px`;
+      return { width: box.clientWidth || 600, height: box.clientHeight || 130 };
+    }
+    function positionAdCropImage() {
+      if (!adminAdCropState) return;
+      const box = document.getElementById("adCropViewport"), img = document.getElementById("adCropImage"), { width, height } = currentAdCropDimensions();
+      const s = Math.max(width / adminAdCropState.naturalWidth, height / adminAdCropState.naturalHeight) * adminAdCropState.zoom;
+      const iw = adminAdCropState.naturalWidth * s, ih = adminAdCropState.naturalHeight * s;
+      const maxDx = Math.max(0, (iw - width) / 2), maxDy = Math.max(0, (ih - height) / 2);
+      adminAdCropState.dx = Math.max(-maxDx, Math.min(maxDx, adminAdCropState.dx));
+      adminAdCropState.dy = Math.max(-maxDy, Math.min(maxDy, adminAdCropState.dy));
+      const left = (width - iw) / 2 + adminAdCropState.dx, top = (height - ih) / 2 + adminAdCropState.dy;
+      img.style.width = `${iw}px`; img.style.height = `${ih}px`; img.style.left = `${left}px`; img.style.top = `${top}px`;
+      adminAdCropState.scale = s; adminAdCropState.left = left; adminAdCropState.top = top;
+    }
+    function initAdsManager() {
+      const form = document.getElementById("adminAdForm"); if (!form || form.dataset.bound) return; form.dataset.bound = "1";
+      document.getElementById("adStartAt").value = adDateInputValue(); document.getElementById("adEndAt").value = adDateInputValue(Date.now() + 7 * 86400000);
+      document.getElementById("adType").addEventListener("change", updateAdFormVisibility);
+      document.getElementById("adLinkType").addEventListener("change", updateAdFormVisibility);
+      document.getElementById("adBannerPreset").addEventListener("change", () => { const custom = document.getElementById("adBannerPreset").value === "custom"; document.getElementById("adBannerCustomHeight").classList.toggle("hidden", !custom); if (adminAdCropState) positionAdCropImage(); });
+      document.getElementById("adBannerCustomHeight").addEventListener("input", () => adminAdCropState && positionAdCropImage());
+      document.getElementById("adShopSearch").addEventListener("input", async e => {
+        const match = String(e.target.value).match(/([a-f\d]{24})\s*$/i); const sid = match ? match[1] : "";
+        document.getElementById("adShopId").value = sid;
+        if (sid) await loadAdProducts(sid); else document.getElementById("adProductId").innerHTML = '<option value="">पहले दुकान चुनें</option>';
+      });
+      document.getElementById("adImageFile").addEventListener("change", e => {
+        if (adminAdObjectUrl) URL.revokeObjectURL(adminAdObjectUrl);
+        const f = e.target.files?.[0]; if (!f) return; if (!f.type.startsWith("image/")) { showToast("Image फ़ाइल चुनें।", true); e.target.value = ""; return; }
+        adminAdObjectUrl = URL.createObjectURL(f); document.getElementById("adCropImage").src = adminAdObjectUrl; document.getElementById("adUploadState").textContent = "नई फोटो चुनी गई—Crop / Adjust दबाएँ।";
+      });
+      document.getElementById("adCropButton").addEventListener("click", () => {
+        if (!adminAdObjectUrl) { showToast("पहले image चुनें।", true); return; }
+        const img = document.getElementById("adCropImage"); const open = () => { adminAdCropState = { naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, zoom: 1, dx: 0, dy: 0 }; document.getElementById("adCropZoom").value = 1; document.getElementById("adCropModal").classList.remove("hidden"); requestAnimationFrame(positionAdCropImage); };
+        if (img.complete && img.naturalWidth) open(); else img.onload = open;
+      });
+      document.getElementById("adCropZoom").addEventListener("input", e => { if (adminAdCropState) { adminAdCropState.zoom = Number(e.target.value); positionAdCropImage(); } });
+      let pointer = null;
+      const viewport = document.getElementById("adCropViewport");
+      viewport.addEventListener("pointerdown", e => { if (!adminAdCropState) return; pointer = { x: e.clientX, y: e.clientY, dx: adminAdCropState.dx, dy: adminAdCropState.dy }; viewport.setPointerCapture(e.pointerId); });
+      viewport.addEventListener("pointermove", e => { if (!pointer || !adminAdCropState) return; adminAdCropState.dx = pointer.dx + e.clientX - pointer.x; adminAdCropState.dy = pointer.dy + e.clientY - pointer.y; positionAdCropImage(); });
+      viewport.addEventListener("pointerup", () => pointer = null); viewport.addEventListener("pointercancel", () => pointer = null);
+      const closeCrop = () => document.getElementById("adCropModal").classList.add("hidden");
+      document.getElementById("adCropClose").addEventListener("click", closeCrop); document.getElementById("adCropCancel").addEventListener("click", closeCrop);
+      document.getElementById("adCropApply").addEventListener("click", async e => {
+        if (!adminAdCropState) return; const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Compress & upload…";
+        try {
+          const { width, height } = currentAdCropDimensions(), s = adminAdCropState.scale;
+          const sx = Math.max(0, -adminAdCropState.left / s), sy = Math.max(0, -adminAdCropState.top / s);
+          const sw = Math.min(adminAdCropState.naturalWidth - sx, width / s), sh = Math.min(adminAdCropState.naturalHeight - sy, height / s);
+          const out = document.createElement("canvas"); const cropRatio = height / width; out.width = Math.max(1, Math.min(1200, Math.floor(1200000 / cropRatio))); out.height = Math.max(1, Math.round(out.width * cropRatio));
+          out.getContext("2d").drawImage(document.getElementById("adCropImage"), sx, sy, sw, sh, 0, 0, out.width, out.height);
+          let q = 0.84, dataUrl = out.toDataURL("image/jpeg", q);
+          while (dataUrl.length > 1380000 && q > 0.28) { q -= 0.06; dataUrl = out.toDataURL("image/jpeg", q); }
+          const previousImageUrl = adminAdImageUrl;
+          const uploaded = await apiFetch("/api/super/ads/upload", { method: "POST", body: JSON.stringify({ dataUrl }) }, true);
+          adminAdImageUrl = uploaded.secure_url;
+          if (previousImageUrl && previousImageUrl !== adminAdImageUrl) cleanupAdOrphan(previousImageUrl); const preview = document.getElementById("adCropPreview"); preview.src = adminAdImageUrl; preview.classList.remove("hidden");
+          document.getElementById("adUploadState").textContent = `Uploaded · ${(Number(uploaded.bytes || 0) / 1024).toFixed(0)} KB`;
+          closeCrop();
+        } catch (err) { showToast(err.message || "Banner upload विफल हुआ।", true); }
+        finally { btn.disabled = false; btn.textContent = "Crop, compress & upload"; }
+      });
+      form.addEventListener("submit", async e => {
+        e.preventDefault(); const btn = document.getElementById("adSaveButton"); btn.disabled = true;
+        try {
+          const payload = adCampaignPayload();
+          if (payload.type === "BANNER" && !payload.imageUrl) throw new Error("पहले banner crop और upload करें।");
+          if (!payload.linkedProductId && (payload.type === "SPONSORED_PRODUCT" || payload.linkType === "PRODUCT")) throw new Error("Product चुनें।");
+          if (!payload.linkedShopId && payload.type === "BANNER" && payload.linkType === "SHOP") throw new Error("दुकान चुनें।");
+          const id = document.getElementById("adEditId").value; if (!id) payload.requestKey = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`;
+          await apiFetch(id ? `/api/super/ads/${encodeURIComponent(id)}` : "/api/super/ads", { method: id ? "PUT" : "POST", body: JSON.stringify(payload) }, true);
+          showToast("Campaign सेव हुआ। लागू fee prepaid wallet से debit हुई।"); resetAdForm(); await loadAdminAds();
+        } catch (err) { showToast(err.message || "Campaign सेव नहीं हुआ।", true); }
+        finally { btn.disabled = false; }
+      });
+      document.getElementById("adCancelEdit").addEventListener("click", resetAdForm);
+      document.getElementById("adSaveSettings").addEventListener("click", async e => {
+        const btn = e.currentTarget; btn.disabled = true;
+        try { const preset = document.getElementById("adBannerPreset").value; const bannerHeight = Number(preset === "custom" ? document.getElementById("adBannerCustomHeight").value : preset); const slideSeconds = Number(document.getElementById("adSlideSeconds").value);
+          const data = await apiFetch("/api/super/ads/settings", { method: "PUT", body: JSON.stringify({ bannerHeight, slideSeconds }) }, true); showToast("Carousel display settings सेव हुई।"); await loadAdminAds();
+        } catch (err) { showToast(err.message, true); } finally { btn.disabled = false; }
+      });
+      document.getElementById("adRefreshButton").addEventListener("click", () => loadAdminAds().catch(err => showToast(err.message, true)));
+      updateAdFormVisibility();
+    }
+    function resetAdForm() {
+      const f = document.getElementById("adminAdForm"); if (!f) return;
+      cleanupAdOrphan(adminAdImageUrl);
+      if (adminAdObjectUrl) { URL.revokeObjectURL(adminAdObjectUrl); adminAdObjectUrl = ""; }
+      f.reset();
+      document.getElementById("adEditId").value = ""; document.getElementById("adShopId").value = ""; document.getElementById("adProductId").innerHTML = '<option value="">पहले दुकान चुनें</option>';
+      adminAdImageUrl = ""; document.getElementById("adCropPreview").classList.add("hidden"); document.getElementById("adUploadState").textContent = "पहले फोटो चुनें, फिर crop करें।";
+      document.getElementById("adStartAt").value = adDateInputValue(); document.getElementById("adEndAt").value = adDateInputValue(Date.now() + 7 * 86400000);
+      document.getElementById("adSaveButton").textContent = "💾 Campaign सेव करें"; document.getElementById("adCancelEdit").classList.add("hidden"); updateAdFormVisibility();
+    }
+    async function loadStoreAds() {
+      try {
+        const data = await apiFetch("/api/ads/active"); const banners = data.banners || []; const section = document.getElementById("adBannerSection"), track = document.getElementById("adBannerTrack"), dots = document.getElementById("adBannerDots");
+        if (!section || !track || !dots) return;
+        clearInterval(storeAdsInterval); storeAdsInterval = null; clearTimeout(storeAdsExpiryTimer); storeAdsExpiryTimer = null;
+        if (!banners.length) { if (storeAdVisibilityObserver) storeAdVisibilityObserver.disconnect(); storeAdVisible = false; section.classList.add("hidden"); track.innerHTML = ""; dots.innerHTML = ""; return; }
+        const nextExpiry = Math.min(...banners.map(ad => new Date(ad.endAt).getTime()).filter(t => Number.isFinite(t) && t > Date.now()));
+        if (Number.isFinite(nextExpiry)) storeAdsExpiryTimer = setTimeout(() => { if (nextExpiry <= Date.now()) section.classList.add("hidden"); loadStoreAds(); }, Math.min(2147483000, Math.max(0, nextExpiry - Date.now())) + 150);
+        const h = Math.max(60, Math.min(400, Number(data.settings?.bannerHeight || 130))); section.style.height = `${h}px`; section.classList.remove("hidden");
+        storeAdsIndex = Math.min(storeAdsIndex, banners.length - 1);
+        track.innerHTML = banners.map((ad, i) => `<button type="button" data-banner-index="${i}" aria-label="${escapeHtml(ad.title)}" class="absolute inset-0 h-full w-full transition-opacity duration-700 ${i === storeAdsIndex ? "opacity-100" : "opacity-0 pointer-events-none"}"><img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.title)}" class="h-full w-full object-cover" loading="lazy" decoding="async"/></button>`).join("");
+        dots.innerHTML = banners.length > 1 ? banners.map((_, i) => `<button type="button" data-banner-dot="${i}" aria-label="Slide ${i + 1}" class="h-1.5 w-1.5 rounded-full border border-white shadow ${i === storeAdsIndex ? "bg-white" : "bg-white/40"}"></button>`).join("") : "";
+        const showIndex = i => { storeAdsIndex = (i + banners.length) % banners.length; track.querySelectorAll("[data-banner-index]").forEach((el, n) => { el.classList.toggle("opacity-100", n === storeAdsIndex); el.classList.toggle("opacity-0", n !== storeAdsIndex); el.classList.toggle("pointer-events-none", n !== storeAdsIndex); }); dots.querySelectorAll("[data-banner-dot]").forEach((el, n) => el.setAttribute("data-active", String(n === storeAdsIndex))); if (storeAdVisible) apiFetch(`/api/ads/${encodeURIComponent(banners[storeAdsIndex]._id)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {}); };
+        dots.querySelectorAll("[data-banner-dot]").forEach(el => el.addEventListener("click", () => showIndex(Number(el.dataset.bannerDot))));
+        showIndex(storeAdsIndex);
+        if (storeAdVisibilityObserver) storeAdVisibilityObserver.disconnect();
+        storeAdVisibilityObserver = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(entries => {
+          const entry = entries[entries.length - 1]; const visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.5;
+          if (visible && !storeAdVisible) apiFetch(`/api/ads/${encodeURIComponent(banners[storeAdsIndex]._id)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {});
+          storeAdVisible = visible;
+        }, { threshold: [0, 0.5, 1] }) : null;
+        if (storeAdVisibilityObserver) storeAdVisibilityObserver.observe(section); else storeAdVisible = true;
+        track.querySelectorAll("[data-banner-index]").forEach((el, i) => {
+          const ad = banners[i]; el.addEventListener("click", () => {
+            apiFetch(`/api/ads/${encodeURIComponent(ad._id)}/event`, { method: "POST", body: JSON.stringify({ event: "click" }) }).catch(() => {});
+            if (ad.linkType === "PRODUCT" && ad.linkedProductId) { const item = (state.bazaarData?.items || state.menu || []).find(x => String(x._id) === String(ad.linkedProductId)); if (item) openProductDetail(item._id); else if (ad.linkedShopId) enterSingleShopFromBazaar(ad.linkedShopId); }
+            else if (ad.linkedShopId) enterSingleShopFromBazaar(ad.linkedShopId);
+          });
+        });
+        let startX = 0; track.ontouchstart = e => { startX = e.changedTouches?.[0]?.clientX || 0; }; track.ontouchend = e => { const dx = (e.changedTouches?.[0]?.clientX || 0) - startX; if (Math.abs(dx) > 40 && banners.length > 1) showIndex(storeAdsIndex + (dx < 0 ? 1 : -1)); };
+        if (banners.length > 1) storeAdsInterval = setInterval(() => { if (!document.hidden) showIndex(storeAdsIndex + 1); }, Math.max(2, Number(data.settings?.slideSeconds || 5)) * 1000);
+      } catch (_) { /* ads are optional; never block storefront */ }
+    }
+
     function switchAdminTab(tab) {
-      if (["network", "customers"].includes(tab) && state.adminRole !== "SUPER_ADMIN") tab = "orders";
+      if (["network", "customers", "ads"].includes(tab) && state.adminRole !== "SUPER_ADMIN") tab = "orders";
+      if (tab === "ads") loadAdminAds().catch((err) => showToast(err.message, true));
       if (tab !== "menu") closeMenuItemFormSafely();
       state.activeAdminTab = tab;
       document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
@@ -11977,7 +12266,7 @@
           isActive ? "bg-orange-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
         }`;
       });
-      ["network", "orders", "menu", "analytics", "riders", "customers", "coupons", "settings"].forEach((name) => {
+      ["network", "orders", "menu", "analytics", "riders", "customers", "coupons", "ads", "settings"].forEach((name) => {
         const elId = "adminTab" + name.charAt(0).toUpperCase() + name.slice(1);
         const el = document.getElementById(elId);
         if (el) el.classList.toggle("hidden", tab !== name);
@@ -15639,6 +15928,12 @@
     document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchAdminTab(btn.dataset.adminTab));
     });
+    initAdsManager();
+    loadStoreAds();
+    setInterval(loadStoreAds, 60000);
+    setInterval(() => {
+      if (state.adminRole === "SUPER_ADMIN" && state.activeAdminTab === "ads" && !document.getElementById("adminDashboard")?.classList.contains("hidden")) loadAdminAds().catch(() => {});
+    }, 30000);
     document.getElementById("adminRefreshBtn").addEventListener("click", () => refreshAdminData(false));
     document.getElementById("adminLogoutBtn").addEventListener("click", logoutAdmin);
     document.getElementById("adminCloseBtn").addEventListener("click", () => {
@@ -15940,6 +16235,7 @@
       const typeLabels = {
         RECHARGE: "💳 रीचार्ज",
         ORDER_FEE: "📦 ऑर्डर फ़ीस",
+        AD_FEE: "📢 विज्ञापन फ़ीस",
         FEE_REFUND: "↩️ फ़ीस रिफंड",
         ADJUSTMENT: "⚖️ एडजस्टमेंट",
       };
@@ -19331,6 +19627,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6abafe8697154e6',t:'MTc5NzQwMzEyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6abafe8697154e6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6abf155ea65198e',t:'MTc5NzQwNTgwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6abf155ea65198e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
