@@ -2802,17 +2802,32 @@
           <button id="customerBackLoginBtn" type="button" class="w-full text-sm font-bold text-slate-500">लॉगिन विकल्पों पर वापस</button>
         </div>
         <div id="customerForgotPanel" class="hidden space-y-3">
-          <h3 class="font-black text-slate-900">मूल डिवाइस से पासवर्ड रीसेट</h3>
-          <p class="text-[11px] leading-relaxed text-slate-600">यह सुरक्षा जाँच उसी वेबसाइट/ऐप और उसी ब्राउज़र की सुरक्षित पहचान देखती है जिसमें खाता बनाया था। केवल वही मोबाइल होना पर्याप्त नहीं; साइट का पता, ब्राउज़र प्रोफ़ाइल या मिटाया हुआ साइट-डेटा पहचान बदल सकता है। नीचे मिलने वाला कोड SMS नहीं, एक सुरक्षा प्रश्न है।</p>
+          <h3 class="font-black text-slate-900">Google से पासवर्ड रीसेट</h3>
+          <p class="text-[11px] leading-relaxed text-slate-600">जिस Google खाते से HaatLo खाता जुड़ा है, उसी से पहचान पक्की करें। यह तरीका पुराने डिवाइस/ब्राउज़र या वेबसाइट के डोमेन पर निर्भर नहीं होगा।</p>
           <input id="customerForgotPhone" inputmode="numeric" type="tel" maxlength="14" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="रजिस्टर्ड मोबाइल नंबर" />
           <button id="customerForgotPhoneHintBtn" type="button" class="hidden w-full rounded-xl border border-emerald-300 bg-emerald-50 py-2.5 text-sm font-extrabold text-emerald-800">📱 SIM से नंबर चुनें</button>
-          <button id="customerCaptchaRequestBtn" type="button" class="w-full rounded-xl bg-slate-100 py-2.5 font-bold">सिक्योरिटी कोड लें</button>
-          <div id="customerCaptchaWrap" class="hidden space-y-2">
-            <div id="customerCaptchaQuestion" class="rounded-lg bg-amber-50 p-2 text-center font-black"></div>
-            <input id="customerCaptchaAnswer" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="सिक्योरिटी कोड का जवाब" />
-            <input id="customerResetPassword" type="password" minlength="8" maxlength="72" class="w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="नया पासवर्ड (कम से कम 8 अक्षर)" />
-            <button id="customerResetPasswordBtn" type="button" class="w-full rounded-xl bg-orange-600 py-2.5 text-white font-black">पासवर्ड बदलें</button>
+          <button id="customerResetGoogleStartBtn" type="button" class="w-full rounded-xl bg-slate-900 py-3 text-white font-extrabold">🔐 Google से पहचान की पुष्टि करें</button>
+          <div id="customerResetGoogleWrap" class="hidden rounded-xl border border-slate-200 bg-white p-3 space-y-2">
+            <p class="text-xs font-bold text-slate-700">HaatLo खाते से जुड़ा Google खाता चुनें:</p>
+            <div id="customerResetGoogleButton" class="flex justify-center min-h-11"></div>
           </div>
+          <div id="customerResetGooglePasswordWrap" class="hidden space-y-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+            <p id="customerResetGoogleVerifiedText" class="text-xs font-extrabold text-emerald-800">Google पहचान की पुष्टि हो गई।</p>
+            <input id="customerResetGoogleNewPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="नया पासवर्ड (8 से 72 अक्षर)" />
+            <input id="customerResetGoogleConfirmPassword" type="password" autocomplete="new-password" minlength="8" maxlength="72" class="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm" placeholder="नया पासवर्ड फिर लिखें" />
+            <button id="customerResetGoogleSubmitBtn" type="button" class="w-full rounded-xl bg-orange-600 py-2.5 text-white font-black">नया पासवर्ड सेव करें</button>
+          </div>
+          <details class="rounded-xl border border-slate-200 p-3">
+            <summary class="cursor-pointer text-xs font-extrabold text-slate-700">Google खाता लिंक नहीं है? मूल डिवाइस वाला तरीका खोलें</summary>
+            <p class="my-2 text-[11px] leading-relaxed text-slate-600">यह पुराना तरीका उसी वेबसाइट/ऐप और उसी ब्राउज़र की सुरक्षित पहचान माँगता है। नीचे का कोड SMS नहीं, एक सुरक्षा प्रश्न है।</p>
+            <button id="customerCaptchaRequestBtn" type="button" class="w-full rounded-xl bg-slate-100 py-2.5 font-bold">सुरक्षा प्रश्न लें</button>
+            <div id="customerCaptchaWrap" class="hidden mt-2 space-y-2">
+              <div id="customerCaptchaQuestion" class="rounded-lg bg-amber-50 p-2 text-center font-black"></div>
+              <input id="customerCaptchaAnswer" type="text" inputmode="numeric" class="w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="सुरक्षा प्रश्न का जवाब" />
+              <input id="customerResetPassword" type="password" minlength="8" maxlength="72" class="w-full rounded-xl border border-slate-300 px-3 py-2" placeholder="नया पासवर्ड (कम से कम 8 अक्षर)" />
+              <button id="customerResetPasswordBtn" type="button" class="w-full rounded-xl bg-orange-600 py-2.5 text-white font-black">पासवर्ड बदलें</button>
+            </div>
+          </details>
           <button id="customerBackForgotBtn" type="button" class="w-full text-sm font-bold text-slate-500">लॉगिन पर वापस</button>
         </div>
       </div>
@@ -5217,6 +5232,11 @@
     let pendingCustomerGoogleNonce = "";
     let pendingCustomerDeviceKey = "";
     let pendingCustomerGoogleProfile = null;
+    let pendingCustomerGooglePurpose = "AUTH";
+    let pendingResetGoogleNonce = "";
+    let pendingResetGoogleDeviceKey = "";
+    let pendingResetRecoveryToken = "";
+    let googleIdentityScriptPromise = null;
     let pendingCheckoutAfterAuth = false;
     let resetChallengeId = "";
     let selectedSavedAddressId = "";
@@ -5278,6 +5298,15 @@
     }
     function showCustomerAuthModal(continueCheckout = false) {
       pendingCheckoutAfterAuth = Boolean(continueCheckout);
+      pendingCustomerGooglePurpose = "AUTH";
+      pendingResetGoogleNonce = "";
+      pendingResetGoogleDeviceKey = "";
+      pendingResetRecoveryToken = "";
+      resetChallengeId = "";
+      document.getElementById("customerResetGoogleStartBtn")?.classList.remove("hidden");
+      document.getElementById("customerResetGoogleWrap")?.classList.add("hidden");
+      document.getElementById("customerResetGooglePasswordWrap")?.classList.add("hidden");
+      document.getElementById("customerCaptchaWrap")?.classList.add("hidden");
       document.getElementById("customerAuthModal")?.classList.remove("hidden");
       const nativeGoogle = !!(window.HaatLoNative && typeof window.HaatLoNative.startGoogleSignIn === "function");
       document.getElementById("customerNativeGoogleBtn")?.classList.toggle("hidden", !nativeGoogle);
@@ -5288,11 +5317,27 @@
       showCustomerAuthPanel("customerAuthChoicePanel");
     }
     function startGoogleSignup() {
+      pendingCustomerGooglePurpose = "AUTH";
       showCustomerAuthPanel("customerGooglePanel");
       const nativeGoogle = !!(window.HaatLoNative && typeof window.HaatLoNative.startGoogleSignIn === "function");
       if (!nativeGoogle) loadGoogleIdentityButton();
     }
-    function hideCustomerAuthModal() { document.getElementById("customerAuthModal")?.classList.add("hidden"); }
+    function hideCustomerAuthModal() {
+      document.getElementById("customerAuthModal")?.classList.add("hidden");
+      pendingResetRecoveryToken = "";
+      pendingResetGoogleNonce = "";
+      pendingResetGoogleDeviceKey = "";
+      pendingCustomerGooglePurpose = "AUTH";
+      resetChallengeId = "";
+      document.getElementById("customerResetGoogleStartBtn")?.classList.remove("hidden");
+      document.getElementById("customerResetGoogleWrap")?.classList.add("hidden");
+      document.getElementById("customerResetGooglePasswordWrap")?.classList.add("hidden");
+      const resetNewPasswordInput = document.getElementById("customerResetGoogleNewPassword");
+      const resetConfirmPasswordInput = document.getElementById("customerResetGoogleConfirmPassword");
+      if (resetNewPasswordInput) resetNewPasswordInput.value = "";
+      if (resetConfirmPasswordInput) resetConfirmPasswordInput.value = "";
+      document.getElementById("customerCaptchaWrap")?.classList.add("hidden");
+    }
     async function loadGoogleIdentityButton() {
       const draw = async () => {
         if (!window.google?.accounts?.id) return;
@@ -5312,6 +5357,7 @@
     }
     async function startNativeCustomerGoogleSignIn() {
       try {
+        pendingCustomerGooglePurpose = "AUTH";
         pendingCustomerDeviceKey = await getCustomerDeviceKey();
         const challenge = await apiFetch("/api/customers/google-nonce", { method: "POST", body: JSON.stringify({ deviceKey: pendingCustomerDeviceKey }) });
         pendingCustomerGoogleNonce = challenge.nonce;
@@ -5322,6 +5368,128 @@
       const credential = response?.credential || "";
       if (!credential) return setCustomerAuthError("Google से पहचान नहीं मिली। फिर कोशिश करें।");
       await finishGoogleCredential(credential, pendingCustomerGoogleNonce);
+    }
+    function ensureGoogleIdentityScript() {
+      if (window.google?.accounts?.id) return Promise.resolve();
+      if (googleIdentityScriptPromise) return googleIdentityScriptPromise;
+      googleIdentityScriptPromise = new Promise((resolve, reject) => {
+        let script = document.getElementById("google-identity-services-script");
+        const timer = setTimeout(() => reject(new Error("Google लॉगिन लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।")), 12000);
+        const done = () => { clearTimeout(timer); window.google?.accounts?.id ? resolve() : reject(new Error("Google लॉगिन तैयार नहीं हुआ। फिर कोशिश करें।")); };
+        if (!script) {
+          script = document.createElement("script");
+          script.id = "google-identity-services-script";
+          script.src = "https://accounts.google.com/gsi/client";
+          script.async = true;
+          script.defer = true;
+          script.addEventListener("load", done, { once: true });
+          script.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Google लॉगिन लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।")); }, { once: true });
+          document.head.appendChild(script);
+        } else {
+          script.addEventListener("load", done, { once: true });
+          script.addEventListener("error", () => { clearTimeout(timer); reject(new Error("Google लॉगिन लोड नहीं हुआ। इंटरनेट कनेक्शन जाँचें।")); }, { once: true });
+          setTimeout(() => { if (window.google?.accounts?.id) done(); }, 0);
+        }
+      }).catch((err) => { googleIdentityScriptPromise = null; throw err; });
+      return googleIdentityScriptPromise;
+    }
+    async function loadResetGoogleButton(nonce) {
+      await ensureGoogleIdentityScript();
+      if (!window.google?.accounts?.id || nonce !== pendingResetGoogleNonce) throw new Error("Google पुष्टि समाप्त हुई। फिर से शुरू करें।");
+      const mount = document.getElementById("customerResetGoogleButton");
+      if (!mount) throw new Error("Google पुष्टि बटन उपलब्ध नहीं है।");
+      mount.innerHTML = "";
+      window.google.accounts.id.initialize({
+        client_id: CUSTOMER_GOOGLE_WEB_CLIENT_ID,
+        nonce,
+        callback: (response) => completeCustomerGooglePasswordReset(response?.credential || "", nonce),
+        auto_select: false,
+        cancel_on_tap_outside: false,
+        context: "signin",
+      });
+      window.google.accounts.id.renderButton(mount, { type: "standard", theme: "outline", size: "large", text: "continue_with", shape: "pill", width: Math.min(320, window.innerWidth - 56) });
+    }
+    async function startCustomerGooglePasswordReset() {
+      const startBtn = document.getElementById("customerResetGoogleStartBtn");
+      try {
+        const phone = normalizeIndianPhone(document.getElementById("customerForgotPhone")?.value);
+        if (!phone) throw new Error("रजिस्टर्ड 10-अंकों का मोबाइल नंबर भरें।");
+        pendingResetRecoveryToken = "";
+        pendingResetGoogleDeviceKey = "";
+        const challenge = await apiFetch("/api/customers/password-reset/google/nonce", { method: "POST", body: JSON.stringify({}) });
+        pendingResetGoogleNonce = challenge.nonce;
+        pendingCustomerGooglePurpose = "PASSWORD_RESET";
+        if (window.HaatLoNative && typeof window.HaatLoNative.startGoogleSignIn === "function") {
+          setCustomerAuthError("Google पहचान खोल रहे हैं…");
+          window.HaatLoNative.startGoogleSignIn(pendingResetGoogleNonce);
+        } else {
+          document.getElementById("customerResetGoogleWrap")?.classList.remove("hidden");
+          setCustomerAuthError("");
+          await loadResetGoogleButton(pendingResetGoogleNonce);
+        }
+      } catch (err) {
+        pendingCustomerGooglePurpose = "AUTH";
+        pendingResetGoogleNonce = "";
+        setCustomerAuthError(err.message || "Google से पुष्टि शुरू नहीं हो सकी।");
+      } finally {
+        if (startBtn) startBtn.disabled = false;
+      }
+    }
+    async function completeCustomerGooglePasswordReset(credential, nonce = "") {
+      try {
+        const phone = normalizeIndianPhone(document.getElementById("customerForgotPhone")?.value);
+        const expectedNonce = pendingResetGoogleNonce;
+        const usedNonce = nonce || expectedNonce;
+        if (!credential || !expectedNonce || usedNonce !== expectedNonce) throw new Error("Google पुष्टि समाप्त हुई। फिर से कोशिश करें।");
+        const result = await apiFetch("/api/customers/password-reset/google/challenge", {
+          method: "POST",
+          body: JSON.stringify({ phone, credential, nonce: expectedNonce }),
+        });
+        pendingResetRecoveryToken = result.recoveryToken || "";
+        if (!pendingResetRecoveryToken) throw new Error("रीसेट टोकन नहीं मिला। Google से फिर पुष्टि करें।");
+        pendingResetGoogleNonce = "";
+        pendingCustomerGooglePurpose = "AUTH";
+        document.getElementById("customerResetGoogleWrap")?.classList.add("hidden");
+        document.getElementById("customerResetGoogleStartBtn")?.classList.add("hidden");
+        document.getElementById("customerResetGooglePasswordWrap")?.classList.remove("hidden");
+        document.getElementById("customerResetGoogleVerifiedText").textContent = result.message || "Google पहचान की पुष्टि हो गई। नया पासवर्ड बनाएँ।";
+        document.getElementById("customerResetGoogleNewPassword")?.focus();
+        setCustomerAuthError("");
+      } catch (err) {
+        pendingCustomerGooglePurpose = "AUTH";
+        pendingResetGoogleNonce = "";
+        setCustomerAuthError(err.message || "यह Google खाता इस HaatLo खाते से पुष्टि नहीं कर सका।");
+      }
+    }
+    async function saveCustomerGoogleResetPassword() {
+      try {
+        const phone = normalizeIndianPhone(document.getElementById("customerForgotPhone")?.value);
+        const newPassword = document.getElementById("customerResetGoogleNewPassword")?.value || "";
+        const confirmPassword = document.getElementById("customerResetGoogleConfirmPassword")?.value || "";
+        if (!pendingResetRecoveryToken) throw new Error("Google पुष्टि समाप्त हुई। फिर से पुष्टि करें।");
+        if (newPassword.length < 8 || newPassword.length > 72) throw new Error("नया पासवर्ड 8 से 72 अक्षरों का रखें।");
+        if (newPassword !== confirmPassword) throw new Error("दोनों नए पासवर्ड मेल नहीं खाते।");
+        await apiFetch("/api/customers/password-reset/google/complete", {
+          method: "POST",
+          body: JSON.stringify({ recoveryToken: pendingResetRecoveryToken, newPassword }),
+        });
+        pendingResetRecoveryToken = "";
+        document.getElementById("customerResetGooglePasswordWrap")?.classList.add("hidden");
+        document.getElementById("customerResetGoogleNewPassword").value = "";
+        document.getElementById("customerResetGoogleConfirmPassword").value = "";
+        document.getElementById("customerLoginPhone").value = phone;
+        document.getElementById("customerLoginPassword").value = "";
+        clearCustomerSessionLocal();
+        showCustomerAuthPanel("customerLoginPanel");
+        setCustomerAuthError("पासवर्ड बदल गया है। अब नए पासवर्ड से लॉगिन करें।");
+      } catch (err) {
+        if (err.code === "RECOVERY_TOKEN_INVALID" || err.code === "GOOGLE_RECOVERY_NOT_AVAILABLE") {
+          pendingResetRecoveryToken = "";
+          document.getElementById("customerResetGooglePasswordWrap")?.classList.add("hidden");
+          document.getElementById("customerResetGoogleStartBtn")?.classList.remove("hidden");
+        }
+        setCustomerAuthError(err.message || "नया पासवर्ड सेव नहीं हुआ।");
+      }
     }
     async function finishGoogleCredential(credential, nonce = "") {
       try {
@@ -5614,7 +5782,10 @@
         ["customerAuthPhone", "customerLoginPhone", "customerForgotPhone", "custPhone"].forEach((id) => { const input = document.getElementById(id); if (input) input.value = picked; });
       },
       onPhoneHintError() { setCustomerAuthError("SIM नंबर नहीं मिला। SIM चुनें या इस डिवाइस में Google Play सेवाएँ उपलब्ध हैं, यह जाँचें।"); },
-      onGoogleIdToken(token, nonce) { finishGoogleCredential(token, nonce || ""); },
+      onGoogleIdToken(token, nonce) {
+        if (pendingCustomerGooglePurpose === "PASSWORD_RESET") return completeCustomerGooglePasswordReset(token, nonce || pendingResetGoogleNonce);
+        return finishGoogleCredential(token, nonce || "");
+      },
       onGoogleAuthError() { setCustomerAuthError("Google लॉगिन रद्द या असफल हुआ। फिर कोशिश करें।"); },
     };
 
@@ -10896,6 +11067,8 @@
     document.getElementById("customerBackLoginBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerAuthChoicePanel"));
     document.getElementById("customerForgotBtn")?.addEventListener("click", () => { document.getElementById("customerForgotPhone").value = document.getElementById("customerLoginPhone").value; showCustomerAuthPanel("customerForgotPanel"); });
     document.getElementById("customerBackForgotBtn")?.addEventListener("click", () => showCustomerAuthPanel("customerLoginPanel"));
+    document.getElementById("customerResetGoogleStartBtn")?.addEventListener("click", startCustomerGooglePasswordReset);
+    document.getElementById("customerResetGoogleSubmitBtn")?.addEventListener("click", saveCustomerGoogleResetPassword);
     document.getElementById("customerCaptchaRequestBtn")?.addEventListener("click", requestCustomerResetChallenge);
     document.getElementById("customerResetPasswordBtn")?.addEventListener("click", resetCustomerPassword);
 
