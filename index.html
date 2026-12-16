@@ -6810,10 +6810,10 @@
       setOptTxt("gpsLiveTargetMsg", "gpsTargetHint");
       setOptTxt("stopGpsWatchBtn", "gpsStopWatch");
       setOptTxt("gpsSkyTipText", "gpsSkyTip");
-      setOptTxt("gpsLayerSatBtn", "gpsPinSatBtn");
-      setOptTxt("gpsLayerOsmBtn", "gpsPinStreetBtn");
-      setOptTxt("gpsPinUseGpsBtn", "gpsPinRecenterBtn");
-      setOptTxt("gpsPinConfirmBtn", "gpsPinConfirmBtn");
+      setOptTxt("mapLayerSatBtn", "gpsPinSatBtn");
+      setOptTxt("mapLayerStreetBtn", "gpsPinStreetBtn");
+      setOptTxt("mapRecenterLiveBtn", "gpsPinRecenterBtn");
+      setOptTxt("confirmMapPinBtn", "gpsPinConfirmBtn");
       if (state.gps && typeof syncConfirmedGpsUI === "function") syncConfirmedGpsUI();
       document.getElementById("codOnlyText").textContent = t("codOnly");
       document.getElementById("placeOrderBtnText").textContent = t("placeOrderBtn");
@@ -9169,7 +9169,7 @@
             if (!trkBtn.dataset.bound) {
               trkBtn.dataset.bound = "1";
               trkBtn.addEventListener("click", () => {
-                document.getElementById("headerOrdersBtn")?.click();
+                document.getElementById("headerOrderBtn")?.click();
               });
             }
           }
@@ -9396,7 +9396,7 @@
             }
 
             ${
-              isActive && ord.unreachableDispute && ord.unreachableDispute.status === "REPORTED"
+              isActive && ord.unreachableDispute && ord.unreachableDispute.status === "ALERTED"
                 ? `<div class="rounded-2xl border-2 border-rose-500 bg-rose-50 p-3 space-y-2 shadow-sm animate-pulse">
                     <div class="text-xs sm:text-sm font-extrabold text-rose-900">🚨 डिलीवरी राइडर ने रिपोर्ट किया है कि आप दरवाज़े/कॉल पर नहीं मिल रहे!</div>
                     <p class="text-[11px] font-bold text-rose-800 leading-snug">यदि आप घर पर मौजूद हैं या खाना ले चुके हैं, तो तुरंत नीचे सही बटन दबाएँ (वरना 3 मिनट में ऑर्डर रद्द हो जाएगा):</p>
@@ -9405,13 +9405,15 @@
                       <button type="button" data-co-truth-btn="${escapeHtml(ord.orderNumber)}" data-co-truth-type="ALREADY_RECEIVED" class="py-2 px-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold shadow">🍛 मुझे खाना मिल चुका है (पैसे दे दिए)</button>
                     </div>
                   </div>`
-                : ord.unreachableDispute && ord.unreachableDispute.status === "FINALIZED_REFUNDED"
+                : ord.unreachableDispute && ord.unreachableDispute.status === "REFUNDED"
                 ? `<div class="rounded-xl border border-amber-300 bg-amber-50 p-2.5 space-y-1.5 text-xs">
                     <div class="font-extrabold text-amber-900">⚠️ यह ऑर्डर 'ग्राहक दरवाज़े पर अनुपलब्ध' के कारण रद्द हुआ।</div>
                     <p class="text-[11px] text-amber-800 font-semibold">यदि राइडर ने बिना डिलीवरी कोड डाले पैसे लेकर खाना दे दिया था, तो नीचे रिपोर्ट करें:</p>
                     <button type="button" data-co-truth-btn="${escapeHtml(ord.orderNumber)}" data-co-truth-type="ALREADY_RECEIVED" class="w-full py-1.5 px-3 rounded-lg bg-slate-900 text-white text-[11px] font-extrabold">🍛 मुझे यह खाना मिल चुका था (गलत रद्दीकरण रिपोर्ट करें)</button>
                   </div>`
-                : ord.unreachableDispute && ord.unreachableDispute.status === "CUSTOMER_CONFIRMED"
+                : ord.unreachableDispute && ord.unreachableDispute.status === "PENDING_SUPER"
+                ? `<div class="rounded-xl border border-indigo-300 bg-indigo-50 px-3 py-2 text-xs font-bold text-indigo-900">आपका अनुपलब्धता मामला Super Admin की समीक्षा के लिए भेजा गया है; समीक्षा के बाद निर्णय अपडेट होगा।</div>`
+                : ord.unreachableDispute && ord.unreachableDispute.status === "CUSTOMER_DENIED"
                 ? `<div class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-900">✅ आपकी उपस्थिति दर्ज हो गई है — दुकानदार और सुपर एडमिन को सूचित कर दिया गया है!</div>`
                 : ""
             }
@@ -9481,7 +9483,7 @@
           const responseType = btn.dataset.coTruthType || "WANT_ORDER";
           const ord = state.customerOrders.find((x) => x.orderNumber === orderNumber);
           const phone = ord?.phone || state.customerOrdersPhone || "";
-          const token = getOrderToken(orderNumber);
+          const token = getOrderTokensHeaderValue(orderNumber);
           btn.disabled = true;
           try {
             const headers = {};
@@ -9492,7 +9494,7 @@
               body: JSON.stringify({ phone, responseType }),
             });
             showToast(res.message || "✅ आपकी पुष्टि दर्ज हो गई है!");
-            await refreshCustomerOrdersList(true);
+            await syncCustomerOrderHistory(state.customerPhone, true);
           } catch (err) {
             showToast(err.message || "पुष्टि भेजने में समस्या आई।", true);
             btn.disabled = false;
@@ -12505,14 +12507,14 @@
                   ${ord.isFirstTimeCustomer ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">🆕 पहली बार का ग्राहक — कॉल करके पक्का करें</span>` : ""}
                   ${ord.platformFeeDeducted ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-100 text-emerald-800">✅ Fee Paid</span>` : ""}
                   ${
-                    ord.unreachableDispute && ord.unreachableDispute.status === "REPORTED"
+                    ord.unreachableDispute && ord.unreachableDispute.status === "ALERTED"
                       ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-100 text-rose-800 animate-pulse">🚨 राइडर दरवाज़े पर: ग्राहक की प्रतीक्षा (3m)</span>`
-                      : ord.unreachableDispute && ord.unreachableDispute.status === "CUSTOMER_CONFIRMED"
+                      : ord.unreachableDispute && ord.unreachableDispute.status === "CUSTOMER_DENIED"
                       ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-600 text-white">⚠️ ग्राहक ने पुष्टि की: वह दरवाज़े पर मौजूद है / खाना मिल चुका!</span>`
-                      : ord.unreachableDispute && ord.unreachableDispute.status === "FINALIZED_REFUNDED"
+                      : ord.unreachableDispute && ord.unreachableDispute.status === "REFUNDED"
                       ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-900">↩️ ग्राहक अनुपलब्ध — ₹5 फ़ीस वापस + नंबर 30 दिन ब्लॉक</span>`
-                      : ord.unreachableDispute && ord.unreachableDispute.status === "FINALIZED_NO_REFUND"
-                      ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-200 text-slate-800">🚫 ग्राहक अनुपलब्ध (मासिक रिफ़ंड कोटा पूर्ण)</span>`
+                      : ord.unreachableDispute && ord.unreachableDispute.status === "PENDING_SUPER"
+                      ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-900">⏳ अनुपलब्धता दावा Super Admin समीक्षा में</span>`
                       : ""
                   }
                   ${isActive ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${timerClass}">⏱️ ${mins}m</span>` : ""}
@@ -13477,8 +13479,8 @@
           if (unitInp) unitInp.value = item.unitText || "";
           document.getElementById("itemMakingCost").value = item.makingCost ?? 0;
           const catEl = document.getElementById("itemCategory");
-          catEl.value = item.category || "Snacks";
-          if (!catEl.value) catEl.value = "Snacks";
+          catEl.value = item.category || "FOOD_BAKERY";
+          if (!catEl.value) catEl.value = "FOOD_BAKERY";
           document.getElementById("itemStockCount").value = item.stockCount !== null && item.stockCount !== undefined ? item.stockCount : "";
           const upgradedUrl = upgradeLegacyMenuImageUrl(item.imageUrl || "");
           document.getElementById("itemImageUrl").value = upgradedUrl;
@@ -13972,7 +13974,7 @@
       cleanupUploadedUnattachedPhoto();
       document.getElementById("adminMenuForm").reset();
       document.getElementById("editItemId").value = "";
-      document.getElementById("itemCategory").value = "Snacks";
+      document.getElementById("itemCategory").value = "FOOD_BAKERY";
       document.getElementById("itemInStock").checked = true;
       document.getElementById("itemIsVeg").checked = true;
       document.getElementById("itemIsPopular").checked = false;
@@ -14879,9 +14881,7 @@
         fssaiNumber: (document.getElementById("settingFssaiNumber")?.value || "").trim(),
         shopNameHi: document.getElementById("settingShopNameHi").value.trim(),
         shopNameEn: document.getElementById("settingShopNameEn").value.trim(),
-        deliveryCharge: 0,
-        freeDeliveryAbove: 0,
-        minOrderAmount: 0,
+        ...(state.adminRole === "SUPER_ADMIN" ? { deliveryCharge: 0, freeDeliveryAbove: 0, minOrderAmount: 0 } : {}),
         supportPhone: document.getElementById("settingSupportPhone").value.trim(),
         upiId: document.getElementById("settingUpiId").value.trim(),
         openHoursHi: document.getElementById("settingHoursHi").value.trim(),
@@ -18520,19 +18520,6 @@
       }
     });
 
-    document.getElementById("enableCustPushBtn")?.addEventListener("click", async () => {
-      try {
-        const ok = await subscribeDeviceWebPush("CUSTOMER");
-        if (ok) showToast("🎉 रोज़ाना फ़्री कूपन और ऑफ़र अलर्ट चालू हो गए!");
-      } catch (err) {
-        showToast(err.message || "नोटिफिकेशन चालू नहीं हो पाया।", true);
-      }
-    });
-    document.getElementById("dismissCustPushBtn")?.addEventListener("click", () => {
-      safeStorageSet(sessionStorage, "gr_cust_push_dismissed", "1");
-      syncPushButtonsUI();
-    });
-
     function clearSwLifetimePushContext() {
       syncSwLifetimePushContext();
     }
@@ -18865,7 +18852,7 @@
             playNewOrderChime();
             speakHindiOrderSoundbox("डिलीवरी बॉय आपके दरवाज़े पर पहुँच गया है! कृपया अपना ऑर्डर प्राप्त करें।");
             if (!document.getElementById("orderTrackModal")?.classList.contains("hidden")) {
-              refreshCustomerOrdersList(true);
+              syncCustomerOrderHistory(state.customerPhone, true);
             }
           }
         }
@@ -19271,12 +19258,12 @@
           // 4-Lock Doorstep Unreachable Proof UI (prevents fake customer loss & stops rider code-skipping fraud)
           var disp = o.unreachableDispute || null;
           var dispHtml = "";
-          if (disp && disp.status === "CUSTOMER_CONFIRMED") {
+          if (disp && disp.status === "CUSTOMER_DENIED") {
             dispHtml =
               '<div class="rounded-xl bg-red-50 border border-red-300 px-3 py-2 text-xs font-extrabold text-red-800 text-center">' +
               '⚠️ ग्राहक ने अभी ऐप पर पुष्टि की है कि वह दरवाज़े पर मौजूद है! कृपया डिलीवरी पूरी करके 4-अंकों का कोड लें।' +
               "</div>";
-          } else if (disp && disp.status === "REPORTED") {
+          } else if (disp && disp.status === "ALERTED") {
             var repMs = disp.reportedAt ? new Date(disp.reportedAt).getTime() : Date.now();
             var waitLeftSec = Math.max(0, Math.ceil((repMs + 180000 - Date.now()) / 1000));
             dispHtml =
@@ -19286,11 +19273,15 @@
                 ? '<div class="text-[11px] font-bold text-amber-800">अनिवार्य प्रतीक्षा: <span class="font-mono font-black text-sm" data-r-unreach-wait="' + (repMs + 180000) + '">' + fmtClock(waitLeftSec) + "</span> (कॉल भी करें)</div>"
                 : '<button type="button" data-r-finalize-unreach="' + id + '" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow">🚫 3 मिनट पूरे — ऑर्डर रद्द व फ़ीस रिफ़ंड क्लेम करें</button>') +
               "</div>";
-          } else {
+          } else if (!disp || disp.status === "NONE") {
             dispHtml =
               '<button type="button" data-r-report-unreach="' + id + '" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-rose-50 border border-slate-300 text-slate-700 hover:text-rose-700 text-[11px] font-extrabold transition">' +
               '🚪 ग्राहक दरवाज़े/कॉल पर नहीं मिल रहा? (दरवाज़े से GPS रिपोर्ट करें)' +
               "</button>";
+          } else if (disp.status === "REFUNDED") {
+            dispHtml = '<div class="rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-xs font-bold text-indigo-800 text-center">यह दावा निपट गया है; ग्राहक की अनुपलब्धता दर्ज और refund process पूरा हुआ।</div>';
+          } else if (disp.status === "PENDING_SUPER") {
+            dispHtml = '<div class="rounded-xl bg-amber-50 border border-amber-300 px-3 py-2 text-xs font-bold text-amber-900 text-center">यह दावा Super Admin की समीक्षा के लिए भेजा गया है। नया unreachable दावा न बनाएँ।</div>';
           }
           action = action + dispHtml;
         }
@@ -19689,7 +19680,7 @@
     })();
   </script>
 <script src="./haatlo-design.js" defer></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a688c9043fc191ca',t:'MTc5NzAzNzE1Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a688c9043fc191ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+
 <script>
 (function () {
   const eyeOpen = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -19722,6 +19713,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ac3b42ad1a2b0d',t:'MTc5NzQwODgzNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ac3b42ad1a2b0d',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b0ac171f84f321',t:'MTc5NzQ1NTM5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b0ac171f84f321',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
