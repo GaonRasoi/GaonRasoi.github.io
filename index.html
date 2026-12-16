@@ -4956,6 +4956,7 @@
           deliveryCharge: state.settings.deliveryCharge,
           freeDeliveryAbove: state.settings.freeDeliveryAbove,
           minOrderAmount: state.settings.minOrderAmount,
+          billingBands: Array.isArray(state.settings.billingBands) ? state.settings.billingBands : state.brand?.billingBands || [],
           openHoursHi: state.settings.openHoursHi,
           openHoursEn: state.settings.openHoursEn,
         };
@@ -5172,7 +5173,16 @@
       }
 
       const activeSettings = state.settings || {};
-      const bill = totalItems > 0 ? calculateConfiguredBill(subtotal, discountAmount, activeSettings?.billingBands || []) : { amounts:{handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0},detail:[],total:0,netItems:0 };
+      // In Bazaar mode each shop carries the live billing-band snapshot. Use it first so the
+      // first checkout never falls back to a zero-fee quote just because global settings loaded later.
+      const activeBillingBands = Array.isArray(cartShopMeta?.billingBands)
+        ? cartShopMeta.billingBands
+        : Array.isArray(activeSettings.billingBands)
+        ? activeSettings.billingBands
+        : Array.isArray(state.brand?.billingBands)
+        ? state.brand.billingBands
+        : [];
+      const bill = totalItems > 0 ? calculateConfiguredBill(subtotal, discountAmount, activeBillingBands) : { amounts:{handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0},detail:[],total:0,netItems:0 };
       const amounts = bill.amounts || {handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0};
       const feeBreakdown = bill.detail || [];
       const packagingCharge = amounts.packaging;
@@ -6424,6 +6434,10 @@
             state.clockOffsetMs = Date.now() - new Date(bz.serverNow).getTime();
           }
           if (bz.brand) applyBrandConfig(bz.brand);
+          state.settings = {
+            ...state.settings,
+            billingBands: Array.isArray(bz.brand?.billingBands) ? bz.brand.billingBands : (state.brand?.billingBands || []),
+          };
 
           const villages = Array.isArray(bz.villages) ? bz.villages : [];
           const shops = Array.isArray(bz.shops) ? bz.shops : [];
@@ -10003,6 +10017,7 @@
         msgEl.className = "text-xs font-semibold text-emerald-700";
         msgEl.classList.remove("hidden");
         document.getElementById("removeCouponBtn").classList.remove("hidden");
+        renderFloatingCart();
         renderCheckoutDrawer();
       } catch (err) {
         state.appliedCoupon = null;
@@ -10010,6 +10025,7 @@
         msgEl.className = "text-xs font-semibold text-red-600";
         msgEl.classList.remove("hidden");
         document.getElementById("removeCouponBtn").classList.add("hidden");
+        renderFloatingCart();
         renderCheckoutDrawer();
       } finally {
         btn.disabled = false;
@@ -10421,6 +10437,7 @@
       document.getElementById("couponCodeInput").value = "";
       document.getElementById("couponFeedbackMsg").classList.add("hidden");
       document.getElementById("removeCouponBtn").classList.add("hidden");
+      renderFloatingCart();
       renderCheckoutDrawer();
     });
 
@@ -11138,7 +11155,7 @@
       }
       const errBox = document.getElementById("checkoutErrorBox");
       const phoneErr = document.getElementById("phoneErrorMsg");
-      errBox.classList.add("hidden");
+      errBox.className = "hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs sm:text-sm text-red-700 font-semibold";
       phoneErr.classList.add("hidden");
 
       const name = document.getElementById("custName").value.trim();
@@ -11339,7 +11356,17 @@
         clearTimeout(coldTimer);
         coldHint.classList.add("hidden");
         const pinErrCatch = document.getElementById("custPinError");
-        if (err.code === "PIN_MISMATCH") {
+        if (err.code === "BILLING_CHANGED") {
+          // Refresh stale item/fee bands and replace the confusing server error with the current bill.
+          state._bazaarEtag = "";
+          state._storeEtag = "";
+          await loadStoreData(0, true);
+          renderCheckoutDrawer();
+          errBox.className = "rounded-xl bg-blue-50 border border-blue-200 p-3 text-xs sm:text-sm text-blue-800 font-semibold";
+          errBox.textContent = state.lang === "hi"
+            ? "दुकान की ताज़ा कीमतों से पूरा बिल अपडेट है। नीचे नया कुल देखकर ऑर्डर फिर दबाएँ।"
+            : "The bill below is refreshed with the shop’s latest prices. Review the new total and tap Order again.";
+        } else if (err.code === "PIN_MISMATCH") {
           pinErrCatch.textContent = t("errPinMismatch");
           pinErrCatch.classList.remove("hidden");
           errBox.textContent = t("errPinMismatch");
@@ -19296,5 +19323,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6ab995848aa54f0',t:'MTc5NzQwMjIwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6ab995848aa54f0',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
