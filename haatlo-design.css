@@ -57,11 +57,13 @@ html[data-theme="dark"] #storefrontHeader{background:#111a19}html[data-theme="da
 /* Ads carousel and cropper (kept local so the storefront works without a CSS CDN). */
 #adBannerSection{position:relative;width:100%;overflow:hidden;border-radius:16px;border:1px solid #ffedd5;background:#fff;box-shadow:0 3px 12px rgba(15,23,42,.08)}
 #adBannerSection.hidden{display:none!important}
-#adBannerTrack{position:relative;width:100%;height:100%;overflow:hidden;touch-action:pan-y}
-#adBannerTrack [data-banner-index]{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;transition:opacity .7s ease}
-#adBannerTrack [data-banner-index].opacity-100{opacity:1;pointer-events:auto}
-#adBannerTrack [data-banner-index].opacity-0{opacity:0;pointer-events:none}
-#adBannerTrack img{display:block;width:100%;height:100%;object-fit:cover}
+#adBannerTrack{position:relative;width:100%;height:100%;overflow:hidden;touch-action:pan-y;isolation:isolate}
+#adBannerTrack .ad-banner-strip{display:flex;flex-wrap:nowrap;width:100%;height:100%;transform:translate3d(0,0,0);transition:none;backface-visibility:hidden}
+#adBannerTrack .ad-banner-strip.is-moving{transition:transform 780ms cubic-bezier(.22,.68,0,1);will-change:transform}
+#adBannerTrack .ad-banner-slide{position:relative;display:block;flex:0 0 100%;width:100%;height:100%;overflow:hidden;padding:0;border:0;background:#f8fafc;cursor:pointer;contain:layout paint;backface-visibility:hidden}
+#adBannerTrack .ad-banner-clone{pointer-events:none}
+#adBannerTrack .ad-banner-slide>img{display:block;width:100%;height:100%;object-fit:cover;transform:translateZ(0);backface-visibility:hidden;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#adBannerTrack .ad-banner-strip.is-moving{transition-duration:.01ms}}
 #adBannerDots{position:absolute;z-index:3;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:7px}
 #adBannerDots button{width:9px;height:9px;border:1px solid #fff;border-radius:50%;box-shadow:0 1px 4px #0008;padding:0;background:rgba(255,255,255,.45);cursor:pointer}
 #adBannerDots button[data-active="true"]{background:#fff}

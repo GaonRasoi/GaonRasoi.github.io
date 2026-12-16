@@ -12030,6 +12030,11 @@
     let adminAdCropState = null;
     let storeAdsTimer = null;
     let storeAdsIndex = 0;
+    let storeAdsIds = [];
+    let storeAdsSignature = "";
+    let storeAdsStrip = null;
+    let storeAdsSnapTo = null;
+    let storeAdsSuppressClickUntil = 0;
     let storeAdsInterval = null;
     let storeAdsExpiryTimer = null;
     let storeAdVisibilityObserver = null;
@@ -12222,35 +12227,123 @@
     }
     async function loadStoreAds() {
       try {
-        const data = await apiFetch("/api/ads/active"); const banners = data.banners || []; const section = document.getElementById("adBannerSection"), track = document.getElementById("adBannerTrack"), dots = document.getElementById("adBannerDots");
+        const data = await apiFetch("/api/ads/active");
+        const banners = Array.isArray(data.banners) ? data.banners : [];
+        const section = document.getElementById("adBannerSection"), track = document.getElementById("adBannerTrack"), dots = document.getElementById("adBannerDots");
         if (!section || !track || !dots) return;
+
+        if (!banners.length) {
+          clearInterval(storeAdsInterval); storeAdsInterval = null; clearTimeout(storeAdsExpiryTimer); storeAdsExpiryTimer = null;
+          if (storeAdVisibilityObserver) storeAdVisibilityObserver.disconnect();
+          storeAdVisible = false; storeAdsSignature = ""; storeAdsIds = []; storeAdsStrip = null;
+          section.classList.add("hidden"); track.innerHTML = ""; dots.innerHTML = "";
+          return;
+        }
+
+        const height = Math.max(60, Math.min(400, Number(data.settings?.bannerHeight || 130)));
+        const seconds = Math.max(2, Math.min(30, Number(data.settings?.slideSeconds || 5)));
+        const signature = JSON.stringify({ height, seconds, ads: banners.map(a => [a._id, a.imageUrl, a.title, a.linkType, a.linkedShopId, a.linkedProductId, a.endAt]) });
+        if (signature === storeAdsSignature && !section.classList.contains("hidden")) return; // Keep the live compositor/timer intact on unchanged 60s refreshes.
+
+        const previousAdId = storeAdsIds[storeAdsIndex];
+        const priorIndex = previousAdId ? banners.findIndex(a => String(a._id) === String(previousAdId)) : -1;
+        storeAdsIndex = priorIndex >= 0 ? priorIndex : Math.min(storeAdsIndex, banners.length - 1);
+        storeAdsIds = banners.map(a => String(a._id));
+        storeAdsSignature = signature;
         clearInterval(storeAdsInterval); storeAdsInterval = null; clearTimeout(storeAdsExpiryTimer); storeAdsExpiryTimer = null;
-        if (!banners.length) { if (storeAdVisibilityObserver) storeAdVisibilityObserver.disconnect(); storeAdVisible = false; section.classList.add("hidden"); track.innerHTML = ""; dots.innerHTML = ""; return; }
+        if (storeAdVisibilityObserver) storeAdVisibilityObserver.disconnect();
+        storeAdVisible = false;
+
         const nextExpiry = Math.min(...banners.map(ad => new Date(ad.endAt).getTime()).filter(t => Number.isFinite(t) && t > Date.now()));
         if (Number.isFinite(nextExpiry)) storeAdsExpiryTimer = setTimeout(() => { if (nextExpiry <= Date.now()) section.classList.add("hidden"); loadStoreAds(); }, Math.min(2147483000, Math.max(0, nextExpiry - Date.now())) + 150);
-        const h = Math.max(60, Math.min(400, Number(data.settings?.bannerHeight || 130))); section.style.height = `${h}px`; section.classList.remove("hidden");
-        storeAdsIndex = Math.min(storeAdsIndex, banners.length - 1);
-        track.innerHTML = banners.map((ad, i) => `<button type="button" data-banner-index="${i}" aria-label="${escapeHtml(ad.title)}" class="absolute inset-0 h-full w-full transition-opacity duration-700 ${i === storeAdsIndex ? "opacity-100" : "opacity-0 pointer-events-none"}"><img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.title)}" class="h-full w-full object-cover" loading="lazy" decoding="async"/></button>`).join("");
-        dots.innerHTML = banners.length > 1 ? banners.map((_, i) => `<button type="button" data-banner-dot="${i}" aria-label="Slide ${i + 1}" class="h-1.5 w-1.5 rounded-full border border-white shadow ${i === storeAdsIndex ? "bg-white" : "bg-white/40"}"></button>`).join("") : "";
-        const showIndex = i => { storeAdsIndex = (i + banners.length) % banners.length; track.querySelectorAll("[data-banner-index]").forEach((el, n) => { el.classList.toggle("opacity-100", n === storeAdsIndex); el.classList.toggle("opacity-0", n !== storeAdsIndex); el.classList.toggle("pointer-events-none", n !== storeAdsIndex); }); dots.querySelectorAll("[data-banner-dot]").forEach((el, n) => el.setAttribute("data-active", String(n === storeAdsIndex))); if (storeAdVisible) apiFetch(`/api/ads/${encodeURIComponent(banners[storeAdsIndex]._id)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {}); };
-        dots.querySelectorAll("[data-banner-dot]").forEach(el => el.addEventListener("click", () => showIndex(Number(el.dataset.bannerDot))));
-        showIndex(storeAdsIndex);
+        section.style.height = `${height}px`;
+        section.classList.remove("hidden");
+
+        const total = banners.length + 2;
+        const renderSlide = (ad, realIndex, clone = false) => {
+          const image = `<img data-ad-image data-src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.title || "विज्ञापन")}" decoding="async" draggable="false"/>`;
+          if (clone) return `<div class="ad-banner-slide ad-banner-clone" aria-hidden="true">${image}</div>`;
+          return `<button type="button" data-banner-index="${realIndex}" aria-label="${escapeHtml(ad.title || "विज्ञापन")}" class="ad-banner-slide">${image}</button>`;
+        };
+        const slides = [renderSlide(banners[banners.length - 1], banners.length - 1, true), ...banners.map((ad, i) => renderSlide(ad, i)), renderSlide(banners[0], 0, true)];
+        track.innerHTML = `<div class="ad-banner-strip">${slides.join("")}</div>`;
+        storeAdsStrip = track.querySelector(".ad-banner-strip");
+        const positionStrip = pos => {
+          if (!storeAdsStrip) return;
+          storeAdsStrip.style.transform = `translate3d(-${pos * (100 / total)}%, 0, 0)`;
+        };
+        const realPosition = storeAdsIndex + 1;
+        positionStrip(realPosition);
+        dots.innerHTML = banners.length > 1 ? banners.map((_, i) => `<button type="button" data-banner-dot="${i}" data-active="${i === storeAdsIndex}" aria-label="Slide ${i + 1}"></button>`).join("") : "";
+
+        const prepareSlide = pos => {
+          const slidesNow = storeAdsStrip?.children;
+          const img = slidesNow?.[pos]?.querySelector("img[data-ad-image]");
+          if (!img) return Promise.resolve();
+          const src = img.getAttribute("data-src");
+          if (src) { img.src = src; img.removeAttribute("data-src"); }
+          if (img.complete && img.naturalWidth) return Promise.resolve();
+          if (typeof img.decode === "function") return Promise.race([img.decode().catch(() => {}), new Promise(resolve => setTimeout(resolve, 500))]);
+          return Promise.race([new Promise(resolve => { img.onload = img.onerror = resolve; }), new Promise(resolve => setTimeout(resolve, 500))]);
+        };
+        const prepareAround = pos => {
+          prepareSlide(pos);
+          prepareSlide((pos + 1) % total);
+          prepareSlide((pos - 1 + total) % total);
+        };
+        const recordView = () => {
+          if (storeAdVisible && banners[storeAdsIndex]) apiFetch(`/api/ads/${encodeURIComponent(banners[storeAdsIndex]._id)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {});
+        };
+        const setIndex = (raw, direction = "direct") => {
+          const count = banners.length;
+          if (count < 2) return;
+          const oldIndex = storeAdsIndex;
+          const target = (raw % count + count) % count;
+          let pos = target + 1, snapTo = null;
+          if (direction === "next" && oldIndex === count - 1 && target === 0) { pos = count + 1; snapTo = 1; }
+          else if (direction === "prev" && oldIndex === 0 && target === count - 1) { pos = 0; snapTo = count; }
+          storeAdsIndex = target;
+          storeAdsSnapTo = snapTo;
+          dots.querySelectorAll("[data-banner-dot]").forEach((el, i) => el.setAttribute("data-active", String(i === target)));
+          prepareAround(pos);
+          requestAnimationFrame(() => { storeAdsStrip?.classList.add("is-moving"); positionStrip(pos); });
+          if (oldIndex !== target) recordView();
+        };
+
+        track.ontouchstart = e => { track.dataset.touchStartX = String(e.changedTouches?.[0]?.clientX || 0); };
+        track.ontouchend = e => {
+          const startX = Number(track.dataset.touchStartX || 0), endX = e.changedTouches?.[0]?.clientX || 0, dx = endX - startX;
+          if (Math.abs(dx) > 40 && banners.length > 1) { storeAdsSuppressClickUntil = Date.now() + 450; setIndex(storeAdsIndex + (dx < 0 ? 1 : -1), dx < 0 ? "next" : "prev"); }
+        };
+        dots.querySelectorAll("[data-banner-dot]").forEach(el => el.addEventListener("click", () => setIndex(Number(el.dataset.bannerDot))));
+        track.querySelectorAll("[data-banner-index]").forEach(el => {
+          const ad = banners[Number(el.dataset.bannerIndex)];
+          el.addEventListener("click", e => {
+            if (Date.now() < storeAdsSuppressClickUntil || String(ad._id) !== String(storeAdsIds[storeAdsIndex])) { e.preventDefault(); return; }
+            apiFetch(`/api/ads/${encodeURIComponent(ad._id)}/event`, { method: "POST", body: JSON.stringify({ event: "click" }) }).catch(() => {});
+            if (ad.linkType === "PRODUCT" && ad.linkedProductId) {
+              const item = (state.bazaarData?.items || state.menu || []).find(x => String(x._id) === String(ad.linkedProductId));
+              if (item) openProductDetail(item._id); else if (ad.linkedShopId) enterSingleShopFromBazaar(ad.linkedShopId);
+            } else if (ad.linkedShopId) enterSingleShopFromBazaar(ad.linkedShopId);
+          });
+        });
+        storeAdsStrip?.addEventListener("transitionend", e => {
+          if (e.target !== storeAdsStrip || e.propertyName !== "transform" || storeAdsSnapTo === null) return;
+          const snap = storeAdsSnapTo; storeAdsSnapTo = null;
+          storeAdsStrip.classList.remove("is-moving"); positionStrip(snap);
+          void storeAdsStrip.offsetWidth;
+          requestAnimationFrame(() => storeAdsStrip?.classList.add("is-moving"));
+        });
+        prepareAround(realPosition);
         if (storeAdVisibilityObserver) storeAdVisibilityObserver.disconnect();
         storeAdVisibilityObserver = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(entries => {
           const entry = entries[entries.length - 1]; const visible = !!entry?.isIntersecting && entry.intersectionRatio >= 0.5;
-          if (visible && !storeAdVisible) apiFetch(`/api/ads/${encodeURIComponent(banners[storeAdsIndex]._id)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {});
+          if (visible && !storeAdVisible) recordView();
           storeAdVisible = visible;
         }, { threshold: [0, 0.5, 1] }) : null;
         if (storeAdVisibilityObserver) storeAdVisibilityObserver.observe(section); else storeAdVisible = true;
-        track.querySelectorAll("[data-banner-index]").forEach((el, i) => {
-          const ad = banners[i]; el.addEventListener("click", () => {
-            apiFetch(`/api/ads/${encodeURIComponent(ad._id)}/event`, { method: "POST", body: JSON.stringify({ event: "click" }) }).catch(() => {});
-            if (ad.linkType === "PRODUCT" && ad.linkedProductId) { const item = (state.bazaarData?.items || state.menu || []).find(x => String(x._id) === String(ad.linkedProductId)); if (item) openProductDetail(item._id); else if (ad.linkedShopId) enterSingleShopFromBazaar(ad.linkedShopId); }
-            else if (ad.linkedShopId) enterSingleShopFromBazaar(ad.linkedShopId);
-          });
-        });
-        let startX = 0; track.ontouchstart = e => { startX = e.changedTouches?.[0]?.clientX || 0; }; track.ontouchend = e => { const dx = (e.changedTouches?.[0]?.clientX || 0) - startX; if (Math.abs(dx) > 40 && banners.length > 1) showIndex(storeAdsIndex + (dx < 0 ? 1 : -1)); };
-        if (banners.length > 1) storeAdsInterval = setInterval(() => { if (!document.hidden) showIndex(storeAdsIndex + 1); }, Math.max(2, Number(data.settings?.slideSeconds || 5)) * 1000);
+        if (storeAdVisible && !storeAdVisibilityObserver) recordView();
+        if (banners.length > 1) storeAdsInterval = setInterval(() => { if (!document.hidden && storeAdVisible) setIndex(storeAdsIndex + 1, "next"); }, seconds * 1000);
       } catch (_) { /* ads are optional; never block storefront */ }
     }
 
@@ -19628,5 +19721,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6abf155ea65198e',t:'MTc5NzQwNTgwNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6abf155ea65198e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
