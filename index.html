@@ -6317,7 +6317,7 @@
 
     function getPrimaryActiveOrder() {
       const list = Array.isArray(state.customerOrders) ? state.customerOrders : [];
-      const active = list.find((o) => ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status || "Pending"));
+      const active = list.find((o) => ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status || "Pending"));
       return active || list[0] || null;
     }
 
@@ -6622,7 +6622,7 @@
           startCouponTimerLoop();
           if (state.customerPhone) {
             syncCustomerOrderHistory(state.customerPhone, false);
-          } else if (state.recentOrder && ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(state.recentOrder.status)) {
+          } else if (state.recentOrder && ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(state.recentOrder.status)) {
             syncRecentOrderStatus();
           }
           return;
@@ -6713,7 +6713,7 @@
         startCouponTimerLoop();
         if (state.customerPhone) {
           syncCustomerOrderHistory(state.customerPhone, false);
-        } else if (state.recentOrder && ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(state.recentOrder.status)) {
+        } else if (state.recentOrder && ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(state.recentOrder.status)) {
           syncRecentOrderStatus();
         }
       } catch (err) {
@@ -8974,7 +8974,7 @@
 
       const dcBox = document.getElementById("successDeliveryCodeBox");
       if (dcBox) {
-        const dcOk = !!ord.deliveryCode && ord.status === "Out for Delivery";
+        const dcOk = !!ord.deliveryCode && !["Delivered", "Cancelled"].includes(ord.status);
         dcBox.classList.toggle("hidden", !dcOk);
         if (dcOk) {
           const dcTxt = deliveryCodeText();
@@ -9087,7 +9087,7 @@
       const pulse = document.getElementById("headerOrderPulse");
       if (!btn) return;
       const list = Array.isArray(state.customerOrders) ? state.customerOrders : [];
-      const activeCount = list.filter((o) => ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status || "Pending")).length;
+      const activeCount = list.filter((o) => ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status || "Pending")).length;
       const totalCount = list.length;
 
       if (totalCount > 0) {
@@ -9132,7 +9132,7 @@
       updateOrderTrackTimerUI();
       updateCancelLockUI();
       const hasActiveOrder = (state.customerOrders || []).some((o) =>
-        ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status || "Pending")
+        ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status || "Pending")
       );
       const successOpen = !document.getElementById("orderSuccessModal").classList.contains("hidden");
       const trackOpen = !document.getElementById("orderTrackModal").classList.contains("hidden");
@@ -9153,7 +9153,7 @@
       updateHeaderOrderBtn();
 
       const orders = Array.isArray(state.customerOrders) ? state.customerOrders : [];
-      const activeOrders = orders.filter((o) => ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status || "Pending"));
+      const activeOrders = orders.filter((o) => ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status || "Pending"));
       const primary = state.recentOrder || orders[0] || null;
 
       // Sync Cart / Checkout strip
@@ -9208,7 +9208,7 @@
                 : `📦 ${liveOrd.orderNumber} • ${stTxt}`;
           }
           if (otpEl) {
-            if (liveOrd.deliveryCode && liveOrd.status === "Out for Delivery") {
+            if (liveOrd.deliveryCode && !["Delivered", "Cancelled"].includes(liveOrd.status)) {
               otpEl.textContent = `🔐 OTP: ${liveOrd.deliveryCode}`;
               otpEl.classList.remove("hidden");
             } else {
@@ -9309,7 +9309,7 @@
       const qNoHash = q.replace(/^#/, "");
       const filtered = orders.filter((ord) => {
         const st = ord.status || "Pending";
-        const isActive = ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(st);
+        const isActive = ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(st);
         if (state.customerOrderFilter === "Active" && !isActive) return false;
         if (state.customerOrderFilter === "Delivered" && st !== "Delivered") return false;
         if (state.customerOrderFilter === "Cancelled" && st !== "Cancelled") return false;
@@ -9343,7 +9343,7 @@
       listEl.innerHTML = filtered
         .map((ord) => {
           const st = ord.status || "Pending";
-          const isActive = ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(st);
+          const isActive = ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(st);
           const canDelete = st === "Delivered" || st === "Cancelled";
           const stLabel = TRANSLATIONS[state.lang].statuses[st] || st;
           const itemsStr = (ord.items || [])
@@ -9444,7 +9444,7 @@
             </details>
 
             ${
-                ord.status === "Out for Delivery" && ord.deliveryCode
+                !["Delivered", "Cancelled"].includes(ord.status) && ord.deliveryCode
                   ? `<div class="rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50 px-3 py-2 text-center">
                     <div class="text-[11px] font-extrabold text-indigo-800">${escapeHtml(deliveryCodeText().title)}</div>
                     <div class="text-3xl font-black tracking-[0.35em] text-indigo-900 font-mono pl-[0.35em]">${escapeHtml(String(ord.deliveryCode))}</div>
@@ -10429,7 +10429,7 @@
         const riderOpen = !document.getElementById("riderApp")?.classList.contains("hidden");
         bottomNav.classList.toggle("hidden", Boolean(adminOpen || riderOpen));
         const hasActiveOrd = (state.customerOrders || []).some((o) =>
-          ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status)
+          ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status)
         );
         document.getElementById("bnavOrderDot")?.classList.toggle("hidden", !hasActiveOrd);
         const navLabels = {
@@ -12524,14 +12524,15 @@
               .join("");
 
           const isPendingDecision = ord.status === "Pending";
-          const isMaskedPending = state.adminRole !== "SUPER_ADMIN" && (ord.contactMasked || (ord.source === "Website" && ord.status === "Pending"));
+          const isMaskedPending = state.adminRole !== "SUPER_ADMIN" && (ord.contactMasked || ord.status === "Pending");
           const isVendorFeeSettledActive = state.adminRole !== "SUPER_ADMIN" && ord.platformFeeDeducted && ord.status !== "Delivered";
           const prepStatus = (state.adminShopInfo?.shopType || state.settings?.shopType || ord.shopType) === "FOOD_BAKERY" ? "Cooking" : "Packing";
           const allowedStatusOpts = state.adminRole === "SUPER_ADMIN"
             ? ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery", "Delivered", "Cancelled"]
-            : ord.status === "Accepted" ? ["Accepted", prepStatus]
-            : ["Cooking", "Packing"].includes(ord.status) ? [ord.status]
-            : ord.status === "Out for Delivery" ? ["Out for Delivery", "Delivered"]
+            : ord.status === "Accepted" ? ["Accepted", prepStatus, "Ready for Pickup", ...(ord.assignedRider?.riderId ? [] : ["Out for Delivery"])]
+            : ["Cooking", "Packing"].includes(ord.status) ? [ord.status, "Ready for Pickup", ...(ord.assignedRider?.riderId ? [] : ["Out for Delivery"])]
+            : ord.status === "Ready for Pickup" ? ["Ready for Pickup", ...(ord.assignedRider?.riderId ? [] : ["Out for Delivery"])]
+            : ord.status === "Out for Delivery" ? ["Out for Delivery"]
             : [ord.status];
 
           return `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
@@ -12654,13 +12655,13 @@
                         </select>`;
                       })()}
                       ${
-                        state.adminRole !== "SUPER_ADMIN" && ord.status === prepStatus
-                          ? `<button type="button" data-send-to-rider="${ord._id}" class="px-3 py-1.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-extrabold">🛵 ${state.lang === "hi" ? "राइडर को भेजें / Pickup Ready" : "Send to Rider / Ready for Pickup"}</button>`
+                        state.adminRole !== "SUPER_ADMIN" && ["Accepted", "Cooking", "Packing", "Ready for Pickup"].includes(ord.status)
+                          ? `<button type="button" data-send-to-rider="${ord._id}" class="px-3 py-1.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-extrabold">🛵 ${ord.assignedRider?.riderId ? (state.lang === "hi" ? "असाइन राइडर को अलर्ट करें" : "Alert Assigned Rider") : (state.lang === "hi" ? "ज़ोन पूल राइडर्स को भेजें" : "Broadcast to Zone Pool")}</button>`
                           : ""
                       }
                       ${
-                        ord.status === "Ready for Pickup" && !ord.assignedRider?.riderId
-                          ? `<span class="px-2 py-1 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-800 text-[11px] font-bold">Pool riders notified • pickup pending</span>`
+                        ord.riderPoolBroadcastAt && !ord.assignedRider?.riderId && ["Accepted", "Cooking", "Packing", "Ready for Pickup"].includes(ord.status)
+                          ? `<span class="px-2 py-1 rounded-lg bg-cyan-50 border border-cyan-200 text-cyan-800 text-[11px] font-bold">${state.lang === "hi" ? "ज़ोन पूल में भेजा गया • राइडर क्लेम की प्रतीक्षा" : "Broadcast to Zone Pool • awaiting rider claim"}</span>`
                           : ""
                       }
                       ${
@@ -12671,8 +12672,13 @@
                             </select>`
                       }
                       ${
+                        state.adminRole !== "SUPER_ADMIN" && ord.status === "Out for Delivery" && !ord.assignedRider?.riderId
+                          ? `<div class="flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 p-1.5"><input data-vendor-delivery-code="${ord._id}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="${state.lang === "hi" ? "ग्राहक का 4-अंकों PIN" : "Customer 4-digit PIN"}" class="w-36 rounded-lg border border-indigo-300 bg-white px-2 py-1.5 text-center font-mono font-extrabold tracking-widest"><button type="button" data-vendor-deliver="${ord._id}" class="rounded-lg bg-emerald-700 px-2.5 py-1.5 text-xs font-extrabold text-white">${state.lang === "hi" ? "🔐 PIN से Delivered" : "🔐 Deliver with PIN"}</button></div>`
+                          : ""
+                      }
+                      ${
                         ord.deliveryCodeBlocked
-                          ? `<span class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-extrabold">🔒 गलत कोड बहुत बार — ग्राहक से पुष्टि करके खुद "Delivered" करें</span>`
+                          ? `<span class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-extrabold">🔒 गलत PIN बहुत बार — Super Admin से संपर्क करें</span>`
                           : ord.deliveryCodeLockedUntil && new Date(ord.deliveryCodeLockedUntil).getTime() > Date.now() - (state.clockOffsetMs || 0)
                           ? `<span class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">⏳ रायडर का कोड 15 मिनट के लिए बंद (गलत कोड)</span>`
                           : ""
@@ -12905,11 +12911,33 @@
         btn.addEventListener("click", async () => {
           const order = state.adminOrders.find((o) => String(o._id) === String(btn.dataset.sendToRider));
           const assignedName = state.adminRiders.find((r) => String(r._id) === String(order?.assignedRider?.riderId))?.name;
-          const ok = await showConfirmDialog({ icon: "🛵", title: "ऑर्डर राइडर को भेजें?", message: assignedName ? `${assignedName} को Ready for Pickup सूचना भेजी जाएगी।` : "यह ऑर्डर Ready for Pickup होगा और आपके गाँव के pool riders इसे claim कर सकेंगे।", confirmText: "भेजें", tone: "warning" });
+          const ok = await showConfirmDialog({ icon: "🛵", title: assignedName ? "असाइन राइडर को अलर्ट करें?" : "ज़ोन पूल में ब्रॉडकास्ट करें?", message: assignedName ? `${assignedName} को ऑर्डर पिकअप के लिए सूचना भेजी जाएगी।` : "ऑर्डर मौजूदा स्थिति में रहते हुए आपके गाँव के ऑनलाइन ज़ोन पूल राइडर्स को भेजा जाएगा; पहला राइडर Claim करेगा।", confirmText: "भेजें", tone: "warning" });
           if (!ok) return;
           btn.disabled = true;
-          try { await apiFetch(`/api/admin/orders/${encodeURIComponent(btn.dataset.sendToRider)}/send-to-rider`, { method: "POST", body: "{}" }, true); showToast("ऑर्डर Ready for Pickup करके राइडर को भेजा गया।", "info"); await refreshAdminData(); }
+          try { const sent = await apiFetch(`/api/admin/orders/${encodeURIComponent(btn.dataset.sendToRider)}/send-to-rider`, { method: "POST", body: "{}" }, true); showToast(sent.mode === "ASSIGNED" ? "असाइन राइडर को ऑर्डर अलर्ट भेजा गया।" : `ज़ोन पूल ब्रॉडकास्ट भेजा गया (${sent.notifiedRiders || 0} ऑनलाइन राइडर)।`, "info"); await refreshAdminData(); }
           catch (err) { showToast(err.message || "राइडर को भेजना विफल हुआ।", true); btn.disabled = false; }
+        });
+      });
+
+      list.querySelectorAll("input[data-vendor-delivery-code]").forEach((input) => {
+        input.addEventListener("input", () => { input.value = input.value.replace(/\D/g, "").slice(0, 4); });
+      });
+      list.querySelectorAll("button[data-vendor-deliver]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.vendorDeliver;
+          const input = list.querySelector(`[data-vendor-delivery-code="${id}"]`);
+          const code = String(input?.value || "").replace(/\D/g, "").slice(0, 4);
+          if (code.length !== 4) { showToast("ग्राहक का 4-अंकों का PIN दर्ज करें।", true); input?.focus(); return; }
+          btn.disabled = true;
+          try {
+            await apiFetch(`/api/admin/orders/${encodeURIComponent(id)}/status`, { method: "PATCH", body: JSON.stringify({ status: "Delivered", deliveryCode: code }) }, true);
+            showToast("✅ सही PIN से डिलीवरी पूरी हुई।", "info");
+            await refreshAdminData();
+          } catch (err) {
+            showToast(err.message || "डिलीवरी PIN सत्यापित नहीं हुआ।", true);
+            btn.disabled = false;
+            if (input) input.value = "";
+          }
         });
       });
 
@@ -16057,7 +16085,7 @@
 
     setInterval(() => {
       const hasActive = (state.customerOrders || []).some((o) =>
-        ["Pending", "Accepted", "Cooking", "Out for Delivery"].includes(o.status)
+        ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status)
       );
       if (!document.hidden && hasActive) {
         syncCustomerOrderHistory(state.customerPhone, false);
@@ -19097,7 +19125,7 @@
           cashGot: "💵 नकद मिला", upiGot: "📲 UPI मिला", codeLabel: "🔐 ग्राहक की स्क्रीन पर दिखा 4 अंकों का कोड",
           deliverCode: "✅ कोड जाँचकर डिलीवर करें", deliverPlain: "✅ डिलीवर कर दिया",
           codeNote: function (n) { return "कोड सिर्फ़ ग्राहक बताएगा। " + n + " कोशिशें बची हैं."; },
-          blocked: "🔒 गलत कोड बहुत बार डाला गया। कृपया दुकानदार से संपर्क करें।", lockedTitle: "⏳ गलत कोड 4 बार — कोड डालना कुछ देर के लिए बंद",
+          blocked: "🔒 गलत कोड बहुत बार डाला गया। कृपया Super Admin से संपर्क करें।", lockedTitle: "⏳ गलत कोड 4 बार — कोड डालना कुछ देर के लिए बंद",
           need4: "4 अंकों का पूरा कोड डालिए।", wrong: function (n) { return "❌ गलत कोड। " + n + " कोशिशें बची हैं."; },
           lockedToast: "गलत कोड 4 बार डाला — 15 मिनट के लिए कोड डालना बंद।", pickedToast: "ठीक है — ऑर्डर रास्ते में दिखाया जा रहा है।",
           doneToast: "✅ डिलीवरी पूरी हुई। ग्राहक की जानकारी छुपा दी गई है।", newOrder: "🛵 नया ऑर्डर मिला!",
@@ -19314,7 +19342,7 @@
         }).join("");
         var murl = mapUrl(o);
         var pmSaved = snap.pm[o._id] || (o.paymentCollectedMode === "UPI" ? "UPI" : "Cash");
-        var isPrep = o.status === "Cooking" || o.status === "Accepted";
+        var isPrep = ["Accepted", "Cooking", "Packing", "Ready for Pickup"].includes(o.status);
         var stText = o.status === "Accepted" ? (tx.accepted || "✅ Accepted") : (isPrep ? tx.cooking : tx.onway);
         var shopNm = isEn ? (o.shopNameEn || o.shopNameHi || "") : (o.shopNameHi || o.shopNameEn || "");
         var shopPickupStrip = shopNm
@@ -19346,7 +19374,7 @@
         if (o.claimable) {
           action =
             '<button type="button" data-r-claim="' + id + '" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition active:scale-95">' +
-            (isEn ? "🛵 Claim This Order Now (Pool)" : "🛵 यह ऑर्डर क्लेम करें (ज़ोन पूल)") +
+            (isEn ? "🛵 Claim Order (First to Claim)" : "🛵 ऑर्डर Claim करें (पहले Claim करने वाले को)") +
             "</button>";
         } else if (isPrep) {
           action =
@@ -19833,6 +19861,6 @@
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b7e863fe1bad7b',t:'MTc5NzUzMTI2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b7e863fe1bad7b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
