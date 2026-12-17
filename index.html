@@ -2496,6 +2496,37 @@
     </div>
   </div>
 
+  <!-- SUPER ADMIN EDIT VILLAGE MODAL -->
+  <div id="superEditVillageModal" class="hidden fixed inset-0 z-[110] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="superEditVillageTitle" aria-describedby="superEditVillageHelp">
+    <div class="w-full sm:max-w-xl max-h-[94dvh] sm:max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+      <div class="shrink-0 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white flex items-start justify-between gap-3">
+        <div class="min-w-0"><h3 id="superEditVillageTitle" class="text-lg font-black text-slate-900">🏘️ गाँव की पूरी जानकारी एडिट करें</h3><p id="superEditVillageHelp" class="mt-1 text-xs text-slate-600">नाम, स्थान, डिलीवरी दायरा और सेवा स्थिति एक ही फॉर्म से बदलें।</p></div>
+        <button id="closeSuperEditVillageModalBtn" type="button" class="shrink-0 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black" aria-label="बंद करें">✕</button>
+      </div>
+      <form id="superEditVillageForm" class="min-h-0 flex flex-col">
+        <input id="evVillageId" type="hidden" />
+        <div class="overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4 flex-1">
+          <div id="evError" class="hidden rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-700" role="alert"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label class="block text-xs font-extrabold text-slate-700">गाँव का नाम (हिंदी) *<input id="evNameHi" type="text" required maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base font-semibold focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="जैसे: खोह"/></label>
+            <label class="block text-xs font-extrabold text-slate-700">Village name (English) *<input id="evNameEn" type="text" required maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base font-semibold focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="e.g. Khoh"/></label>
+            <label class="block text-xs font-extrabold text-slate-700">ज़िला<input id="evDistrict" type="text" maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="जैसे: डीग / भरतपुर"/></label>
+            <label class="block text-xs font-extrabold text-slate-700">पिनकोड<input id="evPincode" type="text" maxlength="12" inputmode="numeric" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="वैकल्पिक"/></label>
+          </div>
+          <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5 space-y-2.5">
+            <div><label for="evCoordinates" class="block text-xs font-extrabold text-indigo-950">📍 Google Maps URL या lat, lng coordinates</label><input id="evCoordinates" type="text" class="mt-1.5 w-full rounded-xl border border-indigo-200 bg-white px-3 py-3 text-base focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" placeholder="उदाहरण: 27.2156, 77.4902" autocomplete="off"/><p class="mt-1.5 text-[11px] leading-relaxed text-indigo-900">Maps में स्थान खोलकर पूरा URL या सीधे latitude, longitude डालें। <b>maps.app.goo.gl</b> का छोटा लिंक काम नहीं करेगा। खाली छोड़ने पर GPS केंद्र हटेगा और गाँव पर पुराना व्यवहार लागू रहेगा।</p></div>
+            <label class="block text-xs font-extrabold text-indigo-950">डिलीवरी दायरा (किलोमीटर; कम से कम 0.5)<input id="evServiceRadiusKm" type="number" min="0.5" step="0.1" required class="mt-1.5 w-full rounded-xl border border-indigo-200 bg-white px-3 py-3 text-base focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"/></label>
+          </div>
+          <label class="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 cursor-pointer"><span><span class="block text-sm font-extrabold text-emerald-950">गाँव की सेवा स्थिति</span><span class="block mt-0.5 text-[11px] text-emerald-800">बंद करने पर गाँव storefront/डिलीवरी के लिए उपलब्ध नहीं रहेगा।</span></span><input id="evIsActive" type="checkbox" class="h-6 w-6 shrink-0 accent-emerald-600"/><span id="evActiveLabel" class="sr-only">गाँव लाइव है</span></label>
+        </div>
+        <div class="shrink-0 border-t border-slate-200 bg-white p-3.5 sm:px-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <button id="evDeleteBtn" type="button" class="w-full sm:w-auto rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700 hover:bg-red-100">🗑️ गाँव हटाएँ</button>
+          <div class="flex gap-2"><button id="cancelSuperEditVillageBtn" type="button" class="flex-1 sm:flex-none rounded-xl bg-slate-100 px-4 py-3 text-sm font-extrabold text-slate-700">रद्द करें</button><button id="saveSuperEditVillageBtn" type="submit" class="flex-1 sm:flex-none rounded-xl bg-orange-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-orange-700">✅ बदलाव सेव करें</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- SUPER ADMIN EDIT SHOP MODAL -->
   <div id="superEditShopModal" class="hidden fixed inset-0 z-[72] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto animate-slide-up">
@@ -2665,7 +2696,7 @@
   <!-- INTERACTIVE DRAGGABLE MAP PIN MODAL (Pin Khiskana — Satellite + Street + Blue GPS Radius) -->
 
   <!-- CUSTOM APP CONFIRMATION MODAL (replaces native browser confirm popups) -->
-  <div id="customConfirmModal" class="hidden fixed inset-0 z-[80] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="customConfirmTitle">
+  <div id="customConfirmModal" class="hidden fixed inset-0 z-[120] bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="customConfirmTitle">
     <div id="customConfirmCard" class="bg-white rounded-3xl max-w-sm w-full shadow-2xl border border-slate-200 overflow-hidden animate-slide-up">
       <div class="p-5 sm:p-6 text-center space-y-3">
         <div id="customConfirmIcon" class="w-14 h-14 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center text-3xl mx-auto shadow-sm">🗑️</div>
@@ -16639,28 +16670,30 @@
                 <button type="button" data-toggle-village="${escapeHtml(v._id)}" data-v-active="${v.isActive ? "1" : "0"}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${
                   v.isActive ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
                 }">${v.isActive ? "चालू" : "बंद"}</button>
-                ${
-                  (v.shopCount || 0) === 0
-                    ? `<button type="button" data-del-village="${escapeHtml(v._id)}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold">🗑️</button>`
-                    : ""
-                }
+                <button type="button" data-del-village="${escapeHtml(v._id)}" data-v-shop-count="${Number(v.shopCount || 0)}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold" aria-label="${(v.shopCount || 0) ? "पहले दुकानें स्थानांतरित करें" : "गाँव हटाएँ"}" title="${(v.shopCount || 0) ? "पहले इस गाँव की दुकानें दूसरे गाँव में स्थानांतरित करें" : "गाँव हटाएँ"}">🗑️ हटाएँ</button>
               </div>
             </div>`
           )
           .join("");
 
-        vList.querySelectorAll("[data-edit-village]").forEach((btn) => btn.addEventListener("click", async () => {
+        vList.querySelectorAll("[data-edit-village]").forEach((btn) => btn.addEventListener("click", () => {
+          if (state.adminRole !== "SUPER_ADMIN") return;
           const village = villages.find(v => String(v._id) === String(btn.dataset.editVillage));
           if (!village) return;
-          const coordinates = prompt("Google Maps का पूरा URL या lat, lng coordinates दें (maps.app.goo.gl short link नहीं):", village.centerLat != null && village.centerLng != null && Number.isFinite(Number(village.centerLat)) && Number.isFinite(Number(village.centerLng)) ? `${village.centerLat}, ${village.centerLng}` : "");
-          if (coordinates === null) return;
-          const radius = prompt("डिलीवरी दायरा किलोमीटर में (कम से कम 0.5):", String(village.serviceRadiusKm || 4));
-          if (radius === null) return;
-          try {
-            await apiFetch(`/api/super/villages/${village._id}`, { method: "PUT", body: JSON.stringify({ coordinates, serviceRadiusKm: Number(radius) }) }, true);
-            await refreshAdminData(false);
-            showToast("गाँव की GPS सेवा-सीमा अपडेट हुई।", "info");
-          } catch (err) { showToast(err.message, true); }
+          document.getElementById("evVillageId").value = village._id;
+          document.getElementById("evNameHi").value = village.nameHi || "";
+          document.getElementById("evNameEn").value = village.nameEn || "";
+          document.getElementById("evDistrict").value = village.district || "";
+          document.getElementById("evPincode").value = village.pincode || "";
+          document.getElementById("evCoordinates").value = village.centerLat != null && village.centerLng != null ? `${village.centerLat}, ${village.centerLng}` : "";
+          document.getElementById("evServiceRadiusKm").value = Number(village.serviceRadiusKm || 4);
+          document.getElementById("evIsActive").checked = Boolean(village.isActive);
+          document.getElementById("evError").classList.add("hidden");
+          state._superEditVillageTrigger = btn;
+          state._superEditVillagePreviousOverflow = document.body.style.overflow;
+          document.body.style.overflow = "hidden";
+          document.getElementById("superEditVillageModal").classList.remove("hidden");
+          setTimeout(() => document.getElementById("evNameHi").focus({ preventScroll: true }), 60);
         }));
         vList.querySelectorAll("[data-toggle-village]").forEach((btn) =>
           btn.addEventListener("click", async () => {
@@ -16677,27 +16710,23 @@
             }
           })
         );
-        vList.querySelectorAll("[data-del-village]").forEach((btn) =>
-          btn.addEventListener("click", async () => {
-            const vObj = villages.find((x) => x._id === btn.dataset.delVillage);
-            const ok = await showConfirmDialog({
-              icon: "🏘️",
-              title: "गाँव हटाएँ?",
-              message: "क्या आप इस गाँव को नेटवर्क से हटाना चाहते हैं?",
-              highlight: vObj ? `${vObj.nameHi} (${vObj.nameEn})` : "",
-              confirmText: "हाँ, हटाएँ",
-              tone: "danger",
-            });
-            if (!ok) return;
-            try {
-              await apiFetch(`/api/super/villages/${btn.dataset.delVillage}`, { method: "DELETE" }, true);
-              await refreshAdminData(false);
-              showToast("गाँव हटा दिया गया", "info");
-            } catch (err) {
-              showToast(err.message, true);
-            }
-          })
-        );
+        vList.querySelectorAll("[data-del-village]").forEach((btn) => btn.addEventListener("click", async () => {
+          const vObj = villages.find((x) => String(x._id) === String(btn.dataset.delVillage));
+          if (!vObj) return;
+          const assigned = Number(vObj.shopCount || 0);
+          if (assigned > 0) {
+            showToast(`इस गाँव में ${assigned} दुकान${assigned === 1 ? "" : "ें"} जुड़ी हैं। हटाने से पहले SUPER ADMIN → दुकान एडिट में उन्हें दूसरे गाँव में स्थानांतरित करें।`, true);
+            return;
+          }
+          const ok = await showConfirmDialog({ icon: "🏘️", title: "गाँव स्थायी रूप से हटाएँ?", message: "इस गाँव का नाम, सेवा दायरा और सेटिंग्स नेटवर्क से हट जाएँगी। यह बदलाव वापस नहीं होगा।", highlight: `${vObj.nameHi} (${vObj.nameEn})`, confirmText: "हाँ, गाँव हटाएँ", cancelText: "रद्द करें", tone: "danger" });
+          if (!ok) return;
+          try {
+            await apiFetch(`/api/super/villages/${vObj._id}`, { method: "DELETE" }, true);
+            closeSuperEditVillageModal();
+            await refreshAdminData(false);
+            showToast("गाँव हटा दिया गया।", "info");
+          } catch (err) { showToast(err.message, true); }
+        }));
       }
 
       // 5. Shops List (Filtered + Scalable Pagination + Fuzzy Search)
@@ -17129,6 +17158,67 @@
     document.getElementById("superCopyActiveShopLinkBtn").addEventListener("click", () => {
       const slug = state.adminShopInfo?.slug || "";
       copyShopLink(slug);
+    });
+
+    function closeSuperEditVillageModal() {
+      document.getElementById("superEditVillageModal")?.classList.add("hidden");
+      document.body.style.overflow = state._superEditVillagePreviousOverflow || "";
+      state._superEditVillagePreviousOverflow = "";
+      if (state._superEditVillageTrigger?.isConnected) state._superEditVillageTrigger.focus({ preventScroll: true });
+      state._superEditVillageTrigger = null;
+    }
+    document.getElementById("closeSuperEditVillageModalBtn")?.addEventListener("click", closeSuperEditVillageModal);
+    document.getElementById("cancelSuperEditVillageBtn")?.addEventListener("click", closeSuperEditVillageModal);
+    document.getElementById("superEditVillageModal")?.addEventListener("click", (e) => { if (e.target?.id === "superEditVillageModal") closeSuperEditVillageModal(); });
+    document.getElementById("superEditVillageModal")?.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.preventDefault(); closeSuperEditVillageModal(); return; }
+      if (e.key !== "Tab") return;
+      const modal = document.getElementById("superEditVillageModal");
+      const focusable = [...modal.querySelectorAll('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(el => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
+    document.getElementById("superEditVillageForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("evVillageId").value;
+      const error = document.getElementById("evError");
+      const save = document.getElementById("saveSuperEditVillageBtn");
+      error.classList.add("hidden");
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      const radius = Number(document.getElementById("evServiceRadiusKm").value);
+      if (!Number.isFinite(radius) || radius < 0.5) { error.textContent = "डिलीवरी दायरा कम से कम 0.5 km रखें।"; error.classList.remove("hidden"); return; }
+      const payload = {
+        nameHi: document.getElementById("evNameHi").value.trim(),
+        nameEn: document.getElementById("evNameEn").value.trim(),
+        district: document.getElementById("evDistrict").value.trim(),
+        pincode: document.getElementById("evPincode").value.trim(),
+        coordinates: document.getElementById("evCoordinates").value.trim(),
+        serviceRadiusKm: radius,
+        isActive: document.getElementById("evIsActive").checked,
+      };
+      save.disabled = true; save.textContent = "सेव हो रहा है…";
+      try {
+        await apiFetch(`/api/super/villages/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) }, true);
+        closeSuperEditVillageModal();
+        await refreshAdminData(false);
+        showToast("गाँव की पूरी जानकारी अपडेट हुई।", "info");
+      } catch (err) {
+        error.textContent = err.message || "गाँव अपडेट नहीं हो सका।";
+        error.classList.remove("hidden");
+      } finally { save.disabled = false; save.textContent = "✅ बदलाव सेव करें"; }
+    });
+    document.getElementById("evDeleteBtn")?.addEventListener("click", async () => {
+      const village = (state.superOverview?.villages || []).find(v => String(v._id) === String(document.getElementById("evVillageId").value));
+      if (!village) return;
+      if (Number(village.shopCount || 0) > 0) { showToast(`इस गाँव में ${Number(village.shopCount)} दुकानें जुड़ी हैं। पहले उन्हें दूसरे गाँव में स्थानांतरित करें।`, true); return; }
+      const ok = await showConfirmDialog({ icon: "🏘️", title: "गाँव स्थायी रूप से हटाएँ?", message: "यह गाँव और इसकी सेवा-सीमा नेटवर्क से हट जाएगी। यह बदलाव वापस नहीं होगा।", highlight: `${village.nameHi} (${village.nameEn})`, confirmText: "हाँ, गाँव हटाएँ", cancelText: "रद्द करें", tone: "danger" });
+      if (!ok) return;
+      try {
+        await apiFetch(`/api/super/villages/${encodeURIComponent(village._id)}`, { method: "DELETE" }, true);
+        closeSuperEditVillageModal(); await refreshAdminData(false); showToast("गाँव हटा दिया गया।", "info");
+      } catch (err) { const box = document.getElementById("evError"); box.textContent = err.message; box.classList.remove("hidden"); }
     });
 
     document.getElementById("superAddVillageForm").addEventListener("submit", async (e) => {
