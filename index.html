@@ -1637,7 +1637,7 @@
               <select id="sprVillageId" required class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold"></select>
               <input id="sprName" type="text" required placeholder="राइडर नाम *" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
               <input id="sprPhone" type="tel" required maxlength="10" placeholder="मोबाइल (10 अंक) *" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
-              <input id="sprUsername" type="text" required maxlength="20" placeholder="यूज़रनेम (जैसे pool01)*" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+              <input id="sprUsername" type="text" required minlength="4" maxlength="20" pattern="[A-Za-z0-9._]{4,20}" autocapitalize="none" autocomplete="off" placeholder="यूज़रनेम (जैसे pool01)*" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
               <input id="sprPassword" type="text" required minlength="6" placeholder="पासवर्ड (6+ अक्षर)*" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
               <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2 px-3 shadow-sm">+ पूल राइडर जोड़ें</button>
             </form>
@@ -12513,8 +12513,12 @@
             `नमस्ते ${ord.customerName} जी! 🙏\n*${shopTitle}* से आपका ऑर्डर *${ord.orderNumber}* अभी *${ord.status}* है।\nकुल राशि: ₹${ord.totalAmount} (COD)\nपता: ${ord.address}`
           );
 
+          const orderRiderShopId = String(state.adminScopedShopId || state.adminShopInfo?._id || "");
+          const orderRiders = state.adminRole === "SUPER_ADMIN"
+            ? state.adminRiders
+            : state.adminRiders.filter((r) => !r.isPoolRider && (!orderRiderShopId || String(r.shopId || "") === orderRiderShopId));
           const riderOptions = `<option value="">${escapeHtml(t("assignRiderOpt"))}</option>` +
-            state.adminRiders
+            orderRiders
               .map(
                 (r) =>
                   `<option value="${r._id}" ${String(ord.assignedRider?.riderId) === String(r._id) ? "selected" : ""}>${r.isOnline ? "🟢" : "⚪"} ${escapeHtml(
@@ -14292,13 +14296,17 @@
     // --- ADMIN TAB 4: RIDERS & CASH RECONCILIATION ---
     function renderAdminRiders() {
       const list = document.getElementById("adminRidersList");
-      if (state.adminRiders.length === 0) {
+      const riderShopId = String(state.adminScopedShopId || state.adminShopInfo?._id || "");
+      const visibleRiders = state.adminRole === "SUPER_ADMIN"
+        ? state.adminRiders
+        : state.adminRiders.filter((r) => !r.isPoolRider && (!riderShopId || String(r.shopId || "") === riderShopId));
+      if (visibleRiders.length === 0) {
         list.innerHTML = `<div class="col-span-2 bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">${escapeHtml(
           t("noRiders")
         )}</div>`;
         return;
       }
-      list.innerHTML = state.adminRiders
+      list.innerHTML = visibleRiders
         .map(
           (r) => `<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2.5">
             <div class="flex items-start justify-between gap-2">
@@ -14313,7 +14321,7 @@
               <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold">
                 ${
                   r.username
-                    ? `<span class="text-indigo-900">🔑 यूज़रनेम: <span class="font-mono">${escapeHtml(r.username)}</span></span>`
+                    ? `<span class="text-indigo-900">🔑 यूज़रनेम: <span class="font-mono">${escapeHtml(r.usernameDisplay || r.username)}</span></span>`
                     : `<span class="text-amber-700">⚠️ रायडर लॉगिन अभी नहीं बना</span>`
                 }
                 <span class="flex items-center gap-1.5">
@@ -14329,7 +14337,7 @@
               </div>
               ${r.isActive === false ? `<div class="text-[11px] font-bold text-red-700">⛔ यह रायडर अभी बंद है, लॉगिन नहीं कर सकता।</div>` : ""}
               <div data-rider-cred-box="${r._id}" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
-                <input data-rider-cred-user="${r._id}" type="text" autocomplete="off" autocapitalize="none" maxlength="20" value="${escapeHtml(r.username || "")}" placeholder="यूज़रनेम" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
+                <input data-rider-cred-user="${r._id}" type="text" autocomplete="off" autocapitalize="none" maxlength="20" value="${escapeHtml(r.usernameDisplay || r.username || "")}" placeholder="यूज़रनेम" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
                 <input data-rider-cred-pass="${r._id}" type="text" autocomplete="new-password" maxlength="64" placeholder="नया पासवर्ड (6+)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
                 <button type="button" data-rider-cred-save="${r._id}" class="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold py-1.5">सेव करें</button>
               </div>
@@ -16564,16 +16572,21 @@
           ? poolRiders
               .map((pr) => {
                 const zName = pr.villageId ? vMap.get(String(pr.villageId)) || "Zone" : "सभी ज़ोन";
-                return `<div class="rounded-xl border border-indigo-200 bg-white p-2.5 flex items-center justify-between gap-2 text-xs">
+                return `<div class="rounded-xl border border-indigo-200 bg-white p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="min-w-0">
                     <div class="font-extrabold text-slate-900 truncate">${pr.isOnline ? "🟢" : "⚪"} ${escapeHtml(pr.name)} <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-800 text-[10px]">📍 ${escapeHtml(zName)}</span></div>
-                    <div class="text-[11px] text-slate-500 font-semibold">📞 ${escapeHtml(pr.phone)} • ID: <b class="font-mono text-slate-800">${escapeHtml(pr.username || "-")}</b></div>
+                    <div class="text-[11px] text-slate-500 font-semibold">📞 ${escapeHtml(pr.phone)} • ID: <b class="font-mono text-slate-800">${escapeHtml(pr.usernameDisplay || pr.username || "-")}</b></div>
                   </div>
                   <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" data-edit-pool-username="${escapeHtml(String(pr._id))}" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">ID ✏️</button>
                     <button type="button" data-toggle-pool-rider="${escapeHtml(String(pr._id))}" data-pr-active="${pr.isActive !== false ? "1" : "0"}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${
                   pr.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
                 }">${pr.isActive !== false ? "चालू" : "बंद"}</button>
                     <button type="button" data-del-pool-rider="${escapeHtml(String(pr._id))}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold">🗑️</button>
+                  </div>
+                  <div data-pool-username-box="${escapeHtml(String(pr._id))}" class="hidden col-span-full w-full flex items-center gap-1.5 pt-1">
+                    <input data-pool-username-input="${escapeHtml(String(pr._id))}" type="text" required minlength="4" maxlength="20" pattern="[A-Za-z0-9._]{4,20}" autocapitalize="none" autocomplete="off" value="${escapeHtml(pr.usernameDisplay || pr.username || "")}" aria-label="राइडर यूज़रनेम में बड़े/छोटे अक्षर सुधारें" class="min-w-0 flex-1 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono" />
+                    <button type="button" data-save-pool-username="${escapeHtml(String(pr._id))}" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-600 text-white text-[10px] font-extrabold">सेव</button>
                   </div>
                 </div>`;
               })
@@ -16593,6 +16606,34 @@
               showToast(cur ? "पूल राइडर बंद किया गया" : "पूल राइडर चालू किया गया", "info");
             } catch (err) {
               showToast(err.message, true);
+            }
+          })
+        );
+        poolListEl.querySelectorAll("[data-edit-pool-username]").forEach((btn) =>
+          btn.addEventListener("click", () => {
+            const box = poolListEl.querySelector(`[data-pool-username-box="${btn.dataset.editPoolUsername}"]`);
+            box?.classList.toggle("hidden");
+            box?.querySelector("input")?.focus();
+          })
+        );
+        poolListEl.querySelectorAll("[data-save-pool-username]").forEach((btn) =>
+          btn.addEventListener("click", async () => {
+            const id = btn.dataset.savePoolUsername;
+            const input = poolListEl.querySelector(`[data-pool-username-input="${id}"]`);
+            const username = String(input?.value || "").trim();
+            if (!/^[A-Za-z0-9._]{4,20}$/.test(username)) {
+              showToast("यूज़रनेम 4–20 अक्षर का हो; केवल A–Z, a–z, 0–9, dot या underscore इस्तेमाल करें।", true);
+              input?.focus();
+              return;
+            }
+            btn.disabled = true;
+            try {
+              await apiFetch(`/api/super/pool-riders/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify({ username }) }, true);
+              await refreshAdminData(false);
+              showToast("यूज़रनेम का अक्षर-रूप सेव हो गया; लॉगिन छोटे/बड़े दोनों अक्षरों से चलेगा।", "info");
+            } catch (err) {
+              showToast(err.message, true);
+              btn.disabled = false;
             }
           })
         );
@@ -19796,6 +19837,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b6a3c23e73101a',t:'MTc5NzUxNzk3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b6a3c23e73101a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b71e7d6ad74765',t:'MTc5NzUyMjk5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b71e7d6ad74765',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
