@@ -47,6 +47,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Explicit stacking order: do not depend on optional Tailwind z-[...] utilities compiling. */
+    #mapPinModal { z-index: 55 !important; }
+    #marketplaceModal { z-index: 65 !important; }
+    #customerNotificationsModal { z-index: 66 !important; }
+    #superWalletModal, #superEditShopModal, #walletLedgerModal { z-index: 80 !important; }
+    #superAddShopModal { z-index: 82 !important; }
+    #appInstallPopupModal { z-index: 84 !important; }
+    #adminPinResetModal { z-index: 90 !important; }
+    #grLiveUpdateReadyPill { z-index: 100 !important; }
+    #superEditVillageModal { z-index: 120 !important; }
+    #adCropModal { z-index: 130 !important; }
+    #customConfirmModal { z-index: 150 !important; }
+    #toastBanner { z-index: 170 !important; }
+    #refreshMenuBtn { white-space: nowrap !important; flex-shrink: 0 !important; min-width: 76px; min-height: 34px; background: #fff7ed !important; border: 1px solid #fed7aa !important; color: #c2410c !important; }
+    #refreshMenuText { display: inline !important; }
+    #bazaarSuperCatPills > button[data-super-cat="SWEETS_DAIRY"] > span:last-child { overflow-wrap: anywhere; word-break: normal; }
     /* Checkout milestone VFX is intentionally scoped to this single incentive strip. */
     #billFreeDeliveryProgressWrap {
       position: relative;
@@ -748,8 +764,8 @@
             <button id="shuffleMenuBtn" type="button" class="text-[11px] sm:text-xs font-bold text-emerald-700 hover:text-emerald-800 px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 transition active:scale-95">
               🔀 <span id="shuffleMenuText">नए देखें</span>
             </button>
-            <button id="refreshMenuBtn" type="button" class="text-[11px] sm:text-xs font-bold text-orange-600 hover:text-orange-700 px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-100 transition active:scale-95">
-              ↻ <span id="refreshMenuText">रिफ्रेश</span>
+            <button id="refreshMenuBtn" type="button" aria-label="मेनू रिफ्रेश करें" class="inline-flex items-center justify-center gap-1 whitespace-nowrap shrink-0 text-[11px] sm:text-xs font-bold text-orange-700 hover:text-orange-800 px-2.5 py-1 rounded-lg bg-orange-50 border border-orange-200 transition active:scale-95">
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M20 12a8 8 0 1 1-2.34-5.66L20 9"/></svg><span id="refreshMenuText">रिफ्रेश</span>
             </button>
           </div>
         </div>
@@ -918,7 +934,7 @@
     <div class="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92vh] max-h-[92dvh] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
         <h3 id="checkoutTitle" class="text-lg font-extrabold text-slate-900">आपका कार्ट और चेकआउट</h3>
-        <button id="closeCheckoutBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+        <button id="closeCheckoutBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
 
       <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 min-h-0 overscroll-contain">
@@ -1229,7 +1245,7 @@
           <button id="refreshAllOrdersBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold border border-emerald-200 transition">
             🔄 <span id="refreshAllOrdersText">रिफ्रेश</span>
           </button>
-          <button id="closeOrderTrackBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center">✕</button>
+          <button id="closeOrderTrackBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
         </div>
       </div>
 
@@ -1298,7 +1314,7 @@
         <div id="pdMediaWrap" class="w-full h-56 sm:h-64 overflow-hidden bg-white border-b border-orange-100">
           <img id="pdImage" src="" alt="" class="w-full h-full object-cover" />
         </div>
-        <button id="closeProductDetailBtn" type="button" aria-label="Close" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-800 font-extrabold shadow-md flex items-center justify-center">✕</button>
+        <button id="closeProductDetailBtn" type="button" aria-label="Close" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-800 font-extrabold shadow-md flex items-center justify-center shrink-0">✕</button>
         <div class="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
           <span id="pdPopularBadge" class="hidden bg-amber-400 text-slate-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow"></span>
           <span id="pdCategoryBadge" class="bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur"></span>
@@ -1390,7 +1406,7 @@
           <h3 id="mapPinModalTitle" class="text-sm sm:text-base font-extrabold truncate">🗺️ नक्शे पर अपना घर चुनें</h3>
           <p id="mapPinModalSub" class="text-[11px] text-amber-300 font-semibold truncate">ऑर्डर लॉक करने के लिए 5–10 मीटर सटीक लाइव GPS ज़रूरी है</p>
         </div>
-        <button id="closeMapPinModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold shrink-0">✕</button>
+        <button id="closeMapPinModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold shrink-0 flex items-center justify-center">✕</button>
       </div>
 
       <div class="px-3 py-2 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between gap-2 shrink-0 flex-wrap">
@@ -1436,7 +1452,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl animate-slide-up">
       <div class="flex items-center justify-between">
         <h3 id="adminLoginTitle" class="text-lg font-extrabold text-slate-900">🔐 पैनल लॉगिन</h3>
-        <button id="closeAdminLoginBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+        <button id="closeAdminLoginBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
         <button id="loginModeSuperBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition">👑 सुपर एडमिन</button>
@@ -2020,7 +2036,7 @@
           </div>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="mb-3 flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900">Campaigns · views / clicks</h4><button id="adRefreshButton" type="button" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold">↻ Refresh</button></div><div id="adminAdsList" class="space-y-2"><div class="text-xs text-slate-500">लोड हो रहा है…</div></div></div>
-        <div id="adCropModal" class="hidden fixed inset-0 z-[130] bg-black/70 p-3 sm:p-6 flex items-center justify-center"><div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl space-y-3"><div class="flex items-center justify-between"><h4 class="font-extrabold">Banner crop & zoom</h4><button id="adCropClose" type="button" class="rounded-lg bg-slate-100 px-3 py-1">✕</button></div><p id="adCropRatioHint" class="text-[11px] text-slate-500">Drag to position; use slider to zoom.</p><div id="adCropViewport" class="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-900 touch-none" style="height:180px"><img id="adCropImage" draggable="false" class="absolute max-w-none select-none" alt="Crop image"/></div><label class="block text-xs font-bold">Zoom <input id="adCropZoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full"/></label><div class="flex justify-end gap-2"><button id="adCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द</button><button id="adCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">Crop, compress & upload</button></div></div></div>
+        <div id="adCropModal" class="hidden fixed inset-0 z-[130] bg-black/70 p-3 sm:p-6 flex items-center justify-center"><div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl space-y-3"><div class="flex items-center justify-between"><h4 class="font-extrabold">Banner crop & zoom</h4><button id="adCropClose" type="button" class="rounded-lg bg-slate-100 px-3 py-1 flex items-center justify-center shrink-0 text-slate-700">✕</button></div><p id="adCropRatioHint" class="text-[11px] text-slate-500">Drag to position; use slider to zoom.</p><div id="adCropViewport" class="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-900 touch-none" style="height:180px"><img id="adCropImage" draggable="false" class="absolute max-w-none select-none" alt="Crop image"/></div><label class="block text-xs font-bold">Zoom <input id="adCropZoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full"/></label><div class="flex justify-end gap-2"><button id="adCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द</button><button id="adCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">Crop, compress & upload</button></div></div></div>
       </section>
 
       <!-- TAB 6: CUSTOM COUPONS & PROMO OFFERS BUILDER -->
@@ -2341,7 +2357,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
         <h3 id="manualOrderTitle" class="font-extrabold text-slate-900 text-base">📞 नया फ़ोन / वॉक-इन ऑर्डर</h3>
-        <button id="closeManualOrderBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600">✕</button>
+        <button id="closeManualOrderBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 font-bold text-slate-600 flex items-center justify-center shrink-0">✕</button>
       </div>
       <form id="manualOrderForm" class="p-4 space-y-3 overflow-y-auto flex-1">
         <div class="grid grid-cols-2 gap-2.5">
@@ -2378,7 +2394,7 @@
       <div id="receiptModalFooter" class="p-3 bg-slate-50 border-t border-slate-200 flex gap-2 shrink-0">
         <button id="printReceiptBtn" type="button" class="flex-1 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">🖨️ Print</button>
         <button id="copyReceiptBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">📋 Copy</button>
-        <button id="closeReceiptBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs">✕</button>
+        <button id="closeReceiptBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">✕</button>
       </div>
     </div>
   </div>
@@ -2392,7 +2408,7 @@
           <h3 id="mpModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">🏘️ अपना गाँव और दुकान चुनें</h3>
           <p id="mpModalSub" class="text-[11px] text-slate-500">अपने गाँव की ताज़ा दुकानों से सीधे होम डिलीवरी मंगाएँ</p>
         </div>
-        <button id="closeMarketplaceModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+        <button id="closeMarketplaceModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <div class="px-5 pt-3 pb-2 space-y-2.5 border-b border-slate-100">
         <input id="mpSearchInput" type="search" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="🔍 गाँव या दुकान का नाम खोजें..." />
@@ -2413,7 +2429,7 @@
             <p id="custNotifModalSub" class="text-[11px] font-medium text-slate-600 truncate">दुकानदार और एडमिन द्वारा भेजे गए ताज़ा ऑफ़र व अपडेट</p>
           </div>
         </div>
-        <button id="closeCustomerNotifModalBtn" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold shrink-0">✕</button>
+        <button id="closeCustomerNotifModalBtn" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold shrink-0 flex items-center justify-center">✕</button>
       </div>
 
       <!-- Optional Customer Lock-Screen Alert Toggle Bar inside Bell Modal -->
@@ -2445,7 +2461,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">💰 वॉलेट रीचार्ज / कटौती / ₹0 रीसेट</h3>
-        <button id="closeSuperWalletModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+        <button id="closeSuperWalletModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <div id="swShopPickerWrap" class="hidden">
         <label class="block text-[10px] font-bold text-slate-500 mb-1">🏪 दुकानदार चुनें (बिना बंद किए बदलें)</label>
@@ -2490,7 +2506,7 @@
     <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-2xl">
       <div class="flex items-center justify-between gap-3 mb-3">
         <h3 id="superAddShopModalTitle" class="font-extrabold text-slate-900">➕ नई पार्टनर दुकान जोड़ें</h3>
-        <button id="closeSuperAddShopModalBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black" aria-label="Close">✕</button>
+        <button id="closeSuperAddShopModalBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0" aria-label="Close">✕</button>
       </div>
       <div id="superAddShopModalBody"></div>
     </div>
@@ -2501,7 +2517,7 @@
     <div class="w-full sm:max-w-xl max-h-[94dvh] sm:max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
       <div class="shrink-0 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white flex items-start justify-between gap-3">
         <div class="min-w-0"><h3 id="superEditVillageTitle" class="text-lg font-black text-slate-900">🏘️ गाँव की पूरी जानकारी एडिट करें</h3><p id="superEditVillageHelp" class="mt-1 text-xs text-slate-600">नाम, स्थान, डिलीवरी दायरा और सेवा स्थिति एक ही फॉर्म से बदलें।</p></div>
-        <button id="closeSuperEditVillageModalBtn" type="button" class="shrink-0 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black" aria-label="बंद करें">✕</button>
+        <button id="closeSuperEditVillageModalBtn" type="button" class="shrink-0 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black flex items-center justify-center" aria-label="बंद करें">✕</button>
       </div>
       <form id="superEditVillageForm" class="min-h-0 flex flex-col">
         <input id="evVillageId" type="hidden" />
@@ -2532,7 +2548,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto animate-slide-up">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">✏️ दुकान एडिट व पासवर्ड रीसेट</h3>
-        <button id="closeSuperEditShopModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+        <button id="closeSuperEditShopModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <form id="superEditShopForm" class="space-y-2.5">
         <input id="esShopId" type="hidden" />
@@ -2614,7 +2630,7 @@
           <h3 id="wlTitle" class="text-base font-extrabold text-slate-900">📜 प्रीपेड वॉलेट पासबुक</h3>
           <p id="wlSubtitle" class="text-[11px] text-slate-500"></p>
         </div>
-        <button id="closeWalletLedgerModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+        <button id="closeWalletLedgerModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center shrink-0">✕</button>
       </div>
       <div id="wlSummaryBox" class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-3 text-xs font-bold"></div>
       <div id="wlTxList" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
@@ -3386,11 +3402,11 @@
         langBtn: "HI",
         open: "OPEN",
         closed: "CLOSED",
-        tagline: "Fees shown at checkout fee per order • No minimum order",
+        tagline: "Fees shown at checkout • No minimum order",
         shopClosedBanner: "Shop is currently closed. Please order during open hours.",
         themeSwitched: (m) => `🎨 Theme switched: ${m}`,
         themeNames: { light: "Light", dark: "Dark", warm: "Warm" },
-        freeDeliveryBanner: () => `Only Fees shown at checkout fee per order • No minimum`,
+        freeDeliveryBanner: () => "Fees shown at checkout • No minimum order",
         freeDeliveryApplied: "Waived",
         recentOrderTitle: "Your Order",
         orderTrackModalTitle: "📦 My Orders & History",
@@ -3793,7 +3809,7 @@
       { id: "ALL", icon: "🛍️", labelHi: "सब कुछ", labelEn: "All Bazaar", shopTypes: [], itemCats: [] },
       { id: "KIRANA", icon: "🛒", labelHi: "किराना", labelEn: "Kirana", shopTypes: ["KIRANA"], itemCats: ["KIRANA", "Atta Rice Dal", "Oil Masala", "Biscuits Namkeen", "Daily Essentials"] },
       { id: "FOOD_BAKERY", icon: "🍔", labelHi: "खाना/नाश्ता", labelEn: "Food/Snacks", shopTypes: ["FOOD_BAKERY"], itemCats: ["FOOD_BAKERY", "Snacks", "Fast Food", "Chinese", "Meals", "Combos", "Cold Drinks", "Beverages"] },
-      { id: "SWEETS_DAIRY", icon: "🍬", labelHi: "मिठाई/डेयरी", labelEn: "Sweets/Dairy", shopTypes: ["SWEETS_DAIRY"], itemCats: ["SWEETS_DAIRY", "Sweets", "Dairy"] },
+      { id: "SWEETS_DAIRY", icon: "🍬", labelHi: "मिठाई/डेयरी", labelEn: "Sweets / Dairy", shopTypes: ["SWEETS_DAIRY"], itemCats: ["SWEETS_DAIRY", "Sweets", "Dairy"] },
       { id: "VEG_FRUITS", icon: "🥦", labelHi: "सब्ज़ी/फल", labelEn: "Veg/Fruits", shopTypes: ["VEG_FRUITS"], itemCats: ["VEG_FRUITS", "Vegetables", "Fruits"] },
       { id: "CLOTHING", icon: "👕", labelHi: "कपड़े/इनरवियर", labelEn: "Clothes", shopTypes: ["CLOTHING"], itemCats: ["CLOTHING", "Mens Wear", "Womens Wear", "Kids Wear", "Innerwear"] },
       { id: "FOOTWEAR", icon: "👟", labelHi: "जूते-चप्पल", labelEn: "Footwear", shopTypes: ["FOOTWEAR"], itemCats: ["FOOTWEAR", "Footwear"] },
@@ -4173,9 +4189,10 @@
       const isErr = variant === true || variant === "error";
       const isInfo = variant === "info";
       el.textContent = msg;
-      el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-[70] max-w-sm w-[90%] px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-center transition ${
+      el.className = `fixed top-4 left-1/2 -translate-x-1/2 z-[170] max-w-sm w-[90%] px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-bold text-center transition ${
         isErr ? "bg-red-600 text-white" : isInfo ? "bg-blue-700 text-white" : "bg-slate-900 text-white"
       }`;
+      el.style.zIndex = "170";
       el.classList.remove("hidden");
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
@@ -10080,6 +10097,7 @@
         .trim()
         .toUpperCase();
       const msgEl = document.getElementById("couponFeedbackMsg");
+      const scrollCouponFeedback = () => requestAnimationFrame(() => msgEl?.scrollIntoView({ behavior: "smooth", block: "nearest" }));
       if (!code) return;
       const { subtotal, detailedItems, cartShopId } = getCartSummary();
       const couponShopId = String(cartShopId || state.settings?.shopId || state.selectedShopId || "");
@@ -10090,6 +10108,7 @@
         msgEl.className = "text-xs font-semibold text-red-600";
         msgEl.classList.remove("hidden");
         document.getElementById("removeCouponBtn").classList.add("hidden");
+        scrollCouponFeedback();
         return;
       }
       const itemsPayload = detailedItems.map(({ item, variantId, qty }) => ({
@@ -10130,6 +10149,7 @@
         document.getElementById("removeCouponBtn").classList.remove("hidden");
         renderFloatingCart();
         renderCheckoutDrawer();
+        scrollCouponFeedback();
       } catch (err) {
         state.appliedCoupon = null;
         msgEl.textContent = err.message;
@@ -10138,6 +10158,7 @@
         document.getElementById("removeCouponBtn").classList.add("hidden");
         renderFloatingCart();
         renderCheckoutDrawer();
+        scrollCouponFeedback();
       } finally {
         btn.disabled = false;
       }
@@ -11726,7 +11747,7 @@
       const networkTabBtn = document.getElementById("tabBtnNetwork");
       document.querySelector('[data-admin-tab="customers"]')?.classList.toggle("hidden", !isSuper);
       document.querySelector('[data-admin-tab="ads"]')?.classList.toggle("hidden", !isSuper || state.adminRole === "VENDOR");
-      document.getElementById("adminTabAds")?.classList.toggle("hidden", !isSuper || state.adminRole === "VENDOR");
+      document.getElementById("adminTabAds")?.classList.toggle("hidden", !isSuper || state.adminRole === "VENDOR" || state.activeAdminTab !== "ads");
       const switcherBar = document.getElementById("superShopSwitcherBar");
       const walletBanner = document.getElementById("vendorWalletBanner");
 
@@ -12124,6 +12145,9 @@
     }
     async function loadAdminAds() {
       if (state.adminRole !== "SUPER_ADMIN") return;
+      const host = document.getElementById("adminAdsList");
+      if (host) host.innerHTML = '<div class="rounded-xl border border-orange-200 bg-orange-50 p-4 text-center text-xs font-bold text-orange-800" role="status">⏳ Campaigns लोड हो रहे हैं…</div>';
+      try {
       const data = await apiFetch("/api/super/ads", {}, true);
       adminAdCampaigns = data.campaigns || [];
       const shops = state.superOverview?.shops || [];
@@ -12135,6 +12159,12 @@
       document.getElementById("adBannerCustomHeight").classList.toggle("hidden", preset.value !== "custom");
       document.getElementById("adSlideSeconds").value = String(data.settings?.slideSeconds || 5);
       renderAdminAdsList();
+      } catch (err) {
+        adminAdCampaigns = [];
+        if (host) host.innerHTML = `<div class="rounded-xl border border-red-200 bg-red-50 p-4 text-center text-xs font-bold text-red-700" role="alert">Ads/Campaigns लोड नहीं हुए: ${escapeHtml(err.message || "कनेक्शन त्रुटि")} <button type="button" id="adInlineRetryButton" class="ml-2 underline">फिर कोशिश करें</button></div>`;
+        document.getElementById("adInlineRetryButton")?.addEventListener("click", () => loadAdminAds().catch(() => {}));
+        throw err;
+      }
     }
     function renderAdminAdsList() {
       const host = document.getElementById("adminAdsList");
@@ -12409,7 +12439,7 @@
       state.activeAdminTab = tab;
       document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
         const isActive = btn.dataset.adminTab === tab;
-        const hiddenCls = (["tabBtnNetwork"].includes(btn.id) || btn.dataset.adminTab === "customers") && state.adminRole !== "SUPER_ADMIN" ? "hidden " : "";
+        const hiddenCls = (["tabBtnNetwork"].includes(btn.id) || btn.dataset.adminTab === "customers" || btn.dataset.adminTab === "ads") && state.adminRole !== "SUPER_ADMIN" ? "hidden " : "";
         btn.className = `${hiddenCls}admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap ${
           isActive ? "bg-orange-500 text-white" : "bg-slate-800 text-slate-300 hover:bg-slate-700"
         }`;
@@ -12417,7 +12447,7 @@
       ["network", "orders", "menu", "analytics", "riders", "customers", "coupons", "ads", "settings"].forEach((name) => {
         const elId = "adminTab" + name.charAt(0).toUpperCase() + name.slice(1);
         const el = document.getElementById(elId);
-        if (el) el.classList.toggle("hidden", tab !== name);
+        if (el) el.classList.toggle("hidden", name === "ads" ? !(tab === "ads" && state.adminRole === "SUPER_ADMIN") : tab !== name);
       });
     }
 
@@ -17952,11 +17982,13 @@
         pill = document.createElement("button");
         pill.id = "grLiveUpdateReadyPill";
         pill.type = "button";
-        pill.className = "fixed top-3 left-1/2 -translate-x-1/2 z-[90] px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xl flex items-center gap-2 transition active:scale-95";
+        pill.className = "fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xl flex items-center gap-2 transition active:scale-95";
+        pill.style.zIndex = "100";
         pill.innerHTML = "✨ नया अपडेट आ गया है — अभी लागू करें ↻";
         pill.addEventListener("click", () => window.__triggerSafeHotReload());
         document.body.appendChild(pill);
       }
+      pill.style.zIndex = "100";
       pill.classList.remove("hidden");
     };
 
