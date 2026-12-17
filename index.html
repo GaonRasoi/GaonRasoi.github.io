@@ -513,7 +513,7 @@
           id="headerNotifBtn"
           type="button"
           aria-label="Customer Offers & Notifications"
-          title="ग्राहक ऑफ़र, कूपन व सूचनाएँ देखें"
+          title="ग्राहक सूचनाएँ देखें"
           class="relative inline-flex items-center justify-center px-2 py-1.5 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs sm:text-sm font-bold transition active:scale-95"
         >
           <span id="headerNotifIcon">🔔</span>
@@ -680,8 +680,8 @@
         </button>
         <button id="profNotifOffersBtn" type="button" class="p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-left flex items-center justify-between transition">
           <div>
-            <div class="text-xs sm:text-sm font-extrabold text-amber-950">🎟️ ऑफ़र, कूपन व अलर्ट</div>
-            <div class="text-[11px] text-amber-800 font-medium">आज के छूट कोड व सूचनाएँ</div>
+            <div class="text-xs sm:text-sm font-extrabold text-amber-950">🔔 ऑफ़र व अलर्ट</div>
+            <div class="text-[11px] text-amber-800 font-medium">आज के ऑफ़र व सूचनाएँ</div>
           </div>
           <span class="text-lg">→</span>
         </button>
@@ -2425,7 +2425,7 @@
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center text-lg shadow-sm shrink-0">🔔</span>
           <div class="min-w-0">
-            <h3 id="custNotifModalTitle" class="text-base font-extrabold text-slate-900 truncate">ऑफ़र, कूपन व ज़रूरी सूचनाएँ</h3>
+            <h3 id="custNotifModalTitle" class="text-base font-extrabold text-slate-900 truncate">ऑफ़र व ज़रूरी सूचनाएँ</h3>
             <p id="custNotifModalSub" class="text-[11px] font-medium text-slate-600 truncate">दुकानदार और एडमिन द्वारा भेजे गए ताज़ा ऑफ़र व अपडेट</p>
           </div>
         </div>
@@ -2436,7 +2436,7 @@
       <div id="custNotifPushToggleWrap" class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <div id="custNotifPushTitle" class="text-xs font-extrabold text-slate-800">📲 नए ऑफ़र का लॉक-स्क्रीन अलर्ट</div>
-          <p id="custNotifPushSub" class="text-[10px] text-slate-500 font-medium">नया कूपन या सूचना आते ही मोबाइल पर तुरंत घंटी बजेगी</p>
+          <p id="custNotifPushSub" class="text-[10px] text-slate-500 font-medium">नई सूचना आते ही मोबाइल पर तुरंत घंटी बजेगी</p>
         </div>
         <button
           id="custNotifPushSwitchBtn"
@@ -9923,72 +9923,13 @@
       return customTitle ? (minAmt > 0 ? `${customTitle} (${minPart})` : customTitle) : minPart;
     }
 
-    function renderStorefrontCoupons(skipTimerLoop = false) {
+    // Public storefront banners expose offers before a customer has chosen the shop.
+    // Keep coupon discovery exclusively in the shop-scoped checkout picker.
+    function renderStorefrontCoupons() {
       const bar = document.getElementById("storefrontCouponsBar");
       const list = document.getElementById("storefrontCouponsList");
-      if (!bar || !list) return;
-      const nowServer = Date.now() - state.clockOffsetMs;
-      const activeCouponShopId = String(state.bazaarMode ? (state.cartShopId || "") : (state.settings?.shopId || state.selectedShopId || ""));
-      const coupons = (state.coupons || []).filter((c) =>
-        !isDeliveryWaiverOnlyCoupon(c) &&
-        (!c.expiresAt || new Date(c.expiresAt).getTime() > nowServer) &&
-        (!state.bazaarMode || (activeCouponShopId && String(c.shopId || "") === activeCouponShopId))
-      );
-      if (coupons.length === 0) {
-        list.innerHTML = "";
-        bar.classList.add("hidden");
-        return;
-      }
-      list.innerHTML = coupons
-        .map((c) => {
-          const badge = formatCouponBadgeText(c);
-          const customTitle = (state.lang === "hi" ? c.titleHi : c.titleEn) || c.titleHi || c.titleEn || "";
-          const ruleLine = getCouponRuleLine(c, customTitle);
-          const catArr = Array.isArray(c.applicableCategories) ? c.applicableCategories.filter(Boolean) : [];
-          const catLabel =
-            catArr.length >= 6
-              ? (state.lang === "hi" ? "सभी आइटम" : "All items")
-              : catArr.map((cat) => getCategoryLabel(cat)).join(" / ");
-          const catTag = catLabel ? ` • ${catLabel}` : "";
-          const firstTag = c.firstOrderOnly ? ` • ${t("couponFirstOrderBadge")}` : "";
-          const expMs = c.expiresAt ? new Date(c.expiresAt).getTime() : 0;
-          const timerHtml =
-            expMs > nowServer
-              ? `<div class="mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-amber-100/90 border border-amber-200 text-amber-900 text-[10px] font-extrabold tabular-nums" data-cp-timer="${expMs}" data-cp-scope="storefront">${escapeHtml(
-                  t("couponEndsIn", formatCouponCountdown(expMs - nowServer))
-                )}</div>`
-              : "";
-          return `<button type="button" data-sf-coupon="${escapeHtml(c.code)}" data-sf-shop="${escapeHtml(c.shopId || "")}"
-            class="shrink-0 text-left rounded-2xl bg-gradient-to-r from-orange-50 to-amber-50 hover:from-orange-100 hover:to-amber-100 border border-orange-200 px-3 py-2 shadow-sm transition active:scale-95">
-            <div class="flex items-center gap-1.5">
-              <span class="px-1.5 py-0.5 rounded-md bg-orange-600 text-white text-[10px] font-black tracking-wide">${escapeHtml(c.code)}</span>
-              <span class="text-xs font-extrabold text-orange-900">${escapeHtml(badge)}</span>
-            </div>
-            <div class="text-[10px] font-semibold text-slate-600 mt-0.5 leading-snug">
-              ${escapeHtml(ruleLine)}${escapeHtml(catTag)}${escapeHtml(firstTag)}
-            </div>
-            ${timerHtml}
-          </button>`;
-        })
-        .join("");
-      bar.classList.remove("hidden");
-      if (!skipTimerLoop) startCouponTimerLoop();
-
-      list.querySelectorAll("[data-sf-coupon]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const code = btn.dataset.sfCoupon;
-          state.pendingCouponCode = code;
-          state.pendingCouponShopId = btn.dataset.sfShop || "";
-          const inp = document.getElementById("couponCodeInput");
-          if (inp) inp.value = code;
-          const { totalItems } = getCartSummary();
-          if (totalItems > 0) {
-            openCheckoutModalFromHeaderOrBar();
-          } else {
-            showToast(t("couponSelectedToast", code), "info");
-          }
-        });
-      });
+      if (list) list.replaceChildren();
+      if (bar) bar.classList.add("hidden");
     }
 
     function renderCheckoutAvailableCoupons(subtotal) {
@@ -9996,8 +9937,13 @@
       const list = document.getElementById("checkoutAvailableCouponsList");
       if (!wrap || !list) return;
       const nowServer = Date.now() - state.clockOffsetMs;
-      const { detailedItems, candidateCoupons } = getCartSummary();
-      const coupons = (candidateCoupons || []).filter((c) => !isDeliveryWaiverOnlyCoupon(c) && (!c.expiresAt || new Date(c.expiresAt).getTime() > nowServer));
+      const { detailedItems, candidateCoupons, cartShopId } = getCartSummary();
+      const checkoutShopId = String(cartShopId || state.settings?.shopId || state.selectedShopId || "");
+      const coupons = (candidateCoupons || []).filter((c) =>
+        checkoutShopId && String(c.shopId || "") === checkoutShopId &&
+        !isDeliveryWaiverOnlyCoupon(c) &&
+        (!c.expiresAt || new Date(c.expiresAt).getTime() > nowServer)
+      );
       if (coupons.length === 0) {
         list.innerHTML = "";
         wrap.classList.add("hidden");
@@ -18344,7 +18290,9 @@
         });
       }
       (state.notices || []).forEach((n) => {
-        if (!n || !n.title) return;
+        // Coupon-bearing notices are not a public coupon surface; eligible codes
+        // are shown only in the corresponding shop's checkout picker.
+        if (!n || !n.title || n.couponCode) return;
         items.push({
           id: `ntc_${n._id || n.title}`,
           kind: n.senderRole === "SUPER_ADMIN" ? "SUPER_NOTICE" : "SHOP_NOTICE",
@@ -18354,27 +18302,8 @@
               : (isHi ? n.shopNameHi || s.shopNameHi || "दुकान" : n.shopNameEn || s.shopNameEn || "Shop"),
           title: n.title,
           body: n.body || "",
-          couponCode: n.couponCode || "",
+          couponCode: "",
           createdAt: n.createdAt || null,
-        });
-      });
-      (state.coupons || []).forEach((c) => {
-        if (!c || !c.code) return;
-        const discTxt =
-          c.applyTarget === "FREE_DELIVERY" || c.discountType === "FREE_DELIVERY"
-            ? (isHi ? "100% फ़्री होम डिलीवरी" : "100% Free Home Delivery")
-            : c.discountType === "PERCENT"
-            ? `${c.discountValue}% ${isHi ? "छूट" : "OFF"}${c.maxDiscount > 0 ? ` (${isHi ? "अधिकतम" : "up to"} ₹${c.maxDiscount})` : ""}`
-            : `₹${c.discountValue} ${isHi ? "की सीधी छूट" : "Flat OFF"}`;
-        const minTxt = c.minOrderAmount > 0 ? (isHi ? ` • न्यूनतम ऑर्डर ₹${c.minOrderAmount}` : ` • Min order ₹${c.minOrderAmount}`) : "";
-        items.push({
-          id: `cp_${c._id || c.code}`,
-          kind: "COUPON",
-          sender: (isHi ? s.shopNameHi : s.shopNameEn) || "ऑफ़र कूपन",
-          title: (isHi ? c.titleHi : c.titleEn) || c.titleHi || `🎟️ स्पेशल कूपन: ${c.code}`,
-          body: `${discTxt}${minTxt}`,
-          couponCode: c.code,
-          createdAt: null,
         });
       });
       return items;
@@ -18421,7 +18350,7 @@
       const isHi = state.lang === "hi";
       const titleEl = document.getElementById("custNotifModalTitle");
       const subEl = document.getElementById("custNotifModalSub");
-      if (titleEl) titleEl.textContent = isHi ? "ऑफ़र, कूपन व ज़रूरी सूचनाएँ" : "Offers, Coupons & Notices";
+      if (titleEl) titleEl.textContent = isHi ? "ऑफ़र व ज़रूरी सूचनाएँ" : "Offers & Notices";
       if (subEl) subEl.textContent = isHi ? "दुकानदार और एडमिन द्वारा भेजे गए ताज़ा ऑफ़र व अपडेट" : "Latest offers & updates from Shopkeeper and Admin";
 
       // Update Customer-Only Push Toggle inside Modal (hidden inside Native APK WebView where PushManager is absent)
@@ -18453,7 +18382,7 @@
           <div class="bg-white rounded-2xl border border-orange-100 p-8 text-center space-y-2">
             <div class="text-3xl">🔔</div>
             <div class="text-sm font-extrabold text-slate-800">${isHi ? "अभी कोई नई सूचना या ऑफ़र नहीं है" : "No active offers or notices right now"}</div>
-            <p class="text-xs text-slate-500">${isHi ? "जब भी दुकानदार या सुपर एडमिन कोई नया कूपन कोड, छूट या ज़रूरी सूचना भेजेंगे, वह यहीं दिखाई देगी।" : "New coupons, discounts & notices from the shop or admin will appear right here."}</p>
+            <p class="text-xs text-slate-500">${isHi ? "दुकानदार और एडमिन की ज़रूरी सूचनाएँ यहाँ दिखाई देंगी। कूपन दुकान के checkout में मिलेंगे।" : "Important notices from shops and admin appear here. Coupons are available in the relevant shop checkout."}</p>
           </div>`;
         return;
       }
@@ -18482,40 +18411,10 @@
               </div>
               <div class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(it.title)}</div>
               <p class="text-xs text-slate-600 font-medium leading-relaxed">${escapeHtml(it.body)}</p>
-              ${
-                it.couponCode
-                  ? `<div class="pt-1 flex items-center justify-between gap-2 bg-orange-50 border border-dashed border-orange-300 rounded-xl px-3 py-2">
-                      <div>
-                        <span class="text-[10px] font-bold text-slate-500 block">${isHi ? "कूपन कोड:" : "Coupon Code:"}</span>
-                        <span class="font-mono text-sm font-black text-orange-700 tracking-wider">${escapeHtml(it.couponCode)}</span>
-                      </div>
-                      <button type="button" data-notif-apply-coupon="${escapeHtml(it.couponCode)}" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition active:scale-95">
-                        ${isHi ? "✅ कूपन लगाएँ" : "✅ Apply Code"}
-                      </button>
-                    </div>`
-                  : ""
-              }
             </div>`;
         })
         .join("");
 
-      listEl.querySelectorAll("[data-notif-apply-coupon]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const code = String(btn.dataset.notifApplyCoupon || "").trim().toUpperCase();
-          if (!code) return;
-          state.pendingCouponCode = code;
-          const cpIn = document.getElementById("couponCodeInput");
-          if (cpIn) cpIn.value = code;
-          document.getElementById("customerNotificationsModal")?.classList.add("hidden");
-          const cartCount = Object.values(state.cart || {}).reduce((s, q) => s + (Number(q) || 0), 0);
-          if (cartCount > 0) {
-            openCheckoutModalFromHeaderOrBar();
-            setTimeout(() => document.getElementById("applyCouponBtn")?.click(), 120);
-          } else {
-            showToast(isHi ? `🎟️ कूपन ${code} सेव हो गया! आइटम जोड़ते ही कार्ट में लग जाएगा।` : `🎟️ Coupon ${code} ready! Add items to apply.`);
-          }
-        });
-      });
     }
 
     function openCustomerNotificationsModal() {
@@ -19048,8 +18947,11 @@
         if (!data) return;
         const u = String(data.url || "");
         if (data.couponCode) {
-          state.pendingCouponCode = String(data.couponCode).toUpperCase();
-          showToast(`🎟️ कूपन ${state.pendingCouponCode} कार्ट के लिए तैयार है!`);
+          state.pendingCouponCode = String(data.couponCode).trim().toUpperCase();
+          // Do not reveal promo codes in a storefront toast; they are surfaced in checkout only.
+          const knownCoupon = [...(state.bazaarData?.coupons || []), ...(state.coupons || [])]
+            .find((c) => String(c.code || "").toUpperCase() === state.pendingCouponCode);
+          state.pendingCouponShopId = knownCoupon ? String(knownCoupon.shopId || "") : "";
         }
         if (data.voiceTextHi) {
           playNewOrderChime();
@@ -19894,6 +19796,6 @@
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b6a3c23e73101a',t:'MTc5NzUxNzk3Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b6a3c23e73101a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
