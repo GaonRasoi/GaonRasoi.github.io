@@ -1050,6 +1050,11 @@
               <button id="removeSavedAddressBtn" type="button" class="hidden shrink-0 text-[10px] font-extrabold text-red-700 underline">यह पता हटाएँ</button>
             </div>
           </div>
+          <div id="checkoutVillageWrap" class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 space-y-1">
+            <label for="checkoutVillageSelect" class="block text-xs font-extrabold text-emerald-900">📍 डिलीवरी का गाँव / क्षेत्र चुनें</label>
+            <select id="checkoutVillageSelect" class="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2.5 text-sm font-bold"><option value="">क्षेत्र चुनें</option></select>
+            <p class="text-[10px] text-emerald-800">ऑर्डर के समय GPS से चुने हुए क्षेत्र का डिलीवरी दायरा जाँचा जाएगा।</p>
+          </div>
           <div>
             <label for="custAddress" id="lblCustAddress" class="block text-xs font-bold text-slate-700 mb-1">गाँव का पता (मोहल्ला / गली / पास की पहचान) *</label>
             <textarea id="custAddress" rows="2" required maxlength="250" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला"></textarea>
@@ -1693,6 +1698,7 @@
                   <label for="ssMinOrder" class="block text-[10px] font-bold text-slate-500 mb-0.5">न्यूनतम ऑर्डर (₹; 0 = कोई न्यूनतम नहीं)</label>
                   <input id="ssMinOrder" type="number" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
+                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर global slabs की जगह इन्हीं flat fees का उपयोग होगा; Handling और Packaging ₹0 रहेंगे।</p></div>
                 <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
               </div>
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">🏪 दुकान बनाएँ और चालू करें</button>
@@ -1714,6 +1720,9 @@
               <input id="svNameEn" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="Village Name (English) e.g. Kaman" />
               <input id="svDistrict" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="ज़िला (जैसे: डीग)" />
               <input id="svPincode" type="text" maxlength="10" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="पिनकोड (वैकल्पिक)" />
+              <input id="svCoordinates" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm sm:col-span-2" placeholder="Google Maps URL या coordinates: lat, lng (वैकल्पिक)" />
+              <input id="svServiceRadiusKm" type="number" min="0.5" step="0.1" value="4" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" aria-label="डिलीवरी radius किलोमीटर" placeholder="दायरा km" />
+              <label class="flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold"><input id="svIsActive" type="checkbox" checked class="accent-emerald-600"/> लाइव</label>
               <button type="submit" class="py-2 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow transition">➕ गाँव जोड़ें</button>
             </form>
             <div id="superVillagesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
@@ -2532,6 +2541,7 @@
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Slab से बाहर के ऑर्डर की fallback वॉलेट फीस (₹)</label>
             <input id="esPlatformFee" type="number" min="0" step="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
           </div>
+          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">Global slabs हटेंगे; Handling/Packaging ₹0 होंगे।</p></div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ वॉलेट लिमिट (₹)</label>
             <input id="esWalletMinLimit" type="number" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
@@ -4991,6 +5001,7 @@
         return {
           _id: sid,
           slug: state.settings.shopSlug || "",
+          villageId: state.settings.villageId || "",
           nameHi: state.settings.shopNameHi,
           nameEn: state.settings.shopNameEn,
           isOpen: state.settings.isOpen,
@@ -4998,6 +5009,8 @@
           freeDeliveryAbove: state.settings.freeDeliveryAbove,
           minOrderAmount: state.settings.minOrderAmount,
           billingBands: Array.isArray(state.settings.billingBands) ? state.settings.billingBands : state.brand?.billingBands || [],
+          useCustomCustomerBilling: Boolean(state.settings.useCustomCustomerBilling),
+          customDeliveryFee: Number(state.settings.customDeliveryFee || 0), customPlatformFee: Number(state.settings.customPlatformFee || 0),
           openHoursHi: state.settings.openHoursHi,
           openHoursEn: state.settings.openHoursEn,
         };
@@ -8482,7 +8495,7 @@
                   <h4 class="font-extrabold text-slate-900 text-sm sm:text-base leading-snug break-words flex-1">${escapeHtml(primaryName)}</h4>
                 </div>
                 <div class="hl-product-secondary flex items-center gap-1.5 flex-wrap mt-0.5">
-                  ${state.bazaarMode && item.isSponsored ? `<span class="inline-flex items-center rounded-md bg-amber-100 border border-amber-300 px-1.5 py-0.5 text-[9px] font-black text-amber-900">⭐ प्रायोजित</span>` : ""}
+                  ${state.bazaarMode && item.isSponsored ? `<span class="inline-flex items-center rounded-md bg-[#fff1c2] border border-[#f2cf70] px-1.5 py-0.5 text-[9px] font-black text-[#593900]">⭐ प्रायोजित</span>` : ""}
                   <p class="text-[11px] font-semibold text-slate-400 leading-snug break-words">${escapeHtml(secondaryName)}</p>
                   ${unitBadgeHtml}
                   ${item.isPopular ? `<span class="inline-flex items-center bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-extrabold px-1.5 py-0.5 rounded-md shrink-0">${escapeHtml(t("popularBadge"))}</span>` : ""}
@@ -8673,14 +8686,11 @@
       const st = order.status || "Pending";
       if (st === "Delivered" || st === "Cancelled") return false;
       const sch = order.statusSchedule;
-      const rank = { Pending: 0, Accepted: 0.5, Cooking: 1, "Out for Delivery": 2, Delivered: 3, Cancelled: 99 };
+      const rank = { Pending: 0, Accepted: 0.5, Cooking: 1, Packing: 1.5, "Ready for Pickup": 2, "Out for Delivery": 3, Delivered: 4, Cancelled: 99 };
       const curRank = rank[st] ?? 0;
+      if (curRank > rank.Packing) return false; // Later transitions remain server-authoritative.
       let nextStatus = st;
-      if (sch.deliveredAt && nowMs >= new Date(sch.deliveredAt).getTime()) {
-        nextStatus = "Delivered";
-      } else if (sch.outForDeliveryAt && nowMs >= new Date(sch.outForDeliveryAt).getTime() && curRank < 2) {
-        nextStatus = "Out for Delivery";
-      } else if (sch.cookingAt && nowMs >= new Date(sch.cookingAt).getTime() && curRank < 1) {
+      if (sch.cookingAt && nowMs >= new Date(sch.cookingAt).getTime() && curRank < rank.Cooking) {
         nextStatus = "Cooking";
       }
       if (nextStatus !== st) {
@@ -9585,6 +9595,17 @@
       if (filledBody) filledBody.classList.remove("hidden");
 
       const isHi = state.lang === "hi";
+      const areaSelect = document.getElementById("checkoutVillageSelect");
+      if (areaSelect) {
+        const villages = state.bazaarData?.villages?.length ? state.bazaarData.villages : state.marketplace?.villages || [];
+        const prior = areaSelect.value || state.checkoutDeliveryVillageId || "";
+        const fallbackVillage = cartShopMeta?.villageId || state.settings.villageId || state.selectedVillageId || "";
+        areaSelect.innerHTML = '<option value="">क्षेत्र चुनें</option>' + villages.map(v => `<option value="${escapeHtml(v._id)}">${escapeHtml(isHi ? v.nameHi : v.nameEn)}${v.serviceRadiusKm ? ` · ${Number(v.serviceRadiusKm)} km` : ""}</option>`).join("");
+        const preferred = villages.some(v => String(v._id) === String(prior)) ? prior : fallbackVillage;
+        if (preferred && villages.some(v => String(v._id) === String(preferred))) areaSelect.value = String(preferred);
+        state.checkoutDeliveryVillageId = areaSelect.value;
+        areaSelect.onchange = () => { state.checkoutDeliveryVillageId = areaSelect.value; };
+      }
       const checkoutShopType = String(cartShopMeta?.shopType || state.settings.shopType || "").toUpperCase();
       const noteLabel = document.getElementById("lblCustNote");
       if (noteLabel) noteLabel.textContent = checkoutShopType === "FOOD_BAKERY"
@@ -10137,12 +10158,9 @@
       if (vendorLoginLbl) vendorLoginLbl.textContent = isHi ? "दुकानदार लॉगिन" : "Vendor Login";
       if (typeof updateAppDownloadLabels === "function") updateAppDownloadLabels();
       if (countPill) {
-        if (totalShops > 1) {
-          countPill.textContent = `${totalShops}`;
-          countPill.classList.remove("hidden");
-        } else {
-          countPill.classList.add("hidden");
-        }
+        const countLabel = totalShops > 1 ? String(totalShops) : "";
+        countPill.textContent = countLabel;
+        countPill.classList.toggle("hidden", !countLabel);
       }
     }
 
@@ -11305,6 +11323,7 @@
             phone: cleanPhone,
             address,
             customerNote,
+            deliveryVillageId: document.getElementById("checkoutVillageSelect")?.value || undefined,
             savedAddressId: selectedSavedAddressId || undefined,
             useLastDeliveredLocation: Boolean(useLastDeliveredLocation),
             saveAddressLabel: state.gps && !state.gps.savedLocation ? (document.getElementById("saveNewAddressLabel")?.value || "").trim() : "",
@@ -11675,7 +11694,8 @@
       const headerTitle = document.getElementById("adminHeaderTitle");
       const networkTabBtn = document.getElementById("tabBtnNetwork");
       document.querySelector('[data-admin-tab="customers"]')?.classList.toggle("hidden", !isSuper);
-      document.querySelector('[data-admin-tab="ads"]')?.classList.toggle("hidden", !isSuper);
+      document.querySelector('[data-admin-tab="ads"]')?.classList.toggle("hidden", !isSuper || state.adminRole === "VENDOR");
+      document.getElementById("adminTabAds")?.classList.toggle("hidden", !isSuper || state.adminRole === "VENDOR");
       const switcherBar = document.getElementById("superShopSwitcherBar");
       const walletBanner = document.getElementById("vendorWalletBanner");
 
@@ -12046,7 +12066,7 @@
 
     function adShopName(shop) { return (state.lang === "hi" ? shop.nameHi : shop.nameEn) || shop.nameHi || shop.nameEn || shop.slug || "Shop"; }
     function adDateInputValue(value) {
-      const d = value ? new Date(value) : new Date(Date.now() + 3600000);
+      const d = value ? new Date(value) : new Date();
       return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     }
     function selectedAdShop() { return document.getElementById("adShopId")?.value || ""; }
@@ -16612,9 +16632,10 @@
             (v) => `<div class="rounded-xl border ${v.isActive ? "border-slate-200 bg-slate-50" : "border-red-200 bg-red-50/50"} p-3 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">📍 ${escapeHtml(v.nameHi)} <span class="text-slate-400 font-semibold">(${escapeHtml(v.nameEn)})</span></div>
-                <div class="text-[10px] font-semibold text-slate-500">🏪 ${v.shopCount || 0} दुकानें${v.district ? ` • ${escapeHtml(v.district)}` : ""}${v.pincode ? ` (${escapeHtml(v.pincode)})` : ""}</div>
+                <div class="text-[10px] font-semibold text-slate-500">🏪 ${v.shopCount || 0} दुकानें${v.district ? ` • ${escapeHtml(v.district)}` : ""}${v.pincode ? ` (${escapeHtml(v.pincode)})` : ""} · 🚚 ${Number(v.serviceRadiusKm || 4)} km${v.centerLat != null && v.centerLng != null && Number.isFinite(Number(v.centerLat)) && Number.isFinite(Number(v.centerLng)) ? " · GPS सेट" : " · पुराना क्षेत्र"}</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-edit-village="${escapeHtml(v._id)}" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">एडिट</button>
                 <button type="button" data-toggle-village="${escapeHtml(v._id)}" data-v-active="${v.isActive ? "1" : "0"}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${
                   v.isActive ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
                 }">${v.isActive ? "चालू" : "बंद"}</button>
@@ -16628,6 +16649,19 @@
           )
           .join("");
 
+        vList.querySelectorAll("[data-edit-village]").forEach((btn) => btn.addEventListener("click", async () => {
+          const village = villages.find(v => String(v._id) === String(btn.dataset.editVillage));
+          if (!village) return;
+          const coordinates = prompt("Google Maps का पूरा URL या lat, lng coordinates दें (maps.app.goo.gl short link नहीं):", village.centerLat != null && village.centerLng != null && Number.isFinite(Number(village.centerLat)) && Number.isFinite(Number(village.centerLng)) ? `${village.centerLat}, ${village.centerLng}` : "");
+          if (coordinates === null) return;
+          const radius = prompt("डिलीवरी दायरा किलोमीटर में (कम से कम 0.5):", String(village.serviceRadiusKm || 4));
+          if (radius === null) return;
+          try {
+            await apiFetch(`/api/super/villages/${village._id}`, { method: "PUT", body: JSON.stringify({ coordinates, serviceRadiusKm: Number(radius) }) }, true);
+            await refreshAdminData(false);
+            showToast("गाँव की GPS सेवा-सीमा अपडेट हुई।", "info");
+          } catch (err) { showToast(err.message, true); }
+        }));
         vList.querySelectorAll("[data-toggle-village]").forEach((btn) =>
           btn.addEventListener("click", async () => {
             try {
@@ -16993,6 +17027,9 @@
       document.getElementById("esNameHi").value = shop.nameHi || "";
       document.getElementById("esNameEn").value = shop.nameEn || "";
       document.getElementById("esPlatformFee").value = Number(shop.platformFeePerOrder ?? 5);
+      document.getElementById("esUseCustomCustomerBilling").checked = Boolean(shop.useCustomCustomerBilling);
+      document.getElementById("esCustomDeliveryFee").value = Number(shop.customDeliveryFee || 0);
+      document.getElementById("esCustomPlatformFee").value = Number(shop.customPlatformFee || 0);
       renderOrderFeeBandRows("esFeeBandsRows", shop.orderFeeBands || []);
       document.getElementById("esWalletMinLimit").value = Number(shop.walletMinLimit ?? 0);
       document.getElementById("esMinOrderAmount").value = Number(shop.minOrderAmount ?? 0);
@@ -17104,6 +17141,9 @@
             nameEn: document.getElementById("svNameEn").value.trim(),
             district: document.getElementById("svDistrict").value.trim(),
             pincode: document.getElementById("svPincode").value.trim(),
+            coordinates: document.getElementById("svCoordinates").value.trim(),
+            serviceRadiusKm: Number(document.getElementById("svServiceRadiusKm").value || 4),
+            isActive: document.getElementById("svIsActive").checked,
           }),
         }, true);
         e.target.reset();
@@ -17214,6 +17254,9 @@
             password: document.getElementById("ssPassword").value.trim(),
             platformFeePerOrder: Number(document.getElementById("ssPlatformFee").value),
             orderFeeBands: collectOrderFeeBands("ssFeeBandsRows"),
+            useCustomCustomerBilling: document.getElementById("ssUseCustomCustomerBilling").checked,
+            customDeliveryFee: Number(document.getElementById("ssCustomDeliveryFee").value || 0),
+            customPlatformFee: Number(document.getElementById("ssCustomPlatformFee").value || 0),
             openingWalletBalance: 0,
             walletMinLimit: Number(document.getElementById("ssWalletMinLimit").value),
             minOrderAmount: Math.max(0, Number(document.getElementById("ssMinOrder").value || 0)),
@@ -17433,6 +17476,9 @@
         nameEn: document.getElementById("esNameEn").value.trim(),
         platformFeePerOrder: Number(document.getElementById("esPlatformFee").value),
         orderFeeBands: collectOrderFeeBands("esFeeBandsRows"),
+        useCustomCustomerBilling: document.getElementById("esUseCustomCustomerBilling").checked,
+        customDeliveryFee: Number(document.getElementById("esCustomDeliveryFee").value || 0),
+        customPlatformFee: Number(document.getElementById("esCustomPlatformFee").value || 0),
         walletMinLimit: Number(document.getElementById("esWalletMinLimit").value),
         minOrderAmount: Math.max(0, Number(document.getElementById("esMinOrderAmount").value || 0)),
         ownerName: document.getElementById("esOwnerName").value.trim(),
@@ -19714,5 +19760,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b0ac171f84f321',t:'MTc5NzQ1NTM5OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b0ac171f84f321',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
