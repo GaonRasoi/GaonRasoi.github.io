@@ -12516,6 +12516,18 @@
         .map((ord) => {
           const isBlocked = state.adminBlockedSet.has(ord.phone);
           const hasGps = ord.gpsLocation && ord.gpsLocation.mapLink && ord.gpsLocation.mapLink.startsWith("https://maps.google.com/");
+          const areaSnapshot = ord.deliveryAreaSnapshot || null;
+          const areaName = areaSnapshot ? (state.lang === "hi" ? (areaSnapshot.nameHi || areaSnapshot.nameEn) : (areaSnapshot.nameEn || areaSnapshot.nameHi)) : "";
+          const areaDistanceMeters = areaSnapshot && areaSnapshot.distanceMeters !== null && areaSnapshot.distanceMeters !== undefined && Number.isFinite(Number(areaSnapshot.distanceMeters)) && Number(areaSnapshot.distanceMeters) >= 0
+            ? Math.round(Number(areaSnapshot.distanceMeters)) : null;
+          const areaDistanceLabel = areaDistanceMeters === null ? "" : areaDistanceMeters >= 1000
+            ? (state.lang === "hi" ? `${(areaDistanceMeters / 1000).toFixed(areaDistanceMeters % 1000 === 0 ? 0 : 2)} किमी (${areaDistanceMeters.toLocaleString("en-IN")} मीटर)` : `${(areaDistanceMeters / 1000).toFixed(areaDistanceMeters % 1000 === 0 ? 0 : 2)} km (${areaDistanceMeters.toLocaleString("en-IN")} m)`)
+            : (state.lang === "hi" ? `${areaDistanceMeters.toLocaleString("en-IN")} मीटर` : `${areaDistanceMeters.toLocaleString("en-IN")} m`);
+          const areaRadiusKm = areaSnapshot && areaSnapshot.serviceRadiusKm !== null && areaSnapshot.serviceRadiusKm !== undefined && Number.isFinite(Number(areaSnapshot.serviceRadiusKm))
+            ? Number(areaSnapshot.serviceRadiusKm) : null;
+          const areaDistanceHtml = areaSnapshot && (areaName || areaDistanceMeters !== null)
+            ? `<div class="mt-1 rounded-lg border border-blue-100 bg-blue-50 px-2 py-1.5 text-[11px] font-bold text-blue-900"><span>${state.lang === "hi" ? "🗺️ चुना क्षेत्र:" : "🗺️ Selected area:"}</span> ${escapeHtml(areaName || (state.lang === "hi" ? "डिलीवरी क्षेत्र" : "Delivery area"))}${areaDistanceMeters !== null ? `<div class="mt-0.5">${state.lang === "hi" ? "क्षेत्र के केंद्र से सीधी दूरी:" : "Straight-line distance from area center:"} <span class="font-extrabold">${escapeHtml(areaDistanceLabel)}</span>${areaRadiusKm !== null ? ` <span class="font-semibold text-blue-800">· ${state.lang === "hi" ? "सेवा सीमा" : "Service radius"}: ${areaRadiusKm} km</span>` : ""}</div>` : `<div class="mt-0.5 font-semibold">${state.lang === "hi" ? "क्षेत्र का केंद्र सेट नहीं है; दूरी उपलब्ध नहीं।" : "Area center is not configured; distance unavailable."}</div>`}<div class="text-[10px] font-medium text-blue-800">${state.lang === "hi" ? `लगभग सीधी नक्शा-दूरी; GPS सटीकता ±${ord.gpsLocation?.accuracy !== null && ord.gpsLocation?.accuracy !== undefined && Number.isFinite(Number(ord.gpsLocation.accuracy)) ? Math.round(Number(ord.gpsLocation.accuracy)) : "?"} मीटर; सड़क की दूरी अलग हो सकती है।` : `Approximate straight-line map distance; GPS accuracy ±${ord.gpsLocation?.accuracy !== null && ord.gpsLocation?.accuracy !== undefined && Number.isFinite(Number(ord.gpsLocation.accuracy)) ? Math.round(Number(ord.gpsLocation.accuracy)) : "?"} m; road distance may differ.`}</div></div>`
+            : "";
           const mins = getElapsedMinutes(ord.createdAt);
           const isActive = ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(ord.status);
           const timerClass =
@@ -12620,6 +12632,7 @@
               <div class="space-y-1">
                 <div class="font-bold text-slate-900">👤 ${escapeHtml(ord.customerName)}</div>
                 <div class="${isMaskedPending ? "text-amber-800 font-bold" : "text-slate-600"}">🏠 ${escapeHtml(ord.address)}</div>
+                ${areaDistanceHtml}
                 ${ord.customerNote ? `<div class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">📝 ${escapeHtml(ord.customerNote)}</div>` : ""}
               </div>
               <div class="flex flex-wrap sm:justify-end items-center gap-1.5">
