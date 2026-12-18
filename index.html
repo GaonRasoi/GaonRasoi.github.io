@@ -1291,8 +1291,8 @@
             <div id="trackLookupTitle" class="text-xs font-extrabold text-slate-800">🔍 मोबाइल नंबर से अपने सभी ऑर्डर देखें</div>
             <input id="trackLookupPhone" type="tel" inputmode="numeric" required maxlength="14" placeholder="10 अंकों का मोबाइल नंबर *" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
             <input id="trackLookupOrderNum" type="text" maxlength="24" placeholder="ऑर्डर नंबर (वैकल्पिक, जैसे GR-19462443)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm uppercase" />
-            <input id="trackLookupPin" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4-अंकों का ऑर्डर पासकोड 🔑" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold tracking-[0.3em]" />
-            <p id="trackLookupPinHint" class="text-[11px] text-slate-500">पासकोड भूल गए? दुकानदार से रीसेट कराएँ — Admin &gt; ग्राहक में बदला जा सकता है।</p>
+            <input id="trackLookupPin" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4-अंकों का ऑर्डर पासकोड 🔑" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold tracking-[0.3em] placeholder:tracking-normal" />
+            <p id="trackLookupPinHint" class="text-[11px] text-slate-500">पासकोड भूल गए? सहायता के लिए दुकानदार या ग्राहक सहायता से संपर्क करें।</p>
             <p id="trackLookupPinNeeded" class="hidden text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-2">🔒 इस नंबर की हिस्ट्री देखने के लिए अपना 4-अंकों का ऑर्डर पासकोड डालें।</p>
             <p id="trackLookupError" class="hidden text-xs font-semibold text-red-600"></p>
             <div class="flex items-center gap-2">
@@ -3178,7 +3178,7 @@
         errPinRequired: "🔑 अपने नंबर की सुरक्षा के लिए 4-अंकों का ऑर्डर पासकोड लिखें।",
         trackPinPh: "अपना 4-अंकों का पासकोड डालें",
         trackPinNewPh: "नया 4-अंकों का पासकोड बनाएँ 🔑",
-        pinForgotHint: "पासकोड भूल गए? दुकानदार से रीसेट कराएँ — Admin > ग्राहक में बदला जा सकता है।",
+        pinForgotHint: "पासकोड भूल गए? सहायता के लिए दुकानदार या ग्राहक सहायता से संपर्क करें।",
         pinNeededMsg: "🔒 इस नंबर की हिस्ट्री देखने के लिए 4-अंकों का पासकोड डालें।",
         changePinBtn: "पासकोड बदलें",
         oldPinPh: "पुराना पासकोड",
@@ -3576,7 +3576,7 @@
         errPinRequired: "🔑 A 4-digit passcode is required to protect this phone number.",
         trackPinPh: "Enter your 4-digit passcode",
         trackPinNewPh: "Create new 4-digit passcode 🔑",
-        pinForgotHint: "Forgot passcode? Ask the shopkeeper to reset it in Admin > Customers.",
+        pinForgotHint: "Forgot your passcode? Contact the shopkeeper or customer support for help.",
         pinNeededMsg: "🔒 Enter your 4-digit passcode to view order history.",
         changePinBtn: "Change Passcode",
         oldPinPh: "Old Passcode",
@@ -6805,7 +6805,19 @@
       document.getElementById("emptyCartBrowseBtnText").textContent = t("emptyCartBrowseBtn");
       document.getElementById("checkoutViewOrderBtnText").textContent = t("checkoutViewOrderBtn");
       document.getElementById("orderTrackEmptyMsg").textContent = t("orderTrackEmptyMsg");
-      document.getElementById("orderTrackEmptySub").textContent = t("orderTrackEmptySub");
+      const isLoggedIn = Boolean(getCustomerSessionToken());
+      const orderTrackEmptySub = document.getElementById("orderTrackEmptySub");
+      if (orderTrackEmptySub) {
+        orderTrackEmptySub.textContent = isLoggedIn
+          ? (state.lang === "hi"
+              ? "ऑर्डर करते ही आपके सभी सक्रिय व पुराने ऑर्डर यहाँ दिख जाएँगे।"
+              : "Your active and past orders will appear here as soon as you place an order.")
+          : t("orderTrackEmptySub");
+      }
+      const trackLookupForm = document.getElementById("trackLookupForm");
+      if (trackLookupForm) trackLookupForm.classList.toggle("hidden", isLoggedIn);
+      const pinNeededForEmptyState = document.getElementById("trackLookupPinNeeded");
+      if (isLoggedIn && pinNeededForEmptyState) pinNeededForEmptyState.classList.add("hidden");
       document.getElementById("trackLookupTitle").textContent = t("trackLookupTitle");
       document.getElementById("trackLookupOrderNum").placeholder = t("trackLookupOrderPh");
       document.getElementById("trackLookupPhone").placeholder = t("trackLookupPhonePh");
@@ -6848,9 +6860,12 @@
       document.getElementById("lblCustPin").textContent = t("lblCustPin");
       document.getElementById("custPinHint").textContent = t("custPinHintNew");
       document.getElementById("custPinVerifiedBox").textContent = t("custPinVerified");
-      document.getElementById("trackLookupPin").placeholder = t("trackPinPh");
-      document.getElementById("trackLookupPinHint").textContent = t("pinForgotHint");
-      document.getElementById("trackLookupPinNeeded").textContent = t("pinNeededMsg");
+      const trackLookupPin = document.getElementById("trackLookupPin");
+      if (trackLookupPin) trackLookupPin.placeholder = t("trackPinPh");
+      const trackLookupPinHint = document.getElementById("trackLookupPinHint");
+      if (trackLookupPinHint) trackLookupPinHint.textContent = t("pinForgotHint");
+      const trackLookupPinNeeded = document.getElementById("trackLookupPinNeeded");
+      if (trackLookupPinNeeded) trackLookupPinNeeded.textContent = t("pinNeededMsg");
       document.getElementById("changePinToggleText").textContent = t("changePinBtn");
       document.getElementById("changeOldPin").placeholder = t("oldPinPh");
       document.getElementById("changeNewPin").placeholder = t("newPinPh");
@@ -9253,10 +9268,21 @@
         if (lookupCancelBtn) lookupCancelBtn.classList.toggle("hidden", orders.length === 0);
         const emptyHdr = document.getElementById("orderTrackEmptyHeader");
         if (emptyHdr) emptyHdr.classList.toggle("hidden", orders.length > 0);
+        const isLoggedIn = Boolean(getCustomerSessionToken());
+        const emptySub = document.getElementById("orderTrackEmptySub");
+        if (emptySub) {
+          emptySub.textContent = isLoggedIn
+            ? (state.lang === "hi"
+                ? "ऑर्डर करते ही आपके सभी सक्रिय व पुराने ऑर्डर यहाँ दिख जाएँगे।"
+                : "Your active and past orders will appear here as soon as you place an order.")
+            : t("orderTrackEmptySub");
+        }
+        const lookupForm = document.getElementById("trackLookupForm");
+        if (lookupForm) lookupForm.classList.toggle("hidden", isLoggedIn);
         const pinNeededBox = document.getElementById("trackLookupPinNeeded");
-        if (pinNeededBox) pinNeededBox.classList.toggle("hidden", !state.needsPin);
+        if (pinNeededBox) pinNeededBox.classList.toggle("hidden", isLoggedIn || !state.needsPin);
         const trackPinInput = document.getElementById("trackLookupPin");
-        if (trackPinInput) {
+        if (!isLoggedIn && trackPinInput) {
           trackPinInput.placeholder = state.pinHasPin ? t("trackPinPh") : t("trackPinNewPh");
         }
         if (state.customerPhone) {
@@ -15185,13 +15211,18 @@
       const menuEl = document.getElementById("menuGrid");
       if (menuEl) menuEl.scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    document.getElementById("trackLookupForm").addEventListener("submit", async (e) => {
+    const trackLookupForm = document.getElementById("trackLookupForm");
+    if (trackLookupForm) trackLookupForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const errEl = document.getElementById("trackLookupError");
       const submitBtn = document.getElementById("trackLookupSubmitBtn");
-      const orderNum = (document.getElementById("trackLookupOrderNum").value || "").trim().toUpperCase();
-      const cleanPhone = normalizeIndianPhone(document.getElementById("trackLookupPhone").value);
+      const orderNumEl = document.getElementById("trackLookupOrderNum");
+      const phoneEl = document.getElementById("trackLookupPhone");
+      const pinInputEl = document.getElementById("trackLookupPin");
+      const orderNum = (orderNumEl?.value || "").trim().toUpperCase();
+      const cleanPhone = normalizeIndianPhone(phoneEl?.value || "");
       const pinNeededEl = document.getElementById("trackLookupPinNeeded");
+      if (!errEl || !submitBtn || !orderNumEl || !phoneEl) return;
       errEl.classList.add("hidden");
       if (pinNeededEl) pinNeededEl.classList.add("hidden");
       if (!cleanPhone) {
@@ -15199,7 +15230,7 @@
         errEl.classList.remove("hidden");
         return;
       }
-      const rawPin = ((document.getElementById("trackLookupPin") || {}).value || "").replace(/\D/g, "");
+      const rawPin = (pinInputEl?.value || "").replace(/\D/g, "");
       if (rawPin) {
         if (!/^\d{4}$/.test(rawPin)) {
           errEl.textContent = t("errInvalidPin");
@@ -19948,5 +19979,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bc173c895bfc34',t:'MTc5NzU3NTEzMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bc173c895bfc34',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
