@@ -2368,14 +2368,11 @@
         <input id="moNote" type="text" placeholder="रसोई नोट (जैसे: कम मिर्च)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         <div class="grid grid-cols-2 gap-2.5">
           <input id="moDelivery" type="text" value="" readonly aria-label="Billing band से गणना होगी" placeholder="कुल/छूट के बाद billing band से गणना" class="rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm" />
-          <select id="moStatus" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white">
-            <option value="Accepted">Accepted (स्वीकार किया गया)</option>
-            <option value="Cooking">Cooking</option>
-            <option value="Pending">Pending</option>
-            <option value="Out for Delivery">Out for Delivery</option>
-            <option value="Delivered">Delivered</option>
+          <select id="moStatus" disabled aria-describedby="moStatusHelp" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-100 text-slate-700">
+            <option value="Pending" selected>Pending (पहले समीक्षा करें)</option>
           </select>
         </div>
+        <p id="moStatusHelp" class="-mt-1 text-[11px] font-semibold text-slate-600">फ़ोन / वॉक-इन ऑर्डर पहले Pending बनेगा। ऑर्डर सूची से Accept करने के बाद ही आगे बढ़ाएँ।</p>
         <div id="moPickItemsLbl" class="text-xs font-bold text-slate-600 pt-1">आइटम चुनें:</div>
         <div id="moItemsPicker" class="space-y-1.5 max-h-48 overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50"></div>
         <button id="moSaveBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
@@ -8714,7 +8711,7 @@
       if ((st === "Pending" || st === "Accepted") && sch.cookingAt) {
         targets.push({ ts: new Date(sch.cookingAt).getTime(), stage: "Cooking" });
       }
-      if ((st === "Pending" || st === "Accepted" || st === "Cooking") && sch.outForDeliveryAt) {
+      if ((st === "Pending" || st === "Accepted" || st === "Cooking" || st === "Packing" || st === "Ready for Pickup") && sch.outForDeliveryAt) {
         targets.push({ ts: new Date(sch.outForDeliveryAt).getTime(), stage: "Out for Delivery" });
       }
       if (sch.deliveredAt) {
@@ -12453,6 +12450,8 @@
         Pending: "bg-amber-100 text-amber-800",
         Accepted: "bg-teal-100 text-teal-800",
         Cooking: "bg-blue-100 text-blue-800",
+        Packing: "bg-orange-100 text-orange-800",
+        "Ready for Pickup": "bg-cyan-100 text-cyan-800",
         "Out for Delivery": "bg-purple-100 text-purple-800",
         Delivered: "bg-emerald-100 text-emerald-800",
         Cancelled: "bg-red-100 text-red-800",
@@ -12492,7 +12491,7 @@
           let cancelWindowBadge = "";
           if (ord.status === "Cancelled" && ord.cancelledBy === "Customer") {
             cancelWindowBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-red-100 text-red-700">❌ Customer Cancelled (&lt;5m)</span>`;
-          } else if (["Pending", "Accepted", "Cooking"].includes(ord.status) && cancelRemSec > 0) {
+          } else if (["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup"].includes(ord.status) && cancelRemSec > 0) {
             cancelWindowBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">⏳ Cancel Window: ${Math.ceil(cancelRemSec / 60)}m</span>`;
           } else if (isActive) {
             cancelWindowBadge = `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800">🔒 Cancel Locked</span>`;
@@ -12655,7 +12654,7 @@
                         </select>`;
                       })()}
                       ${
-                        state.adminRole !== "SUPER_ADMIN" && ["Accepted", "Cooking", "Packing", "Ready for Pickup"].includes(ord.status)
+                        ["Accepted", "Cooking", "Packing", "Ready for Pickup"].includes(ord.status)
                           ? `<button type="button" data-send-to-rider="${ord._id}" class="px-3 py-1.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white text-xs font-extrabold">🛵 ${ord.assignedRider?.riderId ? (state.lang === "hi" ? "असाइन राइडर को अलर्ट करें" : "Alert Assigned Rider") : (state.lang === "hi" ? "ज़ोन पूल राइडर्स को भेजें" : "Broadcast to Zone Pool")}</button>`
                           : ""
                       }
@@ -19861,6 +19860,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6b7e863fe1bad7b',t:'MTc5NzUzMTI2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6b7e863fe1bad7b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
