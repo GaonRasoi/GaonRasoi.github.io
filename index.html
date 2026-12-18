@@ -1385,7 +1385,7 @@
           </div>
           <button id="closeLegalPageBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
         </div>
-        <div id="legalPageTabs" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        <div id="legalPageTabs" class="flex gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5"></div>
       </div>
 
       <div id="legalPageBody" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1 min-h-0 overscroll-contain text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
@@ -3044,7 +3044,7 @@
         orderDeliveredTimerDone: "✅ ऑर्डर डिलीवर हो चुका है",
         stepPending: "ऑर्डर मिला",
         stepAccepted: "स्वीकार",
-        stepCooking: "पैक/तैयार",
+        stepCooking: "बन/पैक हो रहा है",
         stepOut: "रास्ते में",
         stepDelivered: "पहुँच गया",
         schedHeading: "⏱️ शेड्यूल टाइमर (Admin ऑटो-अपडेट)",
@@ -3442,7 +3442,7 @@
         orderDeliveredTimerDone: "✅ Order Delivered",
         stepPending: "Placed",
         stepAccepted: "Accepted",
-        stepCooking: "Packing",
+        stepCooking: "Preparing/Packing",
         stepOut: "On the Way",
         stepDelivered: "Delivered",
         schedHeading: "⏱️ Scheduled Status Timer (Auto-Advance)",
@@ -15748,7 +15748,7 @@
         const low = Number.isFinite(Number(band.minSubtotal)) ? Number(band.minSubtotal) : "—";
         const high = Number.isFinite(Number(band.maxSubtotal)) ? Number(band.maxSubtotal) : "—";
         return `<span>₹${low}–₹${high}: ${bandFees}</span>`;
-      }).filter(Boolean).join("");
+      }).filter(Boolean).join(" | ");
       const legalFeeRuleHi = legalFeeScheduleHtml
         ? `लागू शुल्क चुनी हुई दुकान के live billing slab के अनुसार हैं; मौजूदा स्लैब: ${legalFeeScheduleHtml}। अंतिम लागू रकम checkout bill में देखें।`
         : `लागू शुल्क चुनी हुई दुकान की live billing settings के अनुसार होंगे; अंतिम मदवार रकम checkout bill में देखें।`;
@@ -19978,6 +19978,6 @@
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bf6b4f4a8f91a4',t:'MTc5NzYxMDAzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bf6b4f4a8f91a4',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
