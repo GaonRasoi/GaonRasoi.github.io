@@ -851,7 +851,7 @@
           </button>
           <button id="footerRiderLoginBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-800 text-[11px] font-bold transition">
             <span>🛵</span>
-            <span>रायडर लॉगिन</span>
+            <span>राइडर लॉगिन</span>
           </button>
         </div>
       </div>
@@ -1457,7 +1457,7 @@
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200">
         <button id="loginModeSuperBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-slate-900 text-white shadow-sm transition">👑 सुपर एडमिन</button>
         <button id="loginModeVendorBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🏪 दुकानदार</button>
-        <button id="loginModeRiderBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🛵 रायडर</button>
+        <button id="loginModeRiderBtn" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition">🛵 राइडर</button>
       </div>
       <p id="adminLoginDesc" class="text-xs text-slate-500">डैशबोर्ड खोलने के लिए सुपर एडमिन पासवर्ड दर्ज करें।</p>
       <form id="adminLoginForm" class="space-y-3">
@@ -1466,7 +1466,7 @@
           <input id="vendorPhoneInput" type="tel" inputmode="numeric" maxlength="13" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="9876543210" />
         </div>
         <div id="riderUserWrap" class="hidden">
-          <label id="riderUserLabel" class="block text-[11px] font-bold text-slate-600 mb-1">रायडर यूज़रनेम</label>
+          <label id="riderUserLabel" class="block text-[11px] font-bold text-slate-600 mb-1">राइडर यूज़रनेम</label>
           <input id="riderUserInput" type="text" autocomplete="username" autocapitalize="none" maxlength="20" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="raju01" />
         </div>
         <div>
@@ -1566,7 +1566,7 @@
             <span id="vendorWalletBalanceText" class="text-lg sm:text-xl font-black text-emerald-400">₹0</span>
             <span id="vendorWalletStatusPill" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">✅ सक्रिय</span>
           </div>
-          <p id="vendorWalletSubText" class="text-[11px] text-slate-300">हर डिलीवर्ड ऑर्डर पर ₹5 प्लेटफॉर्म फ़ीस अपने-आप कटती है।</p>
+          <p id="vendorWalletSubText" class="text-[11px] text-slate-300">हर पात्र ऑर्डर पर दुकान की live सेटिंग के अनुसार प्लेटफ़ॉर्म फ़ीस कट सकती है।</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <button id="bannerQuickWalletBtn" type="button" class="hidden px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-sm transition active:scale-95">💰 वॉलेट अपडेट करें</button>
@@ -1649,7 +1649,7 @@
         <div id="superShopManagerSection" class="scroll-mt-44 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏪 दुकान व ₹5 प्रीपेड वॉलेट मैनेजर (सीधा रीचार्ज)</h3>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏪 दुकान व प्रीपेड वॉलेट मैनेजर (सीधा रीचार्ज)</h3>
               <p class="text-[11px] text-slate-500">हर दुकान के वॉलेट बैलेंस को तुरंत रीचार्ज/अपडेट करें — हर Delivered ऑर्डर पर तय फ़ीस ऑटो-वॉलेट से कटती है।</p>
             </div>
           </div>
@@ -1967,9 +1967,9 @@
             <input id="riderName" type="text" required placeholder="राइडर का नाम (जैसे: राजू)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <input id="riderPhone" type="tel" required maxlength="10" placeholder="10 अंकों का मोबाइल *" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             <input id="riderVehicle" type="text" placeholder="बाइक / साइकिल" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <input id="riderUsername" type="text" autocomplete="off" autocapitalize="none" maxlength="20" placeholder="रायडर लॉगिन यूज़रनेम (जैसे: raju01)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <input id="riderPassword" type="text" autocomplete="new-password" maxlength="64" placeholder="रायडर पासवर्ड (कम से कम 6)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
-            <p class="sm:col-span-4 text-[11px] text-slate-500 font-semibold">यूज़रनेम व पासवर्ड भरने पर रायडर अपने फ़ोन से लॉगिन करके सिर्फ़ अपने ऑर्डर देख पाएगा। चाहें तो बाद में भी जोड़ सकते हैं।</p>
+            <input id="riderUsername" type="text" autocomplete="off" autocapitalize="none" maxlength="20" placeholder="राइडर लॉगिन यूज़रनेम (जैसे: raju01)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="riderPassword" type="text" autocomplete="new-password" maxlength="64" placeholder="राइडर पासवर्ड (कम से कम 6)" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <p class="sm:col-span-4 text-[11px] text-slate-500 font-semibold">यूज़रनेम व पासवर्ड भरने पर राइडर अपने फ़ोन से लॉगिन करके सिर्फ़ अपने ऑर्डर देख पाएगा। चाहें तो बाद में भी जोड़ सकते हैं।</p>
             <button type="submit" class="rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs sm:text-sm font-bold py-2 px-4">
               + <span id="addRiderBtnText">राइडर जोड़ें</span>
             </button>
@@ -2192,7 +2192,7 @@
             <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" data-push-tpl="samosa" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-amber-200">🥟 गरमा-गरम समोसा</button>
-                <button type="button" data-push-tpl="freedel" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-emerald-200">🛵 कोई न्यूनतम नहीं</button>
+                <button type="button" data-push-tpl="freedel" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-emerald-200">🛵 लागू शुल्क checkout पर</button>
                 <button type="button" data-push-tpl="evening" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold text-pink-200">🍔 शाम का स्पेशल नाश्ता</button>
               </div>
               <button id="sendBroadcastPushBtn" type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs sm:text-sm font-extrabold shadow-md transition active:scale-95">
@@ -2267,8 +2267,8 @@
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
-                  <label id="lblMinOrder" class="block text-xs font-bold text-slate-700 mb-1">न्यूनतम ऑर्डर नहीं (₹0)</label>
-                  <input id="settingMinOrder" type="number" min="0" value="0" readonly required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                  <label id="lblMinOrder" class="block text-xs font-bold text-slate-700 mb-1">इस दुकान का न्यूनतम ऑर्डर</label>
+                  <input id="settingMinOrder" type="number" min="0" value="" readonly required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
                 </div>
                 <div>
                   <label id="lblSupportPhone" class="block text-xs font-bold text-slate-700 mb-1">सहायता नंबर (Call)</label>
@@ -2296,7 +2296,7 @@
                 </div>
                 <div>
                   <label id="lblAnnounceEn" class="block text-xs font-bold text-slate-700 mb-1">Announcement (English)</label>
-                  <input id="settingAnnounceEn" type="text" placeholder="e.g. Free delivery above ₹199!" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                  <input id="settingAnnounceEn" type="text" placeholder="e.g. Check current fees at checkout" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
                 </div>
               </div>
               <button id="saveSettingsBtn" type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
@@ -2637,7 +2637,7 @@
   <!-- CENTERED ANDROID APP INSTALL POPUP MODAL (Exact Screenshot Look; Android Browser Only; Day 1 + Once Every 7 Days) -->
   <div id="appInstallPopupModal" class="hidden fixed inset-0 z-[76] bg-slate-900/55 backdrop-blur-[2px] flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-labelledby="appPopupTitle">
     <div class="relative bg-white rounded-3xl max-w-[335px] w-full shadow-2xl border border-slate-100 px-6 pt-6 pb-5 animate-slide-up">
-      <button id="appPopupCloseBtn" type="button" aria-label="Close" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 font-semibold text-xl leading-none flex items-center justify-center transition">✕</button>
+      <button id="appPopupCloseBtn" type="button" aria-label="Close" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-950 shadow-sm flex items-center justify-center transition"><svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
 
       <!-- Header: Orange Bowl Icon + Title + Subtitle + Orange Divider -->
       <div class="flex items-start gap-3.5 pr-6">
@@ -2789,7 +2789,7 @@
       <div class="max-w-4xl mx-auto flex items-center justify-between gap-2 flex-wrap">
         <div class="flex items-center gap-2.5 min-w-0">
           <span class="w-9 h-9 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-600 text-white flex items-center justify-center shadow-md shadow-orange-200 shrink-0 text-lg">🛵</span>
-          <h2 id="riderHeaderTitle" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">रायडर पैनल</h2>
+          <h2 id="riderHeaderTitle" class="font-extrabold text-base sm:text-lg text-slate-900 truncate">राइडर पैनल</h2>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <!-- Rider Soundbox ON / OFF Toggle Switch -->
@@ -2823,15 +2823,15 @@
           </button>
           <button id="riderSilenceSirenBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold animate-bounce shadow">🔇 घंटी बंद</button>
           <button id="riderLangBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">🌐 EN/हिं</button>
-          <button id="riderRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-200">↻ <span id="riderRefreshText">रिफ्रेश</span></button>
-          <button id="riderLogoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">🚪 <span id="riderLogoutText">लॉगआउट</span></button>
-          <button id="riderCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold">✕ <span id="riderBackText">दुकान देखें</span></button>
+          <button id="riderRefreshBtn" type="button" aria-label="Refresh rider orders" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-slate-800 text-xs font-bold border border-orange-300 shadow-sm"><svg aria-hidden="true" class="w-4 h-4 text-orange-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M19 12a7.5 7.5 0 0 0-13.2-4.9L4 9"/><path d="M4 17v-5h5"/><path d="M5 12a7.5 7.5 0 0 0 13.2 4.9L20 15"/></svg><span id="riderRefreshText">रिफ्रेश</span></button>
+          <button id="riderLogoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm">🚪 <span id="riderLogoutText">लॉगआउट</span></button>
+          <button id="riderCloseBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm"><svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m18 6-12 12M6 6l12 12"/></svg><span id="riderBackText">दुकान देखें</span></button>
         </div>
       </div>
       <div class="max-w-4xl mx-auto mt-3 flex gap-2 overflow-x-auto no-scrollbar pb-1">
-        <button data-rider-tab="orders" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-orange-600 text-white shadow-sm">📦 <span id="riderTabOrdersText">मेरे ऑर्डर</span> <span id="riderTabOrdersCount" class="ml-1 px-1.5 rounded-full bg-white/25 text-[10px]">0</span></button>
-        <button data-rider-tab="done" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white border border-orange-100 text-slate-700">✅ <span id="riderTabDoneText">पूरे हुए</span></button>
-        <button data-rider-tab="cash" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white border border-orange-100 text-slate-700">💵 <span id="riderTabCashText">कैश हिसाब</span></button>
+        <button type="button" data-rider-tab="orders" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-orange-600 text-white shadow-sm">📦 <span id="riderTabOrdersText">मेरे ऑर्डर</span> <span id="riderTabOrdersCount" class="ml-1 px-1.5 rounded-full bg-white/25 text-[10px]">0</span></button>
+        <button type="button" data-rider-tab="done" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white border border-orange-100 text-slate-700">✅ <span id="riderTabDoneText">पूरे हुए</span></button>
+        <button type="button" data-rider-tab="cash" class="rider-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-white border border-orange-100 text-slate-700">💵 <span id="riderTabCashText">कैश हिसाब</span></button>
       </div>
     </div>
 
@@ -3003,11 +3003,11 @@
         langBtn: "EN",
         open: "खुला है",
         closed: "बंद है",
-        tagline: "बिल के लागू शुल्क checkout पर स्पष्ट दिखेंगे",
+        tagline: "लागू शुल्क checkout पर देखें",
         shopClosedBanner: "दुकान अभी बंद है। कृपया खुलने के समय पर ऑर्डर करें।",
         themeSwitched: (m) => `🎨 थीम बदली गई: ${m}`,
         themeNames: { light: "लाइट", dark: "डार्क", warm: "वॉर्म" },
-        freeDeliveryBanner: () => `बिल के लागू शुल्क checkout पर स्पष्ट दिखेंगे`,
+        freeDeliveryBanner: () => `लागू शुल्क checkout पर देखें`,
         freeDeliveryApplied: "माफ़",
         recentOrderTitle: "आपका ऑर्डर",
         orderTrackModalTitle: "📦 मेरे ऑर्डर व हिस्ट्री",
@@ -3071,10 +3071,10 @@
         catBeverages: "एनर्जी ड्रिंक / पेय",
         searchCrossCatHint: (q) => `🔎 "${q}" के परिणाम पूरे मेनू से दिखाए जा रहे हैं`,
         syncBannerTitle: "✨ 1-क्लिक पूरा मेनू साफ व अपडेट करें (Zero Duplicates)",
-        syncBannerDesc: "सभी 100 आइटम सही कीमत और फोटो के साथ एक साथ सेट करें — कोई न्यूनतम ऑर्डर या अतिरिक्त ग्राहक शुल्क नहीं।",
+        syncBannerDesc: "सभी 100 आइटम सही कीमत और फोटो के साथ एक साथ सेट करें। ग्राहक बिल के लागू शुल्क checkout पर दिखेंगे।",
         syncCleanBtn: "पूरा मेनू ऑटो-सेट करें (100)",
         syncRunning: (done, total) => `⏳ मेनू सिंक हो रहा है... (${done}/${total})`,
-        syncConfirm: "पूरा साफ़ मेनू ऑटो-सेट करें? डुप्लीकेट हटेंगे और 100 आइटम सही कीमत व फोटो के साथ सेव होंगे। ग्राहक पर कोई न्यूनतम ऑर्डर या अतिरिक्त शुल्क नहीं लगेगा।",
+        syncConfirm: "पूरा साफ़ मेनू ऑटो-सेट करें? डुप्लीकेट हटेंगे और 100 आइटम सही कीमत व फोटो के साथ सेव होंगे। लागू ग्राहक शुल्क checkout bill में दिखेंगे।",
         syncDone: (total, removed) => `✅ पूरा मेनू सिंक हो गया! ${total} साफ आइटम सेट और ${removed} डुप्लीकेट हटाए गए।`,
         dupItemError: "⚠️ यह आइटम पहले से मेनू में मौजूद है! डुप्लीकेट से बचने के लिए मौजूदा आइटम को Edit करें।",
         dupBadge: "⚠️ डुप्लीकेट",
@@ -3372,7 +3372,7 @@
         lblShopNameEn: "Shop Name (English)",
         lblDeliveryCharge: "ग्राहक बिल शुल्क Super Admin के subtotal bands से तय होंगे",
         lblFreeDeliveryAbove: "ग्राहक शुल्क Super Admin billing rules के अनुसार हैं",
-        lblMinOrder: "कोई न्यूनतम ऑर्डर नहीं",
+        lblMinOrder: "न्यूनतम ऑर्डर दुकान की सेटिंग के अनुसार",
         lblSupportPhone: "सहायता नंबर (Call)",
         lblUpiId: "दुकान UPI ID (बिल के लिए)",
         lblHoursHi: "खुलने का समय (हिंदी)",
@@ -3389,7 +3389,7 @@
           All: "सभी",
           Pending: "लंबित (Pending)",
           Accepted: "स्वीकार किया गया (Accepted)",
-          Cooking: "पैक / तैयार हो रहा है",
+          Cooking: "पक / बन रहा है",
           Packing: "पैक हो रहा है",
           "Ready for Pickup": "पिकअप के लिए तैयार",
           "Out for Delivery": "रास्ते में है",
@@ -3401,11 +3401,11 @@
         langBtn: "HI",
         open: "OPEN",
         closed: "CLOSED",
-        tagline: "Fees shown at checkout • No minimum order",
+        tagline: "Applicable fees shown at checkout",
         shopClosedBanner: "Shop is currently closed. Please order during open hours.",
         themeSwitched: (m) => `🎨 Theme switched: ${m}`,
         themeNames: { light: "Light", dark: "Dark", warm: "Warm" },
-        freeDeliveryBanner: () => "Fees shown at checkout • No minimum order",
+        freeDeliveryBanner: () => "Applicable fees shown at checkout",
         freeDeliveryApplied: "Waived",
         recentOrderTitle: "Your Order",
         orderTrackModalTitle: "📦 My Orders & History",
@@ -3469,10 +3469,10 @@
         catBeverages: "Energy & Beverages",
         searchCrossCatHint: (q) => `🔎 Showing "${q}" results across the full menu`,
         syncBannerTitle: "✨ 1-Click Clean Menu Sync (Zero Duplicates)",
-        syncBannerDesc: "Set all 100 verified menu items in one tap. No minimum order or extra customer checkout fees.",
+        syncBannerDesc: "Set all 100 verified menu items in one tap. Applicable customer fees are shown in the checkout bill.",
         syncCleanBtn: "Auto-Sync Full Menu (100)",
         syncRunning: (done, total) => `⏳ Syncing menu... (${done}/${total})`,
-        syncConfirm: "Auto-sync the full 100-item clean catalog? This removes duplicates, waives the small-cart fee above ₹199 & sets no minimum order, and applies margin-safe prices & verified photos.",
+        syncConfirm: "Auto-sync the full 100-item clean catalog? This removes duplicates and applies margin-safe prices & verified photos. Current shop minimums and billing rules remain in effect.",
         syncDone: (total, removed) => `✅ Menu synced! ${total} clean items active and ${removed} duplicates removed.`,
         dupItemError: "⚠️ This item already exists in your menu! Please edit the existing item instead of creating a duplicate.",
         dupBadge: "⚠️ Duplicate",
@@ -3770,7 +3770,7 @@
         lblShopNameEn: "Shop Name (English)",
         lblDeliveryCharge: "Customer billing bands are configured by Super Admin",
         lblFreeDeliveryAbove: "Customer fees follow the Super Admin billing rules",
-        lblMinOrder: "No minimum order",
+        lblMinOrder: "Minimum order follows this shop’s settings",
         lblSupportPhone: "Support Phone (Call)",
         lblUpiId: "Shop UPI ID (for Bills)",
         lblHoursHi: "Open Hours (Hindi)",
@@ -6763,8 +6763,7 @@
         const freePart = isHi
           ? `शुल्क checkout पर देखें`
           : `Review fees at checkout`;
-        const minPart = isHi ? "कोई न्यूनतम नहीं" : "No minimum";
-        document.getElementById("headerTagline").textContent = `${freePart} • ${minPart}${hrs ? ` • ${hrs}` : ""}`;
+        document.getElementById("headerTagline").textContent = `${freePart}${hrs ? ` • ${hrs}` : ""}`;
       }
 
       const annBanner = document.getElementById("announcementBanner");
@@ -6894,7 +6893,15 @@
       document.getElementById("adminLoginTitle").textContent = t("adminLoginTitle");
       document.getElementById("adminLoginDesc").textContent = t("adminLoginDesc");
       document.getElementById("adminLoginSubmitText").textContent = t("adminLoginBtn");
-      document.getElementById("adminHeaderTitle").textContent = t("adminHeaderTitle");
+      const adminHeaderTitle = document.getElementById("adminHeaderTitle");
+      if (state.adminRole === "VENDOR" && state.adminShopInfo) {
+        const shop = state.adminShopInfo;
+        const shopName = (state.lang === "hi" ? shop.nameHi : shop.nameEn) || shop.nameHi || shop.nameEn || "";
+        const villageName = (state.lang === "hi" ? shop.villageNameHi : shop.villageNameEn) || shop.villageNameHi || shop.villageNameEn || "";
+        adminHeaderTitle.textContent = villageName ? `${shopName} (${villageName})` : shopName;
+      } else {
+        adminHeaderTitle.textContent = t("adminHeaderTitle");
+      }
       const autoRefLbl = document.getElementById("autoRefreshLabel");
       if (autoRefLbl) autoRefLbl.textContent = state.autoRefreshEnabled ? t("autoRefreshOn") : t("autoRefreshOff");
       if (typeof syncPushButtonsUI === "function") syncPushButtonsUI();
@@ -10412,7 +10419,7 @@
                   <div class="text-[11px] font-bold text-slate-500 mt-0.5">${vName ? `📍 ${escapeHtml(vName)} • ` : ""}⏱️ ${escapeHtml(
                 s.deliveryEtaText || "20–35 min"
               )}</div>
-                  <div class="text-[11px] font-semibold text-slate-600 mt-1">🛵 ${isHi ? "लागू शुल्क व टैक्स सहित" : "Fees shown at checkout"} • ${isHi ? "कोई न्यूनतम नहीं" : "No minimum"}</div>
+                  <div class="text-[11px] font-semibold text-slate-600 mt-1">🛵 ${isHi ? "लागू शुल्क checkout पर" : "Applicable fees at checkout"}</div>
                 </div>
                 <button type="button" data-dir-shop="${escapeHtml(String(s._id))}" class="w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">
                   ${isHi ? "पूरी दुकान देखें →" : "Visit Shop →"}
@@ -11536,7 +11543,7 @@
       }
       if (title) {
         title.textContent = isRider
-          ? (isHi ? "🛵 रायडर लॉगिन" : "🛵 Rider Login")
+          ? (isHi ? "🛵 राइडर लॉगिन" : "🛵 Rider Login")
           : isVendor
           ? (isHi ? "🏪 दुकानदार लॉगिन" : "🏪 Shop Vendor Login")
           : (isHi ? "👑 सुपर एडमिन लॉगिन" : "👑 Super Admin Login");
@@ -11545,7 +11552,7 @@
         desc.textContent = isRider
           ? (isHi ? "दुकानदार से मिला यूज़रनेम और पासवर्ड डालिए। आपको सिर्फ़ अपने ऑर्डर दिखेंगे।" : "Enter the username and password given by your shopkeeper. You will see only your own orders.")
           : isVendor
-          ? (isHi ? "अपनी दुकान के ऑर्डर, मेनू और ₹5 वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।" : "Enter your registered shop mobile number and password to manage your shop & wallet.")
+          ? (isHi ? "अपनी दुकान के ऑर्डर, मेनू और वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।" : "Enter your registered shop mobile number and password to manage your shop and wallet.")
           : (isHi ? "पूरे नेटवर्क (गाँव, दुकानें व वॉलेट) और एडमिन पैनल के लिए सुपर एडमिन पासवर्ड दर्ज करें।" : "Enter Super Admin password to manage all villages, shops, wallets & orders.");
       }
       const errEl = document.getElementById("adminLoginError");
@@ -11597,7 +11604,7 @@
       try {
         if (state.loginIsRider) {
           const riderUser = document.getElementById("riderUserInput").value.trim();
-          if (!window.grRider) throw new Error(state.lang === "hi" ? "रायडर पैनल लोड नहीं हुआ, पेज रिफ्रेश करें।" : "Rider panel not loaded, please refresh the page.");
+          if (!window.grRider) throw new Error(state.lang === "hi" ? "राइडर पैनल लोड नहीं हुआ, पेज रिफ्रेश करें।" : "Rider panel not loaded, please refresh the page.");
           await window.grRider.login(riderUser, pwd);
           document.getElementById("adminLoginModal").classList.add("hidden");
           document.getElementById("adminPasswordInput").value = "";
@@ -12556,7 +12563,7 @@
                       : ord.unreachableDispute && ord.unreachableDispute.status === "CUSTOMER_DENIED"
                       ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-red-600 text-white">⚠️ ग्राहक ने पुष्टि की: वह दरवाज़े पर मौजूद है / खाना मिल चुका!</span>`
                       : ord.unreachableDispute && ord.unreachableDispute.status === "REFUNDED"
-                      ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-900">↩️ ग्राहक अनुपलब्ध — ₹5 फ़ीस वापस + नंबर 30 दिन ब्लॉक</span>`
+                      ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-900">↩️ ग्राहक अनुपलब्ध — ₹${Number(ord.platformFee || 0)} फ़ीस वापस + नंबर 30 दिन ब्लॉक</span>`
                       : ord.unreachableDispute && ord.unreachableDispute.status === "PENDING_SUPER"
                       ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-indigo-100 text-indigo-900">⏳ अनुपलब्धता दावा Super Admin समीक्षा में</span>`
                       : ""
@@ -12684,7 +12691,7 @@
                         ord.deliveryCodeBlocked
                           ? `<span class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-extrabold">🔒 गलत PIN बहुत बार — Super Admin से संपर्क करें</span>`
                           : ord.deliveryCodeLockedUntil && new Date(ord.deliveryCodeLockedUntil).getTime() > Date.now() - (state.clockOffsetMs || 0)
-                          ? `<span class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">⏳ रायडर का कोड 15 मिनट के लिए बंद (गलत कोड)</span>`
+                          ? `<span class="px-2 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-extrabold">⏳ राइडर का कोड 15 मिनट के लिए बंद (गलत कोड)</span>`
                           : ""
                       }
                       ${
@@ -13064,6 +13071,7 @@
         : `${state.brand?.brandNameEn || "HaatLo"} Bazaar`;
       const safeOrderId = escapeHtml(String(ord._id || ord.orderNumber || "rcpt").replace(/[^a-zA-Z0-9_-]/g, ""));
       const patternId = `grWmPattern_${safeOrderId}`;
+      const isCancelledReceipt = String(ord.status || "").toLowerCase() === "cancelled";
       const sealFontSize = shopName.length > 12 ? 12.5 : 15.5;
       const rows = (ord.items || [])
         .map(
@@ -13084,6 +13092,7 @@
 
       document.getElementById("receiptPrintArea").innerHTML = `
         <div class="relative overflow-hidden bg-white">
+          ${isCancelledReceipt ? `<div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 z-20 flex items-center justify-center"><div class="-rotate-12 border-[5px] border-red-700/70 px-5 py-2 text-4xl sm:text-6xl font-black tracking-[0.16em] text-red-700/70 bg-white/25">CANCELLED</div></div>` : ""}
           <!-- Micro Tiled Blended Watermarks: Mini Logo + Shop Name + Website -->
           <svg aria-hidden="true" class="pointer-events-none select-none absolute inset-0 w-full h-full">
             <defs>
@@ -13123,6 +13132,7 @@
               <div class="receipt-shop-title text-lg font-extrabold tracking-tight text-slate-900">${escapeHtml(shopName)}</div>
               <div class="receipt-site-url font-mono text-[11px] font-bold text-orange-700 tracking-wide">${siteUrl}</div>
               <div class="receipt-order-line font-mono text-xs font-extrabold text-slate-800 pt-0.5">Order: ${escapeHtml(ord.orderNumber)} (${escapeHtml(ord.source || "Website")})</div>
+              ${isCancelledReceipt ? `<div class="inline-block rounded-md border-2 border-red-700 px-3 py-1 text-sm font-black tracking-[0.2em] text-red-700">CANCELLED</div>` : ""}
               <div class="receipt-time-line font-mono text-[11px] text-slate-600">${escapeHtml(formatIST(ord.createdAt))}</div>
             </div>
 
@@ -13141,10 +13151,10 @@
               <div class="receipt-summary-row flex justify-between text-slate-700"><span>Item Total</span><span class="font-mono font-bold">₹${ord.subtotal}</span></div>
               ${ord.discountAmount ? `<div class="receipt-summary-row flex justify-between text-emerald-700 font-bold"><span>Coupon Discount</span><span class="font-mono">-₹${ord.discountAmount}</span></div>` : ""}
               ${getOrderFeeRows(ord, false).map(f => `<div class="receipt-summary-row flex justify-between text-slate-700"><span>${escapeHtml(f.label)}</span><span class="font-mono font-bold">₹${Number(f.amount).toFixed(Number(f.amount)%1?2:0)}</span></div>`).join("")}
-              <div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (Cash / UPI at doorstep)</span><span class="font-mono">₹${ord.totalAmount}</span></div>
+              ${isCancelledReceipt ? `<div class="receipt-grand-total flex justify-center font-extrabold text-sm sm:text-base text-red-700 border-t border-red-300 pt-1">CANCELLED — NO PAYMENT DUE</div>` : `<div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (Cash / UPI at doorstep)</span><span class="font-mono">₹${ord.totalAmount}</span></div>`}
             </div>
 
-            ${state.settings.upiId ? `<div class="text-center font-mono text-[11px] font-semibold text-slate-700">UPI: ${escapeHtml(state.settings.upiId)}</div>` : ""}
+            ${!isCancelledReceipt && state.settings.upiId ? `<div class="text-center font-mono text-[11px] font-semibold text-slate-700">UPI: ${escapeHtml(state.settings.upiId)}</div>` : ""}
             <div class="text-center text-[11px] font-semibold text-slate-600">Thank you! Visit again • <span class="font-mono font-bold text-orange-700">${siteUrl}</span></div>
 
             <!-- Unified Perforated Cut Line + KITCHEN KOT Section (SVG Icons for Print-Perfect PDF) -->
@@ -13164,7 +13174,8 @@
               </div>
             </div>
 
-            <div class="rounded-xl border border-dashed border-amber-500/80 bg-amber-50/20 p-2.5 space-y-2">
+            <div class="relative rounded-xl border border-dashed border-amber-500/80 bg-amber-50/20 p-2.5 space-y-2">
+              ${isCancelledReceipt ? `<div aria-hidden="true" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center"><div class="-rotate-12 border-4 border-red-700/70 px-4 py-1.5 text-2xl sm:text-4xl font-black tracking-[0.14em] text-red-700/70 bg-white/20">CANCELLED</div></div>` : ""}
               <div class="flex items-center justify-between gap-2 font-mono text-[11px] font-bold text-slate-700 border-b border-dashed border-amber-300 pb-1">
                 <span>${escapeHtml(ord.orderNumber)} • ${escapeHtml(ord.customerName)}</span>
                 <span>${escapeHtml(formatIST(ord.createdAt))}</span>
@@ -13198,8 +13209,8 @@
         `Item Total: ₹${ord.subtotal}`,
         ...(ord.discountAmount ? [`Discount: -₹${ord.discountAmount}`] : []),
         ...getOrderFeeRows(ord, false).map(f => `${f.label}: ₹${Number(f.amount).toFixed(Number(f.amount)%1?2:0)}`),
-        `TO PAY (Cash / UPI at doorstep): ₹${ord.totalAmount}`,
-        ...(state.settings.upiId ? [`UPI: ${state.settings.upiId}`] : []),
+        ...(isCancelledReceipt ? [`CANCELLED — NO PAYMENT DUE`] : [`TO PAY (Cash / UPI at doorstep): ₹${ord.totalAmount}`]),
+        ...(!isCancelledReceipt && state.settings.upiId ? [`UPI: ${state.settings.upiId}`] : []),
         ``,
         `✂️ ---- KITCHEN KOT ----`,
         ...(ord.items || []).map((it) => `• ${it.nameHi} / ${it.nameEn} × ${it.quantity}`),
@@ -14350,7 +14361,7 @@
                 ${
                   r.username
                     ? `<span class="text-indigo-900">🔑 यूज़रनेम: <span class="font-mono">${escapeHtml(r.usernameDisplay || r.username)}</span></span>`
-                    : `<span class="text-amber-700">⚠️ रायडर लॉगिन अभी नहीं बना</span>`
+                    : `<span class="text-amber-700">⚠️ राइडर लॉगिन अभी नहीं बना</span>`
                 }
                 <span class="flex items-center gap-1.5">
                   <button type="button" data-rider-cred-toggle="${r._id}" class="px-2 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-800 text-[11px] font-extrabold">${r.username ? "पासवर्ड बदलें" : "लॉगिन बनाएँ"}</button>
@@ -14363,7 +14374,7 @@
                   }
                 </span>
               </div>
-              ${r.isActive === false ? `<div class="text-[11px] font-bold text-red-700">⛔ यह रायडर अभी बंद है, लॉगिन नहीं कर सकता।</div>` : ""}
+              ${r.isActive === false ? `<div class="text-[11px] font-bold text-red-700">⛔ यह राइडर अभी बंद है, लॉगिन नहीं कर सकता।</div>` : ""}
               <div data-rider-cred-box="${r._id}" class="hidden grid grid-cols-1 sm:grid-cols-3 gap-2">
                 <input data-rider-cred-user="${r._id}" type="text" autocomplete="off" autocapitalize="none" maxlength="20" value="${escapeHtml(r.usernameDisplay || r.username || "")}" placeholder="यूज़रनेम" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
                 <input data-rider-cred-pass="${r._id}" type="text" autocomplete="new-password" maxlength="64" placeholder="नया पासवर्ड (6+)" class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs" />
@@ -14404,7 +14415,7 @@
               { method: "POST", body: JSON.stringify({ username: username.trim(), password }) },
               true
             );
-            showToast(state.lang === "hi" ? "रायडर लॉगिन सेव हो गया" : "Rider login saved", "info");
+            showToast(state.lang === "hi" ? "राइडर लॉगिन सेव हो गया" : "Rider login saved", "info");
             await refreshAdminData();
           } catch (err) {
             showToast(err.message, true);
@@ -14896,7 +14907,7 @@
         document.getElementById("settingShopNameEn").value = s.shopNameEn || "";
         document.getElementById("settingDeliveryCharge").value = "";
         document.getElementById("settingFreeDeliveryAbove").value = "";
-        document.getElementById("settingMinOrder").value = 0;
+        document.getElementById("settingMinOrder").value = Number(s.minOrderAmount ?? 0);
         const packInp = document.getElementById("settingPackagingCharge");
         if (packInp) packInp.value = s.packagingCharge ?? "";
         const handInp = document.getElementById("settingHandlingFee");
@@ -14957,7 +14968,11 @@
         fssaiNumber: (document.getElementById("settingFssaiNumber")?.value || "").trim(),
         shopNameHi: document.getElementById("settingShopNameHi").value.trim(),
         shopNameEn: document.getElementById("settingShopNameEn").value.trim(),
-        ...(state.adminRole === "SUPER_ADMIN" ? { deliveryCharge: 0, freeDeliveryAbove: 0, minOrderAmount: 0 } : {}),
+        ...(state.adminRole === "SUPER_ADMIN" ? {
+          deliveryCharge: 0,
+          freeDeliveryAbove: 0,
+          minOrderAmount: Number(state.adminSettingsData?.minOrderAmount ?? 0),
+        } : {}),
         supportPhone: document.getElementById("settingSupportPhone").value.trim(),
         upiId: document.getElementById("settingUpiId").value.trim(),
         openHoursHi: document.getElementById("settingHoursHi").value.trim(),
@@ -15682,10 +15697,39 @@
         : state.lang === "hi"
         ? s.shopNameHi || getBrandName("hi")
         : s.shopNameEn || getBrandName("en");
-      const minOrd = 0;
-      const delFee = 35;
-      const platformFee = 10;
-      const freeAbove = 0;
+      const legalShopId = state.cartShopId || state.selectedShopId || "";
+      const currentLegalShop = state.bazaarMode
+        ? (state.bazaarData?.shops || []).find((shop) => String(shop._id) === String(legalShopId)) || null
+        : null;
+      const legalMinOrder = currentLegalShop
+        ? Math.max(0, Number(currentLegalShop.minOrderAmount || 0))
+        : (state.bazaarMode || state.isInitialStoreLoading) ? null : Math.max(0, Number(s.minOrderAmount || 0));
+      const legalBillingBands = currentLegalShop?.billingBands || (!state.bazaarMode ? s.billingBands : state.brand?.billingBands) || [];
+      const legalFeeScheduleHtml = (Array.isArray(legalBillingBands) ? legalBillingBands : []).map((band) => {
+        const bandFees = Object.entries(band?.fees || {}).map(([key, cfg]) => {
+          if (!cfg || typeof cfg !== "object") return "";
+          const label = (state.lang === "hi" ? cfg.labelHi : cfg.labelEn) || cfg.labelEn || cfg.labelHi || key;
+          const isPercent = String(cfg.mode || "FIXED").toUpperCase() === "PERCENT" || key === "gst";
+          const configuredValue = key === "gst" ? (cfg.rate ?? cfg.value ?? 0) : (cfg.value ?? 0);
+          return `${escapeHtml(label)}: ${isPercent ? `${Number(configuredValue)}%` : `₹${Number(configuredValue)}`}`;
+        }).filter(Boolean).join(" · ");
+        if (!bandFees) return "";
+        const low = Number.isFinite(Number(band.minSubtotal)) ? Number(band.minSubtotal) : "—";
+        const high = Number.isFinite(Number(band.maxSubtotal)) ? Number(band.maxSubtotal) : "—";
+        return `<span>₹${low}–₹${high}: ${bandFees}</span>`;
+      }).filter(Boolean).join("");
+      const legalFeeRuleHi = legalFeeScheduleHtml
+        ? `लागू शुल्क चुनी हुई दुकान के live billing slab के अनुसार हैं; मौजूदा स्लैब: ${legalFeeScheduleHtml}। अंतिम लागू रकम checkout bill में देखें।`
+        : `लागू शुल्क चुनी हुई दुकान की live billing settings के अनुसार होंगे; अंतिम मदवार रकम checkout bill में देखें।`;
+      const legalFeeRuleEn = legalFeeScheduleHtml
+        ? `Applicable fees follow the selected shop's live billing bands; current bands: ${legalFeeScheduleHtml}. Check the checkout bill for the final amounts.`
+        : `Applicable fees follow the selected shop's live billing settings. Check the checkout bill for the final itemised amounts.`;
+      const legalMinRuleHi = legalMinOrder === null
+        ? `न्यूनतम ऑर्डर चुनी हुई दुकान की live setting के अनुसार होगा; दुकान के पेज और checkout पर पुष्टि करें।`
+        : legalMinOrder > 0 ? `इस दुकान का न्यूनतम ऑर्डर ₹${legalMinOrder} है।` : `इस दुकान पर न्यूनतम ऑर्डर लागू नहीं है।`;
+      const legalMinRuleEn = legalMinOrder === null
+        ? `The minimum order depends on the selected shop's live setting; confirm it on the shop page and at checkout.`
+        : legalMinOrder > 0 ? `This shop's minimum order is ₹${legalMinOrder}.` : `This shop has no minimum order.`;
       const radiusKm = Number(s.deliveryRadiusKm ?? 2);
       const hrs = (state.lang === "hi" ? s.openHoursHi : s.openHoursEn) || (state.lang === "hi" ? "सुबह 9:00 से रात 9:30 बजे तक" : "9:00 AM to 9:30 PM");
       const phone = normalizeIndianPhone(s.supportPhone || "");
@@ -15819,7 +15863,7 @@
                 <p class="text-[11px] text-slate-500">वेबसाइट का उपयोग करने पर आप नीचे दिए गए नियमों से सहमत होते हैं।</p>
               </div>
               <div class="space-y-2">
-                <p><b>1. ऑर्डर और कीमतें:</b> सभी कीमतें भारतीय रुपये (₹) में हैं। कोई न्यूनतम ऑर्डर नहीं है। लागू शुल्क और टैक्स की पूरी जानकारी checkout bill में दिखाई जाएगी। समय-समय पर मेनू कीमतें व स्टॉक उपलब्धता बदल सकती हैं।</p>
+                <p><b>1. ऑर्डर और कीमतें:</b> सभी कीमतें भारतीय रुपये (₹) में हैं। ${legalMinRuleHi} लागू शुल्क और टैक्स checkout bill में दिखेंगे। समय-समय पर मेनू कीमतें व स्टॉक उपलब्धता बदल सकती हैं।</p>
                 <p><b>2. सही पता व नंबर:</b> ऑर्डर करते समय सही मोबाइल नंबर और पूरा पता/मोहल्ला भरना ग्राहक की ज़िम्मेदारी है। फ़र्ज़ी ऑर्डर या बार-बार बिना कारण ऑर्डर लेने से मना करने पर नंबर ब्लॉक किया जा सकता है।</p>
                 <p><b>3. भुगतान (COD / UPI):</b> आप डिलीवरी के समय नकद (Cash on Delivery) या सत्यापित UPI के माध्यम से भुगतान कर सकते हैं।</p>
                 <p><b>4. रिफ़ंड की कोई गारंटी नहीं:</b> खाना ऑर्डर के बाद ताज़ा तैयार किया जाता है, इसलिए ऑर्डर बनने या डिलीवर होने के बाद रिफ़ंड या पैसे वापसी की कोई गारंटी नहीं है।</p>
@@ -15833,7 +15877,7 @@
                 <p class="text-[11px] text-slate-500">By placing an order on ${escapeHtml(shopName)}, you agree to the terms below.</p>
               </div>
               <div class="space-y-2">
-                <p><b>1. Orders &amp; Pricing:</b> All prices are listed in INR (₹). There is no minimum order. Applicable fees and taxes are itemised in the checkout bill. Item prices and stock availability may update in real time.</p>
+                <p><b>1. Orders &amp; Pricing:</b> All prices are listed in INR (₹). ${legalMinRuleEn} Applicable fees and taxes are itemised in the checkout bill. Item prices and stock availability may update in real time.</p>
                 <p><b>2. Accurate Information:</b> Customers must provide an active 10-digit mobile number and reachable delivery address. Repeated fake or uncollected COD orders may lead to restriction of the phone number.</p>
                 <p><b>3. Payments:</b> Orders are payable via Cash on Delivery (COD) or verified UPI upon delivery.</p>
                 <p><b>4. No Refund Guarantee:</b> Food is freshly cooked upon order; therefore, there is strictly no guarantee of refund or return once preparation, dispatch, or delivery has occurred.</p>
@@ -15872,8 +15916,6 @@
       }
 
       if (key === "delivery") {
-        const freeRuleHi = `हर ऑर्डर पर डिलीवरी शुल्क ₹${delFee} और प्लेटफ़ॉर्म शुल्क ₹${platformFee} है; कोई न्यूनतम ऑर्डर नहीं।`;
-        const freeRuleEn = `Every order has a ₹${delFee} delivery fee and a ₹${platformFee} platform fee; there is no minimum order.`;
         return isHi
           ? `<div class="space-y-3">
               <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-1">
@@ -15881,9 +15923,10 @@
               </div>
               <div class="space-y-2">
                 <p><b>1. डिलीवरी क्षेत्र:</b> हम मुख्य रूप से खोह (Khoh) और लगभग <b>${radiusKm} किमी</b> के आसपास के मोहल्लों व क्षेत्रों में डिलीवरी करते हैं।</p>
-                <p><b>2. डिलीवरी और प्लेटफ़ॉर्म शुल्क:</b> ${freeRuleHi} कोई पैकेजिंग, हैंडलिंग या छोटा ऑर्डर शुल्क नहीं जोड़ा जाता।</p>
-                <p><b>3. अनुमानित समय:</b> सामान्यतः ऑर्डर <b>20 से 35 मिनट</b> में पहुँचाया जाता है। भीड़, मौसम या बड़े पार्टी ऑर्डर में थोड़ा अतिरिक्त समय लग सकता है।</p>
-                <p><b>4. तेज़ डिलीवरी के लिए टिप:</b> चेकआउट में सही मोहल्ला/पास की पहचान लिखें या <b>📍 लाइव GPS लोकेशन</b> साझा करें ताकि राइडर बिना रुकावट सीधे घर पहुँच सके।</p>
+                <p><b>2. डिलीवरी और प्लेटफ़ॉर्म शुल्क:</b> ${legalFeeRuleHi}</p>
+                <p><b>3. न्यूनतम ऑर्डर:</b> ${legalMinRuleHi}</p>
+                <p><b>4. अनुमानित समय:</b> सामान्यतः ऑर्डर <b>20 से 35 मिनट</b> में पहुँचाया जाता है। भीड़, मौसम या बड़े पार्टी ऑर्डर में थोड़ा अतिरिक्त समय लग सकता है।</p>
+                <p><b>5. तेज़ डिलीवरी के लिए टिप:</b> चेकआउट में सही मोहल्ला/पास की पहचान लिखें या <b>📍 लाइव GPS लोकेशन</b> साझा करें ताकि राइडर बिना रुकावट सीधे घर पहुँच सके।</p>
               </div>
             </div>`
           : `<div class="space-y-3">
@@ -15892,9 +15935,10 @@
               </div>
               <div class="space-y-2">
                 <p><b>1. Service Coverage:</b> We deliver across Khoh and nearby neighborhoods within approximately <b>${radiusKm} km</b>.</p>
-                <p><b>2. Delivery and platform fees:</b> ${freeRuleEn} No packaging, handling, or small-cart fee is added.</p>
-                <p><b>3. Estimated Delivery Time:</b> Most orders arrive within <b>20 to 35 minutes</b>, depending on kitchen volume, distance, and weather conditions.</p>
-                <p><b>4. Smooth Handover:</b> Provide a clear landmark/Mohalla or share your <b>📍 Live GPS Location</b> at checkout so our rider reaches your doorstep quickly.</p>
+                <p><b>2. Delivery and platform fees:</b> ${legalFeeRuleEn}</p>
+                <p><b>3. Minimum order:</b> ${legalMinRuleEn}</p>
+                <p><b>4. Estimated Delivery Time:</b> Most orders arrive within <b>20 to 35 minutes</b>, depending on kitchen volume, distance, and weather conditions.</p>
+                <p><b>5. Smooth Handover:</b> Provide a clear landmark/Mohalla or share your <b>📍 Live GPS Location</b> at checkout so our rider reaches your doorstep quickly.</p>
               </div>
             </div>`;
       }
@@ -15913,7 +15957,7 @@
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
               <div class="font-extrabold text-slate-900">प्र. डिलीवरी और प्लेटफ़ॉर्म शुल्क कितने हैं?</div>
-              <p class="text-xs text-slate-600">शुल्क और टैक्स ऑर्डर के subtotal slab के अनुसार बदल सकते हैं; अंतिम मदवार बिल ऑर्डर से पहले देखें।</p>
+              <p class="text-xs text-slate-600">${legalFeeRuleHi} ${legalMinRuleHi}</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
               <div class="font-extrabold text-slate-900">प्र. पेमेंट कैसे कर सकते हैं और मदद के लिए कहाँ संपर्क करें?</div>
@@ -15932,7 +15976,7 @@
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
               <div class="font-extrabold text-slate-900">Q. What are the delivery and platform fees?</div>
-              <p class="text-xs text-slate-600">Applicable fees and taxes are itemised in the checkout bill. No minimum order or other checkout fees.</p>
+              <p class="text-xs text-slate-600">${legalFeeRuleEn} ${legalMinRuleEn}</p>
             </div>
             <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
               <div class="font-extrabold text-slate-900">Q. What payment methods are accepted &amp; how do I contact support?</div>
@@ -16309,7 +16353,7 @@
                 <div class="text-[11px] font-bold text-orange-700">${escapeHtml(isHi ? tMeta.hi : tMeta.en)} • 📍 ${escapeHtml(vName)} • ⏱️ ${escapeHtml(s.deliveryEtaText || "20–35 min")}</div>
                 ${tagline ? `<p class="text-[11px] text-slate-500 line-clamp-2">${escapeHtml(tagline)}</p>` : ""}
                 <div class="text-[10px] font-semibold text-slate-500 pt-0.5">
-                  🛵 ${isHi ? "लागू शुल्क व टैक्स सहित" : "Fees shown at checkout"} • ${isHi ? "कोई न्यूनतम नहीं" : "No minimum"}
+                  🛵 ${isHi ? "लागू शुल्क checkout पर" : "Applicable fees at checkout"}
                 </div>
               </div>
               <button type="button" data-select-shop="${escapeHtml(s._id)}" class="w-full py-2 rounded-xl text-xs font-extrabold transition ${
@@ -18919,7 +18963,7 @@
           tEl.value = "🥟 गरमा-गरम ताज़ा समोसे कड़ाही से निकल रहे हैं!";
           bEl.value = "अभी ऑर्डर करें — तीखी हरी और मीठी चटनी के साथ सीधे घर पर तेज़ डिलीवरी!";
         } else if (k === "freedel") {
-          tEl.value = "🛵 आज ऑर्डर करें — कोई न्यूनतम ऑर्डर नहीं!";
+          tEl.value = "🛵 आज ऑर्डर करें — लागू शर्तें checkout पर देखें!";
           bEl.value = "लागू शुल्क और टैक्स checkout bill में मदवार दिखाए जाते हैं।";
         } else if (k === "evening") {
           tEl.value = "🍔 शाम की भूख? बर्गर, चाउमीन व मोमोज़ तैयार हैं!";
@@ -19118,10 +19162,10 @@
 
       var TX = {
         hi: {
-          title: "रायडर पैनल", refresh: "रिफ्रेश", logout: "लॉगआउट", back: "दुकान देखें",
+          title: "राइडर पैनल", refresh: "रिफ्रेश", logout: "लॉगआउट", back: "दुकान देखें",
           tabOrders: "मेरे ऑर्डर", tabDone: "पूरे हुए", tabCash: "कैश हिसाब",
           cashLabel: "💵 दुकान को देने के लिए आपके पास नकद:", cashSub: function (n) { return n + " ऑर्डर का नकद आपके पास है।"; },
-          doneTitle: "✅ पिछले 24 घंटे में पूरे हुए ऑर्डर", doneHint: "प्राइवेसी के लिए ग्राहक की जानकारी छुपा दी जाती है — सिर्फ़ रकम दिखती है।",
+          doneTitle: "✅ पिछले 24 घंटे में पूरे हुए ऑर्डर", doneHint: "ग्राहक की जानकारी छुपी रहती है; दुकान, क्षेत्र, डिलीवरी फ़ीस और समय दिखते हैं।",
           noOrders: "अभी आपके पास कोई ऑर्डर नहीं है। नया ऑर्डर मिलते ही यहाँ दिखेगा।", noDone: "पिछले 24 घंटे में कोई डिलीवरी पूरी नहीं हुई।",
           accepted: "✅ दुकानदार द्वारा स्वीकार", cooking: "🍳 तैयार हो रहा है", onway: "🛵 रास्ते में", callBtn: "कॉल करें", mapBtn: "🗺️ नक्शे पर रास्ता खोलें",
           noMap: "📍 नक्शे की लोकेशन नहीं है — ग्राहक को फ़ोन करें।", collect: "💵 ग्राहक से लेना है: ₹",
@@ -19146,7 +19190,7 @@
           title: "Rider Panel", refresh: "Refresh", logout: "Logout", back: "View Shop",
           tabOrders: "My Orders", tabDone: "Completed", tabCash: "Cash Summary",
           cashLabel: "💵 Cash you must hand over to the shop:", cashSub: function (n) { return "Cash from " + n + " order(s) is with you."; },
-          doneTitle: "✅ Orders completed in the last 24 hours", doneHint: "For privacy, customer details are hidden — only the amount is shown.",
+          doneTitle: "✅ Orders completed in the last 24 hours", doneHint: "Customer details stay hidden; shop, zone, delivery fee and completion time are shown.",
           noOrders: "No orders right now. New orders will show up here.", noDone: "No delivery completed in the last 24 hours.",
           cooking: "🍳 Being prepared", onway: "🛵 On the way", callBtn: "Call", mapBtn: "🗺️ Open route on map",
           noMap: "📍 No map location — please call the customer.", collect: "💵 Collect from customer: ₹",
@@ -19442,11 +19486,17 @@
 
       function doneCardHtml(o) {
         var tx = L();
+        var isHi = typeof state !== "undefined" && state.lang === "hi";
+        var shopName = isHi ? (o.shopNameHi || o.shopNameEn || "") : (o.shopNameEn || o.shopNameHi || "");
+        var villageName = isHi ? (o.villageNameHi || o.villageNameEn || "") : (o.villageNameEn || o.villageNameHi || "");
+        var deliveredAt = o.deliveredAt || o.createdAt;
+        var deliveredText = deliveredAt ? new Date(deliveredAt).toLocaleString(isHi ? "hi-IN" : "en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—";
         return '<div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">' +
           '<div class="flex items-center justify-between gap-2">' +
           '<span class="text-xs font-extrabold bg-slate-100 text-slate-900 px-2 py-0.5 rounded-md">' + esc(o.orderNumber) + "</span>" +
           '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">✅ Delivered</span></div>' +
-          '<div class="text-xs font-semibold text-slate-400 tracking-widest">👤 ***** &nbsp; 📞 ***** &nbsp; 📍 *****</div>' +
+          '<div class="text-xs font-semibold text-slate-600">🏪 ' + esc(shopName || "—") + (villageName ? ' · 📍 ' + esc(villageName) : "") + "</div>" +
+          '<div class="text-[11px] font-semibold text-slate-500">' + (isHi ? "डिलीवरी शुल्क" : "Delivery fee") + ': ₹' + esc(o.deliveryCharge || 0) + ' · ' + (isHi ? "समय" : "Delivered") + ': ' + esc(deliveredText) + "</div>" +
           '<div class="font-extrabold text-slate-900 text-sm">₹' + esc(o.totalAmount) + ' <span class="text-xs font-bold text-slate-500">(' + (o.paymentCollectedMode === "UPI" ? tx.upi : tx.cash) + ")</span></div></div>";
       }
 
@@ -19468,8 +19518,13 @@
         $("riderDoneHint").textContent = tx.doneHint;
         $("riderCashBannerLabel").textContent = tx.cashLabel;
         $("riderCashNote").textContent = tx.cashNote;
-        var shop = lastData && lastData.shop ? ((typeof state !== "undefined" && state.lang === "en") ? (lastData.shop.nameEn || lastData.shop.nameHi) : (lastData.shop.nameHi || lastData.shop.nameEn)) : "";
-        $("riderHeaderTitle").textContent = (shop ? shop + " - " : "") + tx.title;
+        var isHi = typeof state === "undefined" || state.lang !== "en";
+        var shop = lastData && lastData.shop ? (isHi ? (lastData.shop.nameHi || lastData.shop.nameEn) : (lastData.shop.nameEn || lastData.shop.nameHi)) : "";
+        var rider = lastData && lastData.rider ? lastData.rider : {};
+        var riderName = rider.name || "";
+        var riderUser = rider.usernameDisplay || rider.username || "";
+        var identity = [riderName, riderUser ? "@" + riderUser : ""].filter(Boolean).join(" · ");
+        $("riderHeaderTitle").textContent = [isHi ? "राइडर" : "Rider", identity, shop].filter(Boolean).join(" · ");
         paintOnline();
       }
 
@@ -19490,6 +19545,8 @@
         var tx = L();
         var snap = snapshotInputs();
         applyLang();
+        var isPoolRider = Boolean(data.rider && data.rider.isPoolRider);
+        var poolCash = data.poolCashSummary || {};
         var orders = data.orders || [];
         var poolOrders = Array.isArray(data.poolOrders) ? data.poolOrders : [];
         orders.forEach(function (o) {
@@ -19502,7 +19559,18 @@
 
         $("riderTabOrdersCount").textContent = combinedActiveCount;
         var banner = $("riderCashBanner");
-        if (data.cashToHandOver > 0) {
+        if (isPoolRider) {
+          var poolCollected = Number(poolCash.customerCollectedTotal || 0);
+          $("riderCashBannerLabel").textContent = (typeof state !== "undefined" && state.lang === "en") ? "💵 Customer cash awaiting reconciliation:" : "💵 ग्राहक नकद (निपटान बाकी):";
+          if (poolCollected > 0) {
+            $("riderCashBannerAmt").textContent = "₹" + poolCollected;
+            $("riderCashBannerSub").textContent = (typeof state !== "undefined" && state.lang === "en")
+              ? "Shop items ₹" + (poolCash.shopItemAmount || 0) + " · Your delivery earnings ₹" + (poolCash.deliveryPartnerFee || 0) + " · Customer platform fee ₹" + (poolCash.customerPlatformFee || 0)
+              : "दुकान के आइटम ₹" + (poolCash.shopItemAmount || 0) + " · आपकी डिलीवरी कमाई ₹" + (poolCash.deliveryPartnerFee || 0) + " · ग्राहक प्लेटफ़ॉर्म शुल्क ₹" + (poolCash.customerPlatformFee || 0);
+            banner.classList.remove("hidden");
+          } else banner.classList.add("hidden");
+        } else if (data.cashToHandOver > 0) {
+          $("riderCashBannerLabel").textContent = tx.cashLabel;
           $("riderCashBannerAmt").textContent = "₹" + data.cashToHandOver;
           var byShopTxt = "";
           if (Array.isArray(data.cashByShop) && data.cashByShop.length > 0) {
@@ -19531,18 +19599,32 @@
 
         var cashSum = 0, upiSum = 0;
         done.forEach(function (o) { if (o.paymentCollectedMode === "UPI") upiSum += Number(o.totalAmount) || 0; else cashSum += Number(o.totalAmount) || 0; });
+        var headerShop = data.shop ? ((typeof state !== "undefined" && state.lang === "en") ? (data.shop.nameEn || data.shop.nameHi) : (data.shop.nameHi || data.shop.nameEn)) : "";
+        var headerName = data.rider && data.rider.name ? data.rider.name : "";
+        var headerUser = data.rider ? (data.rider.usernameDisplay || data.rider.username || "") : "";
+        var headerIdentity = [headerName, headerUser ? "@" + headerUser : ""].filter(Boolean).join(" · ");
+        $("riderHeaderTitle").textContent = [((typeof state !== "undefined" && state.lang === "en") ? "Rider" : "राइडर"), headerIdentity, headerShop].filter(Boolean).join(" · ");
         var byShopCards = Array.isArray(data.cashByShop) && data.cashByShop.length > 1
           ? '<div class="col-span-2 sm:col-span-4 bg-amber-50 border border-amber-200 rounded-2xl p-3 text-xs font-bold text-amber-900">' +
             "🏪 दुकान-वार नकद बकाया: " +
             data.cashByShop.map(function (cs) { return esc(cs.shopNameHi || cs.shopNameEn) + " = ₹" + esc(cs.amount); }).join("  |  ") +
             "</div>"
           : "";
-        $("riderCashKpis").innerHTML =
-          kpiHtml(tx.kPending, "₹" + (data.cashToHandOver || 0), "text-red-700") +
-          kpiHtml(tx.kDelivered, done.length, "text-slate-900") +
-          kpiHtml(tx.kCash, "₹" + cashSum, "text-emerald-700") +
-          kpiHtml(tx.kUpi, "₹" + upiSum, "text-blue-700") +
-          byShopCards;
+        $("riderCashKpis").innerHTML = isPoolRider
+          ? kpiHtml((typeof state !== "undefined" && state.lang === "en") ? "Shop item amount" : "दुकान के आइटम", "₹" + (poolCash.shopItemAmount || 0), "text-amber-800") +
+            kpiHtml((typeof state !== "undefined" && state.lang === "en") ? "Customer cash collected" : "ग्राहकों से नकद", "₹" + (poolCash.customerCollectedTotal || 0), "text-emerald-700") +
+            kpiHtml((typeof state !== "undefined" && state.lang === "en") ? "Rider delivery earnings" : "राइडर डिलीवरी कमाई", "₹" + (poolCash.deliveryPartnerFee || 0), "text-blue-700") +
+            kpiHtml((typeof state !== "undefined" && state.lang === "en") ? "Customer platform fee" : "ग्राहक प्लेटफ़ॉर्म शुल्क", "₹" + (poolCash.customerPlatformFee || 0), "text-violet-700")
+          : kpiHtml(tx.kPending, "₹" + (data.cashToHandOver || 0), "text-red-700") +
+            kpiHtml(tx.kDelivered, done.length, "text-slate-900") +
+            kpiHtml(tx.kCash, "₹" + cashSum, "text-emerald-700") +
+            kpiHtml(tx.kUpi, "₹" + upiSum, "text-blue-700") +
+            byShopCards;
+        $("riderCashNote").textContent = isPoolRider
+          ? ((typeof state !== "undefined" && state.lang === "en")
+              ? "Pickup amount is the discounted item subtotal; totals below cover " + (poolCash.count || 0) + " delivered Cash order(s) awaiting reconciliation."
+              : "पिकअप पर दुकान के आइटम की रकम छूट के बाद subtotal है; नीचे " + (poolCash.count || 0) + " निपटान लंबित नकद डिलीवर ऑर्डर के वास्तविक बिल का हिसाब है।")
+          : tx.cashNote;
 
         // New-order alert: PhonePe-style Hindi voice amount announcement + loud continuous siren + vibration + WakeLock
         if (lastActiveCount !== null && combinedActiveCount > lastActiveCount) {
@@ -19865,6 +19947,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bb371c88c19648',t:'MTc5NzU2NTk1MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bb371c88c19648',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6bc173c895bfc34',t:'MTc5NzU3NTEzMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6bc173c895bfc34',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
