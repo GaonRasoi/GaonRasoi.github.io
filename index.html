@@ -7,7 +7,7 @@
   <meta name="author" content="Pawan Verma" />
   <meta name="copyright" content="© 2026 HaatLo (हाटलो) — Developed by Pawan Verma" />
   <meta name="description" content="हाटलो (HaatLo) — आपके शहर की हर दुकान एक ही जगह! किराना, गरमा-गरम खाना, मिठाई, कपड़े, फुटवियर, मोबाइल एक्सेसरीज़ व दवाइयों की तेज़ होम डिलीवरी (COD / UPI)।" />
-  <meta name="keywords" content="HaatLo, हाटलो, Deeg bazaar online, Khoh home delivery, kirana delivery, clothes sizes S M L XL, footwear, samosa burger delivery, local market app" />
+  <meta name="keywords" content="HaatLo, हाटलो, local bazaar delivery, kirana delivery, clothes sizes S M L XL, footwear, samosa burger delivery, local market app" />
   <link rel="canonical" href="https://gaonrasoi.pages.dev/" />
   <meta property="og:title" content="हाटलो | HaatLo - आपके शहर का ऑल-इन-वन लोकल बाज़ार" />
   <meta property="og:description" content="किराना, खाना, मिठाई, कपड़े, फुटवियर, इलेक्ट्रॉनिक्स व दवाइयाँ — हर लोकल दुकान से सीधे घर पर मंगाएँ (COD / UPI)।" />
@@ -35,7 +35,7 @@
     "paymentAccepted": "Cash, UPI",
     "address": {
       "@type": "PostalAddress",
-      "addressLocality": "Deeg",
+      "addressLocality": "Local Area",
       "addressRegion": "Rajasthan",
       "addressCountry": "IN"
     }
@@ -569,7 +569,7 @@
     <div id="marketplaceTopBar" class="rounded-2xl bg-white border border-orange-200/80 px-3 py-2 shadow-sm flex items-center justify-between gap-2">
       <div class="min-w-0 flex items-center gap-1.5 text-xs font-bold text-slate-700 truncate">
         <span class="shrink-0">📍</span>
-        <span id="currentVillageBadge" class="text-orange-700 font-extrabold truncate">डीग / खोह बाज़ार</span>
+        <span id="currentVillageBadge" class="text-orange-700 font-extrabold truncate">अपना क्षेत्र चुनें</span>
         <span class="text-slate-300 shrink-0">•</span>
         <span id="currentShopBadge" class="truncate text-slate-800 font-extrabold">सभी दुकानें (Fair Bazaar)</span>
       </div>
@@ -842,7 +842,7 @@
             <span id="footerBrandTitle" class="text-sm sm:text-base font-extrabold text-slate-900">🛍️ हाटलो (HaatLo)</span>
             <span id="footerFreshBadge" class="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold">✅ लोकल दुकानों से सीधा भरोसा</span>
           </div>
-          <p id="footerBrandSub" class="text-[11px] text-slate-500 font-medium">खोह और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।</p>
+          <p id="footerBrandSub" class="text-[11px] text-slate-500 font-medium">आपके क्षेत्र में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।</p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="footerVendorLoginBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-orange-50 border border-slate-200 hover:border-orange-200 text-slate-700 hover:text-orange-800 text-[11px] font-bold transition">
@@ -1067,12 +1067,12 @@
             </div>
           </div>
           <div id="checkoutVillageWrap" class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 space-y-1">
-            <label for="checkoutVillageSelect" class="block text-xs font-extrabold text-emerald-900">📍 डिलीवरी का गाँव / क्षेत्र चुनें</label>
+            <label for="checkoutVillageSelect" class="block text-xs font-extrabold text-emerald-900">📍 डिलीवरी का क्षेत्र चुनें</label>
             <select id="checkoutVillageSelect" class="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2.5 text-sm font-bold"><option value="">क्षेत्र चुनें</option></select>
             <p class="text-[10px] text-emerald-800">ऑर्डर के समय GPS से चुने हुए क्षेत्र का डिलीवरी दायरा जाँचा जाएगा।</p>
           </div>
           <div>
-            <label for="custAddress" id="lblCustAddress" class="block text-xs font-bold text-slate-700 mb-1">गाँव का पता (मोहल्ला / गली / पास की पहचान) *</label>
+            <label for="custAddress" id="lblCustAddress" class="block text-xs font-bold text-slate-700 mb-1">क्षेत्र का पता (मोहल्ला / गली / पास की पहचान) *</label>
             <textarea id="custAddress" rows="2" required maxlength="250" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला"></textarea>
           </div>
 
@@ -1351,7 +1351,7 @@
         <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="bg-slate-50 border border-slate-100 rounded-xl p-2.5 flex items-center gap-2">
             <span>🛵</span>
-            <span id="pdDeliveryNote" class="font-semibold text-slate-700">1–2 किमी गाँव डिलीवरी</span>
+            <span id="pdDeliveryNote" class="font-semibold text-slate-700">1–2 किमी क्षेत्र डिलीवरी</span>
           </div>
           <div class="bg-slate-50 border border-slate-100 rounded-xl p-2.5 flex items-center gap-2">
             <span>💵</span>
@@ -1656,9 +1656,9 @@
 
           <!-- Filter Shops (Right at top for zero scrolling) -->
           <div class="flex flex-wrap gap-2">
-            <input id="superShopSearchInput" type="search" class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" placeholder="🔍 दुकान, गाँव, जिला, पिनकोड या मोबाइल नंबर खोजें..." />
+            <input id="superShopSearchInput" type="search" class="flex-1 min-w-[200px] rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm" placeholder="🔍 दुकान, क्षेत्र, जिला, पिनकोड या मोबाइल नंबर खोजें..." />
             <select id="superShopVillageFilter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold">
-              <option value="ALL">🌐 सभी गाँव</option>
+              <option value="ALL">🌐 सभी क्षेत्र</option>
             </select>
           </div>
 
@@ -1726,20 +1726,20 @@
         <details class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
           <summary class="cursor-pointer select-none flex items-center justify-between gap-2">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ गाँव मैनेजर (असीमित गाँव जोड़ें / देखें)</h3>
-              <p class="text-[11px] text-slate-500">नया गाँव जोड़ने या गाँव सूची देखने के लिए यहाँ टैप करें ▾</p>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ क्षेत्र मैनेजर (असीमित क्षेत्र जोड़ें / देखें)</h3>
+              <p class="text-[11px] text-slate-500">नया क्षेत्र जोड़ने या क्षेत्र सूची देखने के लिए यहाँ टैप करें ▾</p>
             </div>
           </summary>
           <div class="mt-3.5 space-y-3.5">
             <form id="superAddVillageForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
-              <input id="svNameHi" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="गाँव का नाम (हिंदी) जैसे: कामां" />
-              <input id="svNameEn" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="Village Name (English) e.g. Kaman" />
-              <input id="svDistrict" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="ज़िला (जैसे: डीग)" />
+              <input id="svNameHi" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="क्षेत्र का नाम (हिंदी)" />
+              <input id="svNameEn" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="Area Name (English)" />
+              <input id="svDistrict" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="ज़िला" />
               <input id="svPincode" type="text" maxlength="10" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="पिनकोड (वैकल्पिक)" />
               <input id="svCoordinates" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm sm:col-span-2" placeholder="Google Maps URL या coordinates: lat, lng (वैकल्पिक)" />
               <input id="svServiceRadiusKm" type="number" min="0.5" step="0.1" value="4" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" aria-label="डिलीवरी radius किलोमीटर" placeholder="दायरा km" />
               <label class="flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold"><input id="svIsActive" type="checkbox" checked class="accent-emerald-600"/> लाइव</label>
-              <button type="submit" class="py-2 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow transition">➕ गाँव जोड़ें</button>
+              <button type="submit" class="py-2 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow transition">➕ क्षेत्र जोड़ें</button>
             </form>
             <div id="superVillagesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
@@ -2402,13 +2402,13 @@
     <div class="bg-white rounded-t-3xl sm:rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden animate-slide-up">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
         <div>
-          <h3 id="mpModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">🏘️ अपना गाँव और दुकान चुनें</h3>
-          <p id="mpModalSub" class="text-[11px] text-slate-500">अपने गाँव की ताज़ा दुकानों से सीधे होम डिलीवरी मंगाएँ</p>
+          <h3 id="mpModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">🏘️ अपना क्षेत्र और दुकान चुनें</h3>
+          <p id="mpModalSub" class="text-[11px] text-slate-500">अपने क्षेत्र की ताज़ा दुकानों से सीधे होम डिलीवरी मंगाएँ</p>
         </div>
         <button id="closeMarketplaceModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 flex items-center justify-center shrink-0">✕</button>
       </div>
       <div class="px-5 pt-3 pb-2 space-y-2.5 border-b border-slate-100">
-        <input id="mpSearchInput" type="search" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="🔍 गाँव या दुकान का नाम खोजें..." />
+        <input id="mpSearchInput" type="search" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="🔍 क्षेत्र या दुकान का नाम खोजें..." />
         <div id="mpVillagePills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
       <div id="mpShopsGrid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
@@ -2513,7 +2513,7 @@
   <div id="superEditVillageModal" class="hidden fixed inset-0 z-[110] bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="superEditVillageTitle" aria-describedby="superEditVillageHelp">
     <div class="w-full sm:max-w-xl max-h-[94dvh] sm:max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
       <div class="shrink-0 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white flex items-start justify-between gap-3">
-        <div class="min-w-0"><h3 id="superEditVillageTitle" class="text-lg font-black text-slate-900">🏘️ गाँव की पूरी जानकारी एडिट करें</h3><p id="superEditVillageHelp" class="mt-1 text-xs text-slate-600">नाम, स्थान, डिलीवरी दायरा और सेवा स्थिति एक ही फॉर्म से बदलें।</p></div>
+        <div class="min-w-0"><h3 id="superEditVillageTitle" class="text-lg font-black text-slate-900">🏘️ क्षेत्र की पूरी जानकारी एडिट करें</h3><p id="superEditVillageHelp" class="mt-1 text-xs text-slate-600">नाम, स्थान, डिलीवरी दायरा और सेवा स्थिति एक ही फॉर्म से बदलें।</p></div>
         <button id="closeSuperEditVillageModalBtn" type="button" class="shrink-0 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black flex items-center justify-center" aria-label="बंद करें">✕</button>
       </div>
       <form id="superEditVillageForm" class="min-h-0 flex flex-col">
@@ -2521,19 +2521,19 @@
         <div class="overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-4 flex-1">
           <div id="evError" class="hidden rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-700" role="alert"></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label class="block text-xs font-extrabold text-slate-700">गाँव का नाम (हिंदी) *<input id="evNameHi" type="text" required maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base font-semibold focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="जैसे: खोह"/></label>
-            <label class="block text-xs font-extrabold text-slate-700">Village name (English) *<input id="evNameEn" type="text" required maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base font-semibold focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="e.g. Khoh"/></label>
-            <label class="block text-xs font-extrabold text-slate-700">ज़िला<input id="evDistrict" type="text" maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="जैसे: डीग / भरतपुर"/></label>
+            <label class="block text-xs font-extrabold text-slate-700">क्षेत्र का नाम (हिंदी) *<input id="evNameHi" type="text" required maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base font-semibold focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="क्षेत्र का नाम (हिंदी)"/></label>
+            <label class="block text-xs font-extrabold text-slate-700">Village name (English) *<input id="evNameEn" type="text" required maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base font-semibold focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="Area Name (English)"/></label>
+            <label class="block text-xs font-extrabold text-slate-700">ज़िला<input id="evDistrict" type="text" maxlength="80" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="ज़िला"/></label>
             <label class="block text-xs font-extrabold text-slate-700">पिनकोड<input id="evPincode" type="text" maxlength="12" inputmode="numeric" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-3 text-base focus:border-orange-500 focus:outline-none focus:ring-2 focus:ring-orange-200" placeholder="वैकल्पिक"/></label>
           </div>
           <div class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-3.5 space-y-2.5">
-            <div><label for="evCoordinates" class="block text-xs font-extrabold text-indigo-950">📍 Google Maps URL या lat, lng coordinates</label><input id="evCoordinates" type="text" class="mt-1.5 w-full rounded-xl border border-indigo-200 bg-white px-3 py-3 text-base focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" placeholder="उदाहरण: 27.2156, 77.4902" autocomplete="off"/><p class="mt-1.5 text-[11px] leading-relaxed text-indigo-900">Maps में स्थान खोलकर पूरा URL या सीधे latitude, longitude डालें। <b>maps.app.goo.gl</b> का छोटा लिंक काम नहीं करेगा। खाली छोड़ने पर GPS केंद्र हटेगा और गाँव पर पुराना व्यवहार लागू रहेगा।</p></div>
+            <div><label for="evCoordinates" class="block text-xs font-extrabold text-indigo-950">📍 Google Maps URL या lat, lng coordinates</label><input id="evCoordinates" type="text" class="mt-1.5 w-full rounded-xl border border-indigo-200 bg-white px-3 py-3 text-base focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" placeholder="उदाहरण: 27.2156, 77.4902" autocomplete="off"/><p class="mt-1.5 text-[11px] leading-relaxed text-indigo-900">Maps में स्थान खोलकर पूरा URL या सीधे latitude, longitude डालें। <b>maps.app.goo.gl</b> का छोटा लिंक काम नहीं करेगा। खाली छोड़ने पर GPS केंद्र हटेगा और क्षेत्र पर पुराना व्यवहार लागू रहेगा।</p></div>
             <label class="block text-xs font-extrabold text-indigo-950">डिलीवरी दायरा (किलोमीटर; कम से कम 0.5)<input id="evServiceRadiusKm" type="number" min="0.5" step="0.1" required class="mt-1.5 w-full rounded-xl border border-indigo-200 bg-white px-3 py-3 text-base focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"/></label>
           </div>
-          <label class="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 cursor-pointer"><span><span class="block text-sm font-extrabold text-emerald-950">गाँव की सेवा स्थिति</span><span class="block mt-0.5 text-[11px] text-emerald-800">बंद करने पर गाँव storefront/डिलीवरी के लिए उपलब्ध नहीं रहेगा।</span></span><input id="evIsActive" type="checkbox" class="h-6 w-6 shrink-0 accent-emerald-600"/><span id="evActiveLabel" class="sr-only">गाँव लाइव है</span></label>
+          <label class="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 cursor-pointer"><span><span class="block text-sm font-extrabold text-emerald-950">क्षेत्र की सेवा स्थिति</span><span class="block mt-0.5 text-[11px] text-emerald-800">बंद करने पर क्षेत्र storefront/डिलीवरी के लिए उपलब्ध नहीं रहेगा।</span></span><input id="evIsActive" type="checkbox" class="h-6 w-6 shrink-0 accent-emerald-600"/><span id="evActiveLabel" class="sr-only">क्षेत्र लाइव है</span></label>
         </div>
         <div class="shrink-0 border-t border-slate-200 bg-white p-3.5 sm:px-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <button id="evDeleteBtn" type="button" class="w-full sm:w-auto rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700 hover:bg-red-100">🗑️ गाँव हटाएँ</button>
+          <button id="evDeleteBtn" type="button" class="w-full sm:w-auto rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700 hover:bg-red-100">🗑️ क्षेत्र हटाएँ</button>
           <div class="flex gap-2"><button id="cancelSuperEditVillageBtn" type="button" class="flex-1 sm:flex-none rounded-xl bg-slate-100 px-4 py-3 text-sm font-extrabold text-slate-700">रद्द करें</button><button id="saveSuperEditVillageBtn" type="submit" class="flex-1 sm:flex-none rounded-xl bg-orange-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-orange-700">✅ बदलाव सेव करें</button></div>
         </div>
       </form>
@@ -2551,7 +2551,7 @@
         <input id="esShopId" type="hidden" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">गाँव</label>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">क्षेत्र</label>
             <select id="esVillageId" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold"></select>
           </div>
           <div>
@@ -3097,7 +3097,7 @@
         addBtn: "+ जोड़ें",
         addToCartBtn: "+ कार्ट में जोड़ें",
         footerFreshBadge: "🌿 ताज़ा व साफ़-सुथरा खाना",
-        footerBrandSub: "खोह और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।",
+        footerBrandSub: "आपके क्षेत्र में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।",
         footerCallLabel: "कॉल करें",
         footerLinksTitle: "महत्वपूर्ण जानकारी व नीतियाँ",
         footerCopyrightText: "© 2026 HaatLo (हाटलो) • सर्वाधिकार सुरक्षित",
@@ -3116,7 +3116,7 @@
         pdVegLabel: "🟢 शुद्ध शाकाहारी (Veg)",
         pdNonVegLabel: "🔴 नॉन-वेज (Non-Veg)",
         pdAvailable: "✅ अभी उपलब्ध",
-        pdDeliveryNote: "1–2 किमी गाँव डिलीवरी",
+        pdDeliveryNote: "1–2 किमी क्षेत्र डिलीवरी",
         pdCodNote: "COD / डिलीवरी पर UPI",
         pdLineTotal: (amt) => `कुल मूल्य: ₹${amt}`,
         scrollMoreHint: (rem) => `👇 नीचे स्क्रॉल करें — ${rem} और आइटम हैं`,
@@ -3159,7 +3159,7 @@
         phName: "जैसे: राहुल शर्मा",
         lblPhone: "10 अंकों का मोबाइल नंबर *",
         phPhone: "जैसे: 9876543210",
-        lblAddress: "गाँव का पता (मोहल्ला / गली / पास की पहचान) *",
+        lblAddress: "क्षेत्र का पता (मोहल्ला / गली / पास की पहचान) *",
         phAddress: "उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला",
         lblCustNote: "ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)",
         phCustNote: "जैसे: कम तीखा, एक्स्ट्रा हरी चटनी",
@@ -3495,7 +3495,7 @@
         addBtn: "+ Add",
         addToCartBtn: "+ Add to Cart",
         footerFreshBadge: "🌿 Fresh & Hygienic Kitchen",
-        footerBrandSub: "Fast, reliable & affordable home food delivery in Khoh and nearby areas.",
+        footerBrandSub: "Fast, reliable & affordable home food delivery in your area.",
         footerCallLabel: "Call Us",
         footerLinksTitle: "Essential Pages & Policies",
         footerCopyrightText: "© 2026 HaatLo (हाटलो) • All Rights Reserved",
@@ -5855,7 +5855,7 @@
           document.getElementById("custPhone").value = last.phone || state.customerProfile.phone || "";
           if (!document.getElementById("custAddress").value.trim()) document.getElementById("custAddress").value = last.address || "";
           if (last.gpsLocation?.lat != null && last.gpsLocation?.lng != null) {
-            state.gps = { lat: Number(last.gpsLocation.lat), lng: Number(last.gpsLocation.lng), accuracy: Number(last.gpsLocation.accuracy || 10), lockedAt: Date.now(), mapLink: last.gpsLocation.mapLink || `https://maps.google.com/?q=${last.gpsLocation.lat},${last.gpsLocation.lng}`, savedLocation: true };
+            state.gps = { lat: Number(last.gpsLocation.lat), lng: Number(last.gpsLocation.lng), accuracy: 10, lockedAt: Date.now(), mapLink: last.gpsLocation.mapLink || `https://maps.google.com/?q=${last.gpsLocation.lat},${last.gpsLocation.lng}`, savedLocation: true };
             syncConfirmedGpsUI();
           }
         }
@@ -8405,8 +8405,8 @@
           grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-orange-100 shadow-sm space-y-3">
             <div class="text-4xl">🏪</div>
             <div class="text-sm font-extrabold text-slate-900">${isHi ? "इस दुकान का मेनू अभी तैयार हो रहा है" : "This shop's menu is being updated"}</div>
-            <p class="text-xs text-slate-500">${isHi ? "दुकानदार जल्द ही अपने आइटम जोड़ेंगे। तब तक आप अपने गाँव की दूसरी दुकानें देख सकते हैं।" : "Items will be added soon. Meanwhile, explore other shops in your village."}</p>
-            <button type="button" id="emptyShopSwitchBtn" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow transition">🏘️ ${isHi ? "अन्य गाँव व दुकानें देखें" : "Explore Other Shops"}</button>
+            <p class="text-xs text-slate-500">${isHi ? "दुकानदार जल्द ही अपने आइटम जोड़ेंगे। तब तक आप अपने क्षेत्र की दूसरी दुकानें देख सकते हैं।" : "Items will be added soon. Meanwhile, explore other shops in your village."}</p>
+            <button type="button" id="emptyShopSwitchBtn" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow transition">🏘️ ${isHi ? "अन्य क्षेत्र व दुकानें देखें" : "Explore Other Shops"}</button>
           </div>`;
           const swBtn = document.getElementById("emptyShopSwitchBtn");
           if (swBtn) swBtn.addEventListener("click", openMarketplaceModal);
@@ -9682,9 +9682,12 @@
       if (areaSelect) {
         const villages = state.bazaarData?.villages?.length ? state.bazaarData.villages : state.marketplace?.villages || [];
         const prior = areaSelect.value || state.checkoutDeliveryVillageId || "";
-        const fallbackVillage = cartShopMeta?.villageId || state.settings.villageId || state.selectedVillageId || "";
+        const shopVillage = cartShopMeta?.villageId?._id || cartShopMeta?.villageId || "";
+        const fallbackVillage = state.settings.villageId || state.selectedVillageId || "";
         areaSelect.innerHTML = '<option value="">क्षेत्र चुनें</option>' + villages.map(v => `<option value="${escapeHtml(v._id)}">${escapeHtml(isHi ? v.nameHi : v.nameEn)}${v.serviceRadiusKm ? ` · ${Number(v.serviceRadiusKm)} km` : ""}</option>`).join("");
-        const preferred = villages.some(v => String(v._id) === String(prior)) ? prior : fallbackVillage;
+        const preferred = villages.some(v => String(v._id) === String(shopVillage))
+          ? shopVillage
+          : villages.some(v => String(v._id) === String(prior)) ? prior : fallbackVillage;
         if (preferred && villages.some(v => String(v._id) === String(preferred))) areaSelect.value = String(preferred);
         state.checkoutDeliveryVillageId = areaSelect.value;
         areaSelect.onchange = () => { state.checkoutDeliveryVillageId = areaSelect.value; };
@@ -9904,12 +9907,7 @@
         submitBtnText.textContent = state.lang === "hi" ? "अभी ऑर्डर नहीं हो सकता" : "Ordering unavailable";
       } else {
         minWarn.classList.add("hidden");
-        const hasValid5to10mGps = Boolean(
-          state.gps &&
-            Number.isFinite(Number(state.gps.accuracy)) &&
-            Number(state.gps.accuracy) <= 10 &&
-            Date.now() - (state.gps.lockedAt || 0) <= 5 * 60 * 1000
-        );
+        const hasValid5to10mGps = hasValidCheckoutGps();
         submitBtn.disabled = false;
         if (!getCustomerSessionToken()) {
           submitBtnText.textContent = t("loginToOrder");
@@ -10164,10 +10162,10 @@
           vEl.textContent = activeVillage
             ? (isHi ? activeVillage.nameHi : activeVillage.nameEn) || activeVillage.nameHi
             : isHi
-            ? "सभी गाँव/शहर"
+            ? "सभी क्षेत्र"
             : "All Zones";
         } else {
-          vEl.textContent = (isHi ? s.villageNameHi : s.villageNameEn) || s.villageNameHi || s.villageNameEn || (isHi ? "खोह" : "Khoh");
+          vEl.textContent = (isHi ? s.villageNameHi : s.villageNameEn) || s.villageNameHi || s.villageNameEn || (isHi ? "आपका क्षेत्र" : "Your Area");
         }
       }
 
@@ -10601,7 +10599,25 @@
       return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
+    let restoringCheckoutSavedAddress = false;
+    function restoreSelectedSavedGpsIfMissing() {
+      if (restoringCheckoutSavedAddress || state.gps) return;
+      const dropdown = document.getElementById("savedAddressSelect");
+      const value = String(dropdown?.value || "");
+      if (value !== "last" && !value.startsWith("addr:")) return;
+      restoringCheckoutSavedAddress = true;
+      try { selectCheckoutSavedAddress(value); } finally { restoringCheckoutSavedAddress = false; }
+    }
+    function hasValidCheckoutGps() {
+      const gps = state.gps;
+      if (!gps || gps.lat === null || gps.lat === undefined || gps.lng === null || gps.lng === undefined) return false;
+      const lat = Number(gps.lat), lng = Number(gps.lng), accuracy = Number(gps.accuracy);
+      if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180 || !Number.isFinite(accuracy) || accuracy > GPS_STRICT_MAX_ACCURACY_M) return false;
+      const savedLocation = Boolean(gps.savedLocation || useLastDeliveredLocation || selectedSavedAddressId);
+      return savedLocation || Date.now() - (gps.lockedAt || 0) <= 5 * 60 * 1000;
+    }
     function updatePlaceOrderGpsLockUI() {
+      restoreSelectedSavedGpsIfMissing();
       if (!document.getElementById("checkoutModal")?.classList.contains("hidden") && !state.isPlacingOrder) {
         renderCheckoutDrawer();
       }
@@ -10789,7 +10805,7 @@
           });
         }
 
-        // Default fallback center (Khoh, Deeg/Bharatpur Rajasthan) only if GPS permission failed
+        // Default fallback center only if GPS permission failed
         if (startLat === null || startLng === null) {
           startLat = 27.5835;
           startLng = 77.1455;
@@ -11310,19 +11326,14 @@
         return;
       }
 
-      // Strict 5–10m GPS gate: order CANNOT be placed unless fresh GPS accuracy <= 10m!
-      const gpsFresh =
-        state.gps &&
-        Number.isFinite(Number(state.gps.accuracy)) &&
-        Number(state.gps.accuracy) <= GPS_STRICT_MAX_ACCURACY_M &&
-        Date.now() - (state.gps.lockedAt || 0) <= 5 * 60 * 1000;
-      if (!gpsFresh) {
+      // Saved and last-delivered coordinates remain valid; fresh GPS is still limited to five minutes.
+      restoreSelectedSavedGpsIfMissing();
+      if (!hasValidCheckoutGps()) {
         state.gps = null;
         syncConfirmedGpsUI();
         state.pendingOrderAfterGps = true;
         errBox.classList.add("hidden");
-        // Ask for location directly from the customer's Order tap. The browser/phone
-        // can show its native permission prompt here instead of only showing an error.
+        // Ask for location directly from the customer's Order tap when no usable saved pin exists.
         if (state.gpsWatchId === null) startGpsSearch();
         return;
       }
@@ -11579,7 +11590,7 @@
           ? (isHi ? "दुकानदार से मिला यूज़रनेम और पासवर्ड डालिए। आपको सिर्फ़ अपने ऑर्डर दिखेंगे।" : "Enter the username and password given by your shopkeeper. You will see only your own orders.")
           : isVendor
           ? (isHi ? "अपनी दुकान के ऑर्डर, मेनू और वॉलेट मैनेज करने के लिए रजिस्टर्ड मोबाइल नंबर व पासवर्ड डालें।" : "Enter your registered shop mobile number and password to manage your shop and wallet.")
-          : (isHi ? "पूरे नेटवर्क (गाँव, दुकानें व वॉलेट) और एडमिन पैनल के लिए सुपर एडमिन पासवर्ड दर्ज करें।" : "Enter Super Admin password to manage all villages, shops, wallets & orders.");
+          : (isHi ? "पूरे नेटवर्क (क्षेत्र, दुकानें व वॉलेट) और एडमिन पैनल के लिए सुपर एडमिन पासवर्ड दर्ज करें।" : "Enter Super Admin password to manage all villages, shops, wallets & orders.");
       }
       const errEl = document.getElementById("adminLoginError");
       if (errEl) errEl.classList.add("hidden");
@@ -12949,7 +12960,7 @@
         btn.addEventListener("click", async () => {
           const order = state.adminOrders.find((o) => String(o._id) === String(btn.dataset.sendToRider));
           const assignedName = state.adminRiders.find((r) => String(r._id) === String(order?.assignedRider?.riderId))?.name;
-          const ok = await showConfirmDialog({ icon: "🛵", title: assignedName ? "असाइन राइडर को अलर्ट करें?" : "ज़ोन पूल में ब्रॉडकास्ट करें?", message: assignedName ? `${assignedName} को ऑर्डर पिकअप के लिए सूचना भेजी जाएगी।` : "ऑर्डर मौजूदा स्थिति में रहते हुए आपके गाँव के ऑनलाइन ज़ोन पूल राइडर्स को भेजा जाएगा; पहला राइडर Claim करेगा।", confirmText: "भेजें", tone: "warning" });
+          const ok = await showConfirmDialog({ icon: "🛵", title: assignedName ? "असाइन राइडर को अलर्ट करें?" : "ज़ोन पूल में ब्रॉडकास्ट करें?", message: assignedName ? `${assignedName} को ऑर्डर पिकअप के लिए सूचना भेजी जाएगी।` : "ऑर्डर मौजूदा स्थिति में रहते हुए आपके क्षेत्र के ऑनलाइन ज़ोन पूल राइडर्स को भेजा जाएगा; पहला राइडर Claim करेगा।", confirmText: "भेजें", tone: "warning" });
           if (!ok) return;
           btn.disabled = true;
           try { const sent = await apiFetch(`/api/admin/orders/${encodeURIComponent(btn.dataset.sendToRider)}/send-to-rider`, { method: "POST", body: "{}" }, true); showToast(sent.mode === "ASSIGNED" ? "असाइन राइडर को ऑर्डर अलर्ट भेजा गया।" : `ज़ोन पूल ब्रॉडकास्ट भेजा गया (${sent.notifiedRiders || 0} ऑनलाइन राइडर)।`, "info"); await refreshAdminData(); }
@@ -15763,6 +15774,8 @@
         ? `The minimum order depends on the selected shop's live setting; confirm it on the shop page and at checkout.`
         : legalMinOrder > 0 ? `This shop's minimum order is ₹${legalMinOrder}.` : `This shop has no minimum order.`;
       const radiusKm = Number(s.deliveryRadiusKm ?? 2);
+      const activeAreaHi = escapeHtml(s.villageNameHi || "आपके क्षेत्र");
+      const activeAreaEn = escapeHtml(s.villageNameEn || "your area");
       const hrs = (state.lang === "hi" ? s.openHoursHi : s.openHoursEn) || (state.lang === "hi" ? "सुबह 9:00 से रात 9:30 बजे तक" : "9:00 AM to 9:30 PM");
       const phone = normalizeIndianPhone(s.supportPhone || "");
       const phoneRow = phone ? `<a href="tel:${escapeHtml(phone)}" class="font-extrabold text-emerald-700 underline">+91 ${escapeHtml(phone)}</a>` : (state.lang === "hi" ? "वेबसाइट/ईमेल के माध्यम से उपलब्ध" : "Available via Email / Order Tracking");
@@ -15774,7 +15787,7 @@
           ? `<div class="space-y-3">
               <div class="rounded-2xl bg-orange-50/70 border border-orange-100 p-3.5 space-y-1.5">
                 <h4 class="font-extrabold text-orange-900 text-sm sm:text-base">🍛 ${escapeHtml(shopName)} — हमारा परिचय</h4>
-                <p><b>${escapeHtml(shopName)}</b> खोह और आसपास के गाँवों की अपनी स्थानीय, साफ़-सुथरी और भरोसेमंद रसोई सेवा है। हमारा उद्देश्य गाँव और कस्बे के परिवारों तक ताज़ा, गरमागरम और स्वादिष्ट नाश्ता, फास्ट फूड, चाइनीज़, खाना, कॉम्बो पैक और ठंडे पेय सही दाम पर सीधे घर पहुँचाना है।</p>
+                <p><b>${escapeHtml(shopName)}</b> ${activeAreaHi} और आसपास के क्षेत्रों की अपनी स्थानीय, साफ़-सुथरी और भरोसेमंद रसोई सेवा है। हमारा उद्देश्य ${activeAreaHi} और आसपास के कस्बों के परिवारों तक ताज़ा, गरमागरम और स्वादिष्ट नाश्ता, फास्ट फूड, चाइनीज़, खाना, कॉम्बो पैक और ठंडे पेय सही दाम पर सीधे घर पहुँचाना है।</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
@@ -15782,7 +15795,7 @@
                   <p class="text-xs text-slate-600">हर ऑर्डर ताज़ा सामग्री, साफ़ रसोई और सुरक्षित पैकिंग के साथ तैयार किया जाता है।</p>
                 </div>
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
-                  <div class="font-extrabold text-slate-900">🛵 तेज़ गाँव डिलीवरी</div>
+                  <div class="font-extrabold text-slate-900">🛵 तेज़ क्षेत्र डिलीवरी</div>
                   <p class="text-xs text-slate-600">मोहल्ला, गली या GPS लोकेशन के सहारे हमारा राइडर सीधे आपके दरवाज़े तक पहुँचता है।</p>
                 </div>
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
@@ -15801,7 +15814,7 @@
           : `<div class="space-y-3">
               <div class="rounded-2xl bg-orange-50/70 border border-orange-100 p-3.5 space-y-1.5">
                 <h4 class="font-extrabold text-orange-900 text-sm sm:text-base">🍛 About ${escapeHtml(shopName)}</h4>
-                <p><b>${escapeHtml(shopName)}</b> is a local kitchen & doorstep food delivery service built for Khoh and nearby village neighborhoods. Our goal is to serve fresh, hygienic, and affordable snacks, fast food, Chinese dishes, homestyle meals, combo packs, and chilled beverages straight to your home.</p>
+                <p><b>${escapeHtml(shopName)}</b> is a local kitchen & doorstep food delivery service built for ${activeAreaEn} and nearby neighborhoods. Our goal is to serve fresh, hygienic, and affordable snacks, fast food, Chinese dishes, homestyle meals, combo packs, and chilled beverages straight to your home.</p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 space-y-1">
@@ -15839,7 +15852,7 @@
                 <div><span class="font-bold text-slate-900">✉️ आधिकारिक ईमेल:</span> ${emailSpan}</div>
                 <div><span class="font-bold text-slate-900">📞 सहायता फ़ोन:</span> ${phoneRow}</div>
                 <div><span class="font-bold text-slate-900">🕒 खुलने का समय:</span> ${escapeHtml(hrs)}</div>
-                <div><span class="font-bold text-slate-900">📍 सेवा क्षेत्र:</span> खोह (Khoh) और ${radiusKm} किमी दायरे के नज़दीकी क्षेत्र</div>
+                <div><span class="font-bold text-slate-900">📍 सेवा क्षेत्र:</span> ${activeAreaHi} और ${radiusKm} किमी दायरे के नज़दीकी क्षेत्र</div>
               </div>
               <p class="text-xs text-slate-500">टिप: किसी ऑर्डर से जुड़ी सहायता के लिए ईमेल में अपना <b>ऑर्डर नंबर (जैसे GR-...)</b> और <b>मोबाइल नंबर</b> ज़रूर लिखें।</p>
             </div>`
@@ -15853,7 +15866,7 @@
                 <div><span class="font-bold text-slate-900">✉️ Official Email:</span> ${emailSpan}</div>
                 <div><span class="font-bold text-slate-900">📞 Support Phone:</span> ${phoneRow}</div>
                 <div><span class="font-bold text-slate-900">🕒 Operating Hours:</span> ${escapeHtml(hrs)}</div>
-                <div><span class="font-bold text-slate-900">📍 Service Area:</span> Khoh & nearby areas within ~${radiusKm} km radius</div>
+                <div><span class="font-bold text-slate-900">📍 Service Area:</span> ${activeAreaEn} and nearby areas within ~${radiusKm} km radius</div>
               </div>
               <p class="text-xs text-slate-500">Tip: When emailing about an order, please mention your <b>Order Number (e.g., GR-...)</b> and registered mobile number for faster resolution.</p>
             </div>`;
@@ -15954,7 +15967,7 @@
                 <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 डिलीवरी नीति (Delivery Policy)</h4>
               </div>
               <div class="space-y-2">
-                <p><b>1. डिलीवरी क्षेत्र:</b> हम मुख्य रूप से खोह (Khoh) और लगभग <b>${radiusKm} किमी</b> के आसपास के मोहल्लों व क्षेत्रों में डिलीवरी करते हैं।</p>
+                <p><b>1. डिलीवरी क्षेत्र:</b> हम मुख्य रूप से ${activeAreaHi} और लगभग <b>${radiusKm} किमी</b> के आसपास के मोहल्लों व क्षेत्रों में डिलीवरी करते हैं।</p>
                 <p><b>2. डिलीवरी और प्लेटफ़ॉर्म शुल्क:</b> ${legalFeeRuleHi}</p>
                 <p><b>3. न्यूनतम ऑर्डर:</b> ${legalMinRuleHi}</p>
                 <p><b>4. अनुमानित समय:</b> सामान्यतः ऑर्डर <b>20 से 35 मिनट</b> में पहुँचाया जाता है। भीड़, मौसम या बड़े पार्टी ऑर्डर में थोड़ा अतिरिक्त समय लग सकता है।</p>
@@ -15966,7 +15979,7 @@
                 <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 Delivery &amp; Shipping Policy</h4>
               </div>
               <div class="space-y-2">
-                <p><b>1. Service Coverage:</b> We deliver across Khoh and nearby neighborhoods within approximately <b>${radiusKm} km</b>.</p>
+                <p><b>1. Service Coverage:</b> We deliver across ${activeAreaEn} and nearby neighborhoods within approximately <b>${radiusKm} km</b>.</p>
                 <p><b>2. Delivery and platform fees:</b> ${legalFeeRuleEn}</p>
                 <p><b>3. Minimum order:</b> ${legalMinRuleEn}</p>
                 <p><b>4. Estimated Delivery Time:</b> Most orders arrive within <b>20 to 35 minutes</b>, depending on kitchen volume, distance, and weather conditions.</p>
@@ -16040,7 +16053,7 @@
         if (el) el.textContent = t(key);
       }
       const subEl = document.getElementById("footerBrandSub");
-      const vName = state.lang === "hi" ? (s.villageNameHi || "खोह") : (s.villageNameEn || "Khoh");
+      const vName = state.lang === "hi" ? (s.villageNameHi || "आपका क्षेत्र") : (s.villageNameEn || "Your Area");
       if (subEl && vName) {
         subEl.textContent = state.lang === "hi"
           ? `${vName} और आसपास के क्षेत्रों में तेज़, भरोसेमंद और किफ़ायती होम डिलीवरी।`
@@ -16234,12 +16247,12 @@
       const modal = document.getElementById("marketplaceModal");
       const grid = document.getElementById("mpShopsGrid");
       const isHi = state.lang === "hi";
-      document.getElementById("mpModalTitle").textContent = isHi ? "🏘️ अपना गाँव और दुकान चुनें" : "🏘️ Choose Your Village & Shop";
+      document.getElementById("mpModalTitle").textContent = isHi ? "🏘️ अपना क्षेत्र और दुकान चुनें" : "🏘️ Choose Your Village & Shop";
       document.getElementById("mpModalSub").textContent = isHi
-        ? "अपने गाँव की ताज़ा दुकानों से सीधे होम डिलीवरी मंगाएँ"
+        ? "अपने क्षेत्र की ताज़ा दुकानों से सीधे होम डिलीवरी मंगाएँ"
         : "Order fresh doorstep delivery directly from local village shops";
       modal.classList.remove("hidden");
-      grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs font-bold text-slate-500">⏳ ${isHi ? "गाँव और दुकानें लोड हो रही हैं..." : "Loading villages & shops..."}</div>`;
+      grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs font-bold text-slate-500">⏳ ${isHi ? "क्षेत्र और दुकानें लोड हो रही हैं..." : "Loading villages & shops..."}</div>`;
       try {
         const mpOpts = { captureEtag: true };
         if (state.marketplace && state.marketplace.loaded && state._mpEtag) {
@@ -16276,7 +16289,7 @@
 
       const allPill = `<button type="button" data-mp-v="ALL" class="px-3 py-1.5 rounded-full text-xs font-extrabold whitespace-nowrap border transition ${
         state.mpVillageFilter === "ALL" ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-orange-50"
-      }">🌐 ${isHi ? "सभी गाँव" : "All Villages"} (${shops.length})</button>`;
+      }">🌐 ${isHi ? "सभी क्षेत्र" : "All Villages"} (${shops.length})</button>`;
 
       pills.innerHTML =
         allPill +
@@ -16333,7 +16346,7 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs font-bold text-slate-500">${
-          isHi ? "इस गाँव या खोज में अभी कोई दुकान उपलब्ध नहीं है।" : "No shops found for this village or search."
+          isHi ? "इस क्षेत्र या खोज में अभी कोई दुकान उपलब्ध नहीं है।" : "No shops found for this village or search."
         }</div>`;
         return;
       }
@@ -16657,12 +16670,12 @@
         if (esSel) esSel.innerHTML = villageOpts;
         if (sprSel) {
           const prevSpr = sprSel.value;
-          sprSel.innerHTML = `<option value="">🌐 सभी गाँव/ज़ोन (All Zones)</option>` + villageOpts;
+          sprSel.innerHTML = `<option value="">🌐 सभी क्षेत्र (All Zones)</option>` + villageOpts;
           if (prevSpr && villages.some((v) => v._id === prevSpr)) sprSel.value = prevSpr;
         }
         if (filtSel) {
           const prev = state.superShopVillageFilter || "ALL";
-          filtSel.innerHTML = `<option value="ALL">🌐 सभी गाँव (${villages.length})</option>` + villageOpts;
+          filtSel.innerHTML = `<option value="ALL">🌐 सभी क्षेत्र (${villages.length})</option>` + villageOpts;
           filtSel.value = prev;
         }
       }
@@ -16777,8 +16790,8 @@
             <div class="text-[10px] text-orange-100 mt-1">माह डिलीवर्ड: ${sum.monthDelivered || 0} • कुल: ₹${sum.totalPlatformFees || 0}</div>
           </div>
           <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
-            <div class="text-[11px] font-bold text-slate-500">🏘️ गाँव व 🏪 दुकानें</div>
-            <div class="text-2xl font-black text-slate-900 mt-1">${sum.activeVillages || 0} <span class="text-xs font-bold text-slate-400">गाँव</span> • ${sum.totalShops || 0} <span class="text-xs font-bold text-slate-400">दुकान</span></div>
+            <div class="text-[11px] font-bold text-slate-500">🏘️ क्षेत्र व 🏪 दुकानें</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">${sum.activeVillages || 0} <span class="text-xs font-bold text-slate-400">क्षेत्र</span> • ${sum.totalShops || 0} <span class="text-xs font-bold text-slate-400">दुकान</span></div>
             <div class="text-[10px] font-bold mt-1 text-emerald-700">🟢 खुली: ${sum.openShops || 0} • 🔴 वॉलेट-पॉज़: ${sum.walletPausedShops || 0}</div>
           </div>
           <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
@@ -16804,7 +16817,7 @@
                 <button type="button" data-toggle-village="${escapeHtml(v._id)}" data-v-active="${v.isActive ? "1" : "0"}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${
                   v.isActive ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
                 }">${v.isActive ? "चालू" : "बंद"}</button>
-                <button type="button" data-del-village="${escapeHtml(v._id)}" data-v-shop-count="${Number(v.shopCount || 0)}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold" aria-label="${(v.shopCount || 0) ? "पहले दुकानें स्थानांतरित करें" : "गाँव हटाएँ"}" title="${(v.shopCount || 0) ? "पहले इस गाँव की दुकानें दूसरे गाँव में स्थानांतरित करें" : "गाँव हटाएँ"}">🗑️ हटाएँ</button>
+                <button type="button" data-del-village="${escapeHtml(v._id)}" data-v-shop-count="${Number(v.shopCount || 0)}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold" aria-label="${(v.shopCount || 0) ? "पहले दुकानें स्थानांतरित करें" : "क्षेत्र हटाएँ"}" title="${(v.shopCount || 0) ? "पहले इस क्षेत्र की दुकानें दूसरे क्षेत्र में स्थानांतरित करें" : "क्षेत्र हटाएँ"}">🗑️ हटाएँ</button>
               </div>
             </div>`
           )
@@ -16838,7 +16851,7 @@
                 body: JSON.stringify({ isActive: !isAct }),
               }, true);
               await refreshAdminData(false);
-              showToast(isAct ? "गाँव बंद किया गया" : "गाँव चालू किया गया", "info");
+              showToast(isAct ? "क्षेत्र बंद किया गया" : "क्षेत्र चालू किया गया", "info");
             } catch (err) {
               showToast(err.message, true);
             }
@@ -16849,16 +16862,16 @@
           if (!vObj) return;
           const assigned = Number(vObj.shopCount || 0);
           if (assigned > 0) {
-            showToast(`इस गाँव में ${assigned} दुकान${assigned === 1 ? "" : "ें"} जुड़ी हैं। हटाने से पहले SUPER ADMIN → दुकान एडिट में उन्हें दूसरे गाँव में स्थानांतरित करें।`, true);
+            showToast(`इस क्षेत्र में ${assigned} दुकान${assigned === 1 ? "" : "ें"} जुड़ी हैं। हटाने से पहले SUPER ADMIN → दुकान एडिट में उन्हें दूसरे क्षेत्र में स्थानांतरित करें।`, true);
             return;
           }
-          const ok = await showConfirmDialog({ icon: "🏘️", title: "गाँव स्थायी रूप से हटाएँ?", message: "इस गाँव का नाम, सेवा दायरा और सेटिंग्स नेटवर्क से हट जाएँगी। यह बदलाव वापस नहीं होगा।", highlight: `${vObj.nameHi} (${vObj.nameEn})`, confirmText: "हाँ, गाँव हटाएँ", cancelText: "रद्द करें", tone: "danger" });
+          const ok = await showConfirmDialog({ icon: "🏘️", title: "क्षेत्र स्थायी रूप से हटाएँ?", message: "इस क्षेत्र का नाम, सेवा दायरा और सेटिंग्स नेटवर्क से हट जाएँगी। यह बदलाव वापस नहीं होगा।", highlight: `${vObj.nameHi} (${vObj.nameEn})`, confirmText: "हाँ, क्षेत्र हटाएँ", cancelText: "रद्द करें", tone: "danger" });
           if (!ok) return;
           try {
             await apiFetch(`/api/super/villages/${vObj._id}`, { method: "DELETE" }, true);
             closeSuperEditVillageModal();
             await refreshAdminData(false);
-            showToast("गाँव हटा दिया गया।", "info");
+            showToast("क्षेत्र हटा दिया गया।", "info");
           } catch (err) { showToast(err.message, true); }
         }));
       }
@@ -17337,21 +17350,21 @@
         await apiFetch(`/api/super/villages/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify(payload) }, true);
         closeSuperEditVillageModal();
         await refreshAdminData(false);
-        showToast("गाँव की पूरी जानकारी अपडेट हुई।", "info");
+        showToast("क्षेत्र की पूरी जानकारी अपडेट हुई।", "info");
       } catch (err) {
-        error.textContent = err.message || "गाँव अपडेट नहीं हो सका।";
+        error.textContent = err.message || "क्षेत्र अपडेट नहीं हो सका।";
         error.classList.remove("hidden");
       } finally { save.disabled = false; save.textContent = "✅ बदलाव सेव करें"; }
     });
     document.getElementById("evDeleteBtn")?.addEventListener("click", async () => {
       const village = (state.superOverview?.villages || []).find(v => String(v._id) === String(document.getElementById("evVillageId").value));
       if (!village) return;
-      if (Number(village.shopCount || 0) > 0) { showToast(`इस गाँव में ${Number(village.shopCount)} दुकानें जुड़ी हैं। पहले उन्हें दूसरे गाँव में स्थानांतरित करें।`, true); return; }
-      const ok = await showConfirmDialog({ icon: "🏘️", title: "गाँव स्थायी रूप से हटाएँ?", message: "यह गाँव और इसकी सेवा-सीमा नेटवर्क से हट जाएगी। यह बदलाव वापस नहीं होगा।", highlight: `${village.nameHi} (${village.nameEn})`, confirmText: "हाँ, गाँव हटाएँ", cancelText: "रद्द करें", tone: "danger" });
+      if (Number(village.shopCount || 0) > 0) { showToast(`इस क्षेत्र में ${Number(village.shopCount)} दुकानें जुड़ी हैं। पहले उन्हें दूसरे क्षेत्र में स्थानांतरित करें।`, true); return; }
+      const ok = await showConfirmDialog({ icon: "🏘️", title: "क्षेत्र स्थायी रूप से हटाएँ?", message: "यह क्षेत्र और इसकी सेवा-सीमा नेटवर्क से हट जाएगी। यह बदलाव वापस नहीं होगा।", highlight: `${village.nameHi} (${village.nameEn})`, confirmText: "हाँ, क्षेत्र हटाएँ", cancelText: "रद्द करें", tone: "danger" });
       if (!ok) return;
       try {
         await apiFetch(`/api/super/villages/${encodeURIComponent(village._id)}`, { method: "DELETE" }, true);
-        closeSuperEditVillageModal(); await refreshAdminData(false); showToast("गाँव हटा दिया गया।", "info");
+        closeSuperEditVillageModal(); await refreshAdminData(false); showToast("क्षेत्र हटा दिया गया।", "info");
       } catch (err) { const box = document.getElementById("evError"); box.textContent = err.message; box.classList.remove("hidden"); }
     });
 
@@ -17372,7 +17385,7 @@
         }, true);
         e.target.reset();
         await refreshAdminData(false);
-        showToast("🏘️ नया गाँव सफलतापूर्वक जुड़ गया!", "info");
+        showToast("🏘️ नया क्षेत्र सफलतापूर्वक जुड़ गया!", "info");
       } catch (err) {
         showToast(err.message, true);
       }
@@ -19980,5 +19993,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6c3d95e6b5c5486',t:'MTc5NzY1NjQ4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6c3d95e6b5c5486',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
