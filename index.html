@@ -5804,10 +5804,24 @@
     }
     function clearCustomerSessionLocal() {
       state.customerSession = null; state.customerProfile = null;
-      try { localStorage.removeItem("haatlo_customer_session_v1"); localStorage.removeItem("haatlo_customer_profile_v1"); } catch {}
+      state.customerOrders = [];
+      state.recentOrder = null;
+      state.customerPhone = "";
+      state.orderTokens = {};
+      state.customerPinSession = null;
+      try {
+        localStorage.removeItem("haatlo_customer_session_v1");
+        localStorage.removeItem("haatlo_customer_profile_v1");
+        localStorage.removeItem("gr_customer_orders");
+        localStorage.removeItem("gr_recent_order");
+        localStorage.removeItem("gr_customer_phone");
+        localStorage.removeItem("gr_order_tokens_v1");
+        localStorage.removeItem("gr_customer_pin_session_v1");
+      } catch {}
       syncCheckoutRegisteredPhones(null);
       renderCustomerAccountSummary(null);
       document.getElementById("customerSettingsPanel")?.classList.add("hidden");
+      renderRecentOrderCard();
     }
     async function logoutCustomer() {
       const ok = await showConfirmDialog({ icon: "🚪", title: "ग्राहक खाते से लॉगआउट?", message: "इस खाते के मौजूदा login sessions बंद होंगे। अगला ऑर्डर करने के लिए फिर लॉगिन करना होगा।", confirmText: "लॉगआउट", cancelText: "रद्द करें", tone: "warning" });
@@ -9130,7 +9144,8 @@
       const badge = document.getElementById("headerOrderBadge");
       const pulse = document.getElementById("headerOrderPulse");
       if (!btn) return;
-      const list = Array.isArray(state.customerOrders) ? state.customerOrders : [];
+      const isLoggedIn = Boolean(getCustomerSessionToken());
+      const list = isLoggedIn && Array.isArray(state.customerOrders) ? state.customerOrders : [];
       const activeCount = list.filter((o) => ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status || "Pending")).length;
       const totalCount = list.length;
 
@@ -9213,7 +9228,7 @@
         Cancelled: "bg-red-100 text-red-800",
       };
       if (cartStrip) {
-        if (!primary) {
+        if (!isLoggedIn || !primary) {
           cartStrip.classList.add("hidden");
         } else {
           const pst = primary.status || "Pending";
@@ -9237,7 +9252,7 @@
       const homeLiveBar = document.getElementById("homeLiveActiveOrderBar");
       if (homeLiveBar) {
         const liveOrd = activeOrders[0] || null;
-        if (!liveOrd) {
+        if (!isLoggedIn || !liveOrd) {
           homeLiveBar.classList.add("hidden");
         } else {
           const isHi = state.lang === "hi";
