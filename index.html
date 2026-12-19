@@ -1257,7 +1257,7 @@
             <div class="flex items-center gap-2 shrink-0">
               <span id="orderHistoryPinBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">🔒 पिन वेरिफाइड</span>
               <button id="changePinToggleBtn" type="button" class="hidden font-extrabold text-slate-700 hover:text-slate-900">🔑 <span id="changePinToggleText">पिन बदलें</span></button>
-              <button id="changeOrderPhoneBtn" type="button" class="shrink-0 font-extrabold text-orange-600 hover:text-orange-700">🔄 <span id="changeOrderPhoneText">नंबर बदलें</span></button>
+              <button id="changeOrderPhoneBtn" type="button" class="hidden shrink-0 font-extrabold text-orange-600 hover:text-orange-700">🔄 <span id="changeOrderPhoneText">नंबर बदलें</span></button>
             </div>
           </div>
           <input id="customerOrderSearchInput" type="search" class="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" placeholder="🔍 ऑर्डर नंबर या आइटम खोजें..." />
@@ -1285,9 +1285,14 @@
           <div id="orderTrackEmptyHeader" class="text-center py-2 space-y-1">
             <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-2xl mx-auto">📦</div>
             <p id="orderTrackEmptyMsg" class="text-sm font-bold text-slate-700">अभी कोई ऑर्डर नहीं मिला।</p>
-            <p id="orderTrackEmptySub" class="text-xs text-slate-500">अपने सभी पुराने व नए ऑर्डर देखने के लिए 10 अंकों का मोबाइल नंबर डालें:</p>
+            <p id="orderTrackEmptySub" class="text-xs text-slate-500">अपने पुराने व नए ऑर्डर देखने के लिए लॉगिन करें।</p>
           </div>
-          <form id="trackLookupForm" class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+          <div id="orderHistoryLoginPrompt" class="hidden rounded-2xl border border-orange-200 bg-orange-50/80 p-4 text-center space-y-2.5">
+            <h4 id="orderHistoryLoginPromptTitle" class="text-sm font-extrabold text-slate-900">अपने ऑर्डर देखने के लिए लॉगिन करें</h4>
+            <p id="orderHistoryLoginPromptSub" class="text-xs text-slate-600">लॉगिन या साइन-अप करते ही आपके सभी पुराने और नए ऑर्डर यहाँ दिख जाएँगे।</p>
+            <button id="orderHistoryLoginBtn" type="button" class="w-full rounded-xl bg-orange-600 hover:bg-orange-700 px-4 py-3 text-sm font-extrabold text-white shadow-sm">🔐 Google / मोबाइल पासवर्ड से लॉगिन करें</button>
+          </div>
+          <form id="trackLookupForm" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
             <div id="trackLookupTitle" class="text-xs font-extrabold text-slate-800">🔍 मोबाइल नंबर से अपने सभी ऑर्डर देखें</div>
             <input id="trackLookupPhone" type="tel" inputmode="numeric" required maxlength="14" placeholder="10 अंकों का मोबाइल नंबर *" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
             <input id="trackLookupOrderNum" type="text" maxlength="24" placeholder="ऑर्डर नंबर (वैकल्पिक, जैसे GR-19462443)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm uppercase" />
@@ -3016,7 +3021,11 @@
         emptyCartBrowseBtn: "मेनू देखें",
         checkoutViewOrderBtn: "सभी देखें",
         orderTrackEmptyMsg: "अभी कोई ऑर्डर नहीं मिला।",
-        orderTrackEmptySub: "अपने सभी पुराने व नए ऑर्डर देखने के लिए 10 अंकों का मोबाइल नंबर डालें:",
+        orderTrackEmptyLoggedInMsg: "अभी कोई ऑर्डर नहीं मिला। ऑर्डर करते ही आपके सभी सक्रिय व पुराने ऑर्डर यहाँ दिख जाएँगे।",
+        orderTrackEmptySub: "अपने पुराने व नए ऑर्डर देखने के लिए लॉगिन करें।",
+        orderHistoryLoginPromptTitle: "अपने ऑर्डर देखने के लिए लॉगिन करें",
+        orderHistoryLoginPromptSub: "लॉगिन या साइन-अप करते ही आपके सभी पुराने और नए ऑर्डर यहाँ दिख जाएँगे।",
+        orderHistoryLoginPromptBtn: "🔐 Google / मोबाइल पासवर्ड से लॉगिन करें",
         trackLookupTitle: "🔍 मोबाइल नंबर से अपने सभी ऑर्डर देखें",
         trackLookupOrderPh: "ऑर्डर नंबर (वैकल्पिक, जैसे GR-19462443)",
         trackLookupPhonePh: "10 अंकों का मोबाइल नंबर *",
@@ -3414,7 +3423,11 @@
         emptyCartBrowseBtn: "Browse Bazaar",
         checkoutViewOrderBtn: "View All",
         orderTrackEmptyMsg: "No orders found yet.",
-        orderTrackEmptySub: "Enter your 10-digit mobile number to view all your active & past orders:",
+        orderTrackEmptyLoggedInMsg: "No orders yet. Once you place an order, all your active and past orders will appear here.",
+        orderTrackEmptySub: "Log in to view your past and new orders.",
+        orderHistoryLoginPromptTitle: "Log in to view your orders",
+        orderHistoryLoginPromptSub: "Sign in or create an account to see all your past and new orders here.",
+        orderHistoryLoginPromptBtn: "🔐 Log in with Google / mobile password",
         trackLookupTitle: "🔍 View All Orders by Mobile Number",
         trackLookupOrderPh: "Order ID (optional, e.g. GR-19462443)",
         trackLookupPhonePh: "10-digit Mobile Number *",
@@ -5860,6 +5873,12 @@
           }
         }
       } catch {}
+      state.showPhoneLookup = false;
+      const historyPhone = state.customerProfile?.phone || state.customerPhone;
+      if (historyPhone) {
+        try { await syncCustomerOrderHistory(historyPhone, true); } catch {}
+      }
+      renderRecentOrderCard();
       if (pendingCheckoutAfterAuth) { pendingCheckoutAfterAuth = false; document.getElementById("checkoutForm")?.requestSubmit(); }
     }
     async function finishCustomerProfile() {
@@ -6804,20 +6823,22 @@
       document.getElementById("emptyCartDesc").textContent = t("emptyCartDesc");
       document.getElementById("emptyCartBrowseBtnText").textContent = t("emptyCartBrowseBtn");
       document.getElementById("checkoutViewOrderBtnText").textContent = t("checkoutViewOrderBtn");
-      document.getElementById("orderTrackEmptyMsg").textContent = t("orderTrackEmptyMsg");
       const isLoggedIn = Boolean(getCustomerSessionToken());
+      const hasCustomerOrders = Array.isArray(state.customerOrders) && state.customerOrders.length > 0;
+      document.getElementById("orderTrackEmptyMsg").textContent = isLoggedIn && !hasCustomerOrders ? t("orderTrackEmptyLoggedInMsg") : t("orderTrackEmptyMsg");
       const orderTrackEmptySub = document.getElementById("orderTrackEmptySub");
       if (orderTrackEmptySub) {
-        orderTrackEmptySub.textContent = isLoggedIn
-          ? (state.lang === "hi"
-              ? "ऑर्डर करते ही आपके सभी सक्रिय व पुराने ऑर्डर यहाँ दिख जाएँगे।"
-              : "Your active and past orders will appear here as soon as you place an order.")
-          : t("orderTrackEmptySub");
+        orderTrackEmptySub.textContent = isLoggedIn ? "" : t("orderTrackEmptySub");
+        orderTrackEmptySub.classList.toggle("hidden", isLoggedIn);
       }
-      const trackLookupForm = document.getElementById("trackLookupForm");
-      if (trackLookupForm) trackLookupForm.classList.toggle("hidden", isLoggedIn);
-      const pinNeededForEmptyState = document.getElementById("trackLookupPinNeeded");
-      if (isLoggedIn && pinNeededForEmptyState) pinNeededForEmptyState.classList.add("hidden");
+      const orderHistoryLoginPrompt = document.getElementById("orderHistoryLoginPrompt");
+      if (orderHistoryLoginPrompt) orderHistoryLoginPrompt.classList.toggle("hidden", isLoggedIn);
+      document.getElementById("orderHistoryLoginPromptTitle").textContent = t("orderHistoryLoginPromptTitle");
+      document.getElementById("orderHistoryLoginPromptSub").textContent = t("orderHistoryLoginPromptSub");
+      document.getElementById("orderHistoryLoginBtn").textContent = t("orderHistoryLoginPromptBtn");
+      document.getElementById("changeOrderPhoneBtn")?.classList.add("hidden");
+      document.getElementById("trackLookupForm")?.classList.add("hidden");
+      document.getElementById("trackLookupPinNeeded")?.classList.add("hidden");
       document.getElementById("trackLookupTitle").textContent = t("trackLookupTitle");
       document.getElementById("trackLookupOrderNum").placeholder = t("trackLookupOrderPh");
       document.getElementById("trackLookupPhone").placeholder = t("trackLookupPhonePh");
@@ -9176,6 +9197,7 @@
       updateHeaderOrderBtn();
 
       const orders = Array.isArray(state.customerOrders) ? state.customerOrders : [];
+      const isLoggedIn = Boolean(getCustomerSessionToken());
       const activeOrders = orders.filter((o) => ["Pending", "Accepted", "Cooking", "Packing", "Ready for Pickup", "Out for Delivery"].includes(o.status || "Pending"));
       const primary = state.recentOrder || orders[0] || null;
 
@@ -9260,41 +9282,37 @@
 
       if (!listEl) return;
 
-      // Show lookup form if no orders OR user tapped "Change Phone"
-      if (orders.length === 0 || state.showPhoneLookup) {
+      // Logged-out customers see only the login prompt; logged-in customers with orders always see their list.
+      if (!isLoggedIn || orders.length === 0) {
         listEl.innerHTML = "";
         if (controlsEl) controlsEl.classList.add("hidden");
         if (emptyBox) emptyBox.classList.remove("hidden");
-        if (lookupCancelBtn) lookupCancelBtn.classList.toggle("hidden", orders.length === 0);
+        if (lookupCancelBtn) lookupCancelBtn.classList.add("hidden");
         const emptyHdr = document.getElementById("orderTrackEmptyHeader");
-        if (emptyHdr) emptyHdr.classList.toggle("hidden", orders.length > 0);
-        const isLoggedIn = Boolean(getCustomerSessionToken());
+        if (emptyHdr) emptyHdr.classList.remove("hidden");
+        const emptyMsg = document.getElementById("orderTrackEmptyMsg");
         const emptySub = document.getElementById("orderTrackEmptySub");
+        const loginPrompt = document.getElementById("orderHistoryLoginPrompt");
+        if (emptyMsg) emptyMsg.textContent = isLoggedIn ? t("orderTrackEmptyLoggedInMsg") : t("orderTrackEmptyMsg");
         if (emptySub) {
-          emptySub.textContent = isLoggedIn
-            ? (state.lang === "hi"
-                ? "ऑर्डर करते ही आपके सभी सक्रिय व पुराने ऑर्डर यहाँ दिख जाएँगे।"
-                : "Your active and past orders will appear here as soon as you place an order.")
-            : t("orderTrackEmptySub");
+          emptySub.textContent = isLoggedIn ? "" : t("orderTrackEmptySub");
+          emptySub.classList.toggle("hidden", isLoggedIn);
         }
-        const lookupForm = document.getElementById("trackLookupForm");
-        if (lookupForm) lookupForm.classList.toggle("hidden", isLoggedIn);
-        const pinNeededBox = document.getElementById("trackLookupPinNeeded");
-        if (pinNeededBox) pinNeededBox.classList.toggle("hidden", isLoggedIn || !state.needsPin);
-        const trackPinInput = document.getElementById("trackLookupPin");
-        if (!isLoggedIn && trackPinInput) {
-          trackPinInput.placeholder = state.pinHasPin ? t("trackPinPh") : t("trackPinNewPh");
-        }
-        if (state.customerPhone) {
-          const pInp = document.getElementById("trackLookupPhone");
-          if (pInp && !pInp.value) pInp.value = state.customerPhone;
-        }
+        if (loginPrompt) loginPrompt.classList.toggle("hidden", isLoggedIn);
+        document.getElementById("trackLookupForm")?.classList.add("hidden");
+        document.getElementById("trackLookupPinNeeded")?.classList.add("hidden");
+        document.getElementById("changeOrderPhoneBtn")?.classList.add("hidden");
+        state.showPhoneLookup = false;
         return;
       }
 
       if (emptyBox) emptyBox.classList.add("hidden");
+      document.getElementById("orderHistoryLoginPrompt")?.classList.add("hidden");
+      document.getElementById("trackLookupForm")?.classList.add("hidden");
+      document.getElementById("trackLookupPinNeeded")?.classList.add("hidden");
       if (controlsEl) {
         controlsEl.classList.remove("hidden");
+        document.getElementById("changeOrderPhoneBtn")?.classList.add("hidden");
         const phoneLbl = document.getElementById("orderHistoryPhoneLabel");
         if (phoneLbl) {
           phoneLbl.textContent = state.customerPhone
@@ -15154,9 +15172,10 @@
       syncCustomerOrderHistory(state.customerPhone, true);
     });
     document.getElementById("changeOrderPhoneBtn").addEventListener("click", () => {
-      state.showPhoneLookup = true;
+      state.showPhoneLookup = false;
       renderRecentOrderCard();
     });
+    document.getElementById("orderHistoryLoginBtn")?.addEventListener("click", () => showCustomerAuthModal(false));
     document.getElementById("trackLookupCancelBtn").addEventListener("click", () => {
       state.showPhoneLookup = false;
       renderRecentOrderCard();
