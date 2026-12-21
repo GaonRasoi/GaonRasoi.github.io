@@ -1017,6 +1017,7 @@
               <span id="billDiscountVal" class="font-extrabold">-₹0</span>
             </div>
 
+            <div id="checkoutDistancePreviewRow" class="hidden flex justify-between items-center text-[11px] font-semibold text-slate-600"><span>दुकान से दूरी</span><span id="checkoutDistancePreviewVal" class="font-extrabold"></span></div>
             <div id="billDynamicFeeRows" class="space-y-1"></div>
 
             <!-- Grand Total To Pay -->
@@ -1631,6 +1632,20 @@
               <p class="text-[10px] leading-relaxed text-amber-900">GST की दर, taxable base, invoice responsibility और fee classification लागू कानून/व्यवसाय मॉडल के अनुसार CA से सत्यापित करके ही सक्रिय करें। ग्राहक का कुल देय हमेशा दिखेगा; hidden line को किसी दृश्यमान मद में समूहित करना होगा।</p>
               <div class="flex justify-end"><button id="billingSaveBtn" type="button" class="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-extrabold text-white">💾 Billing rules सेव करें</button></div>
             </section>
+            <section class="rounded-xl border border-sky-200 bg-sky-50/50 p-3 space-y-3">
+              <div><h3 class="text-sm font-black text-sky-950">🛣️ दूरी व पेट्रोल डिलीवरी नियम</h3><p class="text-[11px] text-slate-600">सभी मान खाली रहेंगे जब तक Super Admin उन्हें सेव न करे। अनुपलब्ध सेटिंग पर मौजूदा billing bands लागू होंगे।</p></div>
+              <label class="inline-flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="distanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> Distance-Based Delivery चालू करें</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                <label class="text-[10px] font-bold text-slate-600">Road Factor<input id="distanceRoadFactor" type="number" min="1" max="3" step="0.01" placeholder="Road factor" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+                <label class="text-[10px] font-bold text-slate-600">बेस पेट्रोल भाव (₹/L)<input id="distanceBasePetrol" type="number" min="0" step="0.01" placeholder="बेस भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+                <label class="text-[10px] font-bold text-slate-600">आज का पेट्रोल भाव (₹/L)<input id="distanceCurrentPetrol" type="number" min="0" step="0.01" placeholder="आज का भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+                <label class="text-[10px] font-bold text-slate-600">बाइक माइलेज (km/L)<input id="distanceBikeMileage" type="number" min="1" step="0.01" placeholder="माइलेज" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+              </div>
+              <div class="flex flex-wrap items-center gap-2"><label class="inline-flex items-center gap-2 text-xs font-extrabold"><input id="distanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain / Night Surge</label><label class="text-[10px] font-bold text-slate-600">₹ amount<input id="distanceRainNightAmount" type="number" min="0" step="1" placeholder="Surge राशि" class="mt-1 w-36 rounded-lg border px-2 py-1.5 text-sm" /></label></div>
+              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। स्लैब overlap नहीं कर सकते।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
+              <div id="distanceSlabsEditor" class="space-y-2"><p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p></div>
+              <div class="flex justify-end"><button id="distanceDeliverySaveBtn" type="button" class="rounded-xl bg-sky-700 px-4 py-2 text-xs font-extrabold text-white">💾 सेव करें</button></div>
+            </section>
           </div>
 
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-sm space-y-3">
@@ -1720,6 +1735,13 @@
                   <input id="ssMinOrder" type="number" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
                 <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर global slabs की जगह इन्हीं flat fees का उपयोग होगा; Handling और Packaging ₹0 रहेंगे।</p></div>
+                <div class="sm:col-span-3 rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
+                  <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="ssShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="ssShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
+                  <input id="ssShopCoordinates" type="text" placeholder="या पूरा Google Maps link / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
+                  <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="ss" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की ±10m या बेहतर लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="ss" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="ssShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
+                  <p id="ssShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">लाइव लोकेशन ±10m तक पहुँचने पर ही लॉक होगी। GPS देर करे तो बाहर खुले आसमान के नीचे जाएँ।</p>
+                </div>
                 <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
               </div>
               <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">🏪 दुकान बनाएँ और चालू करें</button>
@@ -1826,9 +1848,11 @@
               <label id="lblItemSelling" class="block text-xs font-bold text-slate-700 mb-1">बिक्री मूल्य (₹) *</label>
               <input id="itemSellingPrice" type="number" min="0" step="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
             </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">MRP (₹, वैकल्पिक छूट दिखाने हेतु)</label>
-              <input id="itemMrpPrice" type="number" min="0" step="1" placeholder="जैसे 299" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <div class="space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">कीमत का प्रकार</label>
+              <input id="itemMrpMode" type="hidden" value="" />
+              <div class="flex gap-2"><button id="itemMrpModeBtn" type="button" data-mrp-mode="MRP" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs font-extrabold">MRP</button><button type="button" data-mrp-mode="NO_MRP" class="px-4 py-2 rounded-lg border border-slate-300 bg-white text-xs font-extrabold">No MRP</button></div>
+              <div id="itemMrpPriceWrap"><label class="block text-[10px] font-bold text-slate-600 mb-1">MRP (₹)</label><input id="itemMrpPrice" type="number" min="0" step="1" placeholder="जैसे 299" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></div>
             </div>
             <div>
               <label id="lblItemCost" class="block text-xs font-bold text-slate-700 mb-1">खरीद / बनाने की लागत (₹) *</label>
@@ -2589,6 +2613,13 @@
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Slab से बाहर के ऑर्डर की fallback वॉलेट फीस (₹)</label>
             <input id="esPlatformFee" type="number" min="0" step="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
+          </div>
+          <div class="rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
+            <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="esShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="esShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
+            <input id="esShopCoordinates" type="text" placeholder="या पूरा Google Maps link / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
+            <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="es" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की ±10m या बेहतर लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="es" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="esShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
+            <p id="esShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">लाइव लोकेशन ±10m तक पहुँचने पर ही लॉक होगी। देर होने पर खुले आसमान के नीचे जाएँ।</p>
           </div>
           <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">Global slabs हटेंगे; Handling/Packaging ₹0 होंगे।</p></div>
           <div>
@@ -3904,6 +3935,7 @@
         brandNameEn: "HaatLo",
         brandTaglineHi: "आपके शहर की हर दुकान, एक ही जगह!",
         brandTaglineEn: "Every local shop in your town, in one app!",
+        billingBands: [], distanceDeliveryEnabled: false, roadFactor: null, basePetrolPrice: null, currentPetrolPrice: null, bikeMileageKmPerL: null, rainNightSurgeEnabled: false, rainNightSurgeAmount: null, distanceSlabs: [],
       }),
       bazaarMode: !(_explicitUrlShopId || _explicitUrlShopSlug),
       activeBottomTab: "home",
@@ -4328,6 +4360,10 @@
         brandTaglineHi: brandObj.brandTaglineHi || state.brand?.brandTaglineHi || "आपके शहर की हर दुकान, एक ही जगह!",
         brandTaglineEn: brandObj.brandTaglineEn || state.brand?.brandTaglineEn || "Every local shop in your town, in one app!",
         billingBands: Array.isArray(brandObj.billingBands) ? brandObj.billingBands : (state.brand?.billingBands || []),
+        distanceDeliveryEnabled: brandObj.distanceDeliveryEnabled === true, roadFactor: brandObj.roadFactor ?? null,
+        basePetrolPrice: brandObj.basePetrolPrice ?? null, currentPetrolPrice: brandObj.currentPetrolPrice ?? null,
+        bikeMileageKmPerL: brandObj.bikeMileageKmPerL ?? null, rainNightSurgeEnabled: brandObj.rainNightSurgeEnabled === true,
+        rainNightSurgeAmount: brandObj.rainNightSurgeAmount ?? null, distanceSlabs: Array.isArray(brandObj.distanceSlabs) ? brandObj.distanceSlabs : [],
       };
       try {
         localStorage.setItem("gr_brand_cfg_v1", JSON.stringify(state.brand));
@@ -5071,6 +5107,9 @@
           freeDeliveryAbove: state.settings.freeDeliveryAbove,
           minOrderAmount: state.settings.minOrderAmount,
           billingBands: Array.isArray(state.settings.billingBands) ? state.settings.billingBands : state.brand?.billingBands || [],
+          lat: state.settings.lat ?? null, lng: state.settings.lng ?? null,
+          distanceDeliveryEnabled: state.brand?.distanceDeliveryEnabled ?? state.settings.distanceDeliveryEnabled ?? false,
+          roadFactor: state.brand?.roadFactor ?? state.settings.roadFactor ?? null, basePetrolPrice: state.brand?.basePetrolPrice ?? state.settings.basePetrolPrice ?? null, currentPetrolPrice: state.brand?.currentPetrolPrice ?? state.settings.currentPetrolPrice ?? null, bikeMileageKmPerL: state.brand?.bikeMileageKmPerL ?? state.settings.bikeMileageKmPerL ?? null, rainNightSurgeEnabled: state.brand?.rainNightSurgeEnabled ?? state.settings.rainNightSurgeEnabled ?? false, rainNightSurgeAmount: state.brand?.rainNightSurgeAmount ?? state.settings.rainNightSurgeAmount ?? null, distanceSlabs: state.brand?.distanceSlabs || state.settings.distanceSlabs || [],
           useCustomCustomerBilling: Boolean(state.settings.useCustomCustomerBilling),
           customDeliveryFee: Number(state.settings.customDeliveryFee || 0), customPlatformFee: Number(state.settings.customPlatformFee || 0),
           openHoursHi: state.settings.openHoursHi,
@@ -5179,6 +5218,35 @@
       return { band, amounts, detail, netItems, total:Math.round((netItems+fees)*100)/100 };
     }
 
+    function getClientDistanceDeliveryQuote(shopMeta, customerGps, config, subtotal) {
+      const slabs = Array.isArray(config?.distanceSlabs) ? config.distanceSlabs : [];
+      const roadFactor = Number(config?.roadFactor);
+      const fuelConfigComplete = [config?.basePetrolPrice, config?.currentPetrolPrice, config?.bikeMileageKmPerL]
+        .every(value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))) && Number(config?.bikeMileageKmPerL) > 0;
+      const surgeConfigComplete = config?.rainNightSurgeEnabled !== true || (config?.rainNightSurgeAmount !== null && config?.rainNightSurgeAmount !== undefined && config?.rainNightSurgeAmount !== '' && Number.isFinite(Number(config.rainNightSurgeAmount)));
+      if (shopMeta?.lat === null || shopMeta?.lat === undefined || shopMeta?.lng === null || shopMeta?.lng === undefined || customerGps?.lat === null || customerGps?.lat === undefined || customerGps?.lng === null || customerGps?.lng === undefined) return { active: false };
+      const shopLat = Number(shopMeta.lat), shopLng = Number(shopMeta.lng);
+      const custLat = Number(customerGps.lat), custLng = Number(customerGps.lng);
+      const validPair = (lat, lng) => Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180;
+      if (config?.distanceDeliveryEnabled !== true || !slabs.length || !Number.isFinite(roadFactor) || roadFactor <= 0 || !fuelConfigComplete || !surgeConfigComplete || !validPair(shopLat, shopLng) || !validPair(custLat, custLng)) return { active: false };
+      const straightMeters = haversineMeters(shopLat, shopLng, custLat, custLng);
+      const distanceKm = straightMeters * roadFactor / 1000;
+      const radiusKm = Number(shopMeta?.deliveryRadiusKm);
+      if (Number.isFinite(radiusKm) && radiusKm > 0 && straightMeters > radiusKm * 1000) return { active: true, error: `आपकी लोकेशन दुकान के डिलीवरी दायरे (${radiusKm} km) से बाहर है।`, distanceKm };
+      const ordered = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => Number.isFinite(Number(row[k]))))
+        .map(row => Object.fromEntries(['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].map(k => [k, Number(row[k])])))
+        .filter(row => row.minKm >= 0 && row.maxKm > row.minKm && ['customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => row[k] >= 0))
+        .sort((a,b)=>a.minKm-b.minKm || a.maxKm-b.maxKm);
+      const highest = ordered[ordered.length-1];
+      const slab = ordered.find(row => distanceKm >= row.minKm && (distanceKm < row.maxKm || (row === highest && distanceKm === row.maxKm)));
+      if (!slab) return { active: true, error: `इस दूरी (${distanceKm.toFixed(1)} km) के लिए दूरी स्लैब उपलब्ध नहीं है।`, distanceKm };
+      if (slab.minOrderAmount > 0 && subtotal < slab.minOrderAmount) return { active: true, error: `इस दूरी के लिए न्यूनतम ऑर्डर ₹${slab.minOrderAmount} है।`, distanceKm, minOrderAmount: slab.minOrderAmount };
+      const basePetrol = Number(config?.basePetrolPrice), currentPetrol = Number(config?.currentPetrolPrice), mileage = Number(config?.bikeMileageKmPerL);
+      const fuelSurcharge = basePetrol > 0 && currentPetrol > basePetrol && mileage > 0 ? Math.round(distanceKm * (((currentPetrol - basePetrol) / mileage) * 2)) : 0;
+      const surgeAmount = config?.rainNightSurgeEnabled === true && Number(config?.rainNightSurgeAmount) > 0 ? Math.round(Number(config.rainNightSurgeAmount)) : 0;
+      return { active: true, distanceKm, customerDeliveryFee: slab.customerDeliveryFee, platformFee: slab.platformFee, fuelSurcharge, surgeAmount, riderPayout: slab.riderPayout + fuelSurcharge + surgeAmount, deliveryCharge: slab.customerDeliveryFee + fuelSurcharge + surgeAmount };
+    }
+
     function getCartSummary() {
       let totalItems = 0;
       let subtotal = 0;
@@ -5196,14 +5264,14 @@
         const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
         let chosenVar = null;
         let unitPrice = Number(item.sellingPrice || 0);
-        let unitMrp = Number(item.mrpPrice || 0);
+        let unitMrp = item.mrpMode === 'MRP' ? Number(item.mrpPrice || 0) : 0;
         let maxStock = item.stockCount;
 
         if (hasVars) {
           chosenVar = item.variants.find((v) => String(v.vid) === String(variantId)) || item.variants[0];
           if (!chosenVar || chosenVar.inStock === false || chosenVar.stockCount === 0) continue;
           unitPrice = Number(chosenVar.sellingPrice ?? item.sellingPrice ?? 0);
-          unitMrp = Number(chosenVar.mrpPrice || item.mrpPrice || 0);
+          unitMrp = item.mrpMode === 'MRP' ? Number(chosenVar.mrpPrice || item.mrpPrice || 0) : 0;
           maxStock = chosenVar.stockCount;
         } else if (item.stockCount === 0) {
           continue;
@@ -5221,7 +5289,7 @@
           variantLabelHi: chosenVar ? chosenVar.labelHi || chosenVar.size || "" : "",
           variantLabelEn: chosenVar ? chosenVar.labelEn || chosenVar.labelHi || chosenVar.size || "" : "",
           unitPrice,
-          unitMrp: Math.max(unitPrice, unitMrp),
+          unitMrp,
           maxStock,
           qty,
         });
@@ -5300,24 +5368,42 @@
         : [];
       const bill = totalItems > 0 ? calculateConfiguredBill(subtotal, discountAmount, activeBillingBands) : { amounts:{handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0},detail:[],total:0,netItems:0 };
       const amounts = bill.amounts || {handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0};
-      const feeBreakdown = bill.detail || [];
+      let feeBreakdown = bill.detail || [];
       const packagingCharge = amounts.packaging;
       const handlingFee = amounts.handling;
       const smallCartFee = 0;
       const smallCartThreshold = 0;
       const rawSmallCartFee = 0;
-      const customerPlatformFee = amounts.platform;
-      const customerPlatformFeeMrp = amounts.platform;
-      const deliveryCharge = amounts.deliveryPartner;
-      const baseDeliveryCharge = amounts.deliveryPartner;
-      const billingError = bill.error || '';
+      let customerPlatformFee = amounts.platform;
+      let customerPlatformFeeMrp = amounts.platform;
+      let deliveryCharge = amounts.deliveryPartner;
+      let baseDeliveryCharge = amounts.deliveryPartner;
+      let billingError = bill.error || '';
+      const distanceConfig = { ...(state.brand || {}), ...(activeSettings || {}), ...(cartShopMeta || {}) };
+      const distanceQuote = totalItems > 0 ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
+      let distanceQuotePayload = null;
+      let total = totalItems > 0 ? (bill.error ? Math.max(0, subtotal - discountAmount) : bill.total) : 0;
+      if (distanceQuote.active) {
+        if (distanceQuote.error) billingError = distanceQuote.error;
+        else {
+          distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
+          const oldPlatform = Number(customerPlatformFee || 0), oldDelivery = Number(deliveryCharge || 0);
+          customerPlatformFee = customerPlatformFeeMrp = distanceQuote.platformFee;
+          baseDeliveryCharge = distanceQuote.customerDeliveryFee;
+          deliveryCharge = distanceQuote.deliveryCharge;
+          feeBreakdown = feeBreakdown.filter(f => !['platform','deliveryPartner','fuelSurcharge','surgeAmount'].includes(f.key));
+          feeBreakdown.push({key:'platform',amount:distanceQuote.platformFee,labelHi:'प्लेटफ़ॉर्म शुल्क',labelEn:'Platform fee'});
+          feeBreakdown.push({key:'deliveryPartner',amount:distanceQuote.customerDeliveryFee,labelHi:'डिलीवरी शुल्क',labelEn:'Delivery fee'});
+          if (distanceQuote.fuelSurcharge > 0) feeBreakdown.push({key:'fuelSurcharge',amount:distanceQuote.fuelSurcharge,labelHi:'ईंधन सरचार्ज',labelEn:'Fuel surcharge'});
+          if (distanceQuote.surgeAmount > 0) feeBreakdown.push({key:'surgeAmount',amount:distanceQuote.surgeAmount,labelHi:'बारिश/रात शुल्क',labelEn:'Rain/night surcharge'});
+          total = Math.round((total - oldPlatform - oldDelivery + distanceQuote.platformFee + distanceQuote.deliveryCharge) * 100) / 100;
+        }
+      }
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
       const deliverySavings = 0;
       const platformSavings = 0;
       const handlingSavings = 0;
       const totalSavings = mrpSavings + discountAmount + deliverySavings + platformSavings;
-
-      const total = totalItems > 0 ? (bill.error ? Math.max(0, subtotal - discountAmount) : bill.total) : 0;
       return {
         totalItems,
         subtotal,
@@ -5337,6 +5423,7 @@
         totalSavings,
         total,
         billingError,
+        distanceKm: distanceQuote.active ? distanceQuote.distanceKm : null, fuelSurcharge: distanceQuotePayload?.fuelSurcharge || 0, surgeAmount: distanceQuotePayload?.surgeAmount || 0, riderPayout: distanceQuotePayload?.riderPayout ?? null, distanceQuote: distanceQuotePayload,
         feeBreakdown,
         detailedItems,
         couponWarning,
@@ -8248,7 +8335,7 @@
       const effInStock = item.inStock !== false && (activeVar ? activeVar.inStock !== false && activeVar.stockCount !== 0 : item.stockCount !== 0);
       const effStockCount = activeVar ? activeVar.stockCount : item.stockCount;
       const effPrice = Number(activeVar ? activeVar.sellingPrice ?? item.sellingPrice : item.sellingPrice) || 0;
-      const effMrp = Number(activeVar ? activeVar.mrpPrice ?? item.mrpPrice : item.mrpPrice) || 0;
+      const effMrp = item.mrpMode === 'MRP' ? Number(activeVar ? activeVar.mrpPrice ?? item.mrpPrice : item.mrpPrice) || 0 : 0;
 
       const stEl = document.getElementById("pdStockBadge");
       if (!effInStock) {
@@ -8536,7 +8623,7 @@
           }
 
           const displayPrice = Number(item.sellingPrice || 0);
-          const displayMrp = Number(item.mrpPrice || 0);
+          const displayMrp = item.mrpMode === 'MRP' ? Number(item.mrpPrice || 0) : 0;
           const savePct = displayMrp > displayPrice ? Math.round(((displayMrp - displayPrice) / displayMrp) * 100) : 0;
           const unitBadgeHtml = item.unitText
             ? `<span class="text-[10px] font-extrabold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">${escapeHtml(item.unitText)}</span>`
@@ -8617,7 +8704,7 @@
               <div class="hl-product-buy flex items-center justify-between gap-2 mt-2 pt-1">
                 <div class="flex items-baseline gap-1.5 flex-wrap">
                   <span class="text-base font-extrabold text-slate-900">${hasVars ? `<span class="text-[10px] font-bold text-slate-500 mr-0.5">${isHi ? "शुरू" : "From"}</span>` : ""}₹${displayPrice}</span>
-                  ${displayMrp > displayPrice ? `<span class="text-xs font-semibold text-slate-400 line-through">₹${displayMrp}</span>` : ""}
+                  ${item.mrpMode === 'MRP' && displayMrp > 0 ? `<span class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">MRP ₹${displayMrp}</span>` : ""}
                   ${stockBadge}
                 </div>
                 ${actionHtml}
@@ -9497,13 +9584,13 @@
               <summary class="cursor-pointer select-none font-extrabold text-orange-700">🧾 पूरा बिल विवरण देखें</summary>
               <div class="mt-2 space-y-1.5">
                 <div class="font-bold text-slate-700">${(ord.items || []).map((it) => {
-                  const qty = Number(it.quantity || 0), sell = Number(it.sellingPrice || 0), mrp = Math.max(sell, Number(it.mrpPrice || sell));
+                  const qty = Number(it.quantity || 0), sell = Number(it.sellingPrice || 0), mrp = it.mrpMode === 'MRP' && Number(it.mrpPrice) > 0 ? Number(it.mrpPrice) : 0;
                   const itemName = escapeHtml(state.lang === "hi" ? (it.nameHi || it.nameEn) : (it.nameEn || it.nameHi));
-                  return `${itemName} × ${qty} — ₹${sell * qty}${mrp > sell ? ` <span class="font-medium text-emerald-700">(MRP ₹${mrp * qty}, बचत ₹${(mrp - sell) * qty})</span>` : ""}`;
+                  return `${itemName} × ${qty} — ₹${sell * qty}${mrp > 0 ? ` <span class="font-medium text-emerald-700">(MRP ₹${mrp * qty}${mrp > sell ? `, बचत ₹${(mrp - sell) * qty}` : ''})</span>` : ""}`;
                 }).join("<br>") || "आइटम विवरण उपलब्ध नहीं"}</div>
                 <div class="border-t border-slate-100 pt-1.5 space-y-1">
                   <div class="flex justify-between"><span>सामान का मूल्य</span><b>₹${Number(ord.subtotal || 0)}</b></div>
-                  ${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>MRP पर बचत</span><b>−₹${(ord.items || []).reduce((sum, it) => sum + Math.max(0, Number(it.mrpPrice || it.sellingPrice || 0) - Number(it.sellingPrice || 0)) * Number(it.quantity || 0), 0)}</b></div>` : ""}
+                  ${(ord.items || []).reduce((sum, it) => sum + (it.mrpMode === 'MRP' && Number(it.mrpPrice) > 0 ? Math.max(0, Number(it.mrpPrice) - Number(it.sellingPrice || 0)) : 0) * Number(it.quantity || 0), 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>MRP पर बचत</span><b>−₹${(ord.items || []).reduce((sum, it) => sum + (it.mrpMode === 'MRP' && Number(it.mrpPrice) > 0 ? Math.max(0, Number(it.mrpPrice) - Number(it.sellingPrice || 0)) : 0) * Number(it.quantity || 0), 0)}</b></div>` : ""}
                   ${Number(ord.discountAmount || 0) > 0 ? `<div class="flex justify-between text-emerald-700"><span>कूपन छूट${ord.couponCode ? ` (${escapeHtml(ord.couponCode)})` : ""}</span><b>−₹${Number(ord.discountAmount || 0)}</b></div>` : ""}
                   ${getOrderFeeRows(ord, state.lang === "hi").map(f => `<div class="flex justify-between"><span>${escapeHtml(f.label)}</span><b>₹${Number(f.amount).toFixed(Number(f.amount)%1?2:0)}</b></div>`).join("")}
                   <div class="flex justify-between border-t border-slate-200 pt-1 font-black text-slate-900"><span>कुल देय</span><b>₹${Number(ord.totalAmount || 0)}</b></div>
@@ -9689,6 +9776,7 @@
         baseDeliveryCharge,
         freeDeliveryAbove,
         billingError,
+        distanceKm, fuelSurcharge, surgeAmount, riderPayout, distanceQuote,
         feeBreakdown,
         totalSavings,
         total,
@@ -9740,7 +9828,7 @@
       list.innerHTML =
         cartShopBannerHtml +
         detailedItems
-          .map(({ cartKey, item, variantLabelHi, variantLabelEn, unitPrice, qty }) => {
+          .map(({ cartKey, item, variantLabelHi, variantLabelEn, unitPrice, unitMrp, qty }) => {
             const name = isHi ? item.nameHi : item.nameEn;
             const vLbl = isHi ? variantLabelHi : variantLabelEn;
             return `<div class="flex items-center justify-between gap-2 bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
@@ -9748,7 +9836,7 @@
                 <div class="text-sm font-bold text-slate-900 truncate">${escapeHtml(name)}${
               vLbl ? ` <span class="text-xs font-extrabold text-orange-700">(${escapeHtml(vLbl)})</span>` : ""
             }</div>
-                <div class="text-xs text-slate-500">₹${unitPrice} × ${qty} = ₹${unitPrice * qty}</div>
+                <div class="text-xs text-slate-500">₹${unitPrice} × ${qty} = ₹${unitPrice * qty}${unitMrp > 0 ? ` <span class="ml-1 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-800">MRP ₹${unitMrp}</span>` : ''}</div>
               </div>
               <div class="inline-flex items-center bg-white border border-slate-200 rounded-lg overflow-hidden shrink-0">
                 <button type="button" data-cdec="${escapeHtml(cartKey)}" class="px-2.5 py-1 text-sm font-bold text-slate-700 hover:bg-slate-100">−</button>
@@ -9823,6 +9911,13 @@
         discRow.classList.add("hidden");
       }
 
+      const distanceRow = document.getElementById('checkoutDistancePreviewRow');
+      const distanceVal = document.getElementById('checkoutDistancePreviewVal');
+      if (distanceRow) {
+        const hasDistance = distanceKm !== null && distanceKm !== undefined && Number.isFinite(Number(distanceKm));
+        distanceRow.classList.toggle('hidden', !hasDistance);
+        if (hasDistance && distanceVal) distanceVal.textContent = `${Number(distanceKm).toFixed(1)} KM`;
+      }
       const feeRows = document.getElementById('billDynamicFeeRows');
       if (feeRows) {
         const isHi = state.lang === 'hi';
@@ -11341,7 +11436,7 @@
 
       const customerPinToSend = ""; // Customer authentication is handled by Google + account password.
 
-      const { detailedItems, couponWarning, billingError, total } = getCartSummary();
+      const { detailedItems, couponWarning, billingError, total, distanceQuote } = getCartSummary();
       if (billingError) { errBox.textContent = billingError; errBox.classList.remove("hidden"); return; }
       if (detailedItems.length === 0) return;
       if (state.appliedCoupon && couponWarning) {
@@ -11417,6 +11512,7 @@
               : null,
             customerPin: customerPinToSend,
             expectedTotalAmount: total,
+            distanceQuote: distanceQuote || undefined,
             couponCode: state.appliedCoupon ? state.appliedCoupon.code : "",
             items: detailedItems.map(({ item, variantId, qty }) => ({
               menuItemId: item._id,
@@ -12663,6 +12759,7 @@
                 <div class="font-bold text-slate-900">👤 ${escapeHtml(ord.customerName)}</div>
                 <div class="${isMaskedPending ? "text-amber-800 font-bold" : "text-slate-600"}">🏠 ${escapeHtml(ord.address)}</div>
                 ${areaDistanceHtml}
+                ${(ord.distanceKm !== null && ord.distanceKm !== undefined) || (ord.riderPayout !== null && ord.riderPayout !== undefined) ? `<div class="mt-1 rounded-lg border border-emerald-100 bg-emerald-50 px-2 py-1.5 text-[11px] font-bold text-emerald-900">${ord.distanceKm !== null && ord.distanceKm !== undefined ? `दूरी: ${Number(ord.distanceKm).toFixed(1)} KM` : ''}${ord.riderPayout !== null && ord.riderPayout !== undefined ? ` · राइडर कमाई: ₹${Number(ord.riderPayout).toFixed(0)}` : ''}</div>` : ''}
                 ${ord.customerNote ? `<div class="text-xs font-bold text-amber-800 bg-amber-50 px-2 py-1 rounded border border-amber-200">📝 ${escapeHtml(ord.customerNote)}</div>` : ""}
               </div>
               <div class="flex flex-wrap sm:justify-end items-center gap-1.5">
@@ -13558,7 +13655,7 @@
               ? `<span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-800 border border-indigo-200 font-extrabold">📏 ${varsCount} Variants</span>`
               : "";
           const mrpBadge =
-            item.mrpPrice > item.sellingPrice
+            item.mrpMode === 'MRP' && Number(item.mrpPrice) > 0
               ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold">MRP ₹${item.mrpPrice}</span>`
               : "";
           return `<div class="bg-white rounded-2xl border ${isDup ? "border-amber-400" : "border-slate-200"} p-3.5 shadow-sm flex gap-3 items-start">
@@ -13629,7 +13726,8 @@
           document.getElementById("itemDescEn").value = item.descEn || "";
           document.getElementById("itemSellingPrice").value = item.sellingPrice;
           const mrpInp = document.getElementById("itemMrpPrice");
-          if (mrpInp) mrpInp.value = item.mrpPrice > 0 ? item.mrpPrice : "";
+          if (mrpInp) mrpInp.value = item.mrpMode === 'MRP' && Number(item.mrpPrice) > 0 ? item.mrpPrice : "";
+          setItemMrpMode(item.mrpMode);
           const unitInp = document.getElementById("itemUnitText");
           if (unitInp) unitInp.value = item.unitText || "";
           document.getElementById("itemMakingCost").value = item.makingCost ?? 0;
@@ -14011,6 +14109,22 @@
       ],
     };
 
+    function setItemMrpMode(mode) {
+      const clean = mode === "MRP" || mode === "NO_MRP" ? mode : "";
+      const hidden = document.getElementById("itemMrpMode"); if (hidden) hidden.value = clean;
+      const wrap = document.getElementById("itemMrpPriceWrap"); if (wrap) wrap.classList.toggle("hidden", clean !== "MRP");
+      document.querySelectorAll("[data-mrp-mode]").forEach(btn => {
+        const active = btn.dataset.mrpMode === clean;
+        btn.className = `px-4 py-2 rounded-lg border text-xs font-extrabold ${active ? "border-orange-600 bg-orange-600 text-white" : "border-slate-300 bg-white text-slate-700"}`;
+      });
+      if (clean !== "MRP") {
+        const input = document.getElementById("itemMrpPrice"); if (input) input.value = "";
+        if (Array.isArray(state.editingItemVariants)) state.editingItemVariants.forEach(v => { v.mrpPrice = 0; });
+      }
+      renderAdminVariantBuilderRows();
+    }
+    document.querySelectorAll("[data-mrp-mode]").forEach(btn => btn.addEventListener("click", () => setItemMrpMode(btn.dataset.mrpMode)));
+
     function syncVariantBuilderFromDom() {
       const wrap = document.getElementById("itemVariantRowsList");
       if (!wrap) return;
@@ -14128,6 +14242,7 @@
       clearPendingItemPhoto();
       cleanupUploadedUnattachedPhoto();
       document.getElementById("adminMenuForm").reset();
+      setItemMrpMode(null);
       document.getElementById("editItemId").value = "";
       document.getElementById("itemCategory").value = "FOOD_BAKERY";
       document.getElementById("itemInStock").checked = true;
@@ -14178,7 +14293,8 @@
           variantsPayload.length > 0
             ? Math.min(...variantsPayload.map((v) => v.sellingPrice))
             : Number(document.getElementById("itemSellingPrice").value),
-        mrpPrice: Number(document.getElementById("itemMrpPrice")?.value || 0),
+        mrpMode: document.getElementById("itemMrpMode")?.value || null,
+        mrpPrice: document.getElementById("itemMrpMode")?.value === 'MRP' ? Number(document.getElementById("itemMrpPrice")?.value || 0) : 0,
         unitText: (document.getElementById("itemUnitText")?.value || "").trim(),
         makingCost: Number(document.getElementById("itemMakingCost").value),
         category: selectedCat,
@@ -14191,6 +14307,8 @@
         isVeg: document.getElementById("itemIsVeg").checked,
         isPopular: document.getElementById("itemIsPopular").checked,
       };
+      if (payload.mrpMode === 'MRP' && (!Number.isFinite(payload.mrpPrice) || payload.mrpPrice <= 0)) { showToast('MRP मोड में MRP मूल्य भरें।', true); return; }
+      if (payload.mrpMode !== 'MRP') { payload.mrpPrice = 0; payload.variants = payload.variants.map(v => ({...v,mrpPrice:0})); }
       if (!editId) {
         const keyEn = normalizeMenuName(payload.nameEn);
         const keyHi = normalizeMenuName(payload.nameHi);
@@ -16660,11 +16778,81 @@
       finally { state._billingLoading=false; }
     }
 
+    function renderDistanceSlabsEditor(slabs = []) {
+      const host = document.getElementById("distanceSlabsEditor");
+      if (!host) return;
+      if (!Array.isArray(slabs) || !slabs.length) {
+        host.innerHTML = '<p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p>';
+        return;
+      }
+      const fields = [
+        ["minKm", "Min KM"], ["maxKm", "Max KM"], ["customerDeliveryFee", "ग्राहक डिलीवरी ₹"],
+        ["platformFee", "प्लेटफ़ॉर्म ₹"], ["minOrderAmount", "न्यूनतम ऑर्डर ₹"], ["riderPayout", "राइडर पेआउट ₹"],
+      ];
+      host.innerHTML = slabs.map((row, index) => `<div data-distance-slab="${index}" class="rounded-xl border border-sky-200 bg-white p-2.5 space-y-2">
+        <div class="flex items-center justify-between"><b class="text-[11px] text-sky-950">स्लैब ${index + 1}</b><button type="button" data-distance-remove="${index}" class="text-[10px] font-bold text-rose-700">हटाएँ</button></div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${fields.map(([key, label]) => `<label class="text-[10px] font-bold text-slate-600">${label}<input data-distance-field="${key}" type="number" min="0" step="any" value="${escapeHtml(row?.[key] ?? "")}" placeholder="${label}" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-xs" /></label>`).join("")}</div>
+      </div>`).join("");
+      host.querySelectorAll('[data-distance-remove]').forEach(btn => btn.addEventListener('click', () => {
+        const rows = collectDistanceSlabsFromEditor(); rows.splice(Number(btn.dataset.distanceRemove), 1); renderDistanceSlabsEditor(rows);
+      }));
+    }
+    function collectDistanceSlabsFromEditor() {
+      return [...(document.querySelectorAll('#distanceSlabsEditor [data-distance-slab]') || [])].map(card => {
+        const row = {}; card.querySelectorAll('[data-distance-field]').forEach(input => { row[input.dataset.distanceField] = input.value.trim(); }); return row;
+      });
+    }
+    function fillDistanceConfigForm(config = {}) {
+      const setValue = (id, value) => { const el = document.getElementById(id); if (el) el.value = value === null || value === undefined ? "" : String(value); };
+      document.getElementById("distanceDeliveryEnabled").checked = config.distanceDeliveryEnabled === true;
+      setValue("distanceRoadFactor", config.roadFactor); setValue("distanceBasePetrol", config.basePetrolPrice);
+      setValue("distanceCurrentPetrol", config.currentPetrolPrice); setValue("distanceBikeMileage", config.bikeMileageKmPerL);
+      document.getElementById("distanceRainNightEnabled").checked = config.rainNightSurgeEnabled === true;
+      setValue("distanceRainNightAmount", config.rainNightSurgeAmount);
+      renderDistanceSlabsEditor(Array.isArray(config.distanceSlabs) ? config.distanceSlabs : []);
+    }
+    async function loadSuperDistanceConfig() {
+      if (state._distanceConfigLoading || state._distanceConfigLoaded) return;
+      state._distanceConfigLoading = true;
+      try {
+        const cfg = await apiFetch('/api/super/distance-delivery', {}, true);
+        fillDistanceConfigForm(cfg);
+        state.distanceDeliveryConfig = cfg; state._distanceConfigLoaded = true;
+      } catch (err) {
+        const host = document.getElementById('distanceSlabsEditor');
+        if (host) host.innerHTML = `<p class="text-xs text-rose-700">${escapeHtml(err.message || 'Distance rules लोड नहीं हुए।')}</p>`;
+      } finally { state._distanceConfigLoading = false; }
+    }
+    document.getElementById('distanceAddSlabBtn')?.addEventListener('click', () => {
+      const slabs = collectDistanceSlabsFromEditor();
+      slabs.push({minKm:'',maxKm:'',customerDeliveryFee:'',platformFee:'',minOrderAmount:'',riderPayout:''});
+      renderDistanceSlabsEditor(slabs);
+    });
+    document.getElementById('distanceDeliverySaveBtn')?.addEventListener('click', async () => {
+      const numberValue = id => { const value = document.getElementById(id)?.value.trim() ?? ''; return value === '' ? null : Number(value); };
+      const body = {
+        distanceDeliveryEnabled: document.getElementById('distanceDeliveryEnabled').checked,
+        roadFactor: numberValue('distanceRoadFactor'), basePetrolPrice: numberValue('distanceBasePetrol'),
+        currentPetrolPrice: numberValue('distanceCurrentPetrol'), bikeMileageKmPerL: numberValue('distanceBikeMileage'),
+        rainNightSurgeEnabled: document.getElementById('distanceRainNightEnabled').checked,
+        rainNightSurgeAmount: numberValue('distanceRainNightAmount'), distanceSlabs: collectDistanceSlabsFromEditor(),
+      };
+      try {
+        const result = await apiFetch('/api/super/distance-delivery', {method:'PUT', body:JSON.stringify(body)}, true);
+        const cfg = result.config || body; state.distanceDeliveryConfig = cfg; state._distanceConfigLoaded = true;
+        state.brand = {...(state.brand || {}), ...cfg};
+        try { localStorage.setItem('gr_brand_cfg_v1', JSON.stringify(state.brand)); } catch {}
+        fillDistanceConfigForm(cfg); await loadStoreData(0, true);
+        showToast('दूरी व पेट्रोल डिलीवरी नियम सेव हो गए।', 'info');
+      } catch (err) { showToast(err.message || 'दूरी नियम सेव नहीं हुए।', true); }
+    });
+
     // --- SUPER ADMIN MASTER NETWORK TAB RENDERER ---
     function renderSuperAdminNetwork(updateSelects = true) {
       const ov = state.superOverview;
       if (!ov) return;
       loadSuperBillingBands();
+      loadSuperDistanceConfig();
       const sum = ov.summary || {};
       const villages = ov.villages || [];
       const shops = ov.shops || [];
@@ -17225,6 +17413,73 @@
       if (removeButton) removeButton.closest(".order-fee-band-row")?.remove();
     });
 
+    const shopGpsWatchIds = new Map();
+    function getShopGpsElements(prefix) {
+      return {lat:document.getElementById(`${prefix}ShopLat`),lng:document.getElementById(`${prefix}ShopLng`),coords:document.getElementById(`${prefix}ShopCoordinates`),status:document.getElementById(`${prefix}ShopGpsStatus`),link:document.getElementById(`${prefix}ShopMapLink`)};
+    }
+    function shopGpsMapCoords(prefix) {
+      const el = getShopGpsElements(prefix); const raw = String(el.coords?.value || '').trim();
+      if (raw) {
+        const match = raw.match(/@\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/) || raw.match(/[?&]q=(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/i) || raw.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+        if (match) return {lat:Number(match[1]),lng:Number(match[2])};
+      }
+      if (el.lat?.value.trim() && el.lng?.value.trim()) return {lat:Number(el.lat.value),lng:Number(el.lng.value)};
+      return null;
+    }
+    function updateShopGpsMapLink(prefix) {
+      const el=getShopGpsElements(prefix); if(!el.link)return;
+      const coords=shopGpsMapCoords(prefix); const valid=coords && Number.isFinite(coords.lat)&&coords.lat>=-90&&coords.lat<=90&&Number.isFinite(coords.lng)&&coords.lng>=-180&&coords.lng<=180;
+      el.link.classList.toggle('hidden',!valid);
+      if(valid) el.link.href=`https://maps.google.com/?q=${coords.lat},${coords.lng}`;
+    }
+    function clearShopGpsLockMetadata(prefix) {
+      const el=getShopGpsElements(prefix); if(el.lat){delete el.lat.dataset.gpsAccuracy;delete el.lat.dataset.gpsSource;}
+    }
+    function clearShopGpsForm(prefix) {
+      const el=getShopGpsElements(prefix); const watch=shopGpsWatchIds.get(prefix);
+      if(watch!==undefined){try{navigator.geolocation.clearWatch(watch);}catch{}shopGpsWatchIds.delete(prefix);}
+      if(el.lat)el.lat.value=''; if(el.lng)el.lng.value=''; if(el.coords)el.coords.value=''; if(el.status)el.status.textContent='';
+      clearShopGpsLockMetadata(prefix); updateShopGpsMapLink(prefix);
+    }
+    function getShopGpsPayload(prefix) {
+      const el=getShopGpsElements(prefix); const raw=String(el.coords?.value||'').trim();
+      if(raw) return {coordinates:raw,gpsSource:'MANUAL',gpsAccuracy:null};
+      const latRaw=String(el.lat?.value||'').trim(), lngRaw=String(el.lng?.value||'').trim();
+      if(!latRaw&&!lngRaw) return {lat:null,lng:null,gpsAccuracy:null,gpsSource:null};
+      const lat=Number(latRaw),lng=Number(lngRaw);
+      if(!latRaw||!lngRaw||!Number.isFinite(lat)||lat < -90||lat > 90||!Number.isFinite(lng)||lng < -180||lng > 180) throw new Error('दुकान के सही Latitude और Longitude भरें।');
+      return {lat,lng,gpsAccuracy:el.lat.dataset.gpsAccuracy ? Number(el.lat.dataset.gpsAccuracy) : null,gpsSource:el.lat.dataset.gpsSource || 'MANUAL'};
+    }
+    function startShopGpsLock(prefix) {
+      const el=getShopGpsElements(prefix); if(!el.status)return;
+      if(!navigator.geolocation){el.status.textContent='इस डिवाइस में GPS उपलब्ध नहीं है।';return;}
+      const old=shopGpsWatchIds.get(prefix); if(old!==undefined){try{navigator.geolocation.clearWatch(old);}catch{}shopGpsWatchIds.delete(prefix);}
+      el.status.textContent='GPS खोज रहे हैं… ±—m. लोकेशन ±10m तक आने तक खोज जारी रहेगी।';
+      const started=Date.now(); let skyTimer=setTimeout(()=>{if(shopGpsWatchIds.has(prefix))el.status.textContent='GPS अभी ±10m तक नहीं पहुँचा। खुले आसमान के नीचे जाएँ; खोज जारी है।';},30000);
+      const watch=navigator.geolocation.watchPosition(pos=>{
+        if(!shopGpsWatchIds.has(prefix))return;
+        const accuracy=Number(pos.coords.accuracy),lat=Number(pos.coords.latitude),lng=Number(pos.coords.longitude);
+        if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isFinite(accuracy))return;
+        el.status.textContent=`GPS मिल रहा है: ${lat.toFixed(6)}, ${lng.toFixed(6)} • ±${Math.round(accuracy*10)/10}m${Date.now()-started>30000?' — खुले आसमान के नीचे जाएँ; खोज जारी है।':''}`;
+        if(accuracy<=10){
+          el.lat.value=lat.toFixed(6);el.lng.value=lng.toFixed(6);el.coords.value='';
+          el.lat.dataset.gpsAccuracy=String(Math.round(accuracy*10)/10);el.lat.dataset.gpsSource='LIVE_LOCK';
+          try{navigator.geolocation.clearWatch(watch);}catch{}shopGpsWatchIds.delete(prefix);clearTimeout(skyTimer);
+          el.status.textContent=`✅ लोकेशन लॉक: ±${Math.round(accuracy*10)/10}m`;updateShopGpsMapLink(prefix);
+        }
+      },err=>{
+        if(err.code===1){try{navigator.geolocation.clearWatch(watch);}catch{}shopGpsWatchIds.delete(prefix);clearTimeout(skyTimer);el.status.textContent='लोकेशन अनुमति दें, फिर कोशिश करें।';}
+        else el.status.textContent='GPS सिग्नल कमजोर है। खुले आसमान के नीचे जाएँ; लोकेशन ±10m तक आने तक खोज जारी है।';
+      },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+      shopGpsWatchIds.set(prefix,watch);
+    }
+    ['ss','es'].forEach(prefix=>{
+      document.querySelector(`[data-shop-gps-lock="${prefix}"]`)?.addEventListener('click',()=>startShopGpsLock(prefix));
+      document.querySelector(`[data-shop-gps-clear="${prefix}"]`)?.addEventListener('click',()=>clearShopGpsForm(prefix));
+      const el=getShopGpsElements(prefix);
+      [el.lat,el.lng,el.coords].forEach(input=>input?.addEventListener('input',()=>{clearShopGpsLockMetadata(prefix);if(el.status)el.status.textContent='';updateShopGpsMapLink(prefix);}));
+    });
+
     function openSuperEditShop(shopId) {
       if (state.adminRole !== "SUPER_ADMIN") return;
       const shops = state.superOverview?.shops || [];
@@ -17237,6 +17492,9 @@
       document.getElementById("esOwnerPhone").value = shop.ownerPhone || "";
       document.getElementById("esNameHi").value = shop.nameHi || "";
       document.getElementById("esNameEn").value = shop.nameEn || "";
+      clearShopGpsForm('es');
+      if (shop.lat != null && shop.lng != null) { document.getElementById('esShopLat').value = shop.lat; document.getElementById('esShopLng').value = shop.lng; document.getElementById('esShopLat').dataset.gpsAccuracy = shop.gpsAccuracy ?? ''; document.getElementById('esShopLat').dataset.gpsSource = shop.gpsSource || 'MANUAL'; }
+      updateShopGpsMapLink('es');
       document.getElementById("esPlatformFee").value = Number(shop.platformFeePerOrder ?? 5);
       document.getElementById("esUseCustomCustomerBilling").checked = Boolean(shop.useCustomCustomerBilling);
       document.getElementById("esCustomDeliveryFee").value = Number(shop.customDeliveryFee || 0);
@@ -17518,6 +17776,7 @@
           method: "POST",
           body: JSON.stringify({
             villageId: document.getElementById("ssVillageId").value,
+            ...getShopGpsPayload('ss'),
             shopType: document.getElementById("ssShopType")?.value || "FOOD_BAKERY",
             nameHi: document.getElementById("ssNameHi").value.trim(),
             nameEn: document.getElementById("ssNameEn").value.trim(),
@@ -17536,6 +17795,7 @@
           }),
         }, true);
         e.target.reset();
+        clearShopGpsForm('ss');
         renderOrderFeeBandRows("ssFeeBandsRows", []);
         document.getElementById("ssPlatformFee").value = "5";
         document.getElementById("ssWalletMinLimit").value = "0";
@@ -17740,8 +18000,10 @@
     document.getElementById("superEditShopForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const sid = document.getElementById("esShopId").value;
-      const payload = {
+      let payload;
+      try { payload = {
         villageId: document.getElementById("esVillageId").value,
+        ...getShopGpsPayload('es'),
         shopType: document.getElementById("esShopType")?.value || "FOOD_BAKERY",
         ownerPhone: document.getElementById("esOwnerPhone").value.trim(),
         nameHi: document.getElementById("esNameHi").value.trim(),
@@ -17755,7 +18017,7 @@
         minOrderAmount: Math.max(0, Number(document.getElementById("esMinOrderAmount").value || 0)),
         ownerName: document.getElementById("esOwnerName").value.trim(),
         fssaiNumber: document.getElementById("esFssai").value.trim(),
-      };
+      }; } catch (err) { showToast(err.message, true); return; }
       const newPwd = document.getElementById("esNewPassword").value.trim();
       if (newPwd) payload.newPassword = newPwd;
       try {
@@ -19497,7 +19759,7 @@
         var summary =
           '<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 space-y-1">' +
           (items ? "<div>" + items + "</div>" : "") +
-          '<div class="font-extrabold text-slate-900 text-sm">' + tx.collect + esc(o.totalAmount) + "</div></div>";
+          '<div class="font-extrabold text-slate-900 text-sm">' + tx.collect + esc(o.totalAmount) + "</div>" + ((o.distanceKm !== null && o.distanceKm !== undefined) || (o.riderPayout !== null && o.riderPayout !== undefined) ? '<div class="text-[11px] font-bold text-emerald-800">' + (o.distanceKm !== null && o.distanceKm !== undefined ? 'दूरी: ' + Number(o.distanceKm).toFixed(1) + ' KM' : '') + (o.riderPayout !== null && o.riderPayout !== undefined ? ' · राइडर कमाई: ₹' + Number(o.riderPayout).toFixed(0) : '') + '</div>' : '') + "</div>";
         var action = "";
         if (o.claimable) {
           action =
@@ -19577,6 +19839,7 @@
           '<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">✅ Delivered</span></div>' +
           '<div class="text-xs font-semibold text-slate-600">🏪 ' + esc(shopName || "—") + (villageName ? ' · 📍 ' + esc(villageName) : "") + "</div>" +
           '<div class="text-[11px] font-semibold text-slate-500">' + (isHi ? "डिलीवरी शुल्क" : "Delivery fee") + ': ₹' + esc(o.deliveryCharge || 0) + ' · ' + (isHi ? "समय" : "Delivered") + ': ' + esc(deliveredText) + "</div>" +
+          ((o.distanceKm !== null && o.distanceKm !== undefined) || (o.riderPayout !== null && o.riderPayout !== undefined) ? '<div class="text-[11px] font-bold text-emerald-800">' + (o.distanceKm !== null && o.distanceKm !== undefined ? 'दूरी: ' + Number(o.distanceKm).toFixed(1) + ' KM' : '') + (o.riderPayout !== null && o.riderPayout !== undefined ? ' · राइडर कमाई: ₹' + Number(o.riderPayout).toFixed(0) : '') + "</div>" : '') +
           '<div class="font-extrabold text-slate-900 text-sm">₹' + esc(o.totalAmount) + ' <span class="text-xs font-bold text-slate-500">(' + (o.paymentCollectedMode === "UPI" ? tx.upi : tx.cash) + ")</span></div></div>";
       }
 
@@ -20028,5 +20291,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d67f6ceca547d3',t:'MTc5Nzg1MjAyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d67f6ceca547d3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
