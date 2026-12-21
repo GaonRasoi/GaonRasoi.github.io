@@ -477,8 +477,8 @@
           id="appBannerCloseBtn"
           type="button"
           aria-label="Close app banner"
-          class="w-7 h-7 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800 font-bold text-base flex items-center justify-center transition"
-        >✕</button>
+          class="w-7 h-7 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800 font-bold text-base items-center justify-center transition inline-flex"
+        ><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </div>
@@ -972,7 +972,7 @@
           <div class="flex gap-2">
             <input id="couponCodeInput" type="text" maxlength="20" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm uppercase font-bold" placeholder="कूपन कोड (जैसे FIRST15)" />
             <button id="applyCouponBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">लागू करें</button>
-            <button id="removeCouponBtn" type="button" class="hidden px-2.5 py-2 rounded-xl bg-red-100 text-red-700 text-xs font-bold">✕</button>
+            <button id="removeCouponBtn" type="button" class="hidden px-2.5 py-2 rounded-xl bg-red-100 text-red-700 text-xs font-bold inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
           </div>
           <p id="couponFeedbackMsg" class="hidden text-xs font-semibold"></p>
           <div id="checkoutAvailableCouponsWrap" class="hidden pt-1 border-t border-slate-200/80 space-y-1.5">
@@ -1133,7 +1133,7 @@
                     <button id="adjustConfirmedPinBtn" type="button" class="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-extrabold text-[11px]">🛰️ मैप पर पिन सुधारें</button>
                   </div>
                 </div>
-                <button id="clearGpsBtn" type="button" class="text-red-600 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-red-50">✕</button>
+                <button id="clearGpsBtn" type="button" class="text-red-600 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-red-50 inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
               </div>
             </div>
             <div id="saveNewAddressWrap" class="hidden rounded-xl bg-white border border-emerald-200 p-2.5">
@@ -1246,7 +1246,7 @@
           <button id="refreshAllOrdersBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-bold border border-emerald-200 transition">
             🔄 <span id="refreshAllOrdersText">रिफ्रेश</span>
           </button>
-          <button id="closeOrderTrackBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
+          <button id="closeOrderTrackBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
         </div>
       </div>
 
@@ -1262,7 +1262,7 @@
             </div>
           </div>
           <input id="customerOrderSearchInput" type="search" class="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-orange-400" placeholder="🔍 ऑर्डर नंबर या आइटम खोजें..." />
-          <div id="customerOrderFilterPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <div id="customerOrderFilterPills" class="flex flex-wrap items-center gap-1.5 pb-0.5"></div>
         </div>
 
         <div id="changePinBox" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
@@ -1274,7 +1274,7 @@
           <p id="changePinError" class="hidden text-xs font-semibold text-red-600"></p>
           <div class="flex gap-2">
             <button id="saveChangePinBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-extrabold">पासकोड बदलें</button>
-            <button id="cancelChangePinBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100">✕</button>
+            <button id="cancelChangePinBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold hover:bg-slate-100 inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
           </div>
         </div>
 
@@ -1305,7 +1305,7 @@
               <button id="trackLookupSubmitBtn" type="submit" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold">
                 <span id="trackLookupSubmitText">ऑर्डर देखें</span>
               </button>
-              <button id="trackLookupCancelBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">✕</button>
+              <button id="trackLookupCancelBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
             </div>
           </form>
         </div>
@@ -1320,7 +1320,7 @@
         <div id="pdMediaWrap" class="w-full h-56 sm:h-64 overflow-hidden bg-white border-b border-orange-100">
           <img id="pdImage" src="" alt="" class="w-full h-full object-cover" />
         </div>
-        <button id="closeProductDetailBtn" type="button" aria-label="Close" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-800 font-extrabold shadow-md flex items-center justify-center shrink-0">✕</button>
+        <button id="closeProductDetailBtn" type="button" aria-label="Close" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-white/95 hover:bg-white text-slate-800 font-extrabold shadow-md items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
         <div class="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
           <span id="pdPopularBadge" class="hidden bg-amber-400 text-slate-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow"></span>
           <span id="pdCategoryBadge" class="bg-slate-900/80 text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full backdrop-blur"></span>
@@ -1389,7 +1389,7 @@
             <h3 id="legalModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900 truncate">हाटलो (HaatLo) — जानकारी</h3>
             <p id="legalModalSubtitle" class="text-[11px] text-slate-500 font-medium">हाटलो (HaatLo) • आधिकारिक जानकारी व नीतियाँ</p>
           </div>
-          <button id="closeLegalPageBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shrink-0">✕</button>
+          <button id="closeLegalPageBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
         </div>
         <div id="legalPageTabs" class="flex gap-1.5 overflow-x-auto whitespace-nowrap no-scrollbar pb-0.5"></div>
       </div>
@@ -1412,7 +1412,7 @@
           <h3 id="mapPinModalTitle" class="text-sm sm:text-base font-extrabold truncate">🗺️ नक्शे पर अपना घर चुनें</h3>
           <p id="mapPinModalSub" class="text-[11px] text-amber-300 font-semibold truncate">ऑर्डर लॉक करने के लिए 5–10 मीटर सटीक लाइव GPS ज़रूरी है</p>
         </div>
-        <button id="closeMapPinModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold shrink-0 flex items-center justify-center">✕</button>
+        <button id="closeMapPinModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold shrink-0 items-center justify-center inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
 
       <div class="px-3 py-2 bg-indigo-50 border-b border-indigo-100 flex items-center justify-between gap-2 shrink-0 flex-wrap">
@@ -1531,9 +1531,9 @@
             🔇 घंटी बंद करें
           </button>
           <button id="adminLangBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700">🌐 EN/हिं</button>
-          <button id="adminRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700">↻ <span id="adminRefreshText">रिफ्रेश</span></button>
+          <button id="adminRefreshBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold border border-slate-700"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="adminRefreshText">रिफ्रेश</span></button>
           <button id="adminLogoutBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-xs font-bold">🚪 <span id="adminLogoutText">लॉगआउट</span></button>
-          <button id="adminCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold">✕ <span id="adminBackShopText">दुकान देखें</span></button>
+          <button id="adminCloseBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> <span id="adminBackShopText">दुकान देखें</span></button>
         </div>
       </div>
 
@@ -1618,7 +1618,7 @@
           <details id="superAddShopDetails" open class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
             <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-slate-800 flex items-center justify-between">
               <span>➕ नई पार्टनर दुकान जोड़ें</span>
-              <span class="text-[11px] font-bold text-emerald-700">खोलने के लिए टैप करें ▾</span>
+              <span class="text-[11px] font-bold text-emerald-700">खोलने / बंद करने के लिए टैप करें ▾</span>
             </summary>
             <form id="superAddShopForm" class="mt-3 space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1690,9 +1690,9 @@
                 <label class="text-[10px] font-bold text-slate-600">बाइक माइलेज (km/L)<input id="distanceBikeMileage" type="number" min="1" step="0.01" placeholder="माइलेज" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
               </div>
               <div class="flex flex-wrap items-center gap-2"><label class="inline-flex items-center gap-2 text-xs font-extrabold"><input id="distanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain / Night Surge</label><label class="text-[10px] font-bold text-slate-600">₹ amount<input id="distanceRainNightAmount" type="number" min="0" step="1" placeholder="Surge राशि" class="mt-1 w-36 rounded-lg border px-2 py-1.5 text-sm" /></label></div>
-              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। स्लैब overlap नहीं कर सकते।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
+              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। स्लैब overlap नहीं कर सकते।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-indigo-700 hover:bg-indigo-800 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
               <div id="distanceSlabsEditor" class="space-y-2"><p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p></div>
-              <div class="flex justify-end"><button id="distanceDeliverySaveBtn" type="button" class="rounded-xl bg-sky-700 px-4 py-2 text-xs font-extrabold text-white">💾 सेव करें</button></div>
+              <div class="flex justify-end"><button id="distanceDeliverySaveBtn" type="button" class="rounded-xl bg-indigo-700 hover:bg-indigo-800 px-4 py-2 text-xs font-extrabold text-white">💾 सेव करें</button></div>
             </section>
         </div>
         <div data-network-subpanel="billing" class="hidden">
@@ -1775,7 +1775,7 @@
               </div>
               <div>
                 <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tagline (English)</label>
-                <input id="sbBrandTagEn" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="Every local shop in your town, in one app!" />
+                <input id="sbBrandTagEn" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs pr-4" placeholder="Every local shop in your town, in one app!" />
               </div>
               <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
                 <span class="text-[10px] font-semibold text-slate-400">नोट: साइट डोमेन/URL आप अलग से बदल सकते हैं</span>
@@ -1806,7 +1806,7 @@
             </button>
           </div>
         </div>
-        <div id="orderFilterPills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="orderFilterPills" class="flex flex-wrap gap-2 pb-1"></div>
         <div id="adminOrdersList" class="space-y-3"></div>
       </section>
 
@@ -1838,7 +1838,7 @@
         <div id="menuItemFormCard" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h4 id="menuFormTitle" class="font-extrabold text-slate-900 text-sm">नया आइटम जोड़ें</h4>
-            <button id="cancelMenuFormBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-extrabold flex items-center justify-center shrink-0">✕</button>
+            <button id="cancelMenuFormBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 text-xs font-extrabold items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
           </div>
           <form id="adminMenuForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <input type="hidden" id="editItemId" />
@@ -1938,8 +1938,7 @@
                       <button id="btnPickGalleryPhoto" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm active:scale-95 transition">
                         🖼️ <span id="btnPickGalleryText">गैलरी से चुनें</span>
                       </button>
-                      <button id="btnClearItemPhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
-                        ✕ <span id="btnClearPhotoText">हटाएँ</span>
+                      <button id="btnClearItemPhoto" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> <span id="btnClearPhotoText">हटाएँ</span>
                       </button>
                     </div>
                   </div>
@@ -2078,8 +2077,8 @@
             <p class="text-[10px] leading-relaxed text-slate-500">हर image responsive crop होकर banner में दिखेगी। कोई active campaign न होने पर section छिपा रहेगा।</p>
           </div>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="mb-3 flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900">Campaigns · views / clicks</h4><button id="adRefreshButton" type="button" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold">↻ Refresh</button></div><div id="adminAdsList" class="space-y-2"><div class="text-xs text-slate-500">लोड हो रहा है…</div></div></div>
-        <div id="adCropModal" class="hidden fixed inset-0 z-[130] bg-black/70 p-3 sm:p-6 flex items-center justify-center"><div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl space-y-3"><div class="flex items-center justify-between"><h4 class="font-extrabold">Banner crop & zoom</h4><button id="adCropClose" type="button" class="rounded-lg bg-slate-100 px-3 py-1 flex items-center justify-center shrink-0 text-slate-700">✕</button></div><p id="adCropRatioHint" class="text-[11px] text-slate-500">Drag to position; use slider to zoom.</p><div id="adCropViewport" class="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-900 touch-none" style="height:180px"><img id="adCropImage" draggable="false" class="absolute max-w-none select-none" alt="Crop image"/></div><label class="block text-xs font-bold">Zoom <input id="adCropZoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full"/></label><div class="flex justify-end gap-2"><button id="adCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द</button><button id="adCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">Crop, compress & upload</button></div></div></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="mb-3 flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900">Campaigns · views / clicks</h4><button id="adRefreshButton" type="button" class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button></div><div id="adminAdsList" class="space-y-2"><div class="text-xs text-slate-500">लोड हो रहा है…</div></div></div>
+        <div id="adCropModal" class="hidden fixed inset-0 z-[130] bg-black/70 p-3 sm:p-6 flex items-center justify-center"><div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl space-y-3"><div class="flex items-center justify-between"><h4 class="font-extrabold">Banner crop & zoom</h4><button id="adCropClose" type="button" class="rounded-lg bg-slate-100 px-3 py-1 items-center justify-center shrink-0 text-slate-700 inline-flex"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><p id="adCropRatioHint" class="text-[11px] text-slate-500">Drag to position; use slider to zoom.</p><div id="adCropViewport" class="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-900 touch-none" style="height:180px"><img id="adCropImage" draggable="false" class="absolute max-w-none select-none" alt="Crop image"/></div><label class="block text-xs font-bold">Zoom <input id="adCropZoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full"/></label><div class="flex justify-end gap-2"><button id="adCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द</button><button id="adCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">Crop, compress & upload</button></div></div></div>
       </section>
 
       <!-- TAB 6: CUSTOM COUPONS & PROMO OFFERS BUILDER -->
@@ -2090,7 +2089,7 @@
               <h3 id="couponFormTitle" class="font-extrabold text-slate-900 text-base">🎟️ अपना खुद का कूपन कोड बनाएं</h3>
               <p class="text-[11px] text-slate-500 font-medium">कूपन छूट के बाद लागू subtotal slab के अनुसार बिल अपडेट होगा।</p>
             </div>
-            <button id="cancelCouponEditBtn" type="button" class="hidden px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">✕ Edit रद्द करें</button>
+            <button id="cancelCouponEditBtn" type="button" class="hidden px-3 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold inline-flex items-center gap-1"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg> Edit रद्द करें</button>
           </div>
 
           <form id="adminCouponForm" class="space-y-3">
@@ -2325,7 +2324,7 @@
               <div class="grid grid-cols-2 gap-2.5">
                 <div>
                   <label id="lblHoursHi" class="block text-xs font-bold text-slate-700 mb-1">खुलने का समय (हिंदी)</label>
-                  <input id="settingHoursHi" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                  <input id="settingHoursHi" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm pr-4" />
                 </div>
                 <div>
                   <label id="lblHoursEn" class="block text-xs font-bold text-slate-700 mb-1">Open Hours (English)</label>
@@ -2339,7 +2338,7 @@
                 </div>
                 <div>
                   <label id="lblAnnounceEn" class="block text-xs font-bold text-slate-700 mb-1">Announcement (English)</label>
-                  <input id="settingAnnounceEn" type="text" placeholder="e.g. Check current fees at checkout" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+                  <input id="settingAnnounceEn" type="text" placeholder="e.g. Check current fees at checkout" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm pr-4" />
                 </div>
               </div>
               <button id="saveSettingsBtn" type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm">
@@ -2370,8 +2369,8 @@
                   <button id="startTimerBtn" type="submit" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">
                     <span id="startTimerBtnText">▶ टाइमर चालू करें</span>
                   </button>
-                  <button id="clearTimerBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
-                    <span id="clearTimerBtnText">✕ बंद</span>
+                  <button id="clearTimerBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span id="clearTimerBtnText">बंद</span>
                   </button>
                 </div>
               </form>
@@ -2400,7 +2399,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
         <h3 id="manualOrderTitle" class="font-extrabold text-slate-900 text-base">📞 नया फ़ोन / वॉक-इन ऑर्डर</h3>
-        <button id="closeManualOrderBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 flex items-center justify-center shrink-0">✕</button>
+        <button id="closeManualOrderBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
       <form id="manualOrderForm" class="p-4 space-y-3 overflow-y-auto flex-1">
         <div class="grid grid-cols-2 gap-2.5">
@@ -2434,7 +2433,7 @@
       <div id="receiptModalFooter" class="p-3 bg-slate-50 border-t border-slate-200 flex gap-2 shrink-0">
         <button id="printReceiptBtn" type="button" class="flex-1 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">🖨️ Print</button>
         <button id="copyReceiptBtn" type="button" class="flex-1 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs">📋 Copy</button>
-        <button id="closeReceiptBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs flex items-center justify-center shrink-0">✕</button>
+        <button id="closeReceiptBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-200 text-slate-800 font-bold text-xs items-center justify-center shrink-0 inline-flex"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
     </div>
   </div>
@@ -2448,7 +2447,7 @@
           <h3 id="mpModalTitle" class="text-base sm:text-lg font-extrabold text-slate-900">🏘️ अपना क्षेत्र और दुकान चुनें</h3>
           <p id="mpModalSub" class="text-[11px] text-slate-500">अपने क्षेत्र की ताज़ा दुकानों से सीधे होम डिलीवरी मंगाएँ</p>
         </div>
-        <button id="closeMarketplaceModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 flex items-center justify-center shrink-0">✕</button>
+        <button id="closeMarketplaceModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
       <div class="px-5 pt-3 pb-2 space-y-2.5 border-b border-slate-100">
         <input id="mpSearchInput" type="search" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="🔍 क्षेत्र या दुकान का नाम खोजें..." />
@@ -2469,7 +2468,7 @@
             <p id="custNotifModalSub" class="text-[11px] font-medium text-slate-600 truncate">दुकानदार और एडमिन द्वारा भेजे गए ताज़ा ऑफ़र व अपडेट</p>
           </div>
         </div>
-        <button id="closeCustomerNotifModalBtn" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold shrink-0 flex items-center justify-center">✕</button>
+        <button id="closeCustomerNotifModalBtn" type="button" class="w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold shrink-0 items-center justify-center inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
 
       <!-- Optional Customer Lock-Screen Alert Toggle Bar inside Bell Modal -->
@@ -2501,7 +2500,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 space-y-3 shadow-2xl animate-slide-up max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">💰 वॉलेट रीचार्ज / कटौती / ₹0 रीसेट</h3>
-        <button id="closeSuperWalletModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 flex items-center justify-center shrink-0">✕</button>
+        <button id="closeSuperWalletModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
       <div id="swShopPickerWrap" class="hidden">
         <label class="block text-[10px] font-bold text-slate-500 mb-1">🏪 दुकानदार चुनें (बिना बंद किए बदलें)</label>
@@ -2546,7 +2545,7 @@
     <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-5 shadow-2xl">
       <div class="flex items-center justify-between gap-3 mb-3">
         <h3 id="superAddShopModalTitle" class="font-extrabold text-slate-900">➕ नई पार्टनर दुकान जोड़ें</h3>
-        <button id="closeSuperAddShopModalBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black flex items-center justify-center shrink-0" aria-label="Close">✕</button>
+        <button id="closeSuperAddShopModalBtn" type="button" class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 font-black items-center justify-center shrink-0 inline-flex" aria-label="Close"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
       <div id="superAddShopModalBody"></div>
     </div>
@@ -2557,7 +2556,7 @@
     <div class="w-full sm:max-w-xl max-h-[94dvh] sm:max-h-[90vh] bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col">
       <div class="shrink-0 px-4 sm:px-6 py-4 border-b border-slate-200 bg-white flex items-start justify-between gap-3">
         <div class="min-w-0"><h3 id="superEditVillageTitle" class="text-lg font-black text-slate-900">🏘️ क्षेत्र की पूरी जानकारी एडिट करें</h3><p id="superEditVillageHelp" class="mt-1 text-xs text-slate-600">नाम, स्थान, डिलीवरी दायरा और सेवा स्थिति एक ही फॉर्म से बदलें।</p></div>
-        <button id="closeSuperEditVillageModalBtn" type="button" class="shrink-0 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black flex items-center justify-center" aria-label="बंद करें">✕</button>
+        <button id="closeSuperEditVillageModalBtn" type="button" class="shrink-0 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-black items-center justify-center inline-flex" aria-label="बंद करें"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
       <form id="superEditVillageForm" class="min-h-0 flex flex-col">
         <input id="evVillageId" type="hidden" />
@@ -2588,7 +2587,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl max-h-[90vh] overflow-y-auto animate-slide-up">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-extrabold text-slate-900">✏️ दुकान एडिट व पासवर्ड रीसेट</h3>
-        <button id="closeSuperEditShopModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 flex items-center justify-center shrink-0">✕</button>
+        <button id="closeSuperEditShopModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
       <form id="superEditShopForm" class="space-y-2.5">
         <input id="esShopId" type="hidden" />
@@ -2678,7 +2677,7 @@
           <h3 id="wlTitle" class="text-base font-extrabold text-slate-900">📜 प्रीपेड वॉलेट पासबुक</h3>
           <p id="wlSubtitle" class="text-[11px] text-slate-500"></p>
         </div>
-        <button id="closeWalletLedgerModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 flex items-center justify-center shrink-0">✕</button>
+        <button id="closeWalletLedgerModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 items-center justify-center shrink-0 inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
       <div id="wlSummaryBox" class="px-5 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap gap-3 text-xs font-bold"></div>
       <div id="wlTxList" class="p-4 overflow-y-auto space-y-2 flex-1"></div>
@@ -2793,7 +2792,7 @@
               <p id="adminPinResetDesc" class="text-[11px] font-medium text-slate-500 mt-0.5">खाली छोड़ने पर नया रैंडम पिन अपने आप बन जाएगा</p>
             </div>
           </div>
-          <button id="adminPinResetCloseBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 text-sm shrink-0">✕</button>
+          <button id="adminPinResetCloseBtn" type="button" aria-label="Close" class="w-8 h-8 rounded-full bg-slate-100 text-slate-800 font-extrabold border border-slate-200 hover:bg-slate-200 text-sm shrink-0 inline-flex items-center justify-center"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
         </div>
 
         <div id="adminPinResetCustInfo" class="rounded-2xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs font-bold text-slate-700 flex items-center justify-between gap-2"></div>
@@ -3144,7 +3143,7 @@
         timerTitleEnPh: "Timer Title (English) e.g., Fresh batch ready in",
         timerMinutesPh: "मिनट (Minutes)",
         startTimerBtn: "▶ टाइमर चालू करें",
-        clearTimerBtn: "✕ बंद",
+        clearTimerBtn: "बंद",
         timerStartedToast: "✅ लाइव टाइमर वेबसाइट पर चालू हो गया!",
         timerClearedToast: "⏹️ लाइव टाइमर बंद कर दिया गया।",
         timerInvalidMin: "कृपया 1 से 1440 मिनट के बीच समय डालें।",
@@ -3546,7 +3545,7 @@
         timerTitleEnPh: "Timer Title (English) e.g., Fresh batch ready in",
         timerMinutesPh: "Minutes",
         startTimerBtn: "▶ Start Timer",
-        clearTimerBtn: "✕ Clear",
+        clearTimerBtn: "Clear",
         timerStartedToast: "✅ Live countdown timer started on website!",
         timerClearedToast: "⏹️ Live countdown timer cleared.",
         timerInvalidMin: "Please enter minutes between 1 and 1440.",
@@ -14231,7 +14230,7 @@
             <input type="number" min="0" data-vf="stockCount" value="${v.stockCount !== "" && v.stockCount !== null && v.stockCount !== undefined ? v.stockCount : ""}" placeholder="स्टॉक" title="Stock" class="sm:col-span-1 rounded-lg border border-slate-300 px-1.5 py-1.5" />
             <div class="col-span-2 sm:col-span-1 flex items-center justify-end gap-1.5">
               <input type="checkbox" data-vf="inStock" ${v.inStock !== false ? "checked" : ""} title="In Stock" class="w-4 h-4 accent-emerald-600" />
-              <button type="button" data-del-vrow="${idx}" class="px-1.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 font-bold">✕</button>
+              <button type="button" data-del-vrow="${idx}" class="px-1.5 py-1 rounded bg-red-50 hover:bg-red-100 text-red-700 font-bold inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
             </div>
           </div>`
         )
@@ -14470,6 +14469,10 @@
           </div>
           <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 col-span-2 sm:col-span-1">
             <div class="text-[11px] font-bold text-emerald-700">${escapeHtml(t("netProfit"))}</div>
+            <div class="mt-1 space-y-0.5 text-[10px] font-semibold text-slate-600">
+              <div>आइटम मुनाफ़ा ₹${Number(stats.grossProfit || 0)}</div>
+              <div class="text-red-700">−₹${Number(stats.platformFeesDeducted || 0)} प्लेटफ़ॉर्म फ़ीस${Number(stats.totalExpenses || 0) > 0 ? ` · −₹${Number(stats.totalExpenses || 0)} अन्य ख़र्च` : ""}</div>
+            </div>
             <div class="text-lg font-extrabold text-emerald-900 mt-1">₹${stats.netProfit} <span class="text-xs">(${stats.marginPercent}%)</span></div>
           </div>
         </div>
@@ -14537,7 +14540,7 @@
             </div>
             <div class="flex items-center gap-3">
               <span class="font-extrabold text-red-700">₹${ex.amount}</span>
-              <button type="button" data-del-exp="${ex._id}" class="text-red-500 font-bold">✕</button>
+              <button type="button" data-del-exp="${ex._id}" class="text-red-500 font-bold inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
             </div>
           </div>`
         )
@@ -14604,7 +14607,7 @@
                 <div class="mt-0.5"><span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${r.isOnline ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">${r.isOnline ? "🟢 ऑनलाइन" : "⚪ ऑफ़लाइन"}</span></div>
                 <a href="tel:${escapeHtml(r.phone)}" class="text-xs font-bold text-emerald-700">📞 ${escapeHtml(r.phone)}</a>
               </div>
-              <button type="button" data-del-rider="${r._id}" class="px-2 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold">🗑️</button>
+              <button type="button" data-del-rider="${r._id}" class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold">🗑️</button>
             </div>
             <div class="rounded-xl bg-indigo-50 border border-indigo-100 px-3 py-2 space-y-2">
               <div class="flex items-center justify-between gap-2 flex-wrap text-xs font-bold">
@@ -14945,12 +14948,12 @@
               <div class="text-[11px] text-slate-500">${escapeHtml(tags)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-edit-cp="${c._id}" title="Edit Coupon" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold">✏️</button>
-              <button type="button" data-toggle-cp-pub="${c._id}" data-pub="${c.showOnStorefront !== false ? "1" : "0"}" title="Toggle Public/Secret" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-bold">
+              <button type="button" data-edit-cp="${c._id}" title="Edit Coupon" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold">✏️</button>
+              <button type="button" data-toggle-cp-pub="${c._id}" data-pub="${c.showOnStorefront !== false ? "1" : "0"}" title="Toggle Public/Secret" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold">
                 ${c.showOnStorefront !== false ? "👁️" : "🔒"}
               </button>
               <input type="checkbox" data-toggle-cp="${c._id}" ${c.isActive ? "checked" : ""} title="Active / Paused" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-              <button type="button" data-del-cp="${c._id}" class="px-2 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold">🗑️</button>
+              <button type="button" data-del-cp="${c._id}" class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold">🗑️</button>
             </div>
           </div>`;
         })
@@ -17096,8 +17099,8 @@
           .map(
             (v) => `<div class="rounded-xl border ${v.isActive ? "border-slate-200 bg-slate-50" : "border-red-200 bg-red-50/50"} p-3 flex items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="font-extrabold text-xs sm:text-sm text-slate-900 truncate">📍 ${escapeHtml(v.nameHi)} <span class="text-slate-400 font-semibold">(${escapeHtml(v.nameEn)})</span></div>
-                <div class="text-[10px] font-semibold text-slate-500">🏪 ${v.shopCount || 0} दुकानें${v.district ? ` • ${escapeHtml(v.district)}` : ""}${v.pincode ? ` (${escapeHtml(v.pincode)})` : ""} · 🚚 ${Number(v.serviceRadiusKm || 4)} km${v.centerLat != null && v.centerLng != null && Number.isFinite(Number(v.centerLat)) && Number.isFinite(Number(v.centerLng)) ? " · GPS सेट" : " · पुराना क्षेत्र"}</div>
+                <div class="font-extrabold text-xs sm:text-sm text-slate-900 break-words leading-snug">📍 ${escapeHtml(v.nameHi)} <span class="text-slate-400 font-semibold">(${escapeHtml(v.nameEn)})</span></div>
+                <div class="text-[10px] font-semibold text-slate-500">🏪 ${Number(v.shopCount || 0) === 1 ? "1 दुकान" : `${Number(v.shopCount || 0)} दुकानें`}${v.district ? ` • ${escapeHtml(v.district)}` : ""}${v.pincode ? ` (${escapeHtml(v.pincode)})` : ""} · 🚚 ${Number(v.serviceRadiusKm || 4)} km${v.centerLat != null && v.centerLng != null && Number.isFinite(Number(v.centerLat)) && Number.isFinite(Number(v.centerLng)) ? " · GPS सेट" : " · पुराना क्षेत्र"}</div>
               </div>
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" data-edit-village="${escapeHtml(v._id)}" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-[10px] font-extrabold">एडिट</button>
@@ -17438,7 +17441,7 @@
         <div class="order-fee-band-row grid grid-cols-[1fr_1fr_auto] gap-1.5 items-center rounded-lg bg-white p-1.5 border border-amber-100">
           <label class="text-[10px] font-bold text-slate-600">₹ <input type="number" min="0" step="1" data-order-fee-cap value="${escapeHtml(cap)}" class="w-24 max-w-[70%] rounded-md border border-slate-300 px-2 py-1 text-xs font-bold" placeholder="सीमा तक" /></label>
           <label class="text-[10px] font-bold text-slate-600">फीस ₹ <input type="number" min="0" step="1" data-order-fee-amount value="${escapeHtml(fee)}" class="w-20 max-w-[65%] rounded-md border border-slate-300 px-2 py-1 text-xs font-bold" placeholder="फीस" /></label>
-          <button type="button" data-remove-order-fee-band class="rounded-md bg-red-50 px-2 py-1 text-xs font-extrabold text-red-700" aria-label="स्लैब हटाएँ">✕</button>
+          <button type="button" data-remove-order-fee-band class="rounded-md bg-red-50 px-2 py-1 text-xs font-extrabold text-red-700 inline-flex items-center justify-center" aria-label="स्लैब हटाएँ"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
         </div>`);
     }
     function renderOrderFeeBandRows(containerId, bands) {
@@ -18469,7 +18472,7 @@
         pill.type = "button";
         pill.className = "fixed top-3 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xl flex items-center gap-2 transition active:scale-95";
         pill.style.zIndex = "100";
-        pill.innerHTML = "✨ नया अपडेट आ गया है — अभी लागू करें ↻";
+        pill.innerHTML = `✨ नया अपडेट आ गया है — अभी लागू करें <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
         pill.addEventListener("click", () => window.__triggerSafeHotReload());
         document.body.appendChild(pill);
       }
