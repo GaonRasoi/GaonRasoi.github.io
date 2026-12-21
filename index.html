@@ -1581,92 +1581,21 @@
       </div>
 
       <!-- TAB 0: SUPER ADMIN MASTER NETWORK (BRANDING + POOL RIDERS + UNLIMITED VILLAGES & SHOPS) -->
-      <section id="adminTabNetwork" class="hidden space-y-4">
-        <!-- Platform Revenue & Scale KPIs -->
-        <div id="superKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
-        <!-- SUPER ADMIN DYNAMIC BRAND NAME CHANGER + CENTRAL ZONE RIDER POOL -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-200 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏷️ प्लेटफ़ॉर्म ब्रांड नाम बदलें (Live Everywhere)</h3>
-                <p class="text-[11px] text-slate-500">यहाँ से नाम बदलते ही वेबसाइट, हेडर, बिल, नोटिस व साउंडबॉक्स हर जगह तुरंत अपडेट हो जाएगा।</p>
-              </div>
-            </div>
-            <form id="superBrandingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">ब्रांड नाम (हिंदी) *</label>
-                <input id="sbBrandNameHi" type="text" required maxlength="50" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold" placeholder="हाटलो" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Brand Name (English) *</label>
-                <input id="sbBrandNameEn" type="text" required maxlength="50" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold" placeholder="HaatLo" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">टैगलाइन (हिंदी)</label>
-                <input id="sbBrandTagHi" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="आपके शहर की हर दुकान, एक ही जगह!" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tagline (English)</label>
-                <input id="sbBrandTagEn" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="Every local shop in your town, in one app!" />
-              </div>
-              <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
-                <span class="text-[10px] font-semibold text-slate-400">नोट: साइट डोमेन/URL आप अलग से बदल सकते हैं</span>
-                <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">💾 ब्रांड सेव करें</button>
-              </div>
-            </form>
-            <section class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-3">
-              <div class="flex flex-wrap items-start justify-between gap-2">
-                <div><h3 class="text-sm font-black text-indigo-950">🧾 Subtotal billing rules</h3>
-                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; ऊपरी सीमा से बाहर checkout बंद रहेगा।</p></div>
-                <button id="billingAddBandBtn" type="button" class="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button>
-              </div>
-              <div id="billingBandsEditor" class="space-y-3"><p class="text-xs text-slate-500">स्लैब लोड हो रहे हैं…</p></div>
-              <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end rounded-lg border border-indigo-200 bg-white p-2.5">
-                <label class="text-[10px] font-bold text-slate-600">Preview: सामान का कुल (₹)<input id="billingPreviewSubtotal" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="राशि डालें" /></label>
-                <label class="text-[10px] font-bold text-slate-600">कूपन छूट (₹)<input id="billingPreviewDiscount" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="छूट डालें" /></label>
-                <button id="billingPreviewBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 text-xs font-extrabold text-white">बिल Preview</button>
-                <div id="billingPreviewResult" class="sm:col-span-3 text-xs text-slate-600" aria-live="polite">Subtotal और छूट भरकर preview देखें।</div>
-              </div>
-              <p class="text-[10px] leading-relaxed text-amber-900">GST की दर, taxable base, invoice responsibility और fee classification लागू कानून/व्यवसाय मॉडल के अनुसार CA से सत्यापित करके ही सक्रिय करें। ग्राहक का कुल देय हमेशा दिखेगा; hidden line को किसी दृश्यमान मद में समूहित करना होगा।</p>
-              <div class="flex justify-end"><button id="billingSaveBtn" type="button" class="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-extrabold text-white">💾 Billing rules सेव करें</button></div>
-            </section>
-            <section class="rounded-xl border border-sky-200 bg-sky-50/50 p-3 space-y-3">
-              <div><h3 class="text-sm font-black text-sky-950">🛣️ दूरी व पेट्रोल डिलीवरी नियम</h3><p class="text-[11px] text-slate-600">सभी मान खाली रहेंगे जब तक Super Admin उन्हें सेव न करे। अनुपलब्ध सेटिंग पर मौजूदा billing bands लागू होंगे।</p></div>
-              <label class="inline-flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="distanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> Distance-Based Delivery चालू करें</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                <label class="text-[10px] font-bold text-slate-600">Road Factor<input id="distanceRoadFactor" type="number" min="1" max="3" step="0.01" placeholder="Road factor" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">बेस पेट्रोल भाव (₹/L)<input id="distanceBasePetrol" type="number" min="0" step="0.01" placeholder="बेस भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">आज का पेट्रोल भाव (₹/L)<input id="distanceCurrentPetrol" type="number" min="0" step="0.01" placeholder="आज का भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">बाइक माइलेज (km/L)<input id="distanceBikeMileage" type="number" min="1" step="0.01" placeholder="माइलेज" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-              </div>
-              <div class="flex flex-wrap items-center gap-2"><label class="inline-flex items-center gap-2 text-xs font-extrabold"><input id="distanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain / Night Surge</label><label class="text-[10px] font-bold text-slate-600">₹ amount<input id="distanceRainNightAmount" type="number" min="0" step="1" placeholder="Surge राशि" class="mt-1 w-36 rounded-lg border px-2 py-1.5 text-sm" /></label></div>
-              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। स्लैब overlap नहीं कर सकते।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
-              <div id="distanceSlabsEditor" class="space-y-2"><p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p></div>
-              <div class="flex justify-end"><button id="distanceDeliverySaveBtn" type="button" class="rounded-xl bg-sky-700 px-4 py-2 text-xs font-extrabold text-white">💾 सेव करें</button></div>
-            </section>
-          </div>
-
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-sm space-y-3">
-            <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 साझा ज़ोन डिलीवरी पूल राइडर (Shared Fleet)</h3>
-              <p class="text-[11px] text-slate-500">छोटे दुकानदारों को ₹12,000 सैलरी का बोझ नहीं! एक ज़ोन राइडर उस शहर की सभी दुकानों के ऑर्डर डिलीवर करेगा।</p>
-            </div>
-            <form id="superPoolRiderForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <select id="sprVillageId" required class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold"></select>
-              <input id="sprName" type="text" required placeholder="राइडर नाम *" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
-              <input id="sprPhone" type="tel" required maxlength="10" placeholder="मोबाइल (10 अंक) *" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
-              <input id="sprUsername" type="text" required minlength="4" maxlength="20" pattern="[A-Za-z0-9._]{4,20}" autocapitalize="none" autocomplete="off" placeholder="यूज़रनेम (जैसे pool01)*" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
-              <input id="sprPassword" type="text" required minlength="6" placeholder="पासवर्ड (6+ अक्षर)*" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
-              <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2 px-3 shadow-sm">+ पूल राइडर जोड़ें</button>
-            </form>
-            <div id="superPoolRidersList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
-          </div>
+      <div id="networkSubtabBar" class="hidden max-w-6xl mx-auto -mt-1 px-3.5 sm:px-5">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar border-b border-slate-200 pb-2" role="tablist" aria-label="Super Admin फीचर">
+          <button type="button" data-network-subtab-btn="shops" role="tab" aria-pressed="true" class="shrink-0 whitespace-nowrap rounded-xl bg-orange-600 px-3.5 py-2 text-xs font-extrabold text-white">🏪 दुकानें व वॉलेट</button>
+          <button type="button" data-network-subtab-btn="distance" role="tab" aria-pressed="false" class="shrink-0 whitespace-nowrap rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-700">🛣️ दूरी व पेट्रोल</button>
+          <button type="button" data-network-subtab-btn="billing" role="tab" aria-pressed="false" class="shrink-0 whitespace-nowrap rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-700">🧾 बिलिंग नियम</button>
+          <button type="button" data-network-subtab-btn="rider" role="tab" aria-pressed="false" class="shrink-0 whitespace-nowrap rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-700">🛵 पूल राइडर</button>
+          <button type="button" data-network-subtab-btn="village" role="tab" aria-pressed="false" class="shrink-0 whitespace-nowrap rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-700">🏘️ क्षेत्र / गाँव</button>
+          <button type="button" data-network-subtab-btn="branding" role="tab" aria-pressed="false" class="shrink-0 whitespace-nowrap rounded-xl bg-slate-100 px-3.5 py-2 text-xs font-extrabold text-slate-700">🏷️ ब्रांड व खाता बही</button>
         </div>
+      </div>
 
-        <!-- Shop & Prepaid Wallet Manager (Zero-Scroll Priority View) -->
-        <div id="superShopManagerSection" class="scroll-mt-44 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
+      <section id="adminTabNetwork" class="hidden space-y-4">
+        <div data-network-subpanel="shops" class="space-y-4">
+          <div id="superKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          <div id="superShopManagerSection" class="scroll-mt-44 bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3.5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
               <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏪 दुकान व प्रीपेड वॉलेट मैनेजर (सीधा रीचार्ज)</h3>
@@ -1686,7 +1615,7 @@
 
           <!-- Add-shop form is also opened as a modal from the sticky Super Admin shortcut. -->
           <div id="superAddShopPlaceholder"></div>
-          <details id="superAddShopDetails" class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
+          <details id="superAddShopDetails" open class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5">
             <summary class="cursor-pointer select-none text-xs sm:text-sm font-extrabold text-slate-800 flex items-center justify-between">
               <span>➕ नई पार्टनर दुकान जोड़ें</span>
               <span class="text-[11px] font-bold text-emerald-700">खोलने के लिए टैप करें ▾</span>
@@ -1735,6 +1664,7 @@
                   <input id="ssMinOrder" type="number" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
                 <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर global slabs की जगह इन्हीं flat fees का उपयोग होगा; Handling और Packaging ₹0 रहेंगे।</p></div>
+                <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="ssDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-2.5 py-2 text-xs" /></label>
                 <div class="sm:col-span-3 rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
                   <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="ssShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="ssShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
@@ -1748,15 +1678,64 @@
             </form>
           </details>
         </div>
-
-        <!-- Collapsible Village Manager -->
-        <details class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
-          <summary class="cursor-pointer select-none flex items-center justify-between gap-2">
+        </div>
+        <div data-network-subpanel="distance" class="hidden">
+          <section class="rounded-xl border border-sky-200 bg-sky-50/50 p-3 space-y-3">
+              <div><h3 class="text-sm font-black text-sky-950">🛣️ दूरी व पेट्रोल डिलीवरी नियम</h3><p class="text-[11px] text-slate-600">सभी मान खाली रहेंगे जब तक Super Admin उन्हें सेव न करे। अनुपलब्ध सेटिंग पर मौजूदा billing bands लागू होंगे।</p></div>
+              <label class="inline-flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="distanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> Distance-Based Delivery चालू करें</label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+                <label class="text-[10px] font-bold text-slate-600">Road Factor<input id="distanceRoadFactor" type="number" min="1" max="3" step="0.01" placeholder="Road factor" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+                <label class="text-[10px] font-bold text-slate-600">बेस पेट्रोल भाव (₹/L)<input id="distanceBasePetrol" type="number" min="0" step="0.01" placeholder="बेस भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+                <label class="text-[10px] font-bold text-slate-600">आज का पेट्रोल भाव (₹/L)<input id="distanceCurrentPetrol" type="number" min="0" step="0.01" placeholder="आज का भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+                <label class="text-[10px] font-bold text-slate-600">बाइक माइलेज (km/L)<input id="distanceBikeMileage" type="number" min="1" step="0.01" placeholder="माइलेज" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+              </div>
+              <div class="flex flex-wrap items-center gap-2"><label class="inline-flex items-center gap-2 text-xs font-extrabold"><input id="distanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain / Night Surge</label><label class="text-[10px] font-bold text-slate-600">₹ amount<input id="distanceRainNightAmount" type="number" min="0" step="1" placeholder="Surge राशि" class="mt-1 w-36 rounded-lg border px-2 py-1.5 text-sm" /></label></div>
+              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। स्लैब overlap नहीं कर सकते।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
+              <div id="distanceSlabsEditor" class="space-y-2"><p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p></div>
+              <div class="flex justify-end"><button id="distanceDeliverySaveBtn" type="button" class="rounded-xl bg-sky-700 px-4 py-2 text-xs font-extrabold text-white">💾 सेव करें</button></div>
+            </section>
+        </div>
+        <div data-network-subpanel="billing" class="hidden">
+          <section class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-3">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div><h3 class="text-sm font-black text-indigo-950">🧾 Subtotal billing rules</h3>
+                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; ऊपरी सीमा से बाहर checkout बंद रहेगा।</p></div>
+                <button id="billingAddBandBtn" type="button" class="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button>
+              </div>
+              <div id="billingBandsEditor" class="space-y-3"><p class="text-xs text-slate-500">स्लैब लोड हो रहे हैं…</p></div>
+              <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end rounded-lg border border-indigo-200 bg-white p-2.5">
+                <label class="text-[10px] font-bold text-slate-600">Preview: सामान का कुल (₹)<input id="billingPreviewSubtotal" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="राशि डालें" /></label>
+                <label class="text-[10px] font-bold text-slate-600">कूपन छूट (₹)<input id="billingPreviewDiscount" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="छूट डालें" /></label>
+                <button id="billingPreviewBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 text-xs font-extrabold text-white">बिल Preview</button>
+                <div id="billingPreviewResult" class="sm:col-span-3 text-xs text-slate-600" aria-live="polite">Subtotal और छूट भरकर preview देखें।</div>
+              </div>
+              <p class="text-[10px] leading-relaxed text-amber-900">GST की दर, taxable base, invoice responsibility और fee classification लागू कानून/व्यवसाय मॉडल के अनुसार CA से सत्यापित करके ही सक्रिय करें। ग्राहक का कुल देय हमेशा दिखेगा; hidden line को किसी दृश्यमान मद में समूहित करना होगा।</p>
+              <div class="flex justify-end"><button id="billingSaveBtn" type="button" class="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-extrabold text-white">💾 Billing rules सेव करें</button></div>
+            </section>
+        </div>
+        <div data-network-subpanel="rider" class="hidden">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-200 shadow-sm space-y-3">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ क्षेत्र मैनेजर (असीमित क्षेत्र जोड़ें / देखें)</h3>
-              <p class="text-[11px] text-slate-500">नया क्षेत्र जोड़ने या क्षेत्र सूची देखने के लिए यहाँ टैप करें ▾</p>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 साझा ज़ोन डिलीवरी पूल राइडर (Shared Fleet)</h3>
+              <p class="text-[11px] text-slate-500">छोटे दुकानदारों को ₹12,000 सैलरी का बोझ नहीं! एक ज़ोन राइडर उस शहर की सभी दुकानों के ऑर्डर डिलीवर करेगा।</p>
             </div>
-          </summary>
+            <form id="superPoolRiderForm" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="sprVillageId" required class="rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold"></select>
+              <input id="sprName" type="text" required placeholder="राइडर नाम *" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+              <input id="sprPhone" type="tel" required maxlength="10" placeholder="मोबाइल (10 अंक) *" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+              <input id="sprUsername" type="text" required minlength="4" maxlength="20" pattern="[A-Za-z0-9._]{4,20}" autocapitalize="none" autocomplete="off" placeholder="यूज़रनेम (जैसे pool01)*" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+              <input id="sprPassword" type="text" required minlength="6" placeholder="पासवर्ड (6+ अक्षर)*" class="rounded-xl border border-slate-300 px-2.5 py-2 text-xs" />
+              <button type="submit" class="rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold py-2 px-3 shadow-sm">+ पूल राइडर जोड़ें</button>
+            </form>
+            <div id="superPoolRidersList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+          </div>
+        </div>
+        <div data-network-subpanel="village" class="hidden">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
+            <div class="mb-3.5">
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏘️ क्षेत्र मैनेजर (असीमित क्षेत्र जोड़ें / देखें)</h3>
+              <p class="text-[11px] text-slate-500">नया क्षेत्र जोड़ें या मौजूदा क्षेत्रों की सूची देखें।</p>
+            </div>
           <div class="mt-3.5 space-y-3.5">
             <form id="superAddVillageForm" class="grid grid-cols-1 sm:grid-cols-5 gap-2">
               <input id="svNameHi" type="text" required class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="क्षेत्र का नाम (हिंदी)" />
@@ -1770,12 +1749,47 @@
             </form>
             <div id="superVillagesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
-        </details>
-
-        <!-- Recent Network Wallet Ledger -->
-        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
+        </div>
+        </div>
+        <div data-network-subpanel="branding" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-orange-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🏷️ प्लेटफ़ॉर्म ब्रांड नाम बदलें (Live Everywhere)</h3>
+                <p class="text-[11px] text-slate-500">यहाँ से नाम बदलते ही वेबसाइट, हेडर, बिल, नोटिस व साउंडबॉक्स हर जगह तुरंत अपडेट हो जाएगा।</p>
+              </div>
+            </div>
+            <form id="superBrandingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">ब्रांड नाम (हिंदी) *</label>
+                <input id="sbBrandNameHi" type="text" required maxlength="50" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold" placeholder="हाटलो" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Brand Name (English) *</label>
+                <input id="sbBrandNameEn" type="text" required maxlength="50" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-extrabold" placeholder="HaatLo" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">टैगलाइन (हिंदी)</label>
+                <input id="sbBrandTagHi" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="आपके शहर की हर दुकान, एक ही जगह!" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-600 mb-0.5">Tagline (English)</label>
+                <input id="sbBrandTagEn" type="text" maxlength="120" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="Every local shop in your town, in one app!" />
+              </div>
+              <div class="sm:col-span-2 flex items-center justify-between gap-2 pt-1">
+                <span class="text-[10px] font-semibold text-slate-400">नोट: साइट डोमेन/URL आप अलग से बदल सकते हैं</span>
+                <button type="submit" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">💾 ब्रांड सेव करें</button>
+              </div>
+            </form>
+            
+            
+          </div>
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm space-y-3">
           <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">📜 हाल के प्लेटफ़ॉर्म वॉलेट ट्रांज़ैक्शन (सभी दुकानें)</h3>
           <div id="superRecentTxList" class="space-y-2 max-h-96 overflow-y-auto"></div>
+        </div>
+          </div>
         </div>
       </section>
 
@@ -2614,6 +2628,7 @@
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Slab से बाहर के ऑर्डर की fallback वॉलेट फीस (₹)</label>
             <input id="esPlatformFee" type="number" min="0" step="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
           </div>
+          <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="esDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-3 py-2 text-xs" /></label>
           <div class="rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
             <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="esShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="esShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
@@ -3957,7 +3972,7 @@
         deliveryCharge: 0,
         freeDeliveryAbove: 0,
         minOrderAmount: 0,
-        deliveryRadiusKm: 2,
+        deliveryRadiusKm: null,
         openHoursHi: "सुबह 9:00 से रात 9:30 तक",
         openHoursEn: "9:00 AM – 9:30 PM",
         supportPhone: "",
@@ -5106,6 +5121,7 @@
           deliveryCharge: state.settings.deliveryCharge,
           freeDeliveryAbove: state.settings.freeDeliveryAbove,
           minOrderAmount: state.settings.minOrderAmount,
+          deliveryRadiusKm: state.settings.deliveryRadiusKm ?? null,
           billingBands: Array.isArray(state.settings.billingBands) ? state.settings.billingBands : state.brand?.billingBands || [],
           lat: state.settings.lat ?? null, lng: state.settings.lng ?? null,
           distanceDeliveryEnabled: state.brand?.distanceDeliveryEnabled ?? state.settings.distanceDeliveryEnabled ?? false,
@@ -5221,29 +5237,29 @@
     function getClientDistanceDeliveryQuote(shopMeta, customerGps, config, subtotal) {
       const slabs = Array.isArray(config?.distanceSlabs) ? config.distanceSlabs : [];
       const roadFactor = Number(config?.roadFactor);
-      const fuelConfigComplete = [config?.basePetrolPrice, config?.currentPetrolPrice, config?.bikeMileageKmPerL]
-        .every(value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))) && Number(config?.bikeMileageKmPerL) > 0;
-      const surgeConfigComplete = config?.rainNightSurgeEnabled !== true || (config?.rainNightSurgeAmount !== null && config?.rainNightSurgeAmount !== undefined && config?.rainNightSurgeAmount !== '' && Number.isFinite(Number(config.rainNightSurgeAmount)));
-      if (shopMeta?.lat === null || shopMeta?.lat === undefined || shopMeta?.lng === null || shopMeta?.lng === undefined || customerGps?.lat === null || customerGps?.lat === undefined || customerGps?.lng === null || customerGps?.lng === undefined) return { active: false };
-      const shopLat = Number(shopMeta.lat), shopLng = Number(shopMeta.lng);
-      const custLat = Number(customerGps.lat), custLng = Number(customerGps.lng);
-      const validPair = (lat, lng) => Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180;
-      if (config?.distanceDeliveryEnabled !== true || !slabs.length || !Number.isFinite(roadFactor) || roadFactor <= 0 || !fuelConfigComplete || !surgeConfigComplete || !validPair(shopLat, shopLng) || !validPair(custLat, custLng)) return { active: false };
-      const straightMeters = haversineMeters(shopLat, shopLng, custLat, custLng);
-      const distanceKm = straightMeters * roadFactor / 1000;
-      const radiusKm = Number(shopMeta?.deliveryRadiusKm);
-      if (Number.isFinite(radiusKm) && radiusKm > 0 && straightMeters > radiusKm * 1000) return { active: true, error: `आपकी लोकेशन दुकान के डिलीवरी दायरे (${radiusKm} km) से बाहर है।`, distanceKm };
       const ordered = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => Number.isFinite(Number(row[k]))))
         .map(row => Object.fromEntries(['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].map(k => [k, Number(row[k])])))
         .filter(row => row.minKm >= 0 && row.maxKm > row.minKm && ['customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => row[k] >= 0))
         .sort((a,b)=>a.minKm-b.minKm || a.maxKm-b.maxKm);
+      if (shopMeta?.lat === null || shopMeta?.lat === undefined || shopMeta?.lng === null || shopMeta?.lng === undefined || customerGps?.lat === null || customerGps?.lat === undefined || customerGps?.lng === null || customerGps?.lng === undefined) return { active: false };
+      const shopLat = Number(shopMeta.lat), shopLng = Number(shopMeta.lng);
+      const custLat = Number(customerGps.lat), custLng = Number(customerGps.lng);
+      const validPair = (lat, lng) => Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180;
+      if (config?.distanceDeliveryEnabled !== true || !ordered.length || !Number.isFinite(roadFactor) || roadFactor <= 0 || !validPair(shopLat, shopLng) || !validPair(custLat, custLng)) return { active: false };
+      const straightMeters = haversineMeters(shopLat, shopLng, custLat, custLng);
+      const distanceKm = straightMeters * roadFactor / 1000;
+      const radiusRaw = shopMeta?.deliveryRadiusKm;
+      const radiusKm = radiusRaw === null || radiusRaw === undefined || radiusRaw === '' ? null : Number(radiusRaw);
+      if (Number.isFinite(radiusKm) && radiusKm > 0 && straightMeters > radiusKm * 1000) return { active: true, error: `आपकी लोकेशन दुकान के डिलीवरी दायरे (${radiusKm} km) से बाहर है।`, distanceKm };
       const highest = ordered[ordered.length-1];
       const slab = ordered.find(row => distanceKm >= row.minKm && (distanceKm < row.maxKm || (row === highest && distanceKm === row.maxKm)));
       if (!slab) return { active: true, error: `इस दूरी (${distanceKm.toFixed(1)} km) के लिए दूरी स्लैब उपलब्ध नहीं है।`, distanceKm };
       if (slab.minOrderAmount > 0 && subtotal < slab.minOrderAmount) return { active: true, error: `इस दूरी के लिए न्यूनतम ऑर्डर ₹${slab.minOrderAmount} है।`, distanceKm, minOrderAmount: slab.minOrderAmount };
       const basePetrol = Number(config?.basePetrolPrice), currentPetrol = Number(config?.currentPetrolPrice), mileage = Number(config?.bikeMileageKmPerL);
-      const fuelSurcharge = basePetrol > 0 && currentPetrol > basePetrol && mileage > 0 ? Math.round(distanceKm * (((currentPetrol - basePetrol) / mileage) * 2)) : 0;
-      const surgeAmount = config?.rainNightSurgeEnabled === true && Number(config?.rainNightSurgeAmount) > 0 ? Math.round(Number(config.rainNightSurgeAmount)) : 0;
+      const fuelInputsPresent = [config?.basePetrolPrice, config?.currentPetrolPrice, config?.bikeMileageKmPerL].every(value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)));
+      const fuelSurcharge = fuelInputsPresent && basePetrol > 0 && currentPetrol > basePetrol && mileage > 0 ? Math.round(distanceKm * (((currentPetrol - basePetrol) / mileage) * 2)) : 0;
+      const surgeValue = config?.rainNightSurgeAmount;
+      const surgeAmount = config?.rainNightSurgeEnabled === true && surgeValue !== null && surgeValue !== undefined && surgeValue !== '' && Number.isFinite(Number(surgeValue)) && Number(surgeValue) > 0 ? Math.round(Number(surgeValue)) : 0;
       return { active: true, distanceKm, customerDeliveryFee: slab.customerDeliveryFee, platformFee: slab.platformFee, fuelSurcharge, surgeAmount, riderPayout: slab.riderPayout + fuelSurcharge + surgeAmount, deliveryCharge: slab.customerDeliveryFee + fuelSurcharge + surgeAmount };
     }
 
@@ -5386,6 +5402,7 @@
       if (distanceQuote.active) {
         if (distanceQuote.error) billingError = distanceQuote.error;
         else {
+          billingError = '';
           distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
           const oldPlatform = Number(customerPlatformFee || 0), oldDelivery = Number(deliveryCharge || 0);
           customerPlatformFee = customerPlatformFeeMrp = distanceQuote.platformFee;
@@ -5418,7 +5435,7 @@
         customerPlatformFee,
         customerPlatformFeeMrp,
         deliveryCharge,
-        baseDeliveryCharge: amounts.deliveryPartner,
+        baseDeliveryCharge,
         freeDeliveryAbove: effectiveFreeAbove,
         totalSavings,
         total,
@@ -12554,6 +12571,23 @@
       } catch (_) { /* ads are optional; never block storefront */ }
     }
 
+    function switchNetworkSubtab(key) {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      const allowed = new Set(["shops", "distance", "billing", "rider", "village", "branding"]);
+      if (!allowed.has(key)) key = "shops";
+      document.querySelectorAll("[data-network-subpanel]").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.networkSubpanel !== key);
+      });
+      document.querySelectorAll("[data-network-subtab-btn]").forEach((btn) => {
+        const active = btn.dataset.networkSubtabBtn === key;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = `shrink-0 whitespace-nowrap rounded-xl px-3.5 py-2 text-xs font-extrabold ${active ? "bg-orange-600 text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"}`;
+      });
+    }
+    document.querySelectorAll("[data-network-subtab-btn]").forEach((btn) => {
+      btn.addEventListener("click", () => switchNetworkSubtab(btn.dataset.networkSubtabBtn));
+    });
+
     function switchAdminTab(tab) {
       if (["network", "customers", "ads"].includes(tab) && state.adminRole !== "SUPER_ADMIN") tab = "orders";
       if (tab === "ads") loadAdminAds().catch((err) => showToast(err.message, true));
@@ -12571,6 +12605,9 @@
         const el = document.getElementById(elId);
         if (el) el.classList.toggle("hidden", name === "ads" ? !(tab === "ads" && state.adminRole === "SUPER_ADMIN") : tab !== name);
       });
+      const networkSubtabBar = document.getElementById("networkSubtabBar");
+      if (networkSubtabBar) networkSubtabBar.classList.toggle("hidden", !(tab === "network" && state.adminRole === "SUPER_ADMIN"));
+      if (tab === "network" && state.adminRole === "SUPER_ADMIN") switchNetworkSubtab("shops");
     }
 
     // --- ADMIN TAB 1: LIVE ORDERS + KOT + BILL + RIDER + CASH/UPI ---
@@ -15926,7 +15963,8 @@
       const legalMinRuleEn = legalMinOrder === null
         ? `The minimum order depends on the selected shop's live setting; confirm it on the shop page and at checkout.`
         : legalMinOrder > 0 ? `This shop's minimum order is ₹${legalMinOrder}.` : `This shop has no minimum order.`;
-      const radiusKm = Number(s.deliveryRadiusKm ?? 2);
+      const radiusRaw = s.deliveryRadiusKm;
+      const radiusKm = radiusRaw === null || radiusRaw === undefined || radiusRaw === '' ? null : Number(radiusRaw);
       const activeAreaHi = escapeHtml(s.villageNameHi || "आपके क्षेत्र");
       const activeAreaEn = escapeHtml(s.villageNameEn || "your area");
       const hrs = (state.lang === "hi" ? s.openHoursHi : s.openHoursEn) || (state.lang === "hi" ? "सुबह 9:00 से रात 9:30 बजे तक" : "9:00 AM to 9:30 PM");
@@ -16005,7 +16043,7 @@
                 <div><span class="font-bold text-slate-900">✉️ आधिकारिक ईमेल:</span> ${emailSpan}</div>
                 <div><span class="font-bold text-slate-900">📞 सहायता फ़ोन:</span> ${phoneRow}</div>
                 <div><span class="font-bold text-slate-900">🕒 खुलने का समय:</span> ${escapeHtml(hrs)}</div>
-                <div><span class="font-bold text-slate-900">📍 सेवा क्षेत्र:</span> ${activeAreaHi} और ${radiusKm} किमी दायरे के नज़दीकी क्षेत्र</div>
+                <div><span class="font-bold text-slate-900">📍 सेवा क्षेत्र:</span> ${activeAreaHi} और ${radiusKm > 0 ? `${radiusKm} किमी` : "क्षेत्र की निर्धारित सीमा"} के नज़दीकी क्षेत्र</div>
               </div>
               <p class="text-xs text-slate-500">टिप: किसी ऑर्डर से जुड़ी सहायता के लिए ईमेल में अपना <b>ऑर्डर नंबर (जैसे GR-...)</b> और <b>मोबाइल नंबर</b> ज़रूर लिखें।</p>
             </div>`
@@ -16019,7 +16057,7 @@
                 <div><span class="font-bold text-slate-900">✉️ Official Email:</span> ${emailSpan}</div>
                 <div><span class="font-bold text-slate-900">📞 Support Phone:</span> ${phoneRow}</div>
                 <div><span class="font-bold text-slate-900">🕒 Operating Hours:</span> ${escapeHtml(hrs)}</div>
-                <div><span class="font-bold text-slate-900">📍 Service Area:</span> ${activeAreaEn} and nearby areas within ~${radiusKm} km radius</div>
+                <div><span class="font-bold text-slate-900">📍 Service Area:</span> ${activeAreaEn} and nearby areas within ${radiusKm > 0 ? `~${radiusKm} km` : "the configured area boundary"}</div>
               </div>
               <p class="text-xs text-slate-500">Tip: When emailing about an order, please mention your <b>Order Number (e.g., GR-...)</b> and registered mobile number for faster resolution.</p>
             </div>`;
@@ -16120,7 +16158,7 @@
                 <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 डिलीवरी नीति (Delivery Policy)</h4>
               </div>
               <div class="space-y-2">
-                <p><b>1. डिलीवरी क्षेत्र:</b> हम मुख्य रूप से ${activeAreaHi} और लगभग <b>${radiusKm} किमी</b> के आसपास के मोहल्लों व क्षेत्रों में डिलीवरी करते हैं।</p>
+                <p><b>1. डिलीवरी क्षेत्र:</b> हम मुख्य रूप से ${activeAreaHi} और ${radiusKm > 0 ? `लगभग <b>${radiusKm} किमी</b>` : "क्षेत्र की निर्धारित सीमा"} के आसपास के मोहल्लों व क्षेत्रों में डिलीवरी करते हैं।</p>
                 <p><b>2. डिलीवरी और प्लेटफ़ॉर्म शुल्क:</b> ${legalFeeRuleHi}</p>
                 <p><b>3. न्यूनतम ऑर्डर:</b> ${legalMinRuleHi}</p>
                 <p><b>4. अनुमानित समय:</b> सामान्यतः ऑर्डर <b>20 से 35 मिनट</b> में पहुँचाया जाता है। भीड़, मौसम या बड़े पार्टी ऑर्डर में थोड़ा अतिरिक्त समय लग सकता है।</p>
@@ -16132,7 +16170,7 @@
                 <h4 class="font-extrabold text-slate-900 text-sm sm:text-base">🛵 Delivery &amp; Shipping Policy</h4>
               </div>
               <div class="space-y-2">
-                <p><b>1. Service Coverage:</b> We deliver across ${activeAreaEn} and nearby neighborhoods within approximately <b>${radiusKm} km</b>.</p>
+                <p><b>1. Service Coverage:</b> We deliver across ${activeAreaEn} and nearby neighborhoods within ${radiusKm > 0 ? `approximately <b>${radiusKm} km</b>` : "the configured area boundary"}.</p>
                 <p><b>2. Delivery and platform fees:</b> ${legalFeeRuleEn}</p>
                 <p><b>3. Minimum order:</b> ${legalMinRuleEn}</p>
                 <p><b>4. Estimated Delivery Time:</b> Most orders arrive within <b>20 to 35 minutes</b>, depending on kitchen volume, distance, and weather conditions.</p>
@@ -17492,6 +17530,7 @@
       document.getElementById("esOwnerPhone").value = shop.ownerPhone || "";
       document.getElementById("esNameHi").value = shop.nameHi || "";
       document.getElementById("esNameEn").value = shop.nameEn || "";
+      document.getElementById("esDeliveryRadiusKm").value = shop.deliveryRadiusKm === null || shop.deliveryRadiusKm === undefined ? "" : shop.deliveryRadiusKm;
       clearShopGpsForm('es');
       if (shop.lat != null && shop.lng != null) { document.getElementById('esShopLat').value = shop.lat; document.getElementById('esShopLng').value = shop.lng; document.getElementById('esShopLat').dataset.gpsAccuracy = shop.gpsAccuracy ?? ''; document.getElementById('esShopLat').dataset.gpsSource = shop.gpsSource || 'MANUAL'; }
       updateShopGpsMapLink('es');
@@ -17524,7 +17563,7 @@
       const placeholder = document.getElementById("superAddShopPlaceholder");
       const modal = document.getElementById("superAddShopModal");
       if (details && placeholder?.parentNode) {
-        details.open = false;
+        details.open = true;
         details.querySelector("summary")?.classList.remove("hidden");
         placeholder.parentNode.insertBefore(details, placeholder.nextSibling);
       }
@@ -17532,8 +17571,9 @@
     }
     function jumpToSuperShopManager(mode) {
       if (state.adminRole !== "SUPER_ADMIN") return;
-      if (mode === "add") return openSuperAddShopModal();
       switchAdminTab("network");
+      switchNetworkSubtab("shops");
+      if (mode === "add") return openSuperAddShopModal();
       window.setTimeout(() => {
         document.getElementById("superShopManagerSection")?.scrollIntoView({ behavior: "smooth", block: "start" });
         window.setTimeout(() => document.getElementById("superShopSearchInput")?.focus({ preventScroll: true }), 250);
@@ -17553,6 +17593,7 @@
     });
 
     document.getElementById("superQuickWalletBtn").addEventListener("click", () => {
+      switchAdminTab("network"); switchNetworkSubtab("shops");
       const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
       openSuperWalletModal(activeId);
     });
@@ -17563,6 +17604,7 @@
       if (e.target?.id === "superAddShopModal") closeSuperAddShopModal();
     });
     document.getElementById("superQuickEditShopBtn").addEventListener("click", () => {
+      switchAdminTab("network"); switchNetworkSubtab("shops");
       const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
       openSuperEditShop(activeId);
     });
@@ -17573,6 +17615,7 @@
     });
 
     document.getElementById("superQuickLedgerBtn").addEventListener("click", () => {
+      switchAdminTab("network"); switchNetworkSubtab("shops");
       const activeId = document.getElementById("superActiveShopSelect")?.value || state.adminScopedShopId || "";
       if (activeId) openWalletLedgerModal(activeId);
     });
@@ -17776,6 +17819,7 @@
           method: "POST",
           body: JSON.stringify({
             villageId: document.getElementById("ssVillageId").value,
+            deliveryRadiusKm: document.getElementById("ssDeliveryRadiusKm").value.trim() === "" ? null : Number(document.getElementById("ssDeliveryRadiusKm").value),
             ...getShopGpsPayload('ss'),
             shopType: document.getElementById("ssShopType")?.value || "FOOD_BAKERY",
             nameHi: document.getElementById("ssNameHi").value.trim(),
@@ -18003,6 +18047,7 @@
       let payload;
       try { payload = {
         villageId: document.getElementById("esVillageId").value,
+        deliveryRadiusKm: document.getElementById("esDeliveryRadiusKm").value.trim() === "" ? null : Number(document.getElementById("esDeliveryRadiusKm").value),
         ...getShopGpsPayload('es'),
         shopType: document.getElementById("esShopType")?.value || "FOOD_BAKERY",
         ownerPhone: document.getElementById("esOwnerPhone").value.trim(),
@@ -20291,5 +20336,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d67f6ceca547d3',t:'MTc5Nzg1MjAyOA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d67f6ceca547d3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d6b20c2b8d21ba',t:'MTc5Nzg1NDEwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d6b20c2b8d21ba',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
