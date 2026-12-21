@@ -5404,7 +5404,6 @@
         else {
           billingError = '';
           distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
-          const oldPlatform = Number(customerPlatformFee || 0), oldDelivery = Number(deliveryCharge || 0);
           customerPlatformFee = customerPlatformFeeMrp = distanceQuote.platformFee;
           baseDeliveryCharge = distanceQuote.customerDeliveryFee;
           deliveryCharge = distanceQuote.deliveryCharge;
@@ -5413,7 +5412,9 @@
           feeBreakdown.push({key:'deliveryPartner',amount:distanceQuote.customerDeliveryFee,labelHi:'डिलीवरी शुल्क',labelEn:'Delivery fee'});
           if (distanceQuote.fuelSurcharge > 0) feeBreakdown.push({key:'fuelSurcharge',amount:distanceQuote.fuelSurcharge,labelHi:'ईंधन सरचार्ज',labelEn:'Fuel surcharge'});
           if (distanceQuote.surgeAmount > 0) feeBreakdown.push({key:'surgeAmount',amount:distanceQuote.surgeAmount,labelHi:'बारिश/रात शुल्क',labelEn:'Rain/night surcharge'});
-          total = Math.round((total - oldPlatform - oldDelivery + distanceQuote.platformFee + distanceQuote.deliveryCharge) * 100) / 100;
+          const netItems = Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100);
+          const gstAmount = Number(amounts.gst || 0);
+          total = Math.round((netItems + Number(packagingCharge || 0) + Number(handlingFee || 0) + gstAmount + Number(distanceQuote.platformFee || 0) + Number(distanceQuote.deliveryCharge || 0)) * 100) / 100;
         }
       }
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
@@ -20336,5 +20337,5 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6d6b20c2b8d21ba',t:'MTc5Nzg1NDEwMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6d6b20c2b8d21ba',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
