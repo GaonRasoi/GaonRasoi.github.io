@@ -1663,7 +1663,7 @@
                   <label for="ssMinOrder" class="block text-[10px] font-bold text-slate-500 mb-0.5">न्यूनतम ऑर्डर (₹; 0 = कोई न्यूनतम नहीं)</label>
                   <input id="ssMinOrder" type="number" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
-                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर global slabs की जगह इन्हीं flat fees का उपयोग होगा; Handling और Packaging ₹0 रहेंगे।</p></div>
+                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान की फ्लैट फ़ीस रखें (ग्लोबल व दूरी-स्लैब की जगह)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर केवल इसी दुकान की फ़ीस लागू होगी; ग्लोबल बिलिंग व दूरी-स्लैब नहीं लगेंगे। Handling और Packaging ₹0 रहेंगे।</p></div>
                 <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="ssDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-2.5 py-2 text-xs" /></label>
                 <div class="sm:col-span-3 rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
                   <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
@@ -1698,10 +1698,14 @@
         <div data-network-subpanel="billing" class="hidden">
           <section class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-3">
               <div class="flex flex-wrap items-start justify-between gap-2">
-                <div><h3 class="text-sm font-black text-indigo-950">🧾 Subtotal billing rules</h3>
-                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; ऊपरी सीमा से बाहर checkout बंद रहेगा।</p></div>
+                <div><h3 class="text-sm font-black text-indigo-950">🧾 कुल राशि के अनुसार बिलिंग नियम</h3>
+                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; सबसे ऊँची सीमा से अधिक राशि पर अंतिम स्लैब लागू होगा।</p></div>
                 <button id="billingAddBandBtn" type="button" class="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button>
               </div>
+              <label class="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-xs font-extrabold text-amber-950">
+                <input id="gstEnabledToggle" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-amber-700" />
+                <span>GST सिस्टम चालू करें (अभी बंद — कंपनी रजिस्टर होने पर ही चालू करें)<span class="mt-0.5 block text-[10px] font-semibold text-amber-900">बंद रहने पर सभी बिलों में GST ₹0 रहेगा। चालू करने से पहले दर और taxable base CA से सत्यापित करें।</span></span>
+              </label>
               <div id="billingBandsEditor" class="space-y-3"><p class="text-xs text-slate-500">स्लैब लोड हो रहे हैं…</p></div>
               <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end rounded-lg border border-indigo-200 bg-white p-2.5">
                 <label class="text-[10px] font-bold text-slate-600">Preview: सामान का कुल (₹)<input id="billingPreviewSubtotal" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="राशि डालें" /></label>
@@ -1743,7 +1747,7 @@
               <input id="svDistrict" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="ज़िला" />
               <input id="svPincode" type="text" maxlength="10" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" placeholder="पिनकोड (वैकल्पिक)" />
               <input id="svCoordinates" type="text" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm sm:col-span-2" placeholder="Google Maps URL या coordinates: lat, lng (वैकल्पिक)" />
-              <input id="svServiceRadiusKm" type="number" min="0.5" step="0.1" value="4" class="rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" aria-label="डिलीवरी radius किलोमीटर" placeholder="दायरा km" />
+              <label for="svServiceRadiusKm" class="block text-[10px] font-bold text-slate-600">डिलीवरी दायरा (KM)<input id="svServiceRadiusKm" type="number" min="0.5" step="0.1" value="4" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm" aria-label="डिलीवरी radius किलोमीटर" placeholder="दायरा km" /></label>
               <label class="flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold"><input id="svIsActive" type="checkbox" checked class="accent-emerald-600"/> लाइव</label>
               <button type="submit" class="py-2 px-4 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-extrabold text-xs sm:text-sm shadow transition">➕ क्षेत्र जोड़ें</button>
             </form>
@@ -2105,7 +2109,7 @@
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">2. यह कूपन किसके लिए है? *</label>
                 <select id="couponApplyTarget" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-bold text-slate-800">
                   <option value="ITEMS">🍔 केवल आइटम्स पर छूट (Items Only)</option>
-                  <option value="FREE_DELIVERY" disabled>🛵 डिलीवरी शुल्क माफ़ (नियत शुल्क लागू होने से उपलब्ध नहीं)</option>
+                  <option value="FREE_DELIVERY">🛵 डिलीवरी शुल्क माफ़</option>
                   <option value="BOTH">🎁 आइटम्स छूट (लागू शुल्क अलग से)</option>
                 </select>
               </div>
@@ -2414,7 +2418,7 @@
             <option value="Pending" selected>Pending (पहले समीक्षा करें)</option>
           </select>
         </div>
-        <p id="moStatusHelp" class="-mt-1 text-[11px] font-semibold text-slate-600">फ़ोन / वॉक-इन ऑर्डर पहले Pending बनेगा। ऑर्डर सूची से Accept करने के बाद ही आगे बढ़ाएँ।</p>
+        <p id="moStatusHelp" class="-mt-1 text-[11px] font-semibold text-slate-600">फ़ोन / वॉक-इन ऑर्डर हमेशा कॉन्फ़िगर billing slabs से बनेगा और Pending रहेगा; अलग delivery override लागू नहीं होगा। ऑर्डर सूची से Accept करने के बाद ही आगे बढ़ाएँ।</p>
         <div id="moPickItemsLbl" class="text-xs font-bold text-slate-600 pt-1">आइटम चुनें:</div>
         <div id="moItemsPicker" class="space-y-1.5 max-h-48 overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50"></div>
         <button id="moSaveBtn" type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm">
@@ -2575,7 +2579,7 @@
           <label class="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3.5 cursor-pointer"><span><span class="block text-sm font-extrabold text-emerald-950">क्षेत्र की सेवा स्थिति</span><span class="block mt-0.5 text-[11px] text-emerald-800">बंद करने पर क्षेत्र storefront/डिलीवरी के लिए उपलब्ध नहीं रहेगा।</span></span><input id="evIsActive" type="checkbox" class="h-6 w-6 shrink-0 accent-emerald-600"/><span id="evActiveLabel" class="sr-only">क्षेत्र लाइव है</span></label>
         </div>
         <div class="shrink-0 border-t border-slate-200 bg-white p-3.5 sm:px-6 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-2.5">
-          <button id="evDeleteBtn" type="button" class="w-full sm:w-auto rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700 hover:bg-red-100">🗑️ क्षेत्र हटाएँ</button>
+          <button id="evDeleteBtn" type="button" class="w-full sm:w-auto rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-extrabold text-red-700 hover:bg-red-100">क्षेत्र हटाएँ</button>
           <div class="flex gap-2"><button id="cancelSuperEditVillageBtn" type="button" class="flex-1 sm:flex-none rounded-xl bg-slate-100 px-4 py-3 text-sm font-extrabold text-slate-700">रद्द करें</button><button id="saveSuperEditVillageBtn" type="submit" class="flex-1 sm:flex-none rounded-xl bg-orange-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-orange-700">✅ बदलाव सेव करें</button></div>
         </div>
       </form>
@@ -2635,7 +2639,7 @@
             <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="es" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की ±10m या बेहतर लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="es" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="esShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
             <p id="esShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">लाइव लोकेशन ±10m तक पहुँचने पर ही लॉक होगी। देर होने पर खुले आसमान के नीचे जाएँ।</p>
           </div>
-          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">Global slabs हटेंगे; Handling/Packaging ₹0 होंगे।</p></div>
+          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान की फ्लैट फ़ीस रखें (ग्लोबल व दूरी-स्लैब की जगह)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">इसी दुकान की फ़्लैट फ़ीस लागू होगी; ग्लोबल बिलिंग व दूरी-स्लैब हटेंगे। Handling/Packaging ₹0 होंगे।</p></div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ वॉलेट लिमिट (₹)</label>
             <input id="esWalletMinLimit" type="number" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
@@ -3949,7 +3953,7 @@
         brandNameEn: "HaatLo",
         brandTaglineHi: "आपके शहर की हर दुकान, एक ही जगह!",
         brandTaglineEn: "Every local shop in your town, in one app!",
-        billingBands: [], distanceDeliveryEnabled: false, roadFactor: null, basePetrolPrice: null, currentPetrolPrice: null, bikeMileageKmPerL: null, rainNightSurgeEnabled: false, rainNightSurgeAmount: null, distanceSlabs: [],
+        billingBands: [], gstEnabled: false, distanceDeliveryEnabled: false, roadFactor: null, basePetrolPrice: null, currentPetrolPrice: null, bikeMileageKmPerL: null, rainNightSurgeEnabled: false, rainNightSurgeAmount: null, distanceSlabs: [],
       }),
       bazaarMode: !(_explicitUrlShopId || _explicitUrlShopSlug),
       activeBottomTab: "home",
@@ -3964,6 +3968,7 @@
         brandNameEn: "HaatLo",
         brandTaglineHi: "आपके शहर की हर दुकान, एक ही जगह!",
         brandTaglineEn: "Every local shop in your town, in one app!",
+        gstEnabled: false,
         shopNameHi: "हाटलो",
         shopNameEn: "HaatLo",
         shopType: "FOOD_BAKERY",
@@ -4375,6 +4380,7 @@
         brandTaglineHi: brandObj.brandTaglineHi || state.brand?.brandTaglineHi || "आपके शहर की हर दुकान, एक ही जगह!",
         brandTaglineEn: brandObj.brandTaglineEn || state.brand?.brandTaglineEn || "Every local shop in your town, in one app!",
         billingBands: Array.isArray(brandObj.billingBands) ? brandObj.billingBands : (state.brand?.billingBands || []),
+        gstEnabled: brandObj.gstEnabled === true,
         distanceDeliveryEnabled: brandObj.distanceDeliveryEnabled === true, roadFactor: brandObj.roadFactor ?? null,
         basePetrolPrice: brandObj.basePetrolPrice ?? null, currentPetrolPrice: brandObj.currentPetrolPrice ?? null,
         bikeMileageKmPerL: brandObj.bikeMileageKmPerL ?? null, rainNightSurgeEnabled: brandObj.rainNightSurgeEnabled === true,
@@ -5212,12 +5218,34 @@
       return legacy.filter(([,amount])=>Number(amount||0)>0).map(([key,amount])=>({label:(UI_BILL_LABELS[key]||[key,key])[isHi?0:1],amount:Number(amount)}));
     }
 
-    function calculateConfiguredBill(subtotal, discountAmount, bands) {
+    function recomputeBillGst(amounts, detail, netItems, gstEnabled) {
+      const gstIndex = detail.findIndex((fee) => fee?.key === 'gst');
+      const gstFee = gstIndex >= 0 ? detail[gstIndex] : null;
+      amounts.gst = 0;
+      const gstRate = Number(gstFee?.rate ?? gstFee?.value ?? 0);
+      if (gstEnabled !== true || !gstFee || gstRate <= 0) {
+        if (gstIndex >= 0) detail.splice(gstIndex, 1);
+        return 0;
+      }
+      const bases = Array.isArray(gstFee.taxableBases) ? gstFee.taxableBases : [];
+      const taxableAmount = Math.round((bases.reduce((sum, base) => sum + (base === 'items' ? netItems : Number(amounts[base] || 0)), 0) + Number.EPSILON) * 100) / 100;
+      amounts.gst = Math.round((taxableAmount * gstRate / 100 + Number.EPSILON) * 100) / 100;
+      gstFee.amount = amounts.gst;
+      gstFee.taxableAmount = taxableAmount;
+      return amounts.gst;
+    }
+
+    function calculateConfiguredBill(subtotal, discountAmount, bands, gstEnabled = false) {
       const netItems = Math.max(0, Math.round((Number(subtotal) - Number(discountAmount || 0)) * 100) / 100);
-      const band = (Array.isArray(bands) ? bands : []).find(b => netItems >= Number(b.minSubtotal) && netItems <= Number(b.maxSubtotal));
+      const configuredBands = Array.isArray(bands) ? bands : [];
+      let band = configuredBands.find(b => netItems >= Number(b.minSubtotal) && netItems <= Number(b.maxSubtotal));
+      if (!band && configuredBands.length) {
+        const highestBand = [...configuredBands].sort((a, b) => Number(a.maxSubtotal) - Number(b.maxSubtotal)).at(-1);
+        if (highestBand && netItems > Number(highestBand.maxSubtotal)) band = highestBand;
+      }
       // No configured bands means no extra fees are currently set: show the item
       // subtotal as the payable total instead of blocking checkout.
-      if (!band && (bands || []).length) return { error: `इस छूट-बाद कुल ₹${netItems} के लिए कोई billing slab नहीं है।` };
+      if (!band && configuredBands.length) return { error: `इस छूट-बाद कुल ₹${netItems} के लिए कोई billing slab नहीं है।` };
       const amounts = { handling:0, packaging:0, platform:0, deliveryPartner:0, gst:0 }, detail=[];
       for (const key of UI_BILL_FEE_KEYS) {
         const f=band?.fees?.[key]; if (!f) continue;
@@ -5225,16 +5253,14 @@
         amounts[key]=amount; detail.push({key, amount, ...f});
       }
       const g=band?.fees?.gst;
-      if(g && Number(g.rate)>0){
-        const taxable=(g.taxableBases||[]).reduce((sum,k)=>sum+(k==='items'?netItems:(amounts[k]||0)),0);
-        amounts.gst=Math.round(taxable*Number(g.rate))/100;
-        detail.push({key:'gst',amount:amounts.gst,taxableAmount:taxable,...g});
-      }
+      if(g && Number(g.rate)>0) detail.push({key:'gst',amount:0,...g});
+      recomputeBillGst(amounts, detail, netItems, gstEnabled);
       const fees=Object.values(amounts).reduce((a,b)=>a+b,0);
       return { band, amounts, detail, netItems, total:Math.round((netItems+fees)*100)/100 };
     }
 
     function getClientDistanceDeliveryQuote(shopMeta, customerGps, config, subtotal) {
+      if (shopMeta?.useCustomCustomerBilling === true) return { active: false };
       const slabs = Array.isArray(config?.distanceSlabs) ? config.distanceSlabs : [];
       const roadFactor = Number(config?.roadFactor);
       const ordered = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => Number.isFinite(Number(row[k]))))
@@ -5327,6 +5353,7 @@
       let discountAmount = 0;
       let couponWarning = "";
       let smallCartWaived = false;
+      let freeDeliveryWaived = false;
       if (state.appliedCoupon && totalItems > 0) {
         const cp = state.appliedCoupon;
         if ((state.bazaarMode && (!activeCartShopId || String(cp.shopId || "") !== activeCartShopId)) || (cp.shopId && activeCartShopId && String(cp.shopId) !== activeCartShopId)) {
@@ -5353,6 +5380,7 @@
               cp.applyTarget ||
               (cp.discountType === "FREE_DELIVERY" ? "FREE_DELIVERY" : cp.freeDeliveryIncluded ? "BOTH" : "ITEMS");
             if (target === "FREE_DELIVERY" || cp.discountType === "FREE_DELIVERY") {
+              freeDeliveryWaived = true;
               smallCartWaived = true; // legacy coupon flag; fee bands are recalculated separately
             } else {
               if (cp.discountType === "FLAT") {
@@ -5382,7 +5410,8 @@
         : Array.isArray(state.brand?.billingBands)
         ? state.brand.billingBands
         : [];
-      const bill = totalItems > 0 ? calculateConfiguredBill(subtotal, discountAmount, activeBillingBands) : { amounts:{handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0},detail:[],total:0,netItems:0 };
+      const gstEnabled = (cartShopMeta?.gstEnabled ?? activeSettings.gstEnabled ?? state.brand?.gstEnabled) === true;
+      const bill = totalItems > 0 ? calculateConfiguredBill(subtotal, discountAmount, activeBillingBands, gstEnabled) : { amounts:{handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0},detail:[],total:0,netItems:0 };
       const amounts = bill.amounts || {handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0};
       let feeBreakdown = bill.detail || [];
       const packagingCharge = amounts.packaging;
@@ -5405,6 +5434,8 @@
           billingError = '';
           distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
           customerPlatformFee = customerPlatformFeeMrp = distanceQuote.platformFee;
+          amounts.platform = distanceQuote.platformFee;
+          amounts.deliveryPartner = distanceQuote.customerDeliveryFee;
           baseDeliveryCharge = distanceQuote.customerDeliveryFee;
           deliveryCharge = distanceQuote.deliveryCharge;
           feeBreakdown = feeBreakdown.filter(f => !['platform','deliveryPartner','fuelSurcharge','surgeAmount'].includes(f.key));
@@ -5413,9 +5444,20 @@
           if (distanceQuote.fuelSurcharge > 0) feeBreakdown.push({key:'fuelSurcharge',amount:distanceQuote.fuelSurcharge,labelHi:'ईंधन सरचार्ज',labelEn:'Fuel surcharge'});
           if (distanceQuote.surgeAmount > 0) feeBreakdown.push({key:'surgeAmount',amount:distanceQuote.surgeAmount,labelHi:'बारिश/रात शुल्क',labelEn:'Rain/night surcharge'});
           const netItems = Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100);
-          const gstAmount = Number(amounts.gst || 0);
+          const gstAmount = recomputeBillGst(amounts, feeBreakdown, netItems, gstEnabled);
           total = Math.round((netItems + Number(packagingCharge || 0) + Number(handlingFee || 0) + gstAmount + Number(distanceQuote.platformFee || 0) + Number(distanceQuote.deliveryCharge || 0)) * 100) / 100;
         }
+      }
+      if (freeDeliveryWaived && totalItems > 0) {
+        const priorDelivery = Number(deliveryCharge || 0);
+        const priorGst = Number(amounts.gst || 0);
+        deliveryCharge = 0;
+        baseDeliveryCharge = 0;
+        amounts.deliveryPartner = 0;
+        feeBreakdown = feeBreakdown.filter((fee) => !['deliveryPartner', 'fuelSurcharge', 'surgeAmount'].includes(fee.key));
+        const netItems = Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100);
+        const gstAmount = recomputeBillGst(amounts, feeBreakdown, netItems, gstEnabled);
+        total = Math.round((Math.max(0, Number(total || 0) - priorDelivery - priorGst + gstAmount) + Number.EPSILON) * 100) / 100;
       }
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
       const deliverySavings = 0;
@@ -5438,6 +5480,7 @@
         deliveryCharge,
         baseDeliveryCharge,
         freeDeliveryAbove: effectiveFreeAbove,
+        freeDeliveryWaived,
         totalSavings,
         total,
         billingError,
@@ -16840,7 +16883,7 @@
     async function loadSuperBillingBands() {
       if (state._billingLoading || state._billingLoaded) return;
       state._billingLoading=true;
-      try { const res=await apiFetch('/api/super/billing',{},true); state.billingBandsDraft=res.billingBands||[]; renderBillingBandsEditor(state.billingBandsDraft); state._billingLoaded=true; }
+      try { const res=await apiFetch('/api/super/billing',{},true); state.billingBandsDraft=res.billingBands||[]; state.gstEnabledDraft=res.gstEnabled===true; const gstToggle=document.getElementById('gstEnabledToggle'); if(gstToggle) gstToggle.checked=state.gstEnabledDraft; state.settings={...(state.settings||{}),gstEnabled:state.gstEnabledDraft}; state.brand={...(state.brand||{}),gstEnabled:state.gstEnabledDraft}; renderBillingBandsEditor(state.billingBandsDraft); state._billingLoaded=true; }
       catch(err){ const host=document.getElementById('billingBandsEditor');if(host)host.innerHTML=`<p class="text-xs text-rose-700">${escapeHtml(err.message||'Billing config load failed')}</p>`; }
       finally { state._billingLoading=false; }
     }
@@ -16943,6 +16986,13 @@
         const sbEn = document.getElementById("sbBrandNameEn");
         const stHi = document.getElementById("sbBrandTagHi");
         const stEn = document.getElementById("sbBrandTagEn");
+        const brandForm = document.getElementById("superBrandingForm");
+        if (!brandForm?.dataset.dirty) {
+          if (sbHi) sbHi.value = ov.brand.brandNameHi || "";
+          if (sbEn) sbEn.value = ov.brand.brandNameEn || "";
+          if (stHi) stHi.value = ov.brand.brandTaglineHi || "";
+          if (stEn) stEn.value = ov.brand.brandTaglineEn || "";
+        }
       }
       if (updateSelects) {
         const villageOpts = villages
@@ -16989,7 +17039,7 @@
                     <button type="button" data-toggle-pool-rider="${escapeHtml(String(pr._id))}" data-pr-active="${pr.isActive !== false ? "1" : "0"}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold ${
                   pr.isActive !== false ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
                 }">${pr.isActive !== false ? "चालू" : "बंद"}</button>
-                    <button type="button" data-del-pool-rider="${escapeHtml(String(pr._id))}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold">🗑️</button>
+                    <button type="button" data-del-pool-rider="${escapeHtml(String(pr._id))}" class="px-2 py-1 rounded-lg bg-red-50 text-red-600 text-[10px] font-extrabold">हटाएँ</button>
                   </div>
                   <div data-pool-username-box="${escapeHtml(String(pr._id))}" class="hidden col-span-full w-full flex items-center gap-1.5 pt-1">
                     <input data-pool-username-input="${escapeHtml(String(pr._id))}" type="text" required minlength="4" maxlength="20" pattern="[A-Za-z0-9._]{4,20}" autocapitalize="none" autocomplete="off" value="${escapeHtml(pr.usernameDisplay || pr.username || "")}" aria-label="राइडर यूज़रनेम में बड़े/छोटे अक्षर सुधारें" class="min-w-0 flex-1 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-mono" />
@@ -17259,7 +17309,7 @@
                         ? `<button type="button" data-toggle-shop-app="${escapeHtml(s._id)}" data-s-app="${s.isApproved ? "1" : "0"}" class="px-2.5 py-1.5 rounded-xl ${
                             s.isApproved ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-800"
                           } text-[11px] font-bold">${s.isApproved ? "⏸️ सस्पेंड" : "✅ चालू करें"}</button>
-                           <button type="button" data-del-shop="${escapeHtml(s._id)}" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold">🗑️</button>`
+                           <button type="button" data-del-shop="${escapeHtml(s._id)}" class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-[11px] font-bold">हटाएँ</button>`
                         : ""
                     }
                   </div>
@@ -17771,9 +17821,11 @@
     document.getElementById('billingSaveBtn')?.addEventListener('click',async()=>{
       try {
         const billingBands=collectBillingBandsFromEditor();
-        const res=await apiFetch('/api/super/billing',{method:'PUT',body:JSON.stringify({billingBands})},true);
-        state.billingBandsDraft=res.billingBands||[];state._billingLoaded=true;renderBillingBandsEditor(state.billingBandsDraft);
-        state.settings={...state.settings,billingBands:state.billingBandsDraft};
+        const gstEnabled=document.getElementById('gstEnabledToggle')?.checked===true;
+        const res=await apiFetch('/api/super/billing',{method:'PUT',body:JSON.stringify({billingBands,gstEnabled})},true);
+        state.billingBandsDraft=res.billingBands||[];state.gstEnabledDraft=res.gstEnabled===true;state._billingLoaded=true;renderBillingBandsEditor(state.billingBandsDraft);
+        state.settings={...state.settings,billingBands:state.billingBandsDraft,gstEnabled:state.gstEnabledDraft};
+        state.brand={...(state.brand||{}),billingBands:state.billingBandsDraft,gstEnabled:state.gstEnabledDraft};
         showToast('Billing rules सफलतापूर्वक सेव हुए।','info');
         await loadStoreData(0,true);
       } catch(err){showToast(err.message||'Billing rules सेव नहीं हुए',true);}
@@ -17785,12 +17837,15 @@
         const discountAmount=document.getElementById('billingPreviewDiscount')?.value;
         if(subtotal===''){out.textContent='Preview subtotal भरें।';return;}
         out.textContent='बिल गणना हो रही है…';
-        const res=await apiFetch('/api/super/billing/preview',{method:'POST',body:JSON.stringify({billingBands:collectBillingBandsFromEditor(),subtotal:Number(subtotal),discountAmount:discountAmount===''?0:Number(discountAmount)})},true);
+        const res=await apiFetch('/api/super/billing/preview',{method:'POST',body:JSON.stringify({billingBands:collectBillingBandsFromEditor(),gstEnabled:document.getElementById('gstEnabledToggle')?.checked===true,subtotal:Number(subtotal),discountAmount:discountAmount===''?0:Number(discountAmount)})},true);
         const p=res.preview; const details=(p.feeBreakdown||[]).map(f=>`${escapeHtml(f.labelHi||f.key)} ₹${Number(f.amount).toFixed(Number(f.amount)%1?2:0)}`).join(' · ');
         out.innerHTML=`<b>कुल देय: ₹${Number(p.totalAmount).toFixed(Number(p.totalAmount)%1?2:0)}</b> <span class="text-slate-500">(छूट के बाद सामान ₹${Number(subtotal-discountAmount||subtotal).toFixed(2)}${details?` · ${details}`:''})</span>`;
       } catch(err){out.textContent=err.message||'Preview नहीं बन सका';}
     });
 
+    document.getElementById("superBrandingForm")?.addEventListener("input", (e) => {
+      e.currentTarget.dataset.dirty = "1";
+    });
     document.getElementById("superBrandingForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       try {
@@ -17808,6 +17863,7 @@
           true
         );
         if (res && res.brand) applyBrandConfig(res.brand);
+        e.currentTarget.dataset.dirty = "";
         await refreshAdminData(false);
         await loadStoreData(0, true);
         showToast("✨ मार्केटप्लेस ब्रांड नाम व टैगलाइन अपडेट हो गई!", "info");
@@ -18432,7 +18488,8 @@
     // while allowing idle Admin / Rider / Customer screens to auto-update every 5 minutes!
     window.__isBusyForHotReload = function () {
       try {
-        if (state.isPlacingOrder || state.pendingItemPhoto || state.editingItemId) return true;
+        const editItemId = document.getElementById("editItemId");
+        if (state.isPlacingOrder || state.pendingItemPhoto || (editItemId && String(editItemId.value || "").trim())) return true;
         const activeEl = document.activeElement;
         if (activeEl && ["INPUT", "TEXTAREA", "SELECT"].includes(activeEl.tagName)) {
           if (activeEl.id !== "customerMenuSearch") return true;
