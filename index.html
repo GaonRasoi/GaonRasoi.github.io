@@ -5179,8 +5179,18 @@
           deliveryRadiusKm: state.settings.deliveryRadiusKm ?? null,
           billingBands: Array.isArray(state.settings.billingBands) ? state.settings.billingBands : state.brand?.billingBands || [],
           lat: state.settings.lat ?? null, lng: state.settings.lng ?? null,
-          distanceDeliveryEnabled: state.brand?.distanceDeliveryEnabled ?? state.settings.distanceDeliveryEnabled ?? false,
-          roadFactor: state.brand?.roadFactor ?? state.settings.roadFactor ?? null, basePetrolPrice: state.brand?.basePetrolPrice ?? state.settings.basePetrolPrice ?? null, currentPetrolPrice: state.brand?.currentPetrolPrice ?? state.settings.currentPetrolPrice ?? null, bikeMileageKmPerL: state.brand?.bikeMileageKmPerL ?? state.settings.bikeMileageKmPerL ?? null, rainNightSurgeEnabled: state.brand?.rainNightSurgeEnabled ?? state.settings.rainNightSurgeEnabled ?? false, rainNightSurgeAmount: state.brand?.rainNightSurgeAmount ?? state.settings.rainNightSurgeAmount ?? null, distanceSlabs: state.brand?.distanceSlabs || state.settings.distanceSlabs || [],
+          distanceDeliveryEnabled: state.settings.distanceDeliveryEnabled ?? state.brand?.distanceDeliveryEnabled ?? false,
+          roadFactor: state.settings.roadFactor ?? state.brand?.roadFactor ?? null,
+          basePetrolPrice: state.settings.basePetrolPrice ?? state.brand?.basePetrolPrice ?? null,
+          currentPetrolPrice: state.settings.currentPetrolPrice ?? state.brand?.currentPetrolPrice ?? null,
+          bikeMileageKmPerL: state.settings.bikeMileageKmPerL ?? state.brand?.bikeMileageKmPerL ?? null,
+          rainNightSurgeEnabled: state.settings.rainNightSurgeEnabled ?? state.brand?.rainNightSurgeEnabled ?? false,
+          rainNightSurgeAmount: state.settings.rainNightSurgeAmount ?? state.brand?.rainNightSurgeAmount ?? null,
+          distanceSlabs: Array.isArray(state.settings.distanceSlabs) ? state.settings.distanceSlabs : (state.brand?.distanceSlabs || []),
+          useCustomDistanceDelivery: Boolean(state.settings.useCustomDistanceDelivery),
+          customDistanceDelivery: state.settings.customDistanceDelivery && typeof state.settings.customDistanceDelivery === 'object' ? state.settings.customDistanceDelivery : null,
+          useCustomBillingBands: Boolean(state.settings.useCustomBillingBands),
+          customBillingBands: Array.isArray(state.settings.customBillingBands) ? state.settings.customBillingBands : [],
           useCustomCustomerBilling: Boolean(state.settings.useCustomCustomerBilling),
           customDeliveryFee: Number(state.settings.customDeliveryFee || 0), customPlatformFee: Number(state.settings.customPlatformFee || 0),
           openHoursHi: state.settings.openHoursHi,
@@ -5312,9 +5322,9 @@
       if (shopMeta?.useCustomCustomerBilling === true) return { active: false };
       const slabs = Array.isArray(config?.distanceSlabs) ? config.distanceSlabs : [];
       const roadFactor = Number(config?.roadFactor);
-      const ordered = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => Number.isFinite(Number(row[k]))))
-        .map(row => Object.fromEntries(['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].map(k => [k, Number(row[k])])))
-        .filter(row => row.minKm >= 0 && row.maxKm > row.minKm && ['customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => row[k] >= 0))
+      const ordered = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount'].every(k => Number.isFinite(Number(row[k]))))
+        .map(row => Object.fromEntries(['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount'].map(k => [k, Number(row[k])])))
+        .filter(row => row.minKm >= 0 && row.maxKm > row.minKm && ['customerDeliveryFee','platformFee','minOrderAmount'].every(k => row[k] >= 0))
         .sort((a,b)=>a.minKm-b.minKm || a.maxKm-b.maxKm);
       if (shopMeta?.lat === null || shopMeta?.lat === undefined || shopMeta?.lng === null || shopMeta?.lng === undefined || customerGps?.lat === null || customerGps?.lat === undefined || customerGps?.lng === null || customerGps?.lng === undefined) return { active: false };
       const shopLat = Number(shopMeta.lat), shopLng = Number(shopMeta.lng);
@@ -5335,7 +5345,7 @@
       const fuelSurcharge = fuelInputsPresent && basePetrol > 0 && currentPetrol > basePetrol && mileage > 0 ? Math.round(distanceKm * (((currentPetrol - basePetrol) / mileage) * 2)) : 0;
       const surgeValue = config?.rainNightSurgeAmount;
       const surgeAmount = config?.rainNightSurgeEnabled === true && surgeValue !== null && surgeValue !== undefined && surgeValue !== '' && Number.isFinite(Number(surgeValue)) && Number(surgeValue) > 0 ? Math.round(Number(surgeValue)) : 0;
-      return { active: true, distanceKm, customerDeliveryFee: slab.customerDeliveryFee, platformFee: slab.platformFee, fuelSurcharge, surgeAmount, riderPayout: slab.riderPayout + fuelSurcharge + surgeAmount, deliveryCharge: slab.customerDeliveryFee + fuelSurcharge + surgeAmount };
+      return { active: true, distanceKm, customerDeliveryFee: slab.customerDeliveryFee, platformFee: slab.platformFee, fuelSurcharge, surgeAmount, deliveryCharge: slab.customerDeliveryFee + fuelSurcharge + surgeAmount };
     }
 
     function getCartSummary() {
@@ -5474,22 +5484,20 @@
       let deliveryCharge = amounts.deliveryPartner;
       let baseDeliveryCharge = amounts.deliveryPartner;
       let billingError = bill.error || '';
-      const globalDistanceConfig = { ...(state.brand || {}), ...(activeSettings || {}) };
+      const globalDistanceConfig = { ...(state.brand || {}) };
       const distanceConfig = cartShopMeta?.useCustomCustomerBilling === true
         ? { distanceDeliveryEnabled: false, distanceSlabs: [] }
         : cartShopMeta?.useCustomDistanceDelivery === true
-        ? (cartShopMeta.customDistanceDelivery && typeof cartShopMeta.customDistanceDelivery === 'object'
-            ? cartShopMeta.customDistanceDelivery
-            : {
-                distanceDeliveryEnabled: cartShopMeta.distanceDeliveryEnabled === true,
-                roadFactor: cartShopMeta.roadFactor ?? null,
-                basePetrolPrice: cartShopMeta.basePetrolPrice ?? null,
-                currentPetrolPrice: cartShopMeta.currentPetrolPrice ?? null,
-                bikeMileageKmPerL: cartShopMeta.bikeMileageKmPerL ?? null,
-                rainNightSurgeEnabled: cartShopMeta.rainNightSurgeEnabled === true,
-                rainNightSurgeAmount: cartShopMeta.rainNightSurgeAmount ?? null,
-                distanceSlabs: Array.isArray(cartShopMeta.distanceSlabs) ? cartShopMeta.distanceSlabs : [],
-              })
+        ? {
+            distanceDeliveryEnabled: cartShopMeta.distanceDeliveryEnabled === true,
+            roadFactor: cartShopMeta.roadFactor ?? null,
+            basePetrolPrice: cartShopMeta.basePetrolPrice ?? null,
+            currentPetrolPrice: cartShopMeta.currentPetrolPrice ?? null,
+            bikeMileageKmPerL: cartShopMeta.bikeMileageKmPerL ?? null,
+            rainNightSurgeEnabled: cartShopMeta.rainNightSurgeEnabled === true,
+            rainNightSurgeAmount: cartShopMeta.rainNightSurgeAmount ?? null,
+            distanceSlabs: Array.isArray(cartShopMeta.distanceSlabs) ? cartShopMeta.distanceSlabs : [],
+          }
         : globalDistanceConfig;
       const distanceQuote = totalItems > 0 ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
       let distanceQuotePayload = null;
@@ -5498,7 +5506,7 @@
         if (distanceQuote.error) billingError = distanceQuote.error;
         else {
           billingError = '';
-          distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
+          distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount };
           customerPlatformFee = customerPlatformFeeMrp = distanceQuote.platformFee;
           amounts.platform = distanceQuote.platformFee;
           amounts.deliveryPartner = distanceQuote.customerDeliveryFee;
@@ -5550,7 +5558,7 @@
         totalSavings,
         total,
         billingError,
-        distanceKm: distanceQuote.active ? distanceQuote.distanceKm : null, fuelSurcharge: distanceQuotePayload?.fuelSurcharge || 0, surgeAmount: distanceQuotePayload?.surgeAmount || 0, riderPayout: distanceQuotePayload?.riderPayout ?? null, distanceQuote: distanceQuotePayload,
+        distanceKm: distanceQuote.active ? distanceQuote.distanceKm : null, fuelSurcharge: distanceQuotePayload?.fuelSurcharge || 0, surgeAmount: distanceQuotePayload?.surgeAmount || 0, distanceQuote: distanceQuotePayload,
         feeBreakdown,
         detailedItems,
         couponWarning,
@@ -18144,9 +18152,9 @@
             orderFeeBands: collectOrderFeeBands("ssFeeBandsRows"),
             useCustomCustomerBilling: document.getElementById("ssUseCustomCustomerBilling").checked,
             useCustomDistanceDelivery: document.getElementById("ssUseCustomDistanceDelivery").checked,
-            customDistanceDelivery: collectShopCustomDistance("ss"),
+            ...(document.getElementById("ssUseCustomDistanceDelivery").checked ? { customDistanceDelivery: collectShopCustomDistance("ss") } : {}),
             useCustomBillingBands: document.getElementById("ssUseCustomBillingBands").checked,
-            customBillingBands: collectShopCustomBillingBands("ss"),
+            ...(document.getElementById("ssUseCustomBillingBands").checked ? { customBillingBands: collectShopCustomBillingBands("ss") } : {}),
             customDeliveryFee: Number(document.getElementById("ssCustomDeliveryFee").value || 0),
             customPlatformFee: Number(document.getElementById("ssCustomPlatformFee").value || 0),
             openingWalletBalance: 0,
@@ -18377,9 +18385,9 @@
         orderFeeBands: collectOrderFeeBands("esFeeBandsRows"),
         useCustomCustomerBilling: document.getElementById("esUseCustomCustomerBilling").checked,
         useCustomDistanceDelivery: document.getElementById("esUseCustomDistanceDelivery").checked,
-        customDistanceDelivery: collectShopCustomDistance("es"),
+        ...(document.getElementById("esUseCustomDistanceDelivery").checked ? { customDistanceDelivery: collectShopCustomDistance("es") } : {}),
         useCustomBillingBands: document.getElementById("esUseCustomBillingBands").checked,
-        customBillingBands: collectShopCustomBillingBands("es"),
+        ...(document.getElementById("esUseCustomBillingBands").checked ? { customBillingBands: collectShopCustomBillingBands("es") } : {}),
         customDeliveryFee: Number(document.getElementById("esCustomDeliveryFee").value || 0),
         customPlatformFee: Number(document.getElementById("esCustomPlatformFee").value || 0),
         walletMinLimit: Number(document.getElementById("esWalletMinLimit").value),
