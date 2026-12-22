@@ -1663,7 +1663,7 @@
                   <label for="ssMinOrder" class="block text-[10px] font-bold text-slate-500 mb-0.5">न्यूनतम ऑर्डर (₹; 0 = कोई न्यूनतम नहीं)</label>
                   <input id="ssMinOrder" type="number" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
-                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए अलग शुल्क तय करें (पूरी साइट के स्लैब नहीं लगेंगे)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर इस दुकान पर पूरी साइट के स्लैब और दूरी-शुल्क दोनों बंद हो जाएँगे; सिर्फ़ ऊपर की दो फ़ीस लगेंगी और Handling/Packaging ₹0 रहेंगे। ⚠️ यह सेटिंग दूरी-मोड चालू होने पर भी इसी दुकान पर हावी रहेगी।</p></div>
+                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> फ़्लैट डिलीवरी मोड — दूरी न देखें, सिर्फ़ ये दो तय शुल्क लगें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर इस दुकान पर दूरी-स्लैब नहीं लगेंगे; ग्राहक से सिर्फ़ ऊपर भरा डिलीवरी शुल्क व प्लेटफ़ॉर्म शुल्क लगेगा (पैकिंग/हैंडलिंग अलग से लागू रहेंगे)।</p></div>
                 <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="ssDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-2.5 py-2 text-xs" /></label>
                 <div class="sm:col-span-3 rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
                   <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
@@ -1683,14 +1683,11 @@
           <section class="rounded-xl border border-sky-200 bg-sky-50/50 p-3 space-y-3">
               <div><h3 class="text-sm font-black text-sky-950">🛣️ दूरी व पेट्रोल डिलीवरी नियम</h3><p class="text-[11px] text-slate-600">सभी मान खाली रहेंगे जब तक Super Admin उन्हें सेव न करे। अनुपलब्ध सेटिंग पर मौजूदा billing bands लागू होंगे।</p></div>
               <label class="inline-flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="distanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> Distance-Based Delivery चालू करें</label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <label class="text-[10px] font-bold text-slate-600">Road Factor<input id="distanceRoadFactor" type="number" min="1" max="3" step="0.01" placeholder="Road factor" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">बेस पेट्रोल भाव (₹/L)<input id="distanceBasePetrol" type="number" min="0" step="0.01" placeholder="बेस भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">आज का पेट्रोल भाव (₹/L)<input id="distanceCurrentPetrol" type="number" min="0" step="0.01" placeholder="आज का भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">बाइक माइलेज (km/L)<input id="distanceBikeMileage" type="number" min="1" step="0.01" placeholder="माइलेज" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
               </div>
               <div class="flex flex-wrap items-center gap-2"><label class="inline-flex items-center gap-2 text-xs font-extrabold"><input id="distanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain / Night Surge</label><label class="text-[10px] font-bold text-slate-600">₹ amount<input id="distanceRainNightAmount" type="number" min="0" step="1" placeholder="Surge राशि" class="mt-1 w-36 rounded-lg border px-2 py-1.5 text-sm" /></label></div>
-              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। स्लैब overlap नहीं कर सकते।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-indigo-700 hover:bg-indigo-800 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
+              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब (सिर्फ़ डिलीवरी शुल्क + राइडर पेआउट)</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। अंतिम स्लैब आगे की दूरी तक लागू रहता है। न्यूनतम ऑर्डर/प्लेटफ़ॉर्म यहाँ नहीं — वे ऊपर की सरल सेटिंग्स में हैं।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-indigo-700 hover:bg-indigo-800 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
               <div id="distanceSlabsEditor" class="space-y-2"><p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p></div>
               <div class="flex justify-end"><button id="distanceDeliverySaveBtn" type="button" class="rounded-xl bg-indigo-700 hover:bg-indigo-800 px-4 py-2 text-xs font-extrabold text-white">💾 सेव करें</button></div>
             </section>
@@ -1698,18 +1695,24 @@
         <div data-network-subpanel="billing" class="hidden">
           <section class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-3">
               <div class="flex flex-wrap items-start justify-between gap-2">
-                <div><h3 class="text-sm font-black text-indigo-950">🧾 Subtotal billing rules</h3>
-                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; अंतिम स्लैब के ऊपर के ऑर्डर पर भी अंतिम स्लैब की फ़ीस ही लागू रहेगी।</p></div>
-                <button id="billingAddBandBtn" type="button" class="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button>
+                <div><h3 class="text-sm font-black text-indigo-950">🧾 बिलिंग (नई सरल प्रणाली)</h3>
+                  <p class="text-[11px] text-slate-600">Zomato/Swiggy/Blinkit जैसी सीधी बिलिंग: सामान + पैकिंग/हैंडलिंग (दुकान) + डिलीवरी (दूरी/फ़्लैट) + छोटा-ऑर्डर शुल्क + प्लेटफ़ॉर्म शुल्क + GST = कुल। कोई टोकरी-स्लैब नहीं, कोई छिपा शुल्क नहीं।</p></div>
               </div>
-              <div id="billingBandsEditor" class="space-y-3"><p class="text-xs text-slate-500">स्लैब लोड हो रहे हैं…</p></div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 rounded-lg border border-indigo-200 bg-white p-2.5">
+                <label class="text-[10px] font-bold text-slate-600">प्लेटफ़ॉर्म शुल्क ₹ (हर ऑर्डर)<input id="billingPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="जैसे 5" /></label>
+                <label class="text-[10px] font-bold text-slate-600">बिना GPS दुकानों की डिफ़ॉल्ट डिलीवरी ₹<input id="billingDefaultFlatDelivery" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="जैसे 25" /></label>
+                <label class="text-[10px] font-bold text-slate-600">मुफ़्त डिलीवरी ₹ (इससे ऊपर; 0 = बंद)<input id="billingFreeDeliveryAbove" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="जैसे 199" /></label>
+                <label class="text-[10px] font-bold text-slate-600">छोटा ऑर्डर शुल्क ₹ (0 = बंद)<input id="billingSmallCartFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="जैसे 20" /></label>
+                <label class="text-[10px] font-bold text-slate-600">छोटा ऑर्डर मानी ₹ (टोकरी इससे छोटी हो तब)<input id="billingSmallCartThreshold" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="जैसे 99" /></label>
+                <label class="inline-flex items-center gap-2 text-[11px] font-extrabold text-slate-700 pt-4"><input id="billingGstEnabled" type="checkbox" class="accent-indigo-600"/> जीएसटी लगाएँ (5% सामान+डिलीवरी, 18% प्लेटफ़ॉर्म पर)</label>
+              </div>
               <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end rounded-lg border border-indigo-200 bg-white p-2.5">
                 <label class="text-[10px] font-bold text-slate-600">Preview: सामान का कुल (₹)<input id="billingPreviewSubtotal" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="राशि डालें" /></label>
                 <label class="text-[10px] font-bold text-slate-600">कूपन छूट (₹)<input id="billingPreviewDiscount" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="छूट डालें" /></label>
                 <button id="billingPreviewBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 text-xs font-extrabold text-white">बिल Preview</button>
                 <div id="billingPreviewResult" class="sm:col-span-3 text-xs text-slate-600" aria-live="polite">Subtotal और छूट भरकर preview देखें।</div>
               </div>
-              <p class="text-[10px] leading-relaxed text-amber-900">GST की दर, taxable base, invoice responsibility और fee classification लागू कानून/व्यवसाय मॉडल के अनुसार CA से सत्यापित करके ही सक्रिय करें। ग्राहक का कुल देय हमेशा दिखेगा; hidden line को किसी दृश्यमान मद में समूहित करना होगा।</p>
+              <p class="text-[10px] leading-relaxed text-amber-900">जीएसटी केवल तभी चालू करें जब आपके CA ने सलाह दी हो। चालू रहने पर बिल में एक ही जीएसटी लाइन दिखेगी: 5% (सामान+पैकिंग+हैंडलिंग+डिलीवरी) + 18% (प्लेटफ़ॉर्म व अन्य सेवा शुल्क)।</p>
               <div class="flex justify-end"><button id="billingSaveBtn" type="button" class="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-extrabold text-white">💾 Billing rules सेव करें</button></div>
             </section>
         </div>
@@ -2636,7 +2639,7 @@
             <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="es" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की ±10m या बेहतर लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="es" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="esShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
             <p id="esShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">लाइव लोकेशन ±10m तक पहुँचने पर ही लॉक होगी। देर होने पर खुले आसमान के नीचे जाएँ।</p>
           </div>
-          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए अलग शुल्क तय करें (पूरी साइट के स्लैब नहीं लगेंगे)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर इस दुकान पर ग्लोबल स्लैब और दूरी-शुल्क दोनों बंद हो जाएँगे; सिर्फ़ ऊपर की दो फ़ीस लगेंगी (Handling/Packaging ₹0)। ⚠️ दूरी-मोड पर भी यही लागू रहेगा।</p></div>
+          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> फ़्लैट डिलीवरी मोड — दूरी न देखें, सिर्फ़ ये दो तय शुल्क लगें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर इस दुकान पर दूरी-स्लैब नहीं लगेंगे; ग्राहक से सिर्फ़ ऊपर भरा डिलीवरी शुल्क व प्लेटफ़ॉर्म शुल्क लगेगा (पैकिंग/हैंडलिंग अलग से लागू रहेंगे)।</p></div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ वॉलेट लिमिट (₹)</label>
             <input id="esWalletMinLimit" type="number" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
@@ -3950,7 +3953,7 @@
         brandNameEn: "HaatLo",
         brandTaglineHi: "आपके शहर की हर दुकान, एक ही जगह!",
         brandTaglineEn: "Every local shop in your town, in one app!",
-        billingBands: [], distanceDeliveryEnabled: false, roadFactor: null, basePetrolPrice: null, currentPetrolPrice: null, bikeMileageKmPerL: null, rainNightSurgeEnabled: false, rainNightSurgeAmount: null, distanceSlabs: [],
+        billingBands: [], distanceDeliveryEnabled: false, roadFactor: null, basePetrolPrice: null, currentPetrolPrice: null, bikeMileageKmPerL: null, rainNightSurgeEnabled: false, rainNightSurgeAmount: null, distanceSlabs: [], platformFee: 5, gstEnabled: false, smallCartFee: 0, smallCartThreshold: 0, freeDeliveryAbove: 0, defaultFlatDeliveryFee: 25,
       }),
       bazaarMode: !(_explicitUrlShopId || _explicitUrlShopSlug),
       activeBottomTab: "home",
@@ -4380,6 +4383,9 @@
         basePetrolPrice: brandObj.basePetrolPrice ?? null, currentPetrolPrice: brandObj.currentPetrolPrice ?? null,
         bikeMileageKmPerL: brandObj.bikeMileageKmPerL ?? null, rainNightSurgeEnabled: brandObj.rainNightSurgeEnabled === true,
         rainNightSurgeAmount: brandObj.rainNightSurgeAmount ?? null, distanceSlabs: Array.isArray(brandObj.distanceSlabs) ? brandObj.distanceSlabs : [],
+        platformFee: brandObj.platformFee ?? 5, gstEnabled: brandObj.gstEnabled === true,
+        smallCartFee: brandObj.smallCartFee ?? 0, smallCartThreshold: brandObj.smallCartThreshold ?? 0,
+        freeDeliveryAbove: brandObj.freeDeliveryAbove ?? 0, defaultFlatDeliveryFee: brandObj.defaultFlatDeliveryFee ?? 25,
       };
       try {
         localStorage.setItem("gr_brand_cfg_v1", JSON.stringify(state.brand));
@@ -5192,10 +5198,12 @@
       }
     }
 
-    const UI_BILL_FEE_KEYS = ['handling','packaging','platform','deliveryPartner'];
+    const UI_BILL_FEE_KEYS = ['handling','packaging','smallCartFee','deliveryPartner','surgeAmount','platform','gst'];
     const UI_BILL_LABELS = {
-      handling: ['हैंडलिंग शुल्क','Handling fee'], packaging: ['पैकेजिंग शुल्क','Packaging fee'],
-      platform: ['प्लेटफ़ॉर्म शुल्क','Platform fee'], deliveryPartner: ['डिलीवरी शुल्क','Delivery fee'], gst: ['GST','GST']
+      handling: ['हैंडलिंग शुल्क','Handling fee'], packaging: ['पैकिंग शुल्क','Packaging charge'],
+      smallCartFee: ['छोटा ऑर्डर शुल्क','Small cart fee'],
+      platform: ['प्लेटफ़ॉर्म शुल्क','Platform fee'], deliveryPartner: ['डिलीवरी शुल्क','Delivery fee'],
+      surgeAmount: ['बारिश/भीड़ शुल्क','Rain/surge fee'], gst: ['जीएसटी (5% + 18%)','GST (5% + 18%)']
     };
     function getOrderFeeRows(ord, isHi = true) {
       if (Array.isArray(ord?.feeBreakdown) && ord.feeBreakdown.length) {
@@ -5207,7 +5215,7 @@
           else rows.set(f.key,{label,amount:Number(f.amount||0)});
         });
         grouped.forEach((amount,key)=>{if(rows.has(key))rows.get(key).amount+=amount;});
-        return [...rows.values()].filter(r=>r.amount>0);
+        return [...rows.values()].filter(r=>r.amount>0||/मुफ़्त|free/i.test(String(r.label)));
       }
       const legacy=[['packaging',ord?.packagingCharge],['handling',ord?.handlingFee],['platform',ord?.customerPlatformFee],['deliveryPartner',ord?.deliveryCharge],['gst',ord?.gstAmount]];
       return legacy.filter(([,amount])=>Number(amount||0)>0).map(([key,amount])=>({label:(UI_BILL_LABELS[key]||[key,key])[isHi?0:1],amount:Number(amount)}));
@@ -5215,81 +5223,120 @@
 
     // Mirror of server recomputeGstOnFeeChange: after platform/delivery fees change (distance
     // mode or free-delivery waiver), recompute the GST row and return the new total.
-    function recomputeBillGst(feeBreakdown, total, deltas) {
-      const gstRow = (feeBreakdown || []).find((f) => f && f.key === 'gst');
-      if (!gstRow) return total;
-      const rate = Number(gstRow.rate ?? gstRow.value);
-      if (!(rate > 0)) return total;
-      const bases = Array.isArray(gstRow.taxableBases) ? gstRow.taxableBases : [];
-      let taxable = Number(gstRow.taxableAmount || 0);
-      for (const key of Object.keys(deltas || {})) {
-        if (bases.includes(key)) taxable += Number(deltas[key] || 0);
+    function recomputeBillGst(pricing) {
+      // सर्वर recomputeGstOnFeeChange का जुड़वां — GST (5% + 18%) + कुल दोबारा।
+      if (!pricing || !Array.isArray(pricing.feeBreakdown)) return pricing ? pricing.totalAmount : 0;
+      const money = (v) => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
+      const rows = pricing.feeBreakdown;
+      const get = (k) => Number((rows.find((f) => f && f.key === k) || {}).amount || 0);
+      const netItems = money(Math.max(0, Number(pricing.netItems) || 0));
+      let gstRow = rows.find((f) => f && f.key === 'gst');
+      if (pricing.gstEnabled === true) {
+        const base5 = money(netItems + get('packaging') + get('handling') + get('deliveryPartner'));
+        const base18 = money(get('platform') + get('smallCartFee') + get('surgeAmount'));
+        const newGst = money(base5 * 0.05 + base18 * 0.18);
+        if (!gstRow) { gstRow = { key: 'gst', labelHi: 'जीएसटी (5% + 18%)', labelEn: 'GST (5% + 18%)' }; rows.push(gstRow); }
+        gstRow.amount = newGst;
+        pricing.gstAmount = newGst;
+      } else if (gstRow) {
+        pricing.feeBreakdown = rows.filter((f) => f !== gstRow);
+        pricing.gstAmount = 0;
       }
-      taxable = Math.max(0, Math.round((taxable + Number.EPSILON) * 100) / 100);
-      const newGst = Math.round((taxable * rate / 100 + Number.EPSILON) * 100) / 100;
-      const nextTotal = Math.round((Number(total || 0) - Number(gstRow.amount || 0) + newGst + Number.EPSILON) * 100) / 100;
-      gstRow.amount = newGst;
-      gstRow.taxableAmount = taxable;
-      return nextTotal;
+      const fees = money((pricing.feeBreakdown || []).reduce((s, f) => s + Number(f.amount || 0), 0));
+      pricing.totalAmount = money(netItems + fees);
+      return pricing.totalAmount;
     }
 
-    function calculateConfiguredBill(subtotal, discountAmount, bands) {
-      const netItems = Math.max(0, Math.round((Number(subtotal) - Number(discountAmount || 0)) * 100) / 100);
-      const band = (Array.isArray(bands) ? bands : []).find(b => netItems >= Number(b.minSubtotal) && netItems <= Number(b.maxSubtotal))
-        || ((Array.isArray(bands) && bands.length) && netItems > Number(bands[bands.length - 1].maxSubtotal) ? bands[bands.length - 1] : null)
-        || (!Number.isInteger(netItems) ? [...(bands || [])].reverse().find((b) => netItems > Number(b.maxSubtotal)) : null);
-      // No configured bands means no extra fees are currently set: show the item
-      // subtotal as the payable total instead of blocking checkout. Above the last
-      // band's ceiling the last band keeps applying (same fallback as the server).
-      if (!band && (bands || []).length) return { error: `इस छूट-बाद कुल ₹${netItems} के लिए कोई billing slab नहीं है।` };
-      const amounts = { handling:0, packaging:0, platform:0, deliveryPartner:0, gst:0 }, detail=[];
-      for (const key of UI_BILL_FEE_KEYS) {
-        const f=band?.fees?.[key]; if (!f) continue;
-        const amount=Math.round((f.mode==='PERCENT' ? netItems*Number(f.value)/100 : Number(f.value))*100)/100;
-        amounts[key]=amount; detail.push({key, amount, ...f});
+    function computeOrderBillChargesClient(subtotal, discountAmount, settings) {
+      // ===== नई बिलिंग (v2) — सर्वर computeOrderBillCharges का सटीक क्लाइंट-जुड़वां =====
+      const money = (v) => Math.round((Number(v) + Number.EPSILON) * 100) / 100;
+      const itemSubtotal = money(Math.max(0, Number(subtotal) || 0));
+      const discount = money(Math.min(itemSubtotal, Math.max(0, Number(discountAmount) || 0)));
+      const netItems = money(itemSubtotal - discount);
+      const packagingCharge = money(Math.max(0, Number(settings?.packagingCharge) || 0));
+      const handlingFee = money(Math.max(0, Number(settings?.handlingFee) || 0));
+      const smallCartThreshold = money(Math.max(0, Number(settings?.smallCartThreshold) || 0));
+      const smallCartFeeRaw = money(Math.max(0, Number(settings?.smallCartFee) || 0));
+      const smallCartFee = smallCartFeeRaw > 0 && smallCartThreshold > 0 && itemSubtotal < smallCartThreshold ? smallCartFeeRaw : 0;
+      let deliveryCharge = money(Math.max(0, Number(settings?.deliveryCharge) || 0));
+      const baseDeliveryCharge = deliveryCharge;
+      let freeDeliveryApplied = false;
+      const freeAbove = Math.max(0, Number(settings?.freeDeliveryAbove) || 0);
+      if (freeAbove > 0 && itemSubtotal >= freeAbove && deliveryCharge > 0) {
+        freeDeliveryApplied = true;
+        deliveryCharge = 0;
       }
-      const g=band?.fees?.gst;
-      if(g && Number(g.rate)>0){
-        const taxable=(g.taxableBases||[]).reduce((sum,k)=>sum+(k==='items'?netItems:(amounts[k]||0)),0);
-        amounts.gst=Math.round(taxable*Number(g.rate))/100;
-        detail.push({key:'gst',amount:amounts.gst,taxableAmount:taxable,...g});
+      const surgeAmount = settings?.rainNightSurgeEnabled === true && Number(settings?.rainNightSurgeAmount) > 0
+        ? money(Number(settings.rainNightSurgeAmount)) : 0;
+      const customerPlatformFee = money(Math.max(0, Number(settings?.platformFee) || 0));
+      const customerPlatformFeeMrp = customerPlatformFee;
+      const gstEnabled = settings?.gstEnabled === true;
+      let gstAmount = 0;
+      if (gstEnabled) {
+        const base5 = money(netItems + packagingCharge + handlingFee + deliveryCharge);
+        const base18 = money(customerPlatformFee + smallCartFee + surgeAmount);
+        gstAmount = money(base5 * 0.05 + base18 * 0.18);
       }
-      const fees=Object.values(amounts).reduce((a,b)=>a+b,0);
-      return { band, amounts, detail, netItems, total:Math.round((netItems+fees)*100)/100 };
+      const feeBreakdown = [];
+      if (packagingCharge > 0) feeBreakdown.push({ key: 'packaging', amount: packagingCharge, labelHi: 'पैकिंग शुल्क', labelEn: 'Packaging charge' });
+      if (handlingFee > 0) feeBreakdown.push({ key: 'handling', amount: handlingFee, labelHi: 'हैंडलिंग शुल्क', labelEn: 'Handling fee' });
+      if (smallCartFee > 0) feeBreakdown.push({ key: 'smallCartFee', amount: smallCartFee, labelHi: 'छोटा ऑर्डर शुल्क', labelEn: 'Small cart fee' });
+      if (deliveryCharge > 0 || baseDeliveryCharge > 0 || freeDeliveryApplied) {
+        feeBreakdown.push({
+          key: 'deliveryPartner', amount: deliveryCharge,
+          labelHi: freeDeliveryApplied ? `डिलीवरी शुल्क (मुफ़्त — ₹${Math.round(freeAbove)}+ ऑर्डर)` : 'डिलीवरी शुल्क',
+          labelEn: freeDeliveryApplied ? `Delivery fee (free — order above ₹${Math.round(freeAbove)})` : 'Delivery fee',
+        });
+      }
+      if (surgeAmount > 0) feeBreakdown.push({ key: 'surgeAmount', amount: surgeAmount, labelHi: 'बारिश/भीड़ शुल्क', labelEn: 'Rain/surge fee' });
+      if (customerPlatformFee > 0) feeBreakdown.push({ key: 'platform', amount: customerPlatformFee, labelHi: 'प्लेटफ़ॉर्म शुल्क', labelEn: 'Platform fee' });
+      if (gstAmount > 0) feeBreakdown.push({ key: 'gst', amount: gstAmount, labelHi: 'जीएसटी (5% + 18%)', labelEn: 'GST (5% + 18%)' });
+      const totalBillFees = money(packagingCharge + handlingFee + smallCartFee + deliveryCharge + surgeAmount + customerPlatformFee + gstAmount);
+      return {
+        bandId: '', billingBandId: '', feeBreakdown,
+        amounts: { handling: handlingFee, packaging: packagingCharge, platform: customerPlatformFee, deliveryPartner: deliveryCharge, gst: gstAmount },
+        packagingCharge, handlingFee,
+        smallCartFee, smallCartThreshold,
+        customerPlatformFee, customerPlatformFeeMrp,
+        deliveryCharge, baseDeliveryCharge,
+        freeDeliveryApplied, freeDeliveryWaived: false, deliveryWaivedAmount: 0,
+        surgeAmount, gstAmount, gstEnabled,
+        itemSubtotal, netItems, discountAmount: discount,
+        totalBillFees, totalAmount: money(netItems + totalBillFees),
+      };
     }
 
     function getClientDistanceDeliveryQuote(shopMeta, customerGps, config, subtotal) {
-      // Shop-level flat billing wins over distance slabs (mirrors server order create).
-      if (shopMeta?.useCustomCustomerBilling === true ||
-          (Array.isArray(shopMeta?.billingBands) && shopMeta.billingBands.some((b) => b && b.id === 'custom-flat'))) {
-        return { active: false };
-      }
+      // सरल दूरी-कोटेशन: स्लैब से सिर्फ़ डिलीवरी शुल्क + राइडर पेआउट (सर्वर का जुड़वां)।
+      if (shopMeta?.useCustomCustomerBilling === true) return { active: false };
       const slabs = Array.isArray(config?.distanceSlabs) ? config.distanceSlabs : [];
       const roadFactor = Number(config?.roadFactor);
-      const ordered = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => Number.isFinite(Number(row[k]))))
-        .map(row => Object.fromEntries(['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].map(k => [k, Number(row[k])])))
-        .filter(row => row.minKm >= 0 && row.maxKm > row.minKm && ['customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => row[k] >= 0))
-        .sort((a,b)=>a.minKm-b.minKm || a.maxKm-b.maxKm);
+      const validSlabs = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee'].every(k => Number.isFinite(Number(row[k]))) && Number.isFinite(Number(row.riderPayout)))
+        .map(row => ({ minKm: Number(row.minKm), maxKm: Number(row.maxKm), customerDeliveryFee: Number(row.customerDeliveryFee), riderPayout: Number(row.riderPayout) }))
+        .filter(row => row.minKm >= 0 && row.maxKm > row.minKm && row.customerDeliveryFee >= 0 && row.riderPayout >= 0)
+        .sort((a, b) => a.minKm - b.minKm || a.maxKm - b.maxKm);
       if (shopMeta?.lat === null || shopMeta?.lat === undefined || shopMeta?.lng === null || shopMeta?.lng === undefined || customerGps?.lat === null || customerGps?.lat === undefined || customerGps?.lng === null || customerGps?.lng === undefined) return { active: false };
       const shopLat = Number(shopMeta.lat), shopLng = Number(shopMeta.lng);
       const custLat = Number(customerGps.lat), custLng = Number(customerGps.lng);
       const validPair = (lat, lng) => Number.isFinite(lat) && lat >= -90 && lat <= 90 && Number.isFinite(lng) && lng >= -180 && lng <= 180;
-      if (config?.distanceDeliveryEnabled !== true || !ordered.length || !Number.isFinite(roadFactor) || roadFactor <= 0 || !validPair(shopLat, shopLng) || !validPair(custLat, custLng)) return { active: false };
+      if (config?.distanceDeliveryEnabled !== true || !validSlabs.length || !Number.isFinite(roadFactor) || roadFactor <= 0 || !validPair(shopLat, shopLng) || !validPair(custLat, custLng)) return { active: false };
       const straightMeters = haversineMeters(shopLat, shopLng, custLat, custLng);
       const distanceKm = straightMeters * roadFactor / 1000;
       const radiusRaw = shopMeta?.deliveryRadiusKm;
       const radiusKm = radiusRaw === null || radiusRaw === undefined || radiusRaw === '' ? null : Number(radiusRaw);
       if (Number.isFinite(radiusKm) && radiusKm > 0 && straightMeters > radiusKm * 1000) return { active: true, error: `आपकी लोकेशन दुकान के डिलीवरी दायरे (${radiusKm} km) से बाहर है।`, distanceKm };
-      const highest = ordered[ordered.length-1];
-      const slab = ordered.find(row => distanceKm >= row.minKm && (distanceKm < row.maxKm || (row === highest && distanceKm === row.maxKm)));
-      if (!slab) return { active: true, error: `इस दूरी (${distanceKm.toFixed(1)} km) के लिए दूरी स्लैब उपलब्ध नहीं है।`, distanceKm };
-      if (slab.minOrderAmount > 0 && subtotal < slab.minOrderAmount) return { active: true, error: `इस दूरी के लिए न्यूनतम ऑर्डर ₹${slab.minOrderAmount} है।`, distanceKm, minOrderAmount: slab.minOrderAmount };
-      const basePetrol = Number(config?.basePetrolPrice), currentPetrol = Number(config?.currentPetrolPrice), mileage = Number(config?.bikeMileageKmPerL);
-      const fuelInputsPresent = [config?.basePetrolPrice, config?.currentPetrolPrice, config?.bikeMileageKmPerL].every(value => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value)));
-      const fuelSurcharge = fuelInputsPresent && basePetrol > 0 && currentPetrol > basePetrol && mileage > 0 ? Math.round(distanceKm * (((currentPetrol - basePetrol) / mileage) * 2)) : 0;
+      const highestSlab = validSlabs[validSlabs.length - 1];
+      const slab = validSlabs.find(row => distanceKm >= row.minKm && distanceKm < row.maxKm)
+        || (distanceKm >= highestSlab.minKm ? highestSlab : null);
+      if (!slab) return { active: true, error: `इस दूरी (${distanceKm.toFixed(1)} km) के लिए डिलीवरी स्लैब उपलब्ध नहीं है।`, distanceKm };
       const surgeValue = config?.rainNightSurgeAmount;
       const surgeAmount = config?.rainNightSurgeEnabled === true && surgeValue !== null && surgeValue !== undefined && surgeValue !== '' && Number.isFinite(Number(surgeValue)) && Number(surgeValue) > 0 ? Math.round(Number(surgeValue)) : 0;
-      return { active: true, distanceKm, customerDeliveryFee: slab.customerDeliveryFee, platformFee: slab.platformFee, fuelSurcharge, surgeAmount, riderPayout: slab.riderPayout + fuelSurcharge + surgeAmount, deliveryCharge: slab.customerDeliveryFee + fuelSurcharge + surgeAmount };
+      return {
+        active: true, distanceKm,
+        customerDeliveryFee: slab.customerDeliveryFee, deliveryCharge: slab.customerDeliveryFee,
+        fuelSurcharge: 0, surgeAmount,
+        riderPayout: slab.riderPayout + surgeAmount,
+      };
     }
 
     function getCartSummary() {
@@ -5347,8 +5394,8 @@
       }
 
       const cartShopMeta = getShopMetaForCart(activeCartShopId);
-      const effectiveFreeAbove = 0;
-      const effectiveMinOrder = Math.max(0, Number(cartShopMeta?.minOrderAmount ?? state.settings.minOrderAmount ?? 0) || 0);
+      const effectiveFreeAbove = Math.max(0, Number(cartShopMeta?.freeDeliveryAbove ?? state.settings.freeDeliveryAbove ?? 0) || 0);
+      let effectiveMinOrder = Math.max(0, Number(cartShopMeta?.minOrderAmount ?? state.settings.minOrderAmount ?? 0) || 0);
       const effectiveIsOpen = cartShopMeta ? Boolean(cartShopMeta.isOpen) : Boolean(state.settings.isOpen);
       const candidateCoupons = state.bazaarMode
         ? (state.bazaarData?.coupons || []).filter((c) => Boolean(activeCartShopId) && String(c.shopId || "") === activeCartShopId)
@@ -5405,67 +5452,55 @@
       }
 
       const activeSettings = state.settings || {};
-      // In Bazaar mode each shop carries the live billing-band snapshot. Use it first so the
-      // first checkout never falls back to a zero-fee quote just because global settings loaded later.
-      const activeBillingBands = Array.isArray(cartShopMeta?.billingBands)
-        ? cartShopMeta.billingBands
-        : Array.isArray(activeSettings.billingBands)
-        ? activeSettings.billingBands
-        : Array.isArray(state.brand?.billingBands)
-        ? state.brand.billingBands
-        : [];
-      const bill = totalItems > 0 ? calculateConfiguredBill(subtotal, discountAmount, activeBillingBands) : { amounts:{handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0},detail:[],total:0,netItems:0 };
-      const amounts = bill.amounts || {handling:0,packaging:0,platform:0,deliveryPartner:0,gst:0};
-      let feeBreakdown = bill.detail || [];
-      const packagingCharge = amounts.packaging;
-      const handlingFee = amounts.handling;
-      const smallCartFee = 0;
-      const smallCartThreshold = 0;
-      const rawSmallCartFee = 0;
-      let customerPlatformFee = amounts.platform;
-      let customerPlatformFeeMrp = amounts.platform;
-      let deliveryCharge = amounts.deliveryPartner;
-      let baseDeliveryCharge = amounts.deliveryPartner;
-      let billingError = bill.error || '';
+      // ===== नई बिलिंग (v2) — Zomato/Swiggy/Blinkit मॉडल, सर्वर का सटीक जुड़वां =====
+      const activeBillingCfg = {
+        platformFee: Number(cartShopMeta?.platformFee ?? activeSettings.platformFee ?? state.brand?.platformFee ?? 5),
+        gstEnabled: cartShopMeta?.gstEnabled ?? activeSettings.gstEnabled ?? state.brand?.gstEnabled ?? false,
+        smallCartFee: Number(cartShopMeta?.smallCartFee ?? activeSettings.smallCartFee ?? state.brand?.smallCartFee ?? 0),
+        smallCartThreshold: Number(cartShopMeta?.smallCartThreshold ?? activeSettings.smallCartThreshold ?? state.brand?.smallCartThreshold ?? 0),
+        freeDeliveryAbove: Number(cartShopMeta?.freeDeliveryAbove ?? activeSettings.freeDeliveryAbove ?? 0),
+        deliveryCharge: Number(cartShopMeta?.deliveryCharge ?? activeSettings.deliveryCharge ?? 0),
+        packagingCharge: Number(cartShopMeta?.packagingCharge ?? activeSettings.packagingCharge ?? 0),
+        handlingFee: Number(cartShopMeta?.handlingFee ?? activeSettings.handlingFee ?? 0),
+        rainNightSurgeEnabled: cartShopMeta?.rainNightSurgeEnabled ?? activeSettings.rainNightSurgeEnabled ?? state.brand?.rainNightSurgeEnabled ?? false,
+        rainNightSurgeAmount: cartShopMeta?.rainNightSurgeAmount ?? activeSettings.rainNightSurgeAmount ?? state.brand?.rainNightSurgeAmount ?? null,
+      };
+      const bill = totalItems > 0
+        ? computeOrderBillChargesClient(subtotal, discountAmount, activeBillingCfg)
+        : { feeBreakdown: [], amounts: { handling: 0, packaging: 0, platform: 0, deliveryPartner: 0, gst: 0 }, packagingCharge: 0, handlingFee: 0, smallCartFee: 0, smallCartThreshold: 0, customerPlatformFee: 0, customerPlatformFeeMrp: 0, deliveryCharge: 0, baseDeliveryCharge: 0, surgeAmount: 0, gstAmount: 0, gstEnabled: activeBillingCfg.gstEnabled === true, netItems: 0, itemSubtotal: 0, freeDeliveryApplied: false, totalAmount: 0 };
+      let feeBreakdown = bill.feeBreakdown;
+      const packagingCharge = bill.packagingCharge;
+      const handlingFee = bill.handlingFee;
+      const smallCartFee = bill.smallCartFee;
+      const smallCartThreshold = bill.smallCartThreshold;
+      const rawSmallCartFee = smallCartFee;
+      let customerPlatformFee = bill.customerPlatformFee;
+      let customerPlatformFeeMrp = bill.customerPlatformFeeMrp;
+      let deliveryCharge = bill.deliveryCharge;
+      let baseDeliveryCharge = bill.baseDeliveryCharge;
+      let billingError = '';
       const distanceConfig = { ...(state.brand || {}), ...(activeSettings || {}), ...(cartShopMeta || {}) };
-      // Per-shop flat billing ('custom-flat' band) is an explicit override: distance slabs do
-      // not apply to this shop even when the global distance mode is on (mirrors the server).
-      const hasFlatOverride = (activeBillingBands || []).some((b) => b && b.id === 'custom-flat');
+      // फ़्लैट-डिलीवरी मोड वाली दुकान पर दूरी-स्लैब नहीं (सर्वर जैसा)।
+      const hasFlatOverride = cartShopMeta?.useCustomCustomerBilling === true || activeSettings.useCustomCustomerBilling === true;
       const distanceQuote = (totalItems > 0 && !hasFlatOverride) ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
       let distanceQuotePayload = null;
-      let total = totalItems > 0 ? (bill.error ? Math.max(0, subtotal - discountAmount) : bill.total) : 0;
+      let total = totalItems > 0 ? bill.totalAmount : 0;
       if (distanceQuote.active) {
-        // Distance mode: band delivery/platform fees never apply — strip them even when the
-        // quote errors, so checkout never shows a stale "₹25/₹35" row next to a real ₹10 fee.
-        feeBreakdown = feeBreakdown.filter(f => !['platform','deliveryPartner','fuelSurcharge','surgeAmount'].includes(f.key));
         if (distanceQuote.error) {
           billingError = distanceQuote.error;
-          customerPlatformFee = customerPlatformFeeMrp = 0;
-          baseDeliveryCharge = 0;
-          deliveryCharge = 0;
-          feeBreakdown = feeBreakdown.filter(f => f.key !== 'gst');
         } else {
-          billingError = '';
-          distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
-          customerPlatformFee = customerPlatformFeeMrp = distanceQuote.platformFee;
-          baseDeliveryCharge = distanceQuote.customerDeliveryFee;
+          distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, fuelSurcharge: 0, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
+          // सर्वर applyDistanceQuoteToPricing का जुड़वां — सिर्फ़ डिलीवरी बदलती है।
+          let dRow = feeBreakdown.find(f => f && f.key === 'deliveryPartner');
+          if (!dRow) { dRow = { key: 'deliveryPartner', labelHi: 'डिलीवरी शुल्क', labelEn: 'Delivery fee' }; feeBreakdown.push(dRow); }
+          dRow.amount = distanceQuote.deliveryCharge;
+          dRow.labelHi = 'डिलीवरी शुल्क'; dRow.labelEn = 'Delivery fee';
+          baseDeliveryCharge = distanceQuote.deliveryCharge;
           deliveryCharge = distanceQuote.deliveryCharge;
-          feeBreakdown.push({key:'platform',amount:distanceQuote.platformFee,labelHi:'प्लेटफ़ॉर्म शुल्क',labelEn:'Platform fee'});
-          feeBreakdown.push({key:'deliveryPartner',amount:distanceQuote.customerDeliveryFee,labelHi:'डिलीवरी शुल्क',labelEn:'Delivery fee'});
-          if (distanceQuote.fuelSurcharge > 0) feeBreakdown.push({key:'fuelSurcharge',amount:distanceQuote.fuelSurcharge,labelHi:'ईंधन सरचार्ज',labelEn:'Fuel surcharge'});
-          if (distanceQuote.surgeAmount > 0) feeBreakdown.push({key:'surgeAmount',amount:distanceQuote.surgeAmount,labelHi:'बारिश/रात शुल्क',labelEn:'Rain/night surcharge'});
-          const netItems = Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100);
-          const gstAmount = Number(amounts.gst || 0);
-          total = Math.round((netItems + Number(packagingCharge || 0) + Number(handlingFee || 0) + gstAmount + Number(distanceQuote.platformFee || 0) + Number(distanceQuote.deliveryCharge || 0)) * 100) / 100;
-          // GST was computed on band fees — recompute on the actual distance fees (server mirror).
-          total = recomputeBillGst(feeBreakdown, total, {
-            platform: Number(distanceQuote.platformFee || 0) - Number(amounts.platform || 0),
-            deliveryPartner: Number(distanceQuote.deliveryCharge || 0) - Number(amounts.deliveryPartner || 0),
-          });
+          total = recomputeBillGst({ feeBreakdown, netItems: bill.netItems, gstEnabled: bill.gstEnabled, gstAmount: bill.gstAmount, totalAmount: total });
         }
       }
-      // FREE_DELIVERY / BOTH coupon: waive every delivery-side charge after all fee resolution
-      // (mirrors server applyFreeDeliveryWaiver; the platform fee is never waived).
+      // मुफ़्त-डिलीवरी कूपन: सिर्फ़ डिलीवरी माफ़ (सर्वर applyFreeDeliveryWaiver का जुड़वां)।
       let deliverySavings = 0;
       if (freeDeliveryWaive && totalItems > 0 && !billingError) {
         const waived = Math.round((Number(deliveryCharge || 0) + Number.EPSILON) * 100) / 100;
@@ -5473,12 +5508,9 @@
           deliverySavings = waived;
           baseDeliveryCharge = Math.max(Number(baseDeliveryCharge || 0), waived);
           deliveryCharge = 0;
-          total = Math.round((Math.max(0, Number(total || 0) - waived) + Number.EPSILON) * 100) / 100;
           const dRow = feeBreakdown.find(f => f && f.key === 'deliveryPartner');
           if (dRow) { dRow.amount = 0; dRow.labelHi = 'डिलीवरी शुल्क (मुफ़्त — कूपन)'; dRow.labelEn = 'Delivery fee (free — coupon)'; }
-          const fRow = feeBreakdown.find(f => f && f.key === 'fuelSurcharge'); if (fRow) fRow.amount = 0;
-          const sRow = feeBreakdown.find(f => f && f.key === 'surgeAmount'); if (sRow) sRow.amount = 0;
-          total = recomputeBillGst(feeBreakdown, total, { deliveryPartner: -waived });
+          total = recomputeBillGst({ feeBreakdown, netItems: bill.netItems, gstEnabled: bill.gstEnabled, gstAmount: bill.gstAmount, totalAmount: total });
         }
       }
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
@@ -5494,8 +5526,8 @@
         packagingCharge,
         handlingFee,
         smallCartFee,
-        smallCartThreshold: 0,
-        rawSmallCartFee: 0,
+        smallCartThreshold,
+        rawSmallCartFee,
         customerPlatformFee,
         customerPlatformFeeMrp,
         deliveryCharge,
@@ -5504,7 +5536,7 @@
         totalSavings,
         total,
         billingError,
-        distanceKm: distanceQuote.active ? distanceQuote.distanceKm : null, fuelSurcharge: distanceQuotePayload?.fuelSurcharge || 0, surgeAmount: distanceQuotePayload?.surgeAmount || 0, riderPayout: distanceQuotePayload?.riderPayout ?? null, distanceQuote: distanceQuotePayload,
+        distanceKm: distanceQuote.active ? distanceQuote.distanceKm : null, fuelSurcharge: 0, surgeAmount: Number(bill.surgeAmount || 0), riderPayout: distanceQuotePayload?.riderPayout ?? null, distanceQuote: distanceQuotePayload,
         feeBreakdown,
         detailedItems,
         couponWarning,
@@ -10023,7 +10055,7 @@
         grouped.forEach((amount,key)=>{
           if (visibleRows.has(key)) visibleRows.get(key).amount += amount;
         });
-        feeRows.innerHTML = [...visibleRows.entries()].filter(([,v])=>v.amount>0).map(([key,v])=>
+        feeRows.innerHTML = [...visibleRows.entries()].filter(([,v])=>v.amount>0||/मुफ़्त|free/i.test(String(v.label))).map(([key,v])=>
           `<div class="flex justify-between items-center text-slate-700"><span>${escapeHtml(v.label)}</span><span class="font-bold">₹${Number(v.amount).toFixed(Number(v.amount)%1 ? 2 : 0)}</span></div>`
         ).join('');
         const feeInfo = document.getElementById('billFeeExplainBox');
@@ -11545,8 +11577,9 @@
 
       const customerPinToSend = ""; // Customer authentication is handled by Google + account password.
 
-      const { detailedItems, couponWarning, billingError, total, distanceQuote } = getCartSummary();
+      const { detailedItems, couponWarning, billingError, total, distanceQuote, subtotal: cartSubtotal, effectiveMinOrder: cartMinOrder } = getCartSummary();
       if (billingError) { errBox.textContent = billingError; errBox.classList.remove("hidden"); return; }
+      if (cartSubtotal < cartMinOrder) { errBox.textContent = t("minOrderWarn", cartMinOrder, cartMinOrder - cartSubtotal, cartSubtotal); errBox.classList.remove("hidden"); return; }
       if (detailedItems.length === 0) return;
       if (state.appliedCoupon && couponWarning) {
         errBox.textContent = couponWarning;
@@ -16041,26 +16074,8 @@
       const legalMinOrder = currentLegalShop
         ? Math.max(0, Number(currentLegalShop.minOrderAmount || 0))
         : (state.bazaarMode || state.isInitialStoreLoading) ? null : Math.max(0, Number(s.minOrderAmount || 0));
-      const legalBillingBands = currentLegalShop?.billingBands || (!state.bazaarMode ? s.billingBands : state.brand?.billingBands) || [];
-      const legalFeeScheduleHtml = (Array.isArray(legalBillingBands) ? legalBillingBands : []).map((band) => {
-        const bandFees = Object.entries(band?.fees || {}).map(([key, cfg]) => {
-          if (!cfg || typeof cfg !== "object") return "";
-          const label = (state.lang === "hi" ? cfg.labelHi : cfg.labelEn) || cfg.labelEn || cfg.labelHi || key;
-          const isPercent = String(cfg.mode || "FIXED").toUpperCase() === "PERCENT" || key === "gst";
-          const configuredValue = key === "gst" ? (cfg.rate ?? cfg.value ?? 0) : (cfg.value ?? 0);
-          return `${escapeHtml(label)}: ${isPercent ? `${Number(configuredValue)}%` : `₹${Number(configuredValue)}`}`;
-        }).filter(Boolean).join(" · ");
-        if (!bandFees) return "";
-        const low = Number.isFinite(Number(band.minSubtotal)) ? Number(band.minSubtotal) : "—";
-        const high = Number.isFinite(Number(band.maxSubtotal)) ? Number(band.maxSubtotal) : "—";
-        return `<span>₹${low}–₹${high}: ${bandFees}</span>`;
-      }).filter(Boolean).join(" | ");
-      const legalFeeRuleHi = legalFeeScheduleHtml
-        ? `लागू शुल्क चुनी हुई दुकान के live billing slab के अनुसार हैं; मौजूदा स्लैब: ${legalFeeScheduleHtml}। अंतिम लागू रकम checkout bill में देखें।`
-        : `लागू शुल्क चुनी हुई दुकान की live billing settings के अनुसार होंगे; अंतिम मदवार रकम checkout bill में देखें।`;
-      const legalFeeRuleEn = legalFeeScheduleHtml
-        ? `Applicable fees follow the selected shop's live billing bands; current bands: ${legalFeeScheduleHtml}. Check the checkout bill for the final amounts.`
-        : `Applicable fees follow the selected shop's live billing settings. Check the checkout bill for the final itemised amounts.`;
+      const legalFeeRuleHi = 'लागू शुल्क — सामान कीमत + पैकिंग/हैंडलिंग (दुकान) + डिलीवरी (दूरी या तय) + प्लेटफ़ॉर्म शुल्क + (चालू हो तो) जीएसटी; छोटी टोकरी पर छोटा-ऑर्डर शुल्क लग सकता है। अंतिम मदवार रकम checkout बिल में दिखती है — कोई छिपा शुल्क नहीं।';
+      const legalFeeRuleEn = 'Applicable fees — item prices + packing/handling (shop) + delivery (distance or flat) + platform fee + (if enabled) GST; a small-cart fee may apply on tiny baskets. The final itemised bill is shown at checkout — no hidden charges.';
       const legalMinRuleHi = legalMinOrder === null
         ? `न्यूनतम ऑर्डर चुनी हुई दुकान की live setting के अनुसार होगा; दुकान के पेज और checkout पर पुष्टि करें।`
         : legalMinOrder > 0 ? `इस दुकान का न्यूनतम ऑर्डर ₹${legalMinOrder} है।` : `इस दुकान पर न्यूनतम ऑर्डर लागू नहीं है।`;
@@ -16854,73 +16869,35 @@
       document.getElementById("walletLedgerModal").classList.add("hidden");
     });
 
-    const BILLING_FEE_META = {
-      handling: ['हैंडलिंग शुल्क','Handling fee'], packaging: ['पैकेजिंग शुल्क','Packaging fee'],
-      platform: ['प्लेटफ़ॉर्म शुल्क','Platform fee'], deliveryPartner: ['डिलीवरी-पार्टनर शुल्क','Delivery-partner fee']
-    };
-    function collectBillingBandsFromEditor() {
-      return [...(document.querySelectorAll('[data-billing-band]') || [])].map(card => {
-        const input=(name)=>card.querySelector(`[data-billing-field="${name}"]`);
-        const fees={};
-        for (const key of Object.keys(BILLING_FEE_META)) {
-          const amount=input(`${key}-value`)?.value ?? '';
-          if (amount === '') { fees[key]=null; continue; }
-          fees[key]={ mode:input(`${key}-mode`)?.value || 'FIXED', value:amount,
-            visible:!!input(`${key}-visible`)?.checked,
-            displayMode:input(`${key}-visible`)?.checked?'LINE':'GROUP',
-            groupInto:input(`${key}-group`)?.value || '',
-            labelHi:input(`${key}-hi`)?.value || '', labelEn:input(`${key}-en`)?.value || '' };
-        }
-        const rate=input('gst-rate')?.value ?? '';
-        const taxableBases=[...card.querySelectorAll('[data-gst-base]:checked')].map(el=>el.value);
-        fees.gst=rate===''?null:{rate, taxableBases, visible:!!input('gst-visible')?.checked,
-          displayMode:input('gst-visible')?.checked?'LINE':'GROUP', groupInto:input('gst-group')?.value || '',
-          labelHi:input('gst-hi')?.value || '',labelEn:input('gst-en')?.value || ''};
-        return {id:card.dataset.billingBand, minSubtotal:input('min')?.value ?? '', maxSubtotal:input('max')?.value ?? '', fees};
-      });
-    }
-    function renderBillingBandsEditor(bands=[]) {
-      const host=document.getElementById('billingBandsEditor'); if(!host)return;
-      if(!Array.isArray(bands)||!bands.length){host.innerHTML='<div class="rounded-lg border border-dashed border-slate-300 bg-white p-4 text-center text-xs text-slate-500">अभी कोई स्लैब नहीं है। शुल्क लगाने के लिए स्लैब जोड़ें; इससे पहले checkout रुका रहेगा।</div>';return;}
-      const field=(name,value,placeholder='')=>`<input data-billing-field="${name}" type="text" inputmode="decimal" value="${escapeHtml(value??'')}" placeholder="${escapeHtml(placeholder)}" class="w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs">`;
-      const selector=(name,selected,exclude='')=>`<select data-billing-field="${name}" class="w-full rounded-md border border-slate-300 bg-white px-2 py-1.5 text-xs">${Object.keys(BILLING_FEE_META).filter(k=>k!==exclude).map(k=>`<option value="${k}" ${selected===k?'selected':''}>${BILLING_FEE_META[k][0]}</option>`).join('')}</select>`;
-      host.innerHTML=bands.map((b,index)=>{
-        const feeCards=Object.keys(BILLING_FEE_META).map(key=>{
-          const f=b.fees?.[key]||{}; const checked=f.visible!==false;
-          return `<div class="rounded-lg border border-slate-200 bg-white p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2"><b class="text-[11px]">${BILLING_FEE_META[key][0]}</b><label class="text-[10px] flex items-center gap-1"><input data-billing-field="${key}-visible" type="checkbox" ${checked?'checked':''}> अलग लाइन दिखाएँ</label></div>
-            <div class="grid grid-cols-[1fr_90px] gap-1.5">${field(`${key}-value`,f.value,'₹ / % राशि')}<select data-billing-field="${key}-mode" class="rounded-md border px-2 py-1 text-xs"><option value="FIXED" ${f.mode==='PERCENT'?'':'selected'}>₹ तय</option><option value="PERCENT" ${f.mode==='PERCENT'?'selected':''}>%</option></select></div>
-            <div class="grid grid-cols-2 gap-1.5">${field(`${key}-hi`,f.labelHi,'बिल नाम हिन्दी (वैकल्पिक)')}${field(`${key}-en`,f.labelEn,'Customer label (optional)')}</div>
-            <div data-group-wrap="${key}" class="${checked?'hidden':''} text-[10px]">दूसरी दृश्यमान लाइन में जोड़ें: ${selector(`${key}-group`,f.groupInto,key)}</div>
-          </div>`;
-        }).join('');
-        const g=b.fees?.gst||{}; const gstChecked=g.visible!==false;
-        const bases=['items','handling','packaging','platform','deliveryPartner'];
-        const baseLabels={items:'छूट के बाद सामान',handling:'हैंडलिंग',packaging:'पैकेजिंग',platform:'प्लेटफ़ॉर्म',deliveryPartner:'डिलीवरी-पार्टनर'};
-        return `<article data-billing-band="${escapeHtml(b.id||`band-${index}`)}" class="rounded-xl border border-indigo-200 bg-white p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2"><b class="text-xs text-indigo-950">स्लैब ${index+1}</b><button type="button" data-billing-remove="${index}" class="text-[10px] font-bold text-rose-700">हटाएँ</button></div>
-          <div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-slate-600">न्यूनतम ₹ ${field('min',b.minSubtotal,'राशि')}</label><label class="text-[10px] font-bold text-slate-600">अधिकतम ₹ ${field('max',b.maxSubtotal,'राशि')}</label></div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${feeCards}</div>
-          <div class="rounded-lg border border-amber-200 bg-amber-50 p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2"><b class="text-[11px]">GST — कोई दर prefilled नहीं</b><label class="text-[10px] flex items-center gap-1"><input data-billing-field="gst-visible" type="checkbox" ${gstChecked?'checked':''}> अलग लाइन दिखाएँ</label></div>
-            <div class="grid grid-cols-2 gap-1.5"><label class="text-[10px]">GST दर (%) ${field('gst-rate',g.rate,'दर')}</label><label class="text-[10px]">Taxable base (एक या अधिक)<span class="block text-[9px] font-normal">इन विकल्पों में कोई पहले से चुना नहीं है</span></label></div>
-            <div class="flex flex-wrap gap-x-3 gap-y-1">${bases.map(base=>`<label class="text-[10px] flex items-center gap-1"><input data-gst-base type="checkbox" value="${base}" ${(g.taxableBases||[]).includes(base)?'checked':''}>${baseLabels[base]}</label>`).join('')}</div>
-            <div class="grid grid-cols-2 gap-1.5">${field('gst-hi',g.labelHi,'GST नाम हिन्दी')}${field('gst-en',g.labelEn,'GST customer label')}</div>
-            <div data-group-wrap="gst" class="${gstChecked?'hidden':''} text-[10px]">दूसरी दृश्यमान लाइन में जोड़ें: ${selector('gst-group',g.groupInto)}</div>
-          </div>
-        </article>`;
-      }).join('');
-      host.querySelectorAll('[data-billing-remove]').forEach(btn=>btn.addEventListener('click',()=>{const current=collectBillingBandsFromEditor();current.splice(Number(btn.dataset.billingRemove),1);renderBillingBandsEditor(current);}));
-      host.querySelectorAll('[data-billing-field$="-visible"], [data-billing-field="gst-visible"]').forEach(box=>box.addEventListener('change',()=>{
-        const key=box.dataset.billingField.replace('-visible',''); const group=box.closest('[data-billing-band]')?.querySelector(`[data-group-wrap="${key}"]`); group?.classList.toggle('hidden',box.checked);
-      }));
-    }
     async function loadSuperBillingBands() {
       if (state._billingLoading || state._billingLoaded) return;
-      state._billingLoading=true;
-      try { const res=await apiFetch('/api/super/billing',{},true); state.billingBandsDraft=res.billingBands||[]; renderBillingBandsEditor(state.billingBandsDraft); state._billingLoaded=true; }
-      catch(err){ const host=document.getElementById('billingBandsEditor');if(host)host.innerHTML=`<p class="text-xs text-rose-700">${escapeHtml(err.message||'Billing config load failed')}</p>`; }
-      finally { state._billingLoading=false; }
+      state._billingLoading = true;
+      try {
+        const res = await apiFetch('/api/super/billing', {}, true);
+        state.billingV2Draft = res || {};
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+        set('billingPlatformFee', res.platformFee);
+        set('billingDefaultFlatDelivery', res.defaultFlatDeliveryFee);
+        set('billingFreeDeliveryAbove', res.freeDeliveryAbove);
+        set('billingSmallCartFee', res.smallCartFee);
+        set('billingSmallCartThreshold', res.smallCartThreshold);
+        const gstBox = document.getElementById('billingGstEnabled');
+        if (gstBox) gstBox.checked = res.gstEnabled === true;
+        state._billingLoaded = true;
+      } catch (err) {
+        showToast(err.message || 'बिलिंग सेटिंग्स लोड नहीं हुईं', true);
+      } finally { state._billingLoading = false; }
+    }
+    function collectBillingV2FromForm() {
+      const val = (id) => { const el = document.getElementById(id); return el && el.value !== '' ? Number(el.value) : 0; };
+      return {
+        platformFee: val('billingPlatformFee'),
+        defaultFlatDeliveryFee: val('billingDefaultFlatDelivery'),
+        freeDeliveryAbove: val('billingFreeDeliveryAbove'),
+        smallCartFee: val('billingSmallCartFee'),
+        smallCartThreshold: val('billingSmallCartThreshold'),
+        gstEnabled: Boolean(document.getElementById('billingGstEnabled')?.checked),
+      };
     }
 
     function renderDistanceSlabsEditor(slabs = []) {
@@ -16931,8 +16908,8 @@
         return;
       }
       const fields = [
-        ["minKm", "Min KM"], ["maxKm", "Max KM"], ["customerDeliveryFee", "ग्राहक डिलीवरी ₹"],
-        ["platformFee", "प्लेटफ़ॉर्म ₹"], ["minOrderAmount", "न्यूनतम ऑर्डर ₹"], ["riderPayout", "राइडर पेआउट ₹"],
+        ["minKm", "Min KM"], ["maxKm", "Max KM"], ["customerDeliveryFee", "डिलीवरी शुल्क ₹"],
+        ["riderPayout", "राइडर पेआउट ₹"],
       ];
       host.innerHTML = slabs.map((row, index) => `<div data-distance-slab="${index}" class="rounded-xl border border-sky-200 bg-white p-2.5 space-y-2">
         <div class="flex items-center justify-between"><b class="text-[11px] text-sky-950">स्लैब ${index + 1}</b><button type="button" data-distance-remove="${index}" class="text-[10px] font-bold text-rose-700">हटाएँ</button></div>
@@ -17834,25 +17811,12 @@
       }
     });
 
-    document.getElementById('billingAddBandBtn')?.addEventListener('click',()=>{
-      const bands=collectBillingBandsFromEditor();
-      // Put the new slab first so it is directly below the Add button, not after a long stack.
-      bands.unshift({id:`band-${Date.now()}`,minSubtotal:'',maxSubtotal:'',fees:{}});
-      renderBillingBandsEditor(bands);
-      requestAnimationFrame(()=>{
-        const firstBand=document.querySelector('#billingBandsEditor [data-billing-band]');
-        const minInput=firstBand?.querySelector('[data-billing-field="min"]');
-        firstBand?.scrollIntoView({behavior:'smooth',block:'center'});
-        minInput?.focus({preventScroll:true});
-      });
-    });
     document.getElementById('billingSaveBtn')?.addEventListener('click',async()=>{
       try {
-        const billingBands=collectBillingBandsFromEditor();
-        const res=await apiFetch('/api/super/billing',{method:'PUT',body:JSON.stringify({billingBands})},true);
-        state.billingBandsDraft=res.billingBands||[];state._billingLoaded=true;renderBillingBandsEditor(state.billingBandsDraft);
-        state.settings={...state.settings,billingBands:state.billingBandsDraft};
-        showToast('Billing rules सफलतापूर्वक सेव हुए।','info');
+        const cfg=collectBillingV2FromForm();
+        const res=await apiFetch('/api/super/billing',{method:'PUT',body:JSON.stringify(cfg)},true);
+        state.billingV2Draft=res.config||cfg;state._billingLoaded=true;
+        showToast('बिलिंग सेटिंग्स सफलतापूर्वक सेव हुईं।','info');
         await loadStoreData(0,true);
       } catch(err){showToast(err.message||'Billing rules सेव नहीं हुए',true);}
     });
@@ -17863,7 +17827,7 @@
         const discountAmount=document.getElementById('billingPreviewDiscount')?.value;
         if(subtotal===''){out.textContent='Preview subtotal भरें।';return;}
         out.textContent='बिल गणना हो रही है…';
-        const res=await apiFetch('/api/super/billing/preview',{method:'POST',body:JSON.stringify({billingBands:collectBillingBandsFromEditor(),subtotal:Number(subtotal),discountAmount:discountAmount===''?0:Number(discountAmount)})},true);
+        const res=await apiFetch('/api/super/billing/preview',{method:'POST',body:JSON.stringify({...collectBillingV2FromForm(),subtotal:Number(subtotal),discountAmount:discountAmount===''?0:Number(discountAmount)})},true);
         const p=res.preview; const details=(p.feeBreakdown||[]).map(f=>`${escapeHtml(f.labelHi||f.key)} ₹${Number(f.amount).toFixed(Number(f.amount)%1?2:0)}`).join(' · ');
         out.innerHTML=`<b>कुल देय: ₹${Number(p.totalAmount).toFixed(Number(p.totalAmount)%1?2:0)}</b> <span class="text-slate-500">(छूट के बाद सामान ₹${Number(subtotal-discountAmount||subtotal).toFixed(2)}${details?` · ${details}`:''})</span>`;
       } catch(err){out.textContent=err.message||'Preview नहीं बन सका';}
