@@ -2109,9 +2109,10 @@
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">2. यह कूपन किसके लिए है? *</label>
                 <select id="couponApplyTarget" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-bold text-slate-800">
                   <option value="ITEMS">🍔 केवल आइटम्स पर छूट (Items Only)</option>
-                  <option value="FREE_DELIVERY">🛵 डिलीवरी शुल्क माफ़</option>
-                  <option value="BOTH">🎁 आइटम्स छूट (लागू शुल्क अलग से)</option>
+                  <option value="FREE_DELIVERY">🛵 डिलीवरी शुल्क माफ़ (केवल Super Admin)</option>
+                  <option value="BOTH">🎁 आइटम्स छूट + मुफ़्त डिलीवरी (केवल Super Admin)</option>
                 </select>
+                <p id="couponWaiverAccessNote" class="hidden mt-1 text-[10px] font-semibold text-amber-800">मुफ़्त डिलीवरी कूपन केवल Super Admin पैनल से बनते हैं।</p>
               </div>
               <div>
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">3. न्यूनतम ऑर्डर पेमेंट (₹) *</label>
@@ -3194,17 +3195,17 @@
         couponNeedMore: (diff) => `₹${diff} और जोड़ें`,
         couponFirstOrderBadge: "1st Order",
         couponPerUserBadge: (n) => `${n}x/Mobile`,
-        couponFreeDeliveryBadge: "कॉन्फ़िगर शुल्क लागू",
-        couponBothFreeDel: (disc) => `${disc} आइटम छूट • कॉन्फ़िगर शुल्क लागू`,
-        couponFreeDelOnMin: (amt) => `₹${amt}+ • लागू बिल शुल्क लागू`,
-        couponFreeDelAll: "लागू बिल शुल्क लागू",
+        couponFreeDeliveryBadge: "मुफ़्त डिलीवरी",
+        couponBothFreeDel: (disc) => `${disc} आइटम छूट • मुफ़्त डिलीवरी (अन्य लागू शुल्क अलग से)`,
+        couponFreeDelOnMin: (amt) => `₹${amt}+ • डिलीवरी शुल्क माफ़`,
+        couponFreeDelAll: "डिलीवरी शुल्क माफ़",
         couponMinOrderLabel: (amt) => `₹${amt}+ ऑर्डर पर`,
         couponAllOrdersLabel: "सभी ऑर्डर पर",
         couponEndsIn: (timeStr) => `⏳ ${timeStr} में समाप्त`,
         couponExpiredToast: (code) => `⏳ कूपन ${code} का समय समाप्त हो गया।`,
         couponAppliedMsg: (code, disc) => `✅ कूपन ${code} लागू! ₹${disc} की बचत हुई।`,
         couponBothAppliedMsg: (code, disc) => `✅ कूपन ${code} लागू! ₹${disc} आइटम छूट मिली; लागू बिल शुल्क लागू हैं।`,
-        couponFreeDelMsg: (code) => `⚠️ कूपन ${code} तय डिलीवरी या प्लेटफ़ॉर्म शुल्क माफ़ नहीं करता।`,
+        couponFreeDelMsg: (code) => `🎉 कूपन ${code} लागू! डिलीवरी शुल्क माफ़ हो गया है (अन्य लागू शुल्क अलग से)।`,
         couponMinFail: (code, min) => `⚠️ कूपन ${code} के लिए न्यूनतम ₹${min} का ऑर्डर ज़रूरी है।`,
         couponCatFail: (code, cats) => `⚠️ कूपन ${code} केवल (${cats}) आइटम्स पर लागू है।`,
         subtotal: "सामान का कुल मूल्य",
@@ -3596,17 +3597,17 @@
         couponNeedMore: (diff) => `Add ₹${diff} more`,
         couponFirstOrderBadge: "1st Order",
         couponPerUserBadge: (n) => `${n}x/Mobile`,
-        couponFreeDeliveryBadge: "Configured charges apply",
-        couponBothFreeDel: (disc) => `${disc} item discount • configured charges apply`,
-        couponFreeDelOnMin: (amt) => `Configured bill charges apply on ₹${amt}+`,
-        couponFreeDelAll: "Configured bill charges apply",
+        couponFreeDeliveryBadge: "FREE DELIVERY",
+        couponBothFreeDel: (disc) => `${disc} item discount • FREE DELIVERY (other applicable charges apply)`,
+        couponFreeDelOnMin: (amt) => `Delivery fee waived on ₹${amt}+`,
+        couponFreeDelAll: "Delivery fee waived",
         couponMinOrderLabel: (amt) => `Min ₹${amt}`,
         couponAllOrdersLabel: "All Orders",
         couponEndsIn: (timeStr) => `⏳ Ends in ${timeStr}`,
         couponExpiredToast: (code) => `⏳ Coupon ${code} has expired.`,
         couponAppliedMsg: (code, disc) => `✅ Coupon ${code} applied! You save ₹${disc}.`,
         couponBothAppliedMsg: (code, disc) => `✅ Coupon ${code} applied! ₹${disc} item discount; applicable bill charges are shown at checkout.`,
-        couponFreeDelMsg: (code) => `⚠️ Coupon ${code} does not waive configured fees or taxes.`,
+        couponFreeDelMsg: (code) => `🎉 Coupon ${code} applied! Delivery fee is waived (other applicable charges apply).`,
         couponMinFail: (code, min) => `⚠️ Min order ₹${min} required for coupon ${code}.`,
         couponCatFail: (code, cats) => `⚠️ Coupon ${code} is valid only on (${cats}) items.`,
         subtotal: "Items Subtotal",
@@ -6435,7 +6436,7 @@
 
       if (storefrontExpired) {
         const prevAppliedCode = state.appliedCoupon ? state.appliedCoupon.code : "";
-        const stillValid = (state.coupons || []).filter((c) => !isDeliveryWaiverOnlyCoupon(c) && (!c.expiresAt || new Date(c.expiresAt).getTime() > nowServer));
+        const stillValid = (state.coupons || []).filter((c) => (!c.expiresAt || new Date(c.expiresAt).getTime() > nowServer));
         state.coupons = stillValid;
         if (prevAppliedCode && !stillValid.some((c) => c.code === prevAppliedCode)) {
           state.appliedCoupon = null;
@@ -10114,10 +10115,13 @@
       }
     }
 
-    function isDeliveryWaiverOnlyCoupon(c) {
-      if (!c) return false;
-      const target = c.applyTarget || (c.discountType === "FREE_DELIVERY" ? "FREE_DELIVERY" : c.freeDeliveryIncluded ? "BOTH" : "ITEMS");
-      return target === "FREE_DELIVERY" || c.discountType === "FREE_DELIVERY";
+    function isDeliveryWaiverCoupon(c) {
+      return Boolean(c && (
+        c.applyTarget === "FREE_DELIVERY" ||
+        c.applyTarget === "BOTH" ||
+        c.discountType === "FREE_DELIVERY" ||
+        c.freeDeliveryIncluded === true
+      ));
     }
 
     function formatCouponBadgeText(c) {
@@ -10167,7 +10171,6 @@
       const checkoutShopId = String(cartShopId || state.settings?.shopId || state.selectedShopId || "");
       const coupons = (candidateCoupons || []).filter((c) =>
         checkoutShopId && String(c.shopId || "") === checkoutShopId &&
-        !isDeliveryWaiverOnlyCoupon(c) &&
         (!c.expiresAt || new Date(c.expiresAt).getTime() > nowServer)
       );
       if (coupons.length === 0) {
@@ -14844,7 +14847,16 @@
 
     // --- ADMIN TAB 6: CUSTOM COUPONS BUILDER & MANAGER ---
     function syncCouponBuilderUI() {
-      const target = document.getElementById("couponApplyTarget")?.value || "ITEMS";
+      const isSuper = state.adminRole === "SUPER_ADMIN";
+      const targetEl = document.getElementById("couponApplyTarget");
+      ["FREE_DELIVERY", "BOTH"].forEach((value) => {
+        const option = targetEl?.querySelector(`option[value="${value}"]`);
+        if (option) { option.hidden = !isSuper; option.disabled = !isSuper; }
+      });
+      if (!isSuper && ["FREE_DELIVERY", "BOTH"].includes(targetEl?.value)) targetEl.value = "ITEMS";
+      const accessNote = document.getElementById("couponWaiverAccessNote");
+      if (accessNote) accessNote.classList.toggle("hidden", isSuper);
+      const target = targetEl?.value || "ITEMS";
       const typeEl = document.getElementById("couponType");
       const valEl = document.getElementById("couponValue");
       const maxEl = document.getElementById("couponMaxDiscount");
@@ -14893,10 +14905,15 @@
       const userLim = Number(document.getElementById("couponPerUserLimit")?.value || 0);
       const cats = Array.from(document.querySelectorAll(".cp-cat-cb:checked")).map((cb) => cb.value);
 
+      const deliveryWaiverText = "डिलीवरी शुल्क—दूरी-आधारित ईंधन/सर्ज सहित—माफ़ (अन्य लागू शुल्क अलग से)";
       let benefitTxt = "लागू शुल्क/टैक्स subtotal slab से तय होंगे";
-      if (target !== "FREE_DELIVERY") {
-        const discPart = type === "PERCENT" ? `${val}% छूट${maxD > 0 ? ` (अधिकतम ₹${maxD})` : ""}` : `₹${val} छूट`;
-        benefitTxt = target === "BOTH" ? `${discPart} (लागू शुल्क/टैक्स जारी)` : `${discPart} (केवल आइटम्स पर)`;
+      const discPart = type === "PERCENT" ? `${val}% छूट${maxD > 0 ? ` (अधिकतम ₹${maxD})` : ""}` : `₹${val} छूट`;
+      if (target === "FREE_DELIVERY") {
+        benefitTxt = deliveryWaiverText;
+      } else if (target === "BOTH") {
+        benefitTxt = `${discPart} + ${deliveryWaiverText}`;
+      } else {
+        benefitTxt = `${discPart} (केवल आइटम्स पर)`;
       }
       const minTxt = minOrd > 0 ? `₹${minOrd}+ ऑर्डर पर` : "किसी भी ऑर्डर पर";
       const catTxt = cats.length > 0 ? ` • केवल (${cats.join(", ")}) आइटम्स पर` : " • सभी आइटम्स पर";
@@ -14934,6 +14951,7 @@
     }
 
     function renderAdminCoupons() {
+      syncCouponBuilderUI();
       const list = document.getElementById("adminCouponsList");
       if (state.adminCoupons.length === 0) {
         list.innerHTML = `<div class="col-span-2 bg-white rounded-2xl p-6 text-center text-xs text-slate-400 border border-slate-200">${escapeHtml(
@@ -14945,6 +14963,8 @@
       list.innerHTML = state.adminCoupons
         .map((c) => {
           const desc = formatCouponBadgeText(c);
+          const isWaiverCoupon = isDeliveryWaiverCoupon(c);
+          const waiverReadOnly = isWaiverCoupon && state.adminRole !== "SUPER_ADMIN";
           const expMs = c.expiresAt ? new Date(c.expiresAt).getTime() : 0;
           const isExpired = Boolean(expMs && expMs <= nowServer);
           const isLimitFull = c.usageLimit > 0 && (c.usedCount || 0) >= c.usageLimit;
@@ -14977,6 +14997,7 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="font-extrabold text-orange-600 text-sm">${escapeHtml(c.code)}</span>
                 <span class="px-2 py-0.5 rounded bg-slate-100 text-xs font-bold">${escapeHtml(desc)}</span>
+                ${isWaiverCoupon ? `<span class="px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 text-[10px] font-black">👑 Super Admin</span>` : ""}
                 <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${
                   c.showOnStorefront !== false ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-500"
                 }">${c.showOnStorefront !== false ? "👁️ Public" : "🔒 Secret"}</span>
@@ -14991,12 +15012,12 @@
               <div class="text-[11px] text-slate-500">${escapeHtml(tags)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-edit-cp="${c._id}" title="Edit Coupon" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold">✏️</button>
-              <button type="button" data-toggle-cp-pub="${c._id}" data-pub="${c.showOnStorefront !== false ? "1" : "0"}" title="Toggle Public/Secret" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold">
-                ${c.showOnStorefront !== false ? "👁️" : "🔒"}
-              </button>
-              <input type="checkbox" data-toggle-cp="${c._id}" ${c.isActive ? "checked" : ""} title="Active / Paused" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-              <button type="button" data-del-cp="${c._id}" class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold">🗑️</button>
+              ${waiverReadOnly
+                ? `<span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-500 text-[10px] font-bold">केवल देखें</span>`
+                : `<button type="button" data-edit-cp="${c._id}" title="Edit Coupon" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold">✏️</button>
+                   <button type="button" data-toggle-cp-pub="${c._id}" data-pub="${c.showOnStorefront !== false ? "1" : "0"}" title="Toggle Public/Secret" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-bold">${c.showOnStorefront !== false ? "👁️" : "🔒"}</button>
+                   <input type="checkbox" data-toggle-cp="${c._id}" ${c.isActive ? "checked" : ""} title="Active / Paused" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
+                   <button type="button" data-del-cp="${c._id}" class="px-2 py-1 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-bold">🗑️</button>`}
             </div>
           </div>`;
         })
@@ -15007,6 +15028,10 @@
         btn.addEventListener("click", () => {
           const c = state.adminCoupons.find((x) => x._id === btn.dataset.editCp);
           if (!c) return;
+          if (state.adminRole !== "SUPER_ADMIN" && isDeliveryWaiverCoupon(c)) {
+            showToast("मुफ़्त डिलीवरी कूपन केवल Super Admin बदल सकते हैं।", true);
+            return;
+          }
           document.getElementById("editCouponId").value = c._id;
           document.getElementById("couponCode").value = c.code || "";
           const target =
@@ -15140,6 +15165,13 @@
       const editId = document.getElementById("editCouponId").value.trim();
       const applyTarget = document.getElementById("couponApplyTarget").value;
       const rawDiscountType = document.getElementById("couponType").value;
+      const isSuper = state.adminRole === "SUPER_ADMIN";
+      const editedCoupon = editId ? state.adminCoupons.find((coupon) => String(coupon._id) === editId) : null;
+      const requestsWaiver = ["FREE_DELIVERY", "BOTH"].includes(applyTarget) || rawDiscountType === "FREE_DELIVERY";
+      if (!isSuper && (requestsWaiver || isDeliveryWaiverCoupon(editedCoupon))) {
+        showToast("मुफ़्त डिलीवरी कूपन केवल Super Admin बदल सकते हैं।", true);
+        return;
+      }
       const discountType = applyTarget === "FREE_DELIVERY" ? "FREE_DELIVERY" : rawDiscountType;
       const rawDate = document.getElementById("couponExpiresAt").value;
       const rawTime = document.getElementById("couponExpiresTime")?.value || "";
@@ -20421,6 +20453,6 @@
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e021e3b991cbcd',t:'MTc5Nzk1MzA1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e021e3b991cbcd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
