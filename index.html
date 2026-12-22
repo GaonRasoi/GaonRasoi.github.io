@@ -11773,16 +11773,22 @@
         clearTimeout(coldTimer);
         coldHint.classList.add("hidden");
         const pinErrCatch = document.getElementById("custPinError");
-        if (err.code === "BILLING_CHANGED") {
-          // Refresh stale item/fee bands and replace the confusing server error with the current bill.
+        if (err.code === "BILLING_CHANGED" || err.code === "DISTANCE_QUOTE_CHANGED") {
+          // Refresh stale item/fee/distance data and replace the server error with the current bill.
+          const distanceQuoteChanged = err.code === "DISTANCE_QUOTE_CHANGED";
           state._bazaarEtag = "";
           state._storeEtag = "";
           await loadStoreData(0, true);
+          if (distanceQuoteChanged) restoreSelectedSavedGpsIfMissing();
           renderCheckoutDrawer();
           errBox.className = "rounded-xl bg-blue-50 border border-blue-200 p-3 text-xs sm:text-sm text-blue-800 font-semibold";
-          errBox.textContent = state.lang === "hi"
-            ? "दुकान की ताज़ा कीमतों से पूरा बिल अपडेट है। नीचे नया कुल देखकर ऑर्डर फिर दबाएँ।"
-            : "The bill below is refreshed with the shop’s latest prices. Review the new total and tap Order again.";
+          errBox.textContent = distanceQuoteChanged
+            ? (state.lang === "hi"
+              ? "नीचे दूरी/डिलीवरी शुल्क अपडेट किया गया है। नया कुल देखकर ऑर्डर फिर दबाएँ।"
+              : "The distance/delivery fee below has been refreshed. Review the new total and tap Order again.")
+            : (state.lang === "hi"
+              ? "दुकान की ताज़ा कीमतों से पूरा बिल अपडेट है। नीचे नया कुल देखकर ऑर्डर फिर दबाएँ।"
+              : "The bill below is refreshed with the shop’s latest prices. Review the new total and tap Order again.");
         } else if (err.code === "PIN_MISMATCH") {
           pinErrCatch.textContent = t("errPinMismatch");
           pinErrCatch.classList.remove("hidden");
