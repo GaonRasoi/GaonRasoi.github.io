@@ -3204,7 +3204,7 @@
         couponEndsIn: (timeStr) => `⏳ ${timeStr} में समाप्त`,
         couponExpiredToast: (code) => `⏳ कूपन ${code} का समय समाप्त हो गया।`,
         couponAppliedMsg: (code, disc) => `✅ कूपन ${code} लागू! ₹${disc} की बचत हुई।`,
-        couponBothAppliedMsg: (code, disc) => `✅ कूपन ${code} लागू! ₹${disc} आइटम छूट मिली; लागू बिल शुल्क लागू हैं।`,
+        couponBothAppliedMsg: (code, disc) => `🎉 कूपन ${code} लागू! ₹${disc} आइटम छूट + मुफ़्त डिलीवरी (अन्य लागू शुल्क अलग से)।`,
         couponFreeDelMsg: (code) => `🎉 कूपन ${code} लागू! डिलीवरी शुल्क माफ़ हो गया है (अन्य लागू शुल्क अलग से)।`,
         couponMinFail: (code, min) => `⚠️ कूपन ${code} के लिए न्यूनतम ₹${min} का ऑर्डर ज़रूरी है।`,
         couponCatFail: (code, cats) => `⚠️ कूपन ${code} केवल (${cats}) आइटम्स पर लागू है।`,
@@ -3606,7 +3606,7 @@
         couponEndsIn: (timeStr) => `⏳ Ends in ${timeStr}`,
         couponExpiredToast: (code) => `⏳ Coupon ${code} has expired.`,
         couponAppliedMsg: (code, disc) => `✅ Coupon ${code} applied! You save ₹${disc}.`,
-        couponBothAppliedMsg: (code, disc) => `✅ Coupon ${code} applied! ₹${disc} item discount; applicable bill charges are shown at checkout.`,
+        couponBothAppliedMsg: (code, disc) => `🎉 Coupon ${code} applied! ₹${disc} item discount + FREE DELIVERY (other applicable charges apply).`,
         couponFreeDelMsg: (code) => `🎉 Coupon ${code} applied! Delivery fee is waived (other applicable charges apply).`,
         couponMinFail: (code, min) => `⚠️ Min order ₹${min} required for coupon ${code}.`,
         couponCatFail: (code, cats) => `⚠️ Coupon ${code} is valid only on (${cats}) items.`,
@@ -5392,6 +5392,7 @@
                 discountAmount = Math.min(eligibleSubtotal, calc);
               }
               if (target === "BOTH" || cp.freeDeliveryIncluded) {
+                freeDeliveryWaived = true;
                 smallCartWaived = true; // legacy coupon flag; fee bands are recalculated separately
               }
             }
@@ -20453,6 +20454,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e021e3b991cbcd',t:'MTc5Nzk1MzA1NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e021e3b991cbcd',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e0303edb7f3b19',t:'MTc5Nzk1MzY0Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e0303edb7f3b19',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
