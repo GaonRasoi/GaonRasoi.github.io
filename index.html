@@ -1663,7 +1663,7 @@
                   <label for="ssMinOrder" class="block text-[10px] font-bold text-slate-500 mb-0.5">न्यूनतम ऑर्डर (₹; 0 = कोई न्यूनतम नहीं)</label>
                   <input id="ssMinOrder" type="number" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
-                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर global slabs की जगह इन्हीं flat fees का उपयोग होगा; Handling और Packaging ₹0 रहेंगे।</p></div>
+                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए अलग शुल्क तय करें (पूरी साइट के स्लैब नहीं लगेंगे)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर इस दुकान पर पूरी साइट के स्लैब और दूरी-शुल्क दोनों बंद हो जाएँगे; सिर्फ़ ऊपर की दो फ़ीस लगेंगी और Handling/Packaging ₹0 रहेंगे। ⚠️ यह सेटिंग दूरी-मोड चालू होने पर भी इसी दुकान पर हावी रहेगी।</p></div>
                 <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="ssDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-2.5 py-2 text-xs" /></label>
                 <div class="sm:col-span-3 rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
                   <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
@@ -1699,7 +1699,7 @@
           <section class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-3">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div><h3 class="text-sm font-black text-indigo-950">🧾 Subtotal billing rules</h3>
-                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; ऊपरी सीमा से बाहर checkout बंद रहेगा।</p></div>
+                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; अंतिम स्लैब के ऊपर के ऑर्डर पर भी अंतिम स्लैब की फ़ीस ही लागू रहेगी।</p></div>
                 <button id="billingAddBandBtn" type="button" class="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button>
               </div>
               <div id="billingBandsEditor" class="space-y-3"><p class="text-xs text-slate-500">स्लैब लोड हो रहे हैं…</p></div>
@@ -2105,7 +2105,7 @@
                 <label class="block text-[11px] font-bold text-slate-700 mb-1">2. यह कूपन किसके लिए है? *</label>
                 <select id="couponApplyTarget" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white font-bold text-slate-800">
                   <option value="ITEMS">🍔 केवल आइटम्स पर छूट (Items Only)</option>
-                  <option value="FREE_DELIVERY" disabled>🛵 डिलीवरी शुल्क माफ़ (नियत शुल्क लागू होने से उपलब्ध नहीं)</option>
+                  <option value="FREE_DELIVERY">🛵 मुफ़्त डिलीवरी (ग्राहक का डिलीवरी शुल्क ₹0 होगा)</option>
                   <option value="BOTH">🎁 आइटम्स छूट (लागू शुल्क अलग से)</option>
                 </select>
               </div>
@@ -2409,11 +2409,12 @@
         <input id="moAddress" type="text" required placeholder="पता / मोहल्ला *" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         <input id="moNote" type="text" placeholder="रसोई नोट (जैसे: कम मिर्च)" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
         <div class="grid grid-cols-2 gap-2.5">
-          <input id="moDelivery" type="text" value="" readonly aria-label="Billing band से गणना होगी" placeholder="कुल/छूट के बाद billing band से गणना" class="rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm" />
+          <input id="moDelivery" type="number" min="0" step="0.01" value="" aria-label="डिलीवरी शुल्क (खाली छोड़ें तो अपने-आप गणना होगी)" placeholder="डिलीवरी शुल्क ₹ (खाली = अपने-आप)" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
           <select id="moStatus" disabled aria-describedby="moStatusHelp" class="rounded-xl border border-slate-300 px-3 py-2 text-sm bg-slate-100 text-slate-700">
             <option value="Pending" selected>Pending (पहले समीक्षा करें)</option>
           </select>
         </div>
+        <p class="-mt-1 text-[11px] font-semibold text-slate-600">डिलीवरी शुल्क खाली छोड़ने पर billing slab से अपने-आप लगेगा। दूरी-मोड चालू हो तो ग्राहक की दूरी के हिसाब से वेब जैसा शुल्क यहाँ भरें (जैसे ₹10)।</p>
         <p id="moStatusHelp" class="-mt-1 text-[11px] font-semibold text-slate-600">फ़ोन / वॉक-इन ऑर्डर पहले Pending बनेगा। ऑर्डर सूची से Accept करने के बाद ही आगे बढ़ाएँ।</p>
         <div id="moPickItemsLbl" class="text-xs font-bold text-slate-600 pt-1">आइटम चुनें:</div>
         <div id="moItemsPicker" class="space-y-1.5 max-h-48 overflow-y-auto border border-slate-200 rounded-xl p-2 bg-slate-50"></div>
@@ -2635,7 +2636,7 @@
             <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="es" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की ±10m या बेहतर लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="es" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="esShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
             <p id="esShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">लाइव लोकेशन ±10m तक पहुँचने पर ही लॉक होगी। देर होने पर खुले आसमान के नीचे जाएँ।</p>
           </div>
-          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए flat customer billing इस्तेमाल करें</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">Global slabs हटेंगे; Handling/Packaging ₹0 होंगे।</p></div>
+          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान के लिए अलग शुल्क तय करें (पूरी साइट के स्लैब नहीं लगेंगे)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर इस दुकान पर ग्लोबल स्लैब और दूरी-शुल्क दोनों बंद हो जाएँगे; सिर्फ़ ऊपर की दो फ़ीस लगेंगी (Handling/Packaging ₹0)। ⚠️ दूरी-मोड पर भी यही लागू रहेगा।</p></div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ वॉलेट लिमिट (₹)</label>
             <input id="esWalletMinLimit" type="number" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
@@ -3340,7 +3341,7 @@
         moPhonePh: "मोबाइल (10 अंक) *",
         moAddrPh: "पता / मोहल्ला *",
         moNotePh: "रसोई नोट (जैसे: कम मिर्च)",
-        moDelPh: "Billing band से शुल्क गणना होंगे",
+        moDelPh: "डिलीवरी शुल्क ₹ (खाली = अपने-आप)",
         moPickItems: "आइटम चुनें:",
         moSaveBtn: "✅ ऑर्डर सेव करें",
         noOrders: "कोई ऑर्डर नहीं मिला।",
@@ -3742,7 +3743,7 @@
         moPhonePh: "Mobile (10 digits) *",
         moAddrPh: "Address / Mohalla *",
         moNotePh: "Kitchen note (e.g. less spicy)",
-        moDelPh: "Fees calculated from billing band",
+        moDelPh: "Delivery ₹ (blank = auto)",
         moPickItems: "Select Items:",
         moSaveBtn: "✅ Save Order",
         noOrders: "No orders found.",
@@ -5194,7 +5195,7 @@
     const UI_BILL_FEE_KEYS = ['handling','packaging','platform','deliveryPartner'];
     const UI_BILL_LABELS = {
       handling: ['हैंडलिंग शुल्क','Handling fee'], packaging: ['पैकेजिंग शुल्क','Packaging fee'],
-      platform: ['प्लेटफ़ॉर्म शुल्क','Platform fee'], deliveryPartner: ['डिलीवरी-पार्टनर शुल्क','Delivery-partner fee'], gst: ['GST','GST']
+      platform: ['प्लेटफ़ॉर्म शुल्क','Platform fee'], deliveryPartner: ['डिलीवरी शुल्क','Delivery fee'], gst: ['GST','GST']
     };
     function getOrderFeeRows(ord, isHi = true) {
       if (Array.isArray(ord?.feeBreakdown) && ord.feeBreakdown.length) {
@@ -5212,11 +5213,34 @@
       return legacy.filter(([,amount])=>Number(amount||0)>0).map(([key,amount])=>({label:(UI_BILL_LABELS[key]||[key,key])[isHi?0:1],amount:Number(amount)}));
     }
 
+    // Mirror of server recomputeGstOnFeeChange: after platform/delivery fees change (distance
+    // mode or free-delivery waiver), recompute the GST row and return the new total.
+    function recomputeBillGst(feeBreakdown, total, deltas) {
+      const gstRow = (feeBreakdown || []).find((f) => f && f.key === 'gst');
+      if (!gstRow) return total;
+      const rate = Number(gstRow.rate ?? gstRow.value);
+      if (!(rate > 0)) return total;
+      const bases = Array.isArray(gstRow.taxableBases) ? gstRow.taxableBases : [];
+      let taxable = Number(gstRow.taxableAmount || 0);
+      for (const key of Object.keys(deltas || {})) {
+        if (bases.includes(key)) taxable += Number(deltas[key] || 0);
+      }
+      taxable = Math.max(0, Math.round((taxable + Number.EPSILON) * 100) / 100);
+      const newGst = Math.round((taxable * rate / 100 + Number.EPSILON) * 100) / 100;
+      const nextTotal = Math.round((Number(total || 0) - Number(gstRow.amount || 0) + newGst + Number.EPSILON) * 100) / 100;
+      gstRow.amount = newGst;
+      gstRow.taxableAmount = taxable;
+      return nextTotal;
+    }
+
     function calculateConfiguredBill(subtotal, discountAmount, bands) {
       const netItems = Math.max(0, Math.round((Number(subtotal) - Number(discountAmount || 0)) * 100) / 100);
-      const band = (Array.isArray(bands) ? bands : []).find(b => netItems >= Number(b.minSubtotal) && netItems <= Number(b.maxSubtotal));
+      const band = (Array.isArray(bands) ? bands : []).find(b => netItems >= Number(b.minSubtotal) && netItems <= Number(b.maxSubtotal))
+        || ((Array.isArray(bands) && bands.length) && netItems > Number(bands[bands.length - 1].maxSubtotal) ? bands[bands.length - 1] : null)
+        || (!Number.isInteger(netItems) ? [...(bands || [])].reverse().find((b) => netItems > Number(b.maxSubtotal)) : null);
       // No configured bands means no extra fees are currently set: show the item
-      // subtotal as the payable total instead of blocking checkout.
+      // subtotal as the payable total instead of blocking checkout. Above the last
+      // band's ceiling the last band keeps applying (same fallback as the server).
       if (!band && (bands || []).length) return { error: `इस छूट-बाद कुल ₹${netItems} के लिए कोई billing slab नहीं है।` };
       const amounts = { handling:0, packaging:0, platform:0, deliveryPartner:0, gst:0 }, detail=[];
       for (const key of UI_BILL_FEE_KEYS) {
@@ -5235,6 +5259,11 @@
     }
 
     function getClientDistanceDeliveryQuote(shopMeta, customerGps, config, subtotal) {
+      // Shop-level flat billing wins over distance slabs (mirrors server order create).
+      if (shopMeta?.useCustomCustomerBilling === true ||
+          (Array.isArray(shopMeta?.billingBands) && shopMeta.billingBands.some((b) => b && b.id === 'custom-flat'))) {
+        return { active: false };
+      }
       const slabs = Array.isArray(config?.distanceSlabs) ? config.distanceSlabs : [];
       const roadFactor = Number(config?.roadFactor);
       const ordered = slabs.filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount','riderPayout'].every(k => Number.isFinite(Number(row[k]))))
@@ -5327,6 +5356,7 @@
       let discountAmount = 0;
       let couponWarning = "";
       let smallCartWaived = false;
+      let freeDeliveryWaive = false;
       if (state.appliedCoupon && totalItems > 0) {
         const cp = state.appliedCoupon;
         if ((state.bazaarMode && (!activeCartShopId || String(cp.shopId || "") !== activeCartShopId)) || (cp.shopId && activeCartShopId && String(cp.shopId) !== activeCartShopId)) {
@@ -5354,6 +5384,7 @@
               (cp.discountType === "FREE_DELIVERY" ? "FREE_DELIVERY" : cp.freeDeliveryIncluded ? "BOTH" : "ITEMS");
             if (target === "FREE_DELIVERY" || cp.discountType === "FREE_DELIVERY") {
               smallCartWaived = true; // legacy coupon flag; fee bands are recalculated separately
+              freeDeliveryWaive = true; // delivery-side charges are waived after fee resolution
             } else {
               if (cp.discountType === "FLAT") {
                 discountAmount = Math.min(eligibleSubtotal, Math.round(cp.discountValue ?? cp.discountAmount ?? 0));
@@ -5364,6 +5395,7 @@
               }
               if (target === "BOTH" || cp.freeDeliveryIncluded) {
                 smallCartWaived = true; // legacy coupon flag; fee bands are recalculated separately
+                freeDeliveryWaive = true; // BOTH also waives delivery-side charges
               }
             }
           }
@@ -5396,18 +5428,28 @@
       let baseDeliveryCharge = amounts.deliveryPartner;
       let billingError = bill.error || '';
       const distanceConfig = { ...(state.brand || {}), ...(activeSettings || {}), ...(cartShopMeta || {}) };
-      const distanceQuote = totalItems > 0 ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
+      // Per-shop flat billing ('custom-flat' band) is an explicit override: distance slabs do
+      // not apply to this shop even when the global distance mode is on (mirrors the server).
+      const hasFlatOverride = (activeBillingBands || []).some((b) => b && b.id === 'custom-flat');
+      const distanceQuote = (totalItems > 0 && !hasFlatOverride) ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
       let distanceQuotePayload = null;
       let total = totalItems > 0 ? (bill.error ? Math.max(0, subtotal - discountAmount) : bill.total) : 0;
       if (distanceQuote.active) {
-        if (distanceQuote.error) billingError = distanceQuote.error;
-        else {
+        // Distance mode: band delivery/platform fees never apply — strip them even when the
+        // quote errors, so checkout never shows a stale "₹25/₹35" row next to a real ₹10 fee.
+        feeBreakdown = feeBreakdown.filter(f => !['platform','deliveryPartner','fuelSurcharge','surgeAmount'].includes(f.key));
+        if (distanceQuote.error) {
+          billingError = distanceQuote.error;
+          customerPlatformFee = customerPlatformFeeMrp = 0;
+          baseDeliveryCharge = 0;
+          deliveryCharge = 0;
+          feeBreakdown = feeBreakdown.filter(f => f.key !== 'gst');
+        } else {
           billingError = '';
           distanceQuotePayload = { distanceKm: distanceQuote.distanceKm, customerDeliveryFee: distanceQuote.customerDeliveryFee, platformFee: distanceQuote.platformFee, fuelSurcharge: distanceQuote.fuelSurcharge, surgeAmount: distanceQuote.surgeAmount, riderPayout: distanceQuote.riderPayout };
           customerPlatformFee = customerPlatformFeeMrp = distanceQuote.platformFee;
           baseDeliveryCharge = distanceQuote.customerDeliveryFee;
           deliveryCharge = distanceQuote.deliveryCharge;
-          feeBreakdown = feeBreakdown.filter(f => !['platform','deliveryPartner','fuelSurcharge','surgeAmount'].includes(f.key));
           feeBreakdown.push({key:'platform',amount:distanceQuote.platformFee,labelHi:'प्लेटफ़ॉर्म शुल्क',labelEn:'Platform fee'});
           feeBreakdown.push({key:'deliveryPartner',amount:distanceQuote.customerDeliveryFee,labelHi:'डिलीवरी शुल्क',labelEn:'Delivery fee'});
           if (distanceQuote.fuelSurcharge > 0) feeBreakdown.push({key:'fuelSurcharge',amount:distanceQuote.fuelSurcharge,labelHi:'ईंधन सरचार्ज',labelEn:'Fuel surcharge'});
@@ -5415,10 +5457,31 @@
           const netItems = Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100);
           const gstAmount = Number(amounts.gst || 0);
           total = Math.round((netItems + Number(packagingCharge || 0) + Number(handlingFee || 0) + gstAmount + Number(distanceQuote.platformFee || 0) + Number(distanceQuote.deliveryCharge || 0)) * 100) / 100;
+          // GST was computed on band fees — recompute on the actual distance fees (server mirror).
+          total = recomputeBillGst(feeBreakdown, total, {
+            platform: Number(distanceQuote.platformFee || 0) - Number(amounts.platform || 0),
+            deliveryPartner: Number(distanceQuote.deliveryCharge || 0) - Number(amounts.deliveryPartner || 0),
+          });
+        }
+      }
+      // FREE_DELIVERY / BOTH coupon: waive every delivery-side charge after all fee resolution
+      // (mirrors server applyFreeDeliveryWaiver; the platform fee is never waived).
+      let deliverySavings = 0;
+      if (freeDeliveryWaive && totalItems > 0 && !billingError) {
+        const waived = Math.round((Number(deliveryCharge || 0) + Number.EPSILON) * 100) / 100;
+        if (waived > 0) {
+          deliverySavings = waived;
+          baseDeliveryCharge = Math.max(Number(baseDeliveryCharge || 0), waived);
+          deliveryCharge = 0;
+          total = Math.round((Math.max(0, Number(total || 0) - waived) + Number.EPSILON) * 100) / 100;
+          const dRow = feeBreakdown.find(f => f && f.key === 'deliveryPartner');
+          if (dRow) { dRow.amount = 0; dRow.labelHi = 'डिलीवरी शुल्क (मुफ़्त — कूपन)'; dRow.labelEn = 'Delivery fee (free — coupon)'; }
+          const fRow = feeBreakdown.find(f => f && f.key === 'fuelSurcharge'); if (fRow) fRow.amount = 0;
+          const sRow = feeBreakdown.find(f => f && f.key === 'surgeAmount'); if (sRow) sRow.amount = 0;
+          total = recomputeBillGst(feeBreakdown, total, { deliveryPartner: -waived });
         }
       }
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
-      const deliverySavings = 0;
       const platformSavings = 0;
       const handlingSavings = 0;
       const totalSavings = mrpSavings + discountAmount + deliverySavings + platformSavings;
@@ -8438,7 +8501,17 @@
         }
       }
 
-      document.getElementById("pdDeliveryNote").textContent = t("pdDeliveryNote");
+      const pdNoteEl = document.getElementById("pdDeliveryNote");
+      if (pdNoteEl) {
+        // Show the real configured delivery range instead of a fixed "1–2 किमी" claim.
+        const slabs = Array.isArray(state.brand?.distanceSlabs) ? state.brand.distanceSlabs : [];
+        const maxKm = slabs.reduce((mx, s) => Math.max(mx, Number(s?.maxKm) || 0), 0);
+        if (state.brand?.distanceDeliveryEnabled === true && maxKm > 0) {
+          pdNoteEl.textContent = state.lang === "hi" ? `${maxKm} किमी तक डिलीवरी` : `Delivery up to ${maxKm} km`;
+        } else {
+          pdNoteEl.textContent = t("pdDeliveryNote");
+        }
+      }
       document.getElementById("pdCodNote").textContent = t("pdCodNote");
       document.getElementById("pdPriceVal").textContent = `₹${effPrice}`;
 
@@ -10260,6 +10333,9 @@
             subtotal,
             phone: cleanPhone,
             items: itemsPayload,
+            customerGps: state.gps && Number.isFinite(Number(state.gps.lat)) && Number.isFinite(Number(state.gps.lng))
+              ? { lat: Number(state.gps.lat), lng: Number(state.gps.lng) }
+              : null,
           }),
         });
         state.appliedCoupon = res;
@@ -11825,7 +11901,9 @@
             body: JSON.stringify({ password: pwd }),
           });
           state.adminRole = "SUPER_ADMIN";
-          state.adminScopedShopId = state.settings.shopId || state.adminScopedShopId || "";
+          // Prefer the shop this admin last worked on; never silently adopt whatever shop the
+          // storefront happens to show (the old default could land on an unrelated isDefault shop).
+          state.adminScopedShopId = state.adminScopedShopId || (() => { try { return localStorage.getItem("gr_sb_saved_shop_id") || ""; } catch (_) { return ""; } })() || state.settings.shopId || "";
           state.activeAdminTab = "orders";
         }
         state.adminToken = res.token;
@@ -20364,6 +20442,7 @@
   });
 })();
 </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
