@@ -1150,6 +1150,11 @@
 
           <div id="checkoutErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs sm:text-sm text-red-700 font-semibold"></div>
 
+          <div id="checkoutCtaTotalBar" class="flex items-center justify-between rounded-2xl bg-orange-50 border-2 border-orange-200 px-4 py-2.5">
+            <span class="text-[13px] font-extrabold text-orange-900">🧾 कुल देय राशि (सभी लागू शुल्क सहित)</span>
+            <span id="checkoutCtaTotalVal" class="text-lg font-black text-orange-700">₹—</span>
+          </div>
+
           <button id="placeOrderBtn" type="submit" class="w-full py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-lg shadow-orange-200 transition flex items-center justify-center gap-2">
             <span id="placeOrderBtnText">ऑर्डर कन्फर्म करें (COD)</span>
           </button>
@@ -5110,6 +5115,33 @@
       return sum;
     }
 
+    // बिल फ़ाइनल है या नहीं — यही तय करता है कि नीचे ऑर्डर-बटन आए या 'पूरा बिल देखें'।
+    // दूरी-दुकान: लोकेशन/कोटेशन के बिना बिल अधूरा → ऑर्डर बंद। फ़्लैट दुकान: शुल्क पहले से ज्ञात → बिल पक्का।
+    function resolveCheckoutGate(input) {
+      const needsLocationForBill = Boolean(input?.usesDistanceBilling && !input?.quoteActive);
+      const billFinal = Boolean(
+        input?.totalItems > 0 &&
+        !input?.billingError &&
+        input?.isLiveServerSynced === true &&
+        (input?.usesDistanceBilling ? input?.quoteOk === true : true)
+      );
+      return { billFinal, needsLocationForBill };
+    }
+
+    // 'पूरा बिल देखें' बटन का काम: ऑर्डर नहीं — लोकेशन/बिल तक ले जाना।
+    function focusCheckoutIncompleteBill(summary) {
+      const isHi = state.lang === 'hi';
+      if (summary?.needsLocationForBill) {
+        const btn = document.getElementById('shareGpsBtn');
+        (btn || document.getElementById('billDetailsHeaderText'))?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(isHi ? '📍 पहले अपनी लोकेशन लगाएँ — फिर डिलीवरी शुल्क सहित पूरा बिल दिखेगा।' : '📍 Set your location first — the full bill with delivery fee will appear.');
+        if (btn) setTimeout(() => { try { btn.click(); } catch (_) {} }, 400);
+      } else {
+        document.getElementById('billDetailsHeaderText')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        showToast(isHi ? '🧾 पहले पूरा बिल देखें — लागू शुल्क दिखने के बाद ही ऑर्डर होगा।' : '🧾 Review the full bill first — ordering unlocks once every fee is shown.');
+      }
+    }
+
     function getShopMetaForCart(shopId) {
       const sid = String(shopId || "");
       if (!sid) return null;
@@ -5281,13 +5313,12 @@
       if (packagingCharge > 0) feeBreakdown.push({ key: 'packaging', amount: packagingCharge, labelHi: 'पैकिंग शुल्क', labelEn: 'Packaging charge' });
       if (handlingFee > 0) feeBreakdown.push({ key: 'handling', amount: handlingFee, labelHi: 'हैंडलिंग शुल्क', labelEn: 'Handling fee' });
       if (smallCartFee > 0) feeBreakdown.push({ key: 'smallCartFee', amount: smallCartFee, labelHi: 'छोटा ऑर्डर शुल्क', labelEn: 'Small cart fee' });
-      if (deliveryCharge > 0 || baseDeliveryCharge > 0 || freeDeliveryApplied) {
-        feeBreakdown.push({
-          key: 'deliveryPartner', amount: deliveryCharge,
-          labelHi: freeDeliveryApplied ? `डिलीवरी शुल्क (मुफ़्त — ₹${Math.round(freeAbove)}+ ऑर्डर)` : 'डिलीवरी शुल्क',
-          labelEn: freeDeliveryApplied ? `Delivery fee (free — order above ₹${Math.round(freeAbove)})` : 'Delivery fee',
-        });
-      }
+      // डिलीवरी की लाइन कभी छिपती नहीं — ₹0 हो तो 'मुफ़्त' लिखकर दिखे (Zomato/Swiggy जैसा)।
+      feeBreakdown.push({
+        key: 'deliveryPartner', amount: deliveryCharge,
+        labelHi: freeDeliveryApplied ? `डिलीवरी शुल्क (मुफ़्त — ₹${Math.round(freeAbove)}+ ऑर्डर)` : (deliveryCharge > 0 ? 'डिलीवरी शुल्क' : 'डिलीवरी शुल्क (मुफ़्त)'),
+        labelEn: freeDeliveryApplied ? `Delivery fee (free — order above ₹${Math.round(freeAbove)})` : (deliveryCharge > 0 ? 'Delivery fee' : 'Delivery fee (free)'),
+      });
       if (surgeAmount > 0) feeBreakdown.push({ key: 'surgeAmount', amount: surgeAmount, labelHi: 'बारिश/भीड़ शुल्क', labelEn: 'Rain/surge fee' });
       if (customerPlatformFee > 0) feeBreakdown.push({ key: 'platform', amount: customerPlatformFee, labelHi: 'प्लेटफ़ॉर्म शुल्क', labelEn: 'Platform fee' });
       if (gstAmount > 0) feeBreakdown.push({ key: 'gst', amount: gstAmount, labelHi: 'जीएसटी (5% + 18%)', labelEn: 'GST (5% + 18%)' });
@@ -5453,13 +5484,22 @@
 
       const activeSettings = state.settings || {};
       // ===== नई बिलिंग (v2) — Zomato/Swiggy/Blinkit मॉडल, सर्वर का सटीक जुड़वां =====
+      // फ़्लैट-डिलीवरी मोड वाली दुकान पर दूरी-स्लैब नहीं (सर्वर जैसा)।
+      const hasFlatOverride = cartShopMeta?.useCustomCustomerBilling === true || activeSettings.useCustomCustomerBilling === true;
+      // पुराना/आधा-डिप्लॉय सर्वर कुंजी न भेजे तो भी शुल्क छिपे नहीं: दुकान का custom शुल्क → ग्लोबल डिफ़ॉल्ट।
+      const flatDeliveryFallback = Number(cartShopMeta?.customDeliveryFee || activeSettings.customDeliveryFee || 0) > 0
+        ? Number(cartShopMeta?.customDeliveryFee || activeSettings.customDeliveryFee)
+        : Number(activeSettings.defaultFlatDeliveryFee ?? state.brand?.defaultFlatDeliveryFee ?? 25);
+      const flatPlatformFallback = Number(cartShopMeta?.customPlatformFee || activeSettings.customPlatformFee || 0) > 0
+        ? Number(cartShopMeta?.customPlatformFee || activeSettings.customPlatformFee)
+        : Number(activeSettings.platformFee ?? state.brand?.platformFee ?? 5);
       const activeBillingCfg = {
-        platformFee: Number(cartShopMeta?.platformFee ?? activeSettings.platformFee ?? state.brand?.platformFee ?? 5),
+        platformFee: Number(cartShopMeta?.platformFee ?? activeSettings.platformFee ?? (hasFlatOverride ? flatPlatformFallback : state.brand?.platformFee ?? 5)),
         gstEnabled: cartShopMeta?.gstEnabled ?? activeSettings.gstEnabled ?? state.brand?.gstEnabled ?? false,
         smallCartFee: Number(cartShopMeta?.smallCartFee ?? activeSettings.smallCartFee ?? state.brand?.smallCartFee ?? 0),
         smallCartThreshold: Number(cartShopMeta?.smallCartThreshold ?? activeSettings.smallCartThreshold ?? state.brand?.smallCartThreshold ?? 0),
         freeDeliveryAbove: Number(cartShopMeta?.freeDeliveryAbove ?? activeSettings.freeDeliveryAbove ?? 0),
-        deliveryCharge: Number(cartShopMeta?.deliveryCharge ?? activeSettings.deliveryCharge ?? 0),
+        deliveryCharge: Number(cartShopMeta?.deliveryCharge ?? activeSettings.deliveryCharge ?? (hasFlatOverride ? flatDeliveryFallback : state.brand?.defaultFlatDeliveryFee ?? 25)),
         packagingCharge: Number(cartShopMeta?.packagingCharge ?? activeSettings.packagingCharge ?? 0),
         handlingFee: Number(cartShopMeta?.handlingFee ?? activeSettings.handlingFee ?? 0),
         rainNightSurgeEnabled: cartShopMeta?.rainNightSurgeEnabled ?? activeSettings.rainNightSurgeEnabled ?? state.brand?.rainNightSurgeEnabled ?? false,
@@ -5480,8 +5520,6 @@
       let baseDeliveryCharge = bill.baseDeliveryCharge;
       let billingError = '';
       const distanceConfig = { ...(state.brand || {}), ...(activeSettings || {}), ...(cartShopMeta || {}) };
-      // फ़्लैट-डिलीवरी मोड वाली दुकान पर दूरी-स्लैब नहीं (सर्वर जैसा)।
-      const hasFlatOverride = cartShopMeta?.useCustomCustomerBilling === true || activeSettings.useCustomCustomerBilling === true;
       const distanceQuote = (totalItems > 0 && !hasFlatOverride) ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
       let distanceQuotePayload = null;
       let total = totalItems > 0 ? bill.totalAmount : 0;
@@ -5517,6 +5555,15 @@
       const platformSavings = 0;
       const handlingSavings = 0;
       const totalSavings = mrpSavings + discountAmount + deliverySavings + platformSavings;
+      // बिल पक्का है या नहीं — दूरी-दुकान में लोकेशन से पहले ऑर्डर-बटन नहीं (गेट)।
+      const usesDistanceBilling = Boolean(totalItems > 0 && distanceConfig.distanceDeliveryEnabled === true && !hasFlatOverride);
+      const gate = resolveCheckoutGate({
+        totalItems, billingError,
+        usesDistanceBilling,
+        quoteActive: Boolean(distanceQuote.active),
+        quoteOk: Boolean(distanceQuote.active && !distanceQuote.error),
+        isLiveServerSynced: state.isLiveServerSynced === true,
+      });
       return {
         totalItems,
         subtotal,
@@ -5536,6 +5583,8 @@
         totalSavings,
         total,
         billingError,
+        billFinal: gate.billFinal,
+        needsLocationForBill: gate.needsLocationForBill,
         distanceKm: distanceQuote.active ? distanceQuote.distanceKm : null, fuelSurcharge: 0, surgeAmount: Number(bill.surgeAmount || 0), riderPayout: distanceQuotePayload?.riderPayout ?? null, distanceQuote: distanceQuotePayload,
         feeBreakdown,
         detailedItems,
@@ -9899,6 +9948,7 @@
         baseDeliveryCharge,
         freeDeliveryAbove,
         billingError,
+        billFinal, needsLocationForBill,
         distanceKm, fuelSurcharge, surgeAmount, riderPayout, distanceQuote,
         feeBreakdown,
         totalSavings,
@@ -10160,19 +10210,42 @@
         minWarn.classList.remove("hidden");
         submitBtn.disabled = true;
         submitBtnText.textContent = state.lang === "hi" ? "अभी ऑर्डर नहीं हो सकता" : "Ordering unavailable";
+      } else if (!billFinal) {
+        // बिल अधूरा (लोकेशन/शुल्क बाकी) — ऑर्डर-बटन की जगह 'पूरा बिल देखें'।
+        minWarn.textContent = needsLocationForBill
+          ? (state.lang === "hi"
+            ? "📍 यह दुकान दूरी के हिसाब से डिलीवरी शुल्क लेती है। नीचे '📍 अपनी सही लोकेशन ऑटो-पकड़ें' दबाएँ — डिलीवरी शुल्क सहित पूरा बिल दिखेगा, फिर ऑर्डर बटन आएगा।"
+            : "📍 This shop prices delivery by distance. Tap 'Auto-capture location' below — the full bill with delivery fee appears first, then the order button.")
+          : (state.lang === "hi"
+            ? "🧾 बिल अभी पूरा नहीं है। नीचे पूरा बिल देखें — सभी लागू शुल्क दिखने के बाद ही ऑर्डर बटन आएगा।"
+            : "🧾 The bill isn't complete yet. Review the full bill below — the order button appears once every fee is shown.");
+        minWarn.classList.remove("hidden");
+        submitBtn.disabled = false;
+        submitBtnText.textContent = needsLocationForBill
+          ? (state.lang === "hi" ? "📍 पहले लोकेशन लगाएँ — पूरा बिल देखें" : "📍 Set location first — view full bill")
+          : (state.lang === "hi" ? "🧾 पूरा बिल देखें" : "🧾 View full bill");
       } else {
         minWarn.classList.add("hidden");
         const hasValid5to10mGps = hasValidCheckoutGps();
+        const totalLabel = `₹${Number(total || 0).toFixed(Number(total) % 1 ? 2 : 0)}`;
         submitBtn.disabled = false;
         if (!getCustomerSessionToken()) {
-          submitBtnText.textContent = t("loginToOrder");
+          submitBtnText.textContent = `${t("loginToOrder")} • ${totalLabel}`;
         } else {
-          submitBtnText.textContent = hasValid5to10mGps
+          submitBtnText.textContent = (hasValid5to10mGps
             ? t("placeOrderBtn")
             : state.lang === "hi"
             ? "📍 5–10m GPS लॉक करें व ऑर्डर लगाएँ (COD)"
-            : "📍 Lock 5–10m GPS & Place Order (COD)";
+            : "📍 Lock 5–10m GPS & Place Order (COD)") + ` • ${totalLabel}`;
         }
+      }
+      // ऑर्डर बटन के ठीक ऊपर कुल देय — जो बटन पर भी लिखा है।
+      const ctaTotalVal = document.getElementById("checkoutCtaTotalVal");
+      if (ctaTotalVal) {
+        const fmtTotal = `₹${Number(total || 0).toFixed(Number(total) % 1 ? 2 : 0)}`;
+        ctaTotalVal.textContent = billingError
+          ? "—"
+          : (billFinal ? fmtTotal : (needsLocationForBill ? `${fmtTotal} + डिलीवरी बाकी` : `${fmtTotal} + बाकी शुल्क`));
       }
     }
 
@@ -11538,6 +11611,9 @@
 
     document.getElementById("checkoutForm").addEventListener("submit", async (e) => {
       e.preventDefault();
+      // बिल अधूरा हो तो ऑर्डर नहीं — 'पूरा बिल देखें' का काम (लोकेशन/बिल तक ले जाना)।
+      const gateSummary = getCartSummary();
+      if (gateSummary.totalItems > 0 && !gateSummary.billFinal) { focusCheckoutIncompleteBill(gateSummary); return; }
       if (!getCustomerSessionToken()) { showCustomerAuthModal(true); return; }
       try {
         await refreshCustomerSession();
