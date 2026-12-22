@@ -47,6 +47,20 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Color fallbacks for shop-rule panels/buttons when the static Tailwind build is stale. */
+    .bg-sky-50 { background-color: #f0f9ff; }
+    .bg-sky-700 { background-color: #0369a1; }
+    .border-sky-200 { border-color: #bae6fd; }
+    .text-sky-950 { color: #082f49; }
+    .bg-violet-50 { background-color: #f5f3ff; }
+    .bg-violet-100 { background-color: #ede9fe; }
+    .bg-violet-700 { background-color: #6d28d9; }
+    .border-violet-200 { border-color: #ddd6fe; }
+    .text-violet-800 { color: #5b21b6; }
+    .text-violet-900 { color: #4c1d95; }
+    .text-violet-950 { color: #2e1065; }
+    html[data-theme="dark"] [data-shop-add-distance],
+    html[data-theme="dark"] [data-shop-add-billing] { color: #ffffff !important; }
     /* Explicit stacking order: do not depend on optional Tailwind z-[...] utilities compiling. */
     #mapPinModal { z-index: 55 !important; }
     #marketplaceModal { z-index: 65 !important; }
@@ -1678,7 +1692,7 @@
                     </div>
                     <div class="flex flex-wrap items-end gap-2"><label class="flex items-center gap-1 text-[10px] font-bold"><input id="ssDistanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain/Night surcharge चालू</label><label class="text-[10px] font-bold">सरचार्ज ₹<input id="ssDistanceRainNightAmount" type="number" min="0" step="1" class="mt-1 w-28 rounded-lg border px-2 py-1.5"/></label></div>
                     <p id="ssCustomDistanceGpsWarning" class="hidden rounded-lg border border-rose-300 bg-rose-50 p-2 text-[10px] font-bold text-rose-800">दूरी डिलीवरी चलाने के लिए दुकान की latitude और longitude लोकेशन सेट करें।</p>
-                    <div class="flex items-center justify-between gap-2"><b class="text-[10px]">दूरी स्लैब</b><button type="button" data-shop-add-distance="ss" class="rounded-lg bg-sky-700 px-2.5 py-1.5 text-[10px] font-bold text-white">＋ स्लैब</button></div>
+                    <div class="flex items-center justify-between gap-2"><b class="text-[10px]">दूरी स्लैब</b><button type="button" data-shop-add-distance="ss" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#0369a1;color:#ffffff;">＋ दुकान-दूरी स्लैब जोड़ें</button></div>
                     <div id="ssCustomDistanceSlabs" class="space-y-2"></div>
                   </div>
                 </section>
@@ -1686,7 +1700,7 @@
                   <label class="flex items-center gap-2 text-xs font-extrabold text-violet-950"><input id="ssUseCustomBillingBands" type="checkbox" class="accent-violet-700"/> इस दुकान के लिए अलग बिलिंग नियम (स्लैब) लागू करें</label>
                   <p id="ssCustomBillingGlobalNote" class="text-[10px] text-slate-600">ग्लोबल बिलिंग नियम लागू होंगे (जब तक फ़्लैट फ़ीस चालू न हो)।</p>
                   <p id="ssCustomBillingFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">फ़्लैट बिलिंग चालू है; वही प्राथमिकता पाएगी। यह स्लैब संपादक सहेजा रहेगा लेकिन लागू नहीं होगा।</p>
-                  <div id="ssCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="ss" class="rounded-lg bg-violet-700 px-2.5 py-1.5 text-[10px] font-bold text-white">＋ बिलिंग स्लैब</button></div><div id="ssCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST केवल global toggle और global GST सेटिंग से नियंत्रित है; यहाँ GST दर नहीं है।</p></div>
+                  <div id="ssCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="ss" class="rounded-lg bg-violet-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#6d28d9;color:#ffffff;">＋ कस्टम बिलिंग स्लैब जोड़ें</button></div><div id="ssCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST केवल global toggle और global GST सेटिंग से नियंत्रित है; यहाँ GST दर नहीं है।</p></div>
                 </section>
                 <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="ssDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-2.5 py-2 text-xs" /></label>
                 <div class="sm:col-span-3 rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
@@ -2679,7 +2693,7 @@
                     </div>
                     <div class="flex flex-wrap items-end gap-2"><label class="flex items-center gap-1 text-[10px] font-bold"><input id="esDistanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain/Night surcharge चालू</label><label class="text-[10px] font-bold">सरचार्ज ₹<input id="esDistanceRainNightAmount" type="number" min="0" step="1" class="mt-1 w-28 rounded-lg border px-2 py-1.5"/></label></div>
                     <p id="esCustomDistanceGpsWarning" class="hidden rounded-lg border border-rose-300 bg-rose-50 p-2 text-[10px] font-bold text-rose-800">दूरी डिलीवरी चलाने के लिए दुकान की latitude और longitude लोकेशन सेट करें।</p>
-                    <div class="flex items-center justify-between gap-2"><b class="text-[10px]">दूरी स्लैब</b><button type="button" data-shop-add-distance="es" class="rounded-lg bg-sky-700 px-2.5 py-1.5 text-[10px] font-bold text-white">＋ स्लैब</button></div>
+                    <div class="flex items-center justify-between gap-2"><b class="text-[10px]">दूरी स्लैब</b><button type="button" data-shop-add-distance="es" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#0369a1;color:#ffffff;">＋ दुकान-दूरी स्लैब जोड़ें</button></div>
                     <div id="esCustomDistanceSlabs" class="space-y-2"></div>
                   </div>
                 </section>
@@ -2687,7 +2701,7 @@
                   <label class="flex items-center gap-2 text-xs font-extrabold text-violet-950"><input id="esUseCustomBillingBands" type="checkbox" class="accent-violet-700"/> इस दुकान के लिए अलग बिलिंग नियम (स्लैब) लागू करें</label>
                   <p id="esCustomBillingGlobalNote" class="text-[10px] text-slate-600">ग्लोबल बिलिंग नियम लागू होंगे (जब तक फ़्लैट फ़ीस चालू न हो)।</p>
                   <p id="esCustomBillingFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">फ़्लैट बिलिंग चालू है; वही प्राथमिकता पाएगी। यह स्लैब संपादक सहेजा रहेगा लेकिन लागू नहीं होगा।</p>
-                  <div id="esCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="es" class="rounded-lg bg-violet-700 px-2.5 py-1.5 text-[10px] font-bold text-white">＋ बिलिंग स्लैब</button></div><div id="esCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST केवल global toggle और global GST सेटिंग से नियंत्रित है; यहाँ GST दर नहीं है।</p></div>
+                  <div id="esCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="es" class="rounded-lg bg-violet-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#6d28d9;color:#ffffff;">＋ कस्टम बिलिंग स्लैब जोड़ें</button></div><div id="esCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST केवल global toggle और global GST सेटिंग से नियंत्रित है; यहाँ GST दर नहीं है।</p></div>
                 </section>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ वॉलेट लिमिट (₹)</label>
@@ -17136,6 +17150,8 @@
         const rows = collectShopCustomBillingBands(prefix); rows.push({ id: `shop-${prefix}-${Date.now()}`, minSubtotal: "", maxSubtotal: "", fees: {} }); renderShopCustomBillingBands(prefix, rows);
       });
     });
+    renderShopCustomDistance("ss", {});
+    renderShopCustomBillingBands("ss", []);
 
     function fillDistanceConfigForm(config = {}) {
       const setValue = (id, value) => { const el = document.getElementById(id); if (el) el.value = value === null || value === undefined ? "" : String(value); };
