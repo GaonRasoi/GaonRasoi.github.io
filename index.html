@@ -3104,6 +3104,83 @@
         ? "http://localhost:5000"
         : RENDER_BACKEND_URL;
 
+    async function fetchWithTimeout(url, options = {}, ms = 12000) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), ms);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timeoutId);
+      }
+    }
+
+    // Browser Back closes the topmost app overlay before navigating away.
+    const __modalHistoryIds = [
+      "checkoutModal", "productDetailModal", "customerAuthModal", "marketplaceModal",
+      "orderSuccessModal", "orderTrackModal", "legalPageModal", "mapPinModal",
+      "adminLoginModal", "adCropModal", "manualOrderModal", "receiptModal",
+      "customerNotificationsModal", "superWalletModal", "superAddShopModal",
+      "superEditVillageModal", "superEditShopModal", "walletLedgerModal",
+      "appInstallPopupModal", "customConfirmModal", "adminPinResetModal",
+    ];
+    const __trackedModalHistory = new Map();
+    const __suppressModalHistoryBack = new Set();
+    let __modalHistoryPendingPops = 0;
+    let __modalHistoryToken = 0;
+    function __isOverlayOpen(el) { return Boolean(el && !el.classList.contains("hidden")); }
+    function __syncOverlayHistory() {
+      for (const id of __modalHistoryIds) {
+        const el = document.getElementById(id);
+        const open = __isOverlayOpen(el);
+        const existingToken = __trackedModalHistory.get(id);
+        if (open && !existingToken) {
+          const token = `gr-modal-${Date.now()}-${++__modalHistoryToken}`;
+          __trackedModalHistory.set(id, token);
+          try {
+            const priorState = window.history.state;
+            const nextState = priorState && typeof priorState === "object" && !Array.isArray(priorState)
+              ? { ...priorState }
+              : { __grPreviousHistoryState: priorState ?? null };
+            nextState.__grModalHistory = true;
+            nextState.__grModalId = id;
+            nextState.__grModalToken = token;
+            window.history.pushState(nextState, "", window.location.href);
+          } catch (_) {}
+        } else if (!open && existingToken) {
+          __trackedModalHistory.delete(id);
+          if (__suppressModalHistoryBack.delete(id)) continue;
+          if (window.history.state?.__grModalToken === existingToken) {
+            __modalHistoryPendingPops += 1;
+            try { window.history.back(); }
+            catch (_) { __modalHistoryPendingPops = Math.max(0, __modalHistoryPendingPops - 1); }
+          }
+        }
+      }
+    }
+    const __modalHistoryObserver = new MutationObserver(__syncOverlayHistory);
+    for (const id of __modalHistoryIds) {
+      const el = document.getElementById(id);
+      if (el) __modalHistoryObserver.observe(el, { attributes: true, attributeFilter: ["class"] });
+    }
+    window.addEventListener("popstate", () => {
+      if (__modalHistoryPendingPops > 0) {
+        __modalHistoryPendingPops -= 1;
+        return;
+      }
+      const visible = __modalHistoryIds
+        .map((id, order) => ({ id, order, el: document.getElementById(id) }))
+        .filter(({ el }) => __isOverlayOpen(el))
+        .sort((a, b) => {
+          const za = Number.parseInt(getComputedStyle(a.el).zIndex, 10) || 0;
+          const zb = Number.parseInt(getComputedStyle(b.el).zIndex, 10) || 0;
+          return zb - za || b.order - a.order;
+        });
+      const top = visible[0];
+      if (!top) return;
+      if (__trackedModalHistory.has(top.id)) __suppressModalHistoryBack.add(top.id);
+      top.el.classList.add("hidden");
+    });
+
     const FALLBACK_FOOD_IMG =
       "data:image/svg+xml;utf8," +
       encodeURIComponent(
@@ -4530,7 +4607,7 @@
       }
       try {
         if (kind === "RIDER") {
-          const res = await fetch(`${API_BASE_URL}/api/rider/soundbox-token`, {
+          const res = await fetchWithTimeout(`${API_BASE_URL}/api/rider/soundbox-token`, {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
@@ -4767,7 +4844,7 @@
       try {
         const headers = { Authorization: `Bearer ${pulseTok}` };
         if (savedShop) headers["X-Shop-Id"] = savedShop;
-        const resp = await fetch(`${API_BASE_URL}/api/admin/soundbox-pulse`, { headers });
+        const resp = await fetchWithTimeout(`${API_BASE_URL}/api/admin/soundbox-pulse`, { headers });
         if (!resp.ok) return;
         const data = await resp.json();
         if (!data || !data.ok || data.shopOpen === false) return;
@@ -4825,7 +4902,7 @@
       if (!rPulseTok) return;
 
       try {
-        const resp = await fetch(`${API_BASE_URL}/api/rider/soundbox-pulse`, {
+        const resp = await fetchWithTimeout(`${API_BASE_URL}/api/rider/soundbox-pulse`, {
           headers: { Authorization: `Bearer ${rPulseTok}` },
         });
         if (!resp.ok) return;
@@ -6003,8 +6080,16 @@
       const img = document.getElementById("customerProfileAvatar"), fallback = document.getElementById("customerProfileAvatarFallback");
       let avatar = "";
       try { avatar = localStorage.getItem(customerAvatarStorageKey(profile)) || ""; } catch {}
-      if (avatar && img) { img.src = avatar; img.classList.remove("hidden"); fallback?.classList.add("hidden"); }
-      else { img?.classList.add("hidden"); fallback?.classList.remove("hidden"); }
+      if (avatar && img) {
+        img.onerror = () => {
+          img.classList.add("hidden");
+          fallback?.classList.remove("hidden");
+          img.onerror = null;
+        };
+        img.src = avatar;
+        img.classList.remove("hidden");
+        fallback?.classList.add("hidden");
+      } else { img?.classList.add("hidden"); fallback?.classList.remove("hidden"); }
     }
     function renderCustomerSettings(profile = state.customerProfile) {
       if (!profile?.phone) return;
@@ -18817,6 +18902,8 @@
     // Exact 5-minute (300,000 ms) SHA-256 live HTML watcher (works on Cloudflare Pages even without ETag headers)
     const LIVE_HTML_SYNC_INTERVAL_MS = 300000;
     let __initialPageContentSig = null;
+    let __initialPageEtag = null;
+    let __htmlSyncHeadSupported = null;
     let __htmlSyncInFlight = false;
 
     async function computeTextSha256Hex(text) {
@@ -18836,6 +18923,7 @@
     }
 
     async function checkBrowserHtmlVersionSync(captureInitialOnly = false) {
+      if (document.hidden || !navigator.onLine) return;
       if (isInsideGaonRasoiApp()) return; // Native APK handles exact 5-minute SHA-256 sync directly in Java
       if (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1") return;
       if (__htmlSyncInFlight) return;
@@ -18843,12 +18931,34 @@
       try {
         const sep = window.location.search ? "&" : "?";
         const syncUrl = `${window.location.origin}${window.location.pathname}${window.location.search}${sep}_gr_sync=${Date.now()}`;
-        const res = await fetch(syncUrl, {
+        const syncHeaders = { "Cache-Control": "no-cache, no-store, max-age=0", Pragma: "no-cache" };
+        let headEtag = null;
+        if (__htmlSyncHeadSupported !== false) {
+          try {
+            const headHeaders = { ...syncHeaders };
+            if (__initialPageEtag) headHeaders["If-None-Match"] = __initialPageEtag;
+            const headRes = await fetchWithTimeout(syncUrl, { method: "HEAD", cache: "no-store", headers: headHeaders });
+            if (headRes.status === 304) {
+              __htmlSyncHeadSupported = true;
+              return;
+            }
+            headEtag = headRes.headers?.get("ETag") || null;
+            if (headRes.ok && headEtag) {
+              __htmlSyncHeadSupported = true;
+              if (__initialPageEtag && headEtag === __initialPageEtag) return;
+            } else {
+              __htmlSyncHeadSupported = false;
+            }
+          } catch (_) {}
+        }
+        const res = await fetchWithTimeout(syncUrl, {
           method: "GET",
           cache: "no-store",
-          headers: { "Cache-Control": "no-cache, no-store, max-age=0", Pragma: "no-cache" }
+          headers: syncHeaders
         });
         if (!res.ok) return;
+        const responseEtag = res.headers?.get("ETag") || headEtag;
+        if (responseEtag) __initialPageEtag = responseEtag;
         const htmlText = await res.text();
         if (!htmlText || htmlText.length < 512) return;
         const sig = await computeTextSha256Hex(htmlText);
