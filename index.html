@@ -684,6 +684,19 @@
         <p class="text-[10px] text-slate-500">सुरक्षा के लिए login 30 दिन निष्क्रिय रहने पर समाप्त होगा और अधिकतम 180 दिन तक चलेगा; फिर दोबारा लॉगिन करें।</p>
         <button id="customerLogoutBtn" type="button" class="w-full rounded-xl border border-red-200 bg-red-50 py-2.5 text-red-700 text-xs font-extrabold">🚪 लॉगआउट</button>
       </section>
+      <section id="customerSavedAddressManager" class="hidden rounded-2xl border border-indigo-200 bg-indigo-50/60 p-3.5 space-y-3">
+        <h4 class="font-extrabold text-indigo-950">📍 मेरे सेव किए पते</h4>
+        <div id="customerSavedAddressList" class="space-y-2"></div>
+        <div class="rounded-xl border border-indigo-200 bg-white p-3 space-y-2">
+          <input id="accountAddressLabel" maxlength="32" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="पते का नाम (जैसे घर / ऑफिस)" />
+          <textarea id="accountAddressText" maxlength="250" rows="2" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" placeholder="पूरा पता"></textarea>
+          <div class="flex flex-wrap gap-2">
+            <button id="accountAddressGpsBtn" type="button" class="rounded-xl border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs font-extrabold text-emerald-800">📍 सटीक GPS लॉक करें</button>
+            <button id="saveAccountAddressBtn" type="button" class="rounded-xl bg-indigo-700 px-3 py-2 text-xs font-extrabold text-white">पता सेव करें</button>
+          </div>
+          <p id="accountAddressGpsStatus" class="text-[11px] text-slate-600">GPS accuracy ≤ 10m आवश्यक।</p>
+        </div>
+      </section>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         <button id="profMyOrdersBtn" type="button" class="p-3.5 rounded-2xl bg-orange-50 hover:bg-orange-100 border border-orange-200 text-left flex items-center justify-between transition">
           <div>
@@ -996,7 +1009,7 @@
         </div>
 
         <!-- Swiggy / Zomato / Instamart-Style Smart Bill Summary (No additional tax wording) -->
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+        <div id="checkoutBillSummaryCard" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
           <!-- Free Delivery / Small Cart Smart Upsell Progress Bar -->
           <div id="billFreeDeliveryProgressWrap" class="hidden bg-emerald-50/90 border-b border-emerald-200/80 px-3.5 py-2 space-y-1">
             <div id="billFreeDeliveryProgressText" aria-live="polite" class="text-[11px] font-extrabold text-emerald-900"></div>
@@ -1087,6 +1100,11 @@
             <div id="custPinVerifiedBox" class="hidden mt-1 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-800">✅ पासकोड वेरिफाइड — अब पासकोड डालने की ज़रूरत नहीं।</div>
           </div>
 
+          <div id="checkoutDistanceLocationRequired" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
+            <div class="font-extrabold text-amber-950">📍 दूरी आधारित डिलीवरी के लिए पहले अपनी लोकेशन चुनें</div>
+            <p class="text-xs text-amber-900">दूरी, डिलीवरी शुल्क और कुल राशि सही दिखाने के लिए 5–10 मीटर तक GPS लॉक करें या सेव किया हुआ पता चुनें।</p>
+            <button id="distanceLocationGoBtn" type="button" class="rounded-xl bg-amber-700 px-3 py-2 text-xs font-extrabold text-white">लोकेशन चुनने के लिए नीचे जाएँ</button>
+          </div>
           <div id="savedAddressWrap" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-1.5">
             <label for="savedAddressSelect" class="block text-xs font-extrabold text-indigo-900">📍 सेव किया हुआ पता चुनें</label>
             <select id="savedAddressSelect" class="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2.5 text-sm font-bold"><option value="new">नई लोकेशन चुनें</option></select>
@@ -1167,7 +1185,8 @@
             <div id="saveNewAddressWrap" class="hidden rounded-xl bg-white border border-emerald-200 p-2.5">
               <label for="saveNewAddressLabel" class="block text-[11px] font-extrabold text-emerald-900">इस जगह को सेव करें (वैकल्पिक)</label>
               <input id="saveNewAddressLabel" type="text" maxlength="32" class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 text-sm" placeholder="घर, दुकान, खेत या ऑफिस" />
-              <p class="text-[10px] text-slate-500 mt-1">आप अधिकतम 3 पसंदीदा पते सेव कर सकते हैं।</p>
+              <p id="saveAddressLimitInfo" class="text-[10px] text-slate-500 mt-1">अधिकतम 20 पते सेव किए जा सकते हैं।</p>
+              <p id="saveAddressLimitReached" class="hidden text-[10px] font-bold text-amber-700 mt-1">आपके अधिकतम 20 पते सेव हैं। नया जोड़ने से पहले एक हटाएँ।</p>
             </div>
           </div>
 
@@ -5456,6 +5475,42 @@
       return { active: true, distanceKm, customerDeliveryFee: slab.customerDeliveryFee, platformFee: slab.platformFee, fuelSurcharge, surgeAmount, deliveryCharge: slab.customerDeliveryFee + fuelSurcharge + surgeAmount };
     }
 
+    function getDistanceDeliveryConfig(shopMeta) {
+      if (shopMeta?.useCustomCustomerBilling === true) return { distanceDeliveryEnabled: false, distanceSlabs: [] };
+      if (shopMeta?.useCustomDistanceDelivery === true) return {
+        distanceDeliveryEnabled: shopMeta.distanceDeliveryEnabled === true,
+        roadFactor: shopMeta.roadFactor ?? null, basePetrolPrice: shopMeta.basePetrolPrice ?? null,
+        currentPetrolPrice: shopMeta.currentPetrolPrice ?? null, bikeMileageKmPerL: shopMeta.bikeMileageKmPerL ?? null,
+        rainNightSurgeEnabled: shopMeta.rainNightSurgeEnabled === true, rainNightSurgeAmount: shopMeta.rainNightSurgeAmount ?? null,
+        distanceSlabs: Array.isArray(shopMeta.distanceSlabs) ? shopMeta.distanceSlabs : [],
+      };
+      return { ...(state.brand || {}) };
+    }
+    function getDistanceDeliveryDisplay(shopMeta, gps = state.gps, subtotal = 0) {
+      const config = getDistanceDeliveryConfig(shopMeta);
+      const slabs = (Array.isArray(config.distanceSlabs) ? config.distanceSlabs : []).filter(row => row && ['minKm','maxKm','customerDeliveryFee','platformFee','minOrderAmount'].every(k => Number.isFinite(Number(row[k]))) && Number(row.minKm) >= 0 && Number(row.maxKm) > Number(row.minKm) && Number(row.customerDeliveryFee) >= 0 && Number(row.platformFee) >= 0 && Number(row.minOrderAmount) >= 0);
+      const active = shopMeta?.useCustomCustomerBilling !== true && config.distanceDeliveryEnabled === true && slabs.length > 0;
+      const quote = active && hasValidCheckoutGps() ? getClientDistanceDeliveryQuote(shopMeta, gps, config, subtotal) : { active: false };
+      return { active, slabs, quote, config };
+    }
+    function renderDistanceDeliveryInfo(summary = getCartSummary()) {
+      const banner = document.getElementById("freeDeliveryHintBanner");
+      const meta = summary.cartShopMeta || getShopMetaForCart(state.cartShopId || state.selectedShopId || "");
+      const info = getDistanceDeliveryDisplay(meta, state.gps, summary.subtotal || 0);
+      if (banner) {
+        if (info.active) {
+          const ranges = info.slabs.map(s => `${Number(s.minKm)}–${Number(s.maxKm)} km: डिलीवरी ₹${Number(s.customerDeliveryFee)}, प्लेटफ़ॉर्म ₹${Number(s.platformFee)}`).join(" · ");
+          const q = info.quote;
+          banner.textContent = q?.active ? (q.error ? `दूरी आधारित डिलीवरी · ${Number(q.distanceKm || 0).toFixed(1)} km · ${q.error}` : `दूरी आधारित डिलीवरी · ${q.distanceKm.toFixed(1)} km · डिलीवरी ₹${q.customerDeliveryFee} + प्लेटफ़ॉर्म ₹${q.platformFee}${q.fuelSurcharge ? ` + ईंधन ₹${q.fuelSurcharge}` : ""}${q.surgeAmount ? ` + अन्य शुल्क ₹${q.surgeAmount}` : ""}`) : `दूरी आधारित डिलीवरी शुल्क · ${ranges}`;
+          banner.classList.remove("hidden");
+        } else {
+          banner.textContent = t("freeDeliveryBanner", 0);
+          banner.classList.remove("hidden");
+        }
+      }
+      return info;
+    }
+
     function updateRiderTipUI() {
       const amount = Math.max(0, Math.min(500, Math.floor(Number(state.riderTip) || 0)));
       document.querySelectorAll("[data-rider-tip-choice]").forEach((button) => {
@@ -5657,21 +5712,7 @@
       let deliveryCharge = amounts.deliveryPartner;
       let baseDeliveryCharge = amounts.deliveryPartner;
       let billingError = bill.error || '';
-      const globalDistanceConfig = { ...(state.brand || {}) };
-      const distanceConfig = cartShopMeta?.useCustomCustomerBilling === true
-        ? { distanceDeliveryEnabled: false, distanceSlabs: [] }
-        : cartShopMeta?.useCustomDistanceDelivery === true
-        ? {
-            distanceDeliveryEnabled: cartShopMeta.distanceDeliveryEnabled === true,
-            roadFactor: cartShopMeta.roadFactor ?? null,
-            basePetrolPrice: cartShopMeta.basePetrolPrice ?? null,
-            currentPetrolPrice: cartShopMeta.currentPetrolPrice ?? null,
-            bikeMileageKmPerL: cartShopMeta.bikeMileageKmPerL ?? null,
-            rainNightSurgeEnabled: cartShopMeta.rainNightSurgeEnabled === true,
-            rainNightSurgeAmount: cartShopMeta.rainNightSurgeAmount ?? null,
-            distanceSlabs: Array.isArray(cartShopMeta.distanceSlabs) ? cartShopMeta.distanceSlabs : [],
-          }
-        : globalDistanceConfig;
+      const distanceConfig = getDistanceDeliveryConfig(cartShopMeta);
       const distanceQuote = totalItems > 0 ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
       let distanceQuotePayload = null;
       let total = totalItems > 0 ? (bill.error ? Math.max(0, subtotal - discountAmount) : bill.total) : 0;
@@ -6059,6 +6100,10 @@
       const select = document.getElementById("savedAddressSelect");
       if (!wrap || !select) return;
       const saved = Array.isArray(profile?.savedAddresses) ? profile.savedAddresses : [];
+      const limitInfo = document.getElementById("saveAddressLimitInfo");
+      const limitReached = document.getElementById("saveAddressLimitReached");
+      if (limitInfo) limitInfo.classList.toggle("hidden", saved.length >= 20);
+      if (limitReached) limitReached.classList.toggle("hidden", saved.length < 20);
       const last = profile?.lastDelivered;
       const opts = ['<option value="new">नई लोकेशन चुनें</option>'];
       if (last?.gpsLocation?.lat != null && last?.gpsLocation?.lng != null) opts.push(`<option value="last">पिछली डिलीवर लोकेशन${last.address ? ` — ${escapeHtml(last.address)}` : ""}</option>`);
@@ -6140,9 +6185,58 @@
         state.customerProfile.savedAddresses = result.savedAddresses || (state.customerProfile?.savedAddresses || []).filter((a) => String(a._id) !== String(selectedSavedAddressId));
         selectedSavedAddressId = ""; state.gps = null;
         renderCustomerSavedAddresses(state.customerProfile, false);
-        syncConfirmedGpsUI();
+        renderCustomerSavedAddressManager();
+        try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+        syncConfirmedGpsUI(); renderCheckoutDrawer();
         showToast("पता हटाया गया।", "info");
       } catch (err) { showToast(err.message || "पता हटाया नहीं जा सका।", true); }
+    });
+
+    function renderCustomerSavedAddressManager(profile = state.customerProfile) {
+      const panel = document.getElementById("customerSavedAddressManager");
+      const list = document.getElementById("customerSavedAddressList");
+      const signedIn = Boolean(getCustomerSessionToken() && profile?.phone);
+      panel?.classList.toggle("hidden", !signedIn);
+      if (!list) return;
+      const addresses = Array.isArray(profile?.savedAddresses) ? profile.savedAddresses : [];
+      list.innerHTML = addresses.length ? addresses.map(a => `<article class="flex items-start justify-between gap-2 rounded-xl border border-indigo-100 bg-white p-2.5"><div class="min-w-0"><div class="text-xs font-extrabold text-slate-900">${escapeHtml(a.label || "सेव किया पता")}</div><div class="text-xs text-slate-700 break-words">${escapeHtml(a.address || "")}</div><div class="text-[10px] text-slate-500">GPS सटीकता: ±${Number.isFinite(Number(a.accuracy)) ? Math.round(Number(a.accuracy)) : 0}m</div></div><button type="button" data-delete-account-address="${escapeHtml(String(a._id || ""))}" class="shrink-0 rounded-lg bg-red-50 px-2 py-1.5 text-[10px] font-extrabold text-red-700">हटाएँ</button></article>`).join("") : '<p class="text-xs text-slate-600">अभी कोई पता सेव नहीं है।</p>';
+      list.querySelectorAll("[data-delete-account-address]").forEach(button => button.addEventListener("click", async () => {
+        try {
+          const id = button.dataset.deleteAccountAddress;
+          if (!id) return;
+          const result = await apiFetch(`/api/customers/addresses/${encodeURIComponent(id)}`, { method: "DELETE" });
+          state.customerProfile.savedAddresses = result.savedAddresses || [];
+          if (String(selectedSavedAddressId) === String(id)) { selectedSavedAddressId = ""; state.gps = null; }
+          try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+          renderCustomerSavedAddressManager(); renderCustomerSavedAddresses(state.customerProfile, false); renderCheckoutDrawer();
+          showToast("पता हटाया गया।", "info");
+        } catch (err) { showToast(err.message || "पता हटाया नहीं जा सका।", true); }
+      }));
+    }
+    document.getElementById("accountAddressGpsBtn")?.addEventListener("click", () => {
+      startGpsSearch();
+    });
+    document.getElementById("saveAccountAddressBtn")?.addEventListener("click", async () => {
+      try {
+        if (!getCustomerSessionToken()) throw new Error("पहले ग्राहक खाते में लॉगिन करें।");
+        const label = document.getElementById("accountAddressLabel")?.value.trim() || "";
+        const address = document.getElementById("accountAddressText")?.value.trim() || "";
+        if (!label || label.length > 32) throw new Error("पते का नाम 1 से 32 अक्षरों का होना चाहिए।");
+        if (!address || address.length > 250) throw new Error("पूरा पता 1 से 250 अक्षरों का होना चाहिए।");
+        if (!hasValidCheckoutGps()) throw new Error("पहले 5–10 मीटर strict GPS लॉक करें।");
+        const gps = state.gps;
+        const result = await apiFetch("/api/customers/addresses", { method: "POST", body: JSON.stringify({ label, address, lat: Number(gps.lat), lng: Number(gps.lng), accuracy: Number(gps.accuracy || 0) }) });
+        state.customerProfile.savedAddresses = result.savedAddresses || [];
+        try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+        renderCustomerSavedAddressManager(); renderCustomerSavedAddresses(state.customerProfile, false); renderCheckoutDrawer();
+        document.getElementById("accountAddressLabel").value = "";
+        document.getElementById("accountAddressText").value = "";
+        showToast("पता सेव हो गया।");
+      } catch (err) { showToast(err.message || "पता सेव नहीं हो सका।", true); }
+    });
+    document.getElementById("distanceLocationGoBtn")?.addEventListener("click", () => {
+      document.getElementById("savedAddressWrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("shareGpsBtn")?.focus({ preventScroll: true });
     });
 
     function customerAvatarStorageKey(profile = state.customerProfile) {
@@ -6157,6 +6251,7 @@
       if (!card) return;
       card.classList.toggle("hidden", !signedIn);
       guestCard?.classList.toggle("hidden", signedIn);
+      renderCustomerSavedAddressManager(profile);
       if (!signedIn) return;
       document.getElementById("customerAccountDisplayName").textContent = profile.customerName || profile.googleName || "HaatLo ग्राहक";
       document.getElementById("customerAccountEmail").textContent = profile.email || profile.googleEmail || "";
@@ -6191,6 +6286,7 @@
       document.getElementById("customerPhoneChangeStatus").textContent = pending
         ? `अनुरोध Super Admin की पहचान जाँच में है: ${profile.mobileChangeRequest.requestedPhone || ""}`
         : profile.mobileChangeRequest?.status === "REJECTED" ? "पिछला अनुरोध अस्वीकृत हुआ। यदि गलती है तो सहायता से संपर्क करें।" : "";
+      renderCustomerSavedAddressManager();
     }
     async function loadCustomerAccountProfile() {
       if (!getCustomerSessionToken()) { showCustomerAuthModal(false); return null; }
@@ -6200,6 +6296,7 @@
       syncCheckoutRegisteredPhones(state.customerProfile);
       renderCustomerAccountSummary(state.customerProfile);
       renderCustomerSettings(state.customerProfile);
+      renderCustomerSavedAddresses(state.customerProfile, false);
       return state.customerProfile;
     }
     async function refreshCustomerSession() {
@@ -6227,6 +6324,7 @@
       syncCheckoutRegisteredPhones(null);
       renderCustomerAccountSummary(null);
       document.getElementById("customerSettingsPanel")?.classList.add("hidden");
+      renderCustomerSavedAddressManager();
       renderRecentOrderCard();
     }
     async function logoutCustomer() {
@@ -7253,6 +7351,7 @@
       if (freeBanner) {
         freeBanner.textContent = t("freeDeliveryBanner", 0);
         freeBanner.classList.remove("hidden");
+        renderDistanceDeliveryInfo(getCartSummary());
       }
 
       document.getElementById("orderTrackModalTitle").textContent = t("orderTrackModalTitle");
@@ -9171,7 +9270,9 @@
     function renderFloatingCart() {
       const bar = document.getElementById("floatingCartBar");
       const headerBadge = document.getElementById("headerCartBadge");
-      const { totalItems, subtotal } = getCartSummary();
+      const summary = getCartSummary();
+      const { totalItems, subtotal, total, billingError, distanceKm } = summary;
+      const distanceDisplay = renderDistanceDeliveryInfo(summary);
       if (headerBadge) {
         headerBadge.textContent = totalItems;
         headerBadge.classList.toggle("bg-amber-300", totalItems > 0);
@@ -9183,7 +9284,9 @@
       }
       document.getElementById("cartBadgeCount").textContent = totalItems;
       document.getElementById("cartBarItemsText").textContent = `${totalItems} ${t("itemsSelected")}`;
-      document.getElementById("cartBarTotalText").textContent = `₹${subtotal}`;
+      document.getElementById("cartBarTotalText").textContent = distanceDisplay.active && !hasValidCheckoutGps()
+        ? `₹${subtotal} + दूरी शुल्क · लोकेशन चुनें`
+        : billingError ? `₹${subtotal} · ${billingError}` : `₹${total}${distanceKm != null ? ` · ${Number(distanceKm).toFixed(1)} km` : ""}`;
       document.getElementById("cartBarActionText").textContent = t("viewCart");
       bar.classList.remove("hidden");
     }
@@ -10100,6 +10203,7 @@
     }
 
     function renderCheckoutDrawer() {
+      const summary = getCartSummary();
       const {
         totalItems,
         subtotal,
@@ -10126,7 +10230,7 @@
         cartShopMeta,
         effectiveMinOrder,
         effectiveIsOpen,
-      } = getCartSummary();
+      } = summary;
       const list = document.getElementById("checkoutItemsList");
       const emptyBox = document.getElementById("checkoutEmptyCartBox");
       const filledBody = document.getElementById("checkoutFilledBody");
@@ -10140,6 +10244,15 @@
       if (filledBody) filledBody.classList.remove("hidden");
 
       const isHi = state.lang === "hi";
+      const distanceInfo = renderDistanceDeliveryInfo(summary);
+      const distanceNeedsGps = distanceInfo.active && !hasValidCheckoutGps();
+      const billCard = document.getElementById("checkoutBillSummaryCard");
+      billCard?.classList.toggle("hidden", distanceNeedsGps);
+      document.getElementById("checkoutDistanceLocationRequired")?.classList.toggle("hidden", !distanceNeedsGps);
+      const distancePreview = document.getElementById("checkoutDistancePreviewRow");
+      const distancePreviewVal = document.getElementById("checkoutDistancePreviewVal");
+      if (distancePreview) distancePreview.classList.toggle("hidden", !distanceInfo.active || distanceKm == null);
+      if (distancePreviewVal && distanceKm != null) distancePreviewVal.textContent = billingError ? `${Number(distanceKm).toFixed(1)} km · ${billingError}` : `${Number(distanceKm).toFixed(1)} km · डिलीवरी ₹${deliveryCharge} + प्लेटफ़ॉर्म ₹${customerPlatformFee}`;
       updateRiderTipUI();
       const areaSelect = document.getElementById("checkoutVillageSelect");
       if (areaSelect) {
@@ -10253,13 +10366,6 @@
         discRow.classList.add("hidden");
       }
 
-      const distanceRow = document.getElementById('checkoutDistancePreviewRow');
-      const distanceVal = document.getElementById('checkoutDistancePreviewVal');
-      if (distanceRow) {
-        const hasDistance = distanceKm !== null && distanceKm !== undefined && Number.isFinite(Number(distanceKm));
-        distanceRow.classList.toggle('hidden', !hasDistance);
-        if (hasDistance && distanceVal) distanceVal.textContent = `${Number(distanceKm).toFixed(1)} KM`;
-      }
       const feeRows = document.getElementById('billDynamicFeeRows');
       if (feeRows) {
         const isHi = state.lang === 'hi';
@@ -10355,7 +10461,11 @@
       const submitBtn = document.getElementById("placeOrderBtn");
       const submitBtnText = document.getElementById("placeOrderBtnText");
 
-      if (!state.isLiveServerSynced) {
+      if (distanceNeedsGps) {
+        minWarn.classList.add("hidden");
+        submitBtn.disabled = true;
+        submitBtnText.textContent = state.lang === "hi" ? "📍 पहले डिलीवरी लोकेशन चुनें" : "📍 Choose delivery location first";
+      } else if (!state.isLiveServerSynced) {
         minWarn.textContent =
           state.lang === "hi"
             ? "⏳ दुकान का सर्वर जाग रहा है (10–25 सेकंड)... लाइव जुड़ते ही ऑर्डर बटन अपने-आप चालू हो जाएगा। कृपया पेज बंद न करें।"
@@ -11174,6 +11284,11 @@
         pinBadge.classList.toggle("hidden", !state.gps.pinAdjusted);
       }
       confBox.classList.remove("hidden");
+      const accountGpsStatus = document.getElementById("accountAddressGpsStatus");
+      if (accountGpsStatus && state.gps) {
+        accountGpsStatus.className = "text-[11px] text-emerald-800";
+        accountGpsStatus.textContent = `GPS लॉक: ${Number(state.gps.lat).toFixed(6)}, ${Number(state.gps.lng).toFixed(6)} · ±${Math.round(Number(state.gps.accuracy))}m`;
+      }
       updatePlaceOrderGpsLockUI();
     }
 
@@ -11384,7 +11499,14 @@
       const bestEl = document.getElementById("gpsLiveBestCoords");
       const skyTip = document.getElementById("gpsSkyTipText");
       const openSkyBox = document.getElementById("gpsOpenSky30sAlert");
+      const accountGpsStatus = document.getElementById("accountAddressGpsStatus");
+      const setAccountGpsStatus = (message, tone = "info") => {
+        if (!accountGpsStatus) return;
+        accountGpsStatus.textContent = message;
+        accountGpsStatus.className = `text-[11px] ${tone === "error" ? "text-red-700" : tone === "warn" ? "text-amber-800" : tone === "success" ? "text-emerald-800" : "text-slate-600"}`;
+      };
       if (!navigator.geolocation) {
+        setAccountGpsStatus("इस डिवाइस पर GPS उपलब्ध नहीं है। लोकेशन अनुमति और GPS चालू करके फिर कोशिश करें।", "error");
         statusEl.textContent = t("gpsUnsupported");
         statusEl.className = "text-xs text-red-600 font-semibold text-center";
         statusEl.classList.remove("hidden");
@@ -11393,6 +11515,7 @@
       }
 
       stopGpsWatch(false);
+      setAccountGpsStatus("GPS लोकेशन खोज रहे हैं… कृपया लोकेशन अनुमति दें; सटीकता मापी जा रही है।", "info");
       const searchGeneration = ++_gpsSearchGeneration;
       state.gps = null;
       state.gpsBestAcc = null;
@@ -11422,6 +11545,7 @@
         if (searchGeneration === _gpsSearchGeneration && !state.gps && state.gpsWatchId !== null && !state.gpsOpenSkyAlerted) {
           state.gpsOpenSkyAlerted = true;
           showOpenSky30sAlert(state.gpsBestAcc);
+          setAccountGpsStatus(`30 सेकंड में सटीक लॉक नहीं मिला${state.gpsBestAcc != null ? ` · अभी ±${Math.round(state.gpsBestAcc)}m` : ""}। खुले आसमान के नीचे जाएँ और GPS जारी रखें।`, "warn");
         }
       }, GPS_OPEN_SKY_TIMEOUT_MS);
 
@@ -11435,6 +11559,9 @@
         if (state.gpsBestAcc === null || accRounded < state.gpsBestAcc) {
           state.gpsBestAcc = accRounded;
         }
+        setAccountGpsStatus(state.gpsOpenSkyAlerted
+          ? `GPS लाइव: ±${Math.round(accRounded)}m · खुले आसमान के नीचे रहें; 10m या कम पर लॉक होगा।`
+          : `GPS लाइव एक्यूरेसी: ±${Math.round(accRounded)}m · 10m या कम पर लॉक होगा।`, state.gpsOpenSkyAlerted ? "warn" : "info");
 
         if (accPill) {
           accPill.textContent = t("gpsAccuracyReading", Math.round(accRounded));
@@ -11516,6 +11643,7 @@
           if (waited >= GPS_OPEN_SKY_TIMEOUT_MS && !state.gpsOpenSkyAlerted) {
             state.gpsOpenSkyAlerted = true;
             showOpenSky30sAlert(state.gpsBestAcc || accRounded);
+            setAccountGpsStatus(`30 सेकंड में सटीक लॉक नहीं मिला · अभी ±${Math.round(state.gpsBestAcc || accRounded)}m। खुले आसमान के नीचे जाएँ; GPS खोज जारी है।`, "warn");
           } else if (state.gpsOpenSkyAlerted) {
             const openSkySub = document.getElementById("gpsOpenSky30sSub");
             if (openSkySub) openSkySub.textContent = gpsFixTexts().openSkySub(Math.round(state.gpsBestAcc || accRounded));
@@ -11539,6 +11667,7 @@
             statusEl.className = "text-xs text-red-600 font-extrabold text-center";
             statusEl.textContent = t("gpsFallbackTooWide", Math.round(accRounded));
             statusEl.classList.remove("hidden");
+            setAccountGpsStatus(`एकल GPS रीडिंग की सटीकता ±${Math.round(accRounded)}m है; strict lock नहीं हुआ। अनुमति/GPS जाँचकर फिर कोशिश करें।`, "warn");
           }
           return;
         }
@@ -11579,6 +11708,7 @@
           statusEl.className = "text-xs text-red-600 font-semibold text-center";
           statusEl.textContent = t("gpsDenied");
           statusEl.classList.remove("hidden");
+          setAccountGpsStatus("लोकेशन अनुमति अस्वीकृत है। Browser/डिवाइस Settings में Location permission Allow करें।", "error");
           return;
         }
         if (err && err.code === 2) {
@@ -11587,6 +11717,7 @@
           statusEl.className = "text-xs text-amber-700 font-semibold text-center";
           statusEl.textContent = t("gpsUnavailableTip");
           statusEl.classList.remove("hidden");
+          setAccountGpsStatus("GPS लोकेशन उपलब्ध नहीं है। Location चालू करके खुले स्थान में फिर कोशिश करें।", "error");
           return;
         }
         const tipText =
@@ -11600,7 +11731,9 @@
           statusEl.className = "text-xs text-amber-700 font-semibold text-center";
           statusEl.textContent = tipText;
           statusEl.classList.remove("hidden");
+          setAccountGpsStatus(err?.code === 3 ? "GPS अनुरोध टाइमआउट हुआ। Location चालू रखें और खुले स्थान में फिर कोशिश करें।" : "GPS सिग्नल नहीं मिला। Location permission और device GPS जाँचें।", "error");
         } else if (skyTip) {
+          setAccountGpsStatus(err?.code === 3 ? "GPS रीडिंग टाइमआउट हुई; लाइव GPS खोज जारी है। खुले स्थान में रहें।" : "GPS सिग्नल कमजोर है; permission/GPS जाँचें और खुले स्थान में रहें।", "warn");
           skyTip.textContent = tipText;
           skyTip.classList.remove("hidden");
         }
@@ -11796,7 +11929,18 @@
 
       const customerPinToSend = ""; // Customer authentication is handled by Google + account password.
 
-      const { detailedItems, couponWarning, billingError, total, riderTip, distanceQuote } = getCartSummary();
+      const { detailedItems, couponWarning, billingError, total, riderTip, distanceQuote, cartShopMeta, subtotal } = getCartSummary();
+      const distanceGate = getDistanceDeliveryDisplay(cartShopMeta, state.gps, subtotal);
+      restoreSelectedSavedGpsIfMissing();
+      if (distanceGate.active && !hasValidCheckoutGps()) {
+        errBox.textContent = "दूरी आधारित डिलीवरी के लिए पहले 5–10 मीटर GPS लॉक करें या सेव किया हुआ पता चुनें।";
+        errBox.classList.remove("hidden");
+        document.getElementById("checkoutDistanceLocationRequired")?.classList.remove("hidden");
+        document.getElementById("savedAddressWrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        document.getElementById("shareGpsBtn")?.focus({ preventScroll: true });
+        renderCheckoutDrawer();
+        return;
+      }
       if (billingError) { errBox.textContent = billingError; errBox.classList.remove("hidden"); return; }
       if (detailedItems.length === 0) return;
       if (state.appliedCoupon && couponWarning) {
@@ -11891,7 +12035,7 @@
           throw new Error("Order response invalid. Please check your order history before ordering again.");
         }
         if (res.savedAddressSaved) showToast("पता आपके अकाउंट में सेव कर दिया गया।", "info");
-        else if (res.savedAddressLimitReached) showToast("आपके 3 पते पहले से सेव हैं। नया पता जोड़ने से पहले एक हटाएँ।", true);
+        else if (res.savedAddressLimitReached) showToast("आपके 20 पते पहले से सेव हैं। नया पता जोड़ने से पहले एक हटाएँ।", true);
         if (res.order && res.order.accessToken) {
           saveOrderToken(res.order.orderNumber, res.order.accessToken);
         }
@@ -20918,6 +21062,5 @@
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
