@@ -1033,6 +1033,20 @@
 
             <div id="checkoutDistancePreviewRow" class="hidden flex justify-between items-center text-[11px] font-semibold text-slate-600"><span>दुकान से दूरी</span><span id="checkoutDistancePreviewVal" class="font-extrabold"></span></div>
             <div id="billDynamicFeeRows" class="space-y-1"></div>
+            <div id="riderTipStrip" class="flex items-center gap-2 min-w-0 py-1">
+              <span class="shrink-0 text-[11px] font-bold text-slate-700">राइडर टिप</span>
+              <div class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5">
+                <button type="button" data-rider-tip-choice="5" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹5</button>
+                <button type="button" data-rider-tip-choice="10" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹10</button>
+                <button type="button" data-rider-tip-choice="20" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹20</button>
+                <button type="button" data-rider-tip-choice="50" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹50</button>
+                <button type="button" data-rider-tip-choice="custom" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">अन्य</button>
+              </div>
+            </div>
+            <div id="customRiderTipWrap" class="hidden pl-[4.5rem]">
+              <input id="customRiderTipInput" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="₹0–500" class="w-24 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold" />
+            </div>
+            <div id="billRiderTipRow" class="hidden flex justify-between items-center text-slate-700 text-xs font-semibold"><span>राइडर टिप</span><span id="billRiderTipVal" class="font-extrabold"></span></div>
 
             <!-- Grand Total To Pay -->
             <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
@@ -3178,6 +3192,7 @@
       const top = visible[0];
       if (!top) return;
       if (__trackedModalHistory.has(top.id)) __suppressModalHistoryBack.add(top.id);
+      if (top.id === "customConfirmModal") { resolveCustomConfirm(false); return; }
       top.el.classList.add("hidden");
     });
 
@@ -4152,6 +4167,8 @@
       mpVisibleLimit: 40,
       superShopVisibleLimit: 30,
       cart: safeStorageJson("gr_cart", {}),
+      riderTip: 0,
+      riderTipChoice: "",
       appliedCoupon: null,
       gps: null,
       gpsWatchId: null,
@@ -5439,6 +5456,70 @@
       return { active: true, distanceKm, customerDeliveryFee: slab.customerDeliveryFee, platformFee: slab.platformFee, fuelSurcharge, surgeAmount, deliveryCharge: slab.customerDeliveryFee + fuelSurcharge + surgeAmount };
     }
 
+    function updateRiderTipUI() {
+      const amount = Math.max(0, Math.min(500, Math.floor(Number(state.riderTip) || 0)));
+      document.querySelectorAll("[data-rider-tip-choice]").forEach((button) => {
+        const selected = String(button.dataset.riderTipChoice) === String(state.riderTipChoice || "");
+        button.setAttribute("aria-pressed", selected ? "true" : "false");
+        button.classList.toggle("border-orange-500", selected);
+        button.classList.toggle("bg-orange-100", selected);
+        button.classList.toggle("text-orange-900", selected);
+        button.classList.toggle("border-slate-300", !selected);
+        button.classList.toggle("bg-white", !selected);
+        button.classList.toggle("text-slate-700", !selected);
+      });
+      const wrap = document.getElementById("customRiderTipWrap");
+      const input = document.getElementById("customRiderTipInput");
+      const isCustom = state.riderTipChoice === "custom";
+      wrap?.classList.toggle("hidden", !isCustom);
+      const row = document.getElementById("billRiderTipRow");
+      const value = document.getElementById("billRiderTipVal");
+      row?.classList.toggle("hidden", amount <= 0);
+      if (value) value.textContent = `₹${amount}`;
+      if (input && !isCustom) input.value = "";
+    }
+    function resetRiderTip() {
+      state.riderTip = 0;
+      state.riderTipChoice = "";
+      const input = document.getElementById("customRiderTipInput");
+      if (input) input.value = "";
+      updateRiderTipUI();
+    }
+    document.querySelectorAll("[data-rider-tip-choice]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const choice = String(button.dataset.riderTipChoice || "");
+        if (choice === "custom") {
+          if (state.riderTipChoice === "custom") {
+            resetRiderTip();
+          } else {
+            state.riderTipChoice = "custom";
+            updateRiderTipUI();
+            document.getElementById("customRiderTipInput")?.focus();
+          }
+        } else if (state.riderTipChoice === choice && Number(state.riderTip) === Number(choice)) {
+          resetRiderTip();
+        } else {
+          state.riderTipChoice = choice;
+          state.riderTip = Number(choice);
+          const input = document.getElementById("customRiderTipInput");
+          if (input) input.value = "";
+          updateRiderTipUI();
+        }
+        renderCheckoutDrawer();
+      });
+    });
+    document.getElementById("customRiderTipInput")?.addEventListener("input", (event) => {
+      const input = event.currentTarget;
+      const raw = input.value.trim() === "" ? 0 : Number(input.value);
+      const amount = Number.isFinite(raw) && raw > 0 ? Math.min(500, Math.floor(raw)) : 0;
+      state.riderTipChoice = "custom";
+      state.riderTip = amount;
+      if (raw > 500) input.value = "500";
+      else if (raw < 0) input.value = "0";
+      updateRiderTipUI();
+      renderCheckoutDrawer();
+    });
+
     function getCartSummary() {
       let totalItems = 0;
       let subtotal = 0;
@@ -5489,6 +5570,7 @@
 
       if (totalItems === 0) {
         state.cartShopId = "";
+        resetRiderTip();
       } else if (activeCartShopId) {
         state.cartShopId = activeCartShopId;
       }
@@ -5629,6 +5711,8 @@
       const platformSavings = 0;
       const handlingSavings = 0;
       const totalSavings = mrpSavings + discountAmount + deliverySavings + platformSavings;
+      const riderTip = totalItems > 0 ? Math.max(0, Math.min(500, Math.floor(Number(state.riderTip) || 0))) : 0;
+      total = Math.round((Number(total || 0) + riderTip) * 100) / 100;
       return {
         totalItems,
         subtotal,
@@ -5646,6 +5730,7 @@
         baseDeliveryCharge,
         freeDeliveryAbove: effectiveFreeAbove,
         freeDeliveryWaived,
+        riderTip,
         totalSavings,
         total,
         billingError,
@@ -6468,7 +6553,10 @@
         if (res.status === 304) {
           return { __notModified: true, __etag: res.headers.get("etag") || "" };
         }
-        const data = await res.json().catch(() => ({}));
+        const data = await res.json().catch((parseErr) => {
+          if (parseErr?.name === "AbortError") throw parseErr;
+          return {};
+        });
         if (!res.ok) {
           const err = new Error(data.error || `Request failed (${res.status})`);
           err.status = res.status;
@@ -6480,6 +6568,22 @@
           if (etagVal) Object.defineProperty(data, "__etag", { value: etagVal, enumerable: false });
         }
         return data;
+      } catch (err) {
+        if (err?.name === "AbortError") {
+          const timeoutError = new Error(state.lang === "hi"
+            ? "सर्वर से जवाब मिलने में समय लग गया। कृपया फिर कोशिश करें।"
+            : "The server request timed out. Please try again.");
+          timeoutError.code = "REQUEST_TIMEOUT";
+          throw timeoutError;
+        }
+        if (err instanceof TypeError || /failed to fetch|load failed/i.test(String(err?.message || ""))) {
+          const networkError = new Error(state.lang === "hi"
+            ? "इंटरनेट कनेक्शन या सर्वर उपलब्ध नहीं है। कनेक्शन जाँचकर फिर कोशिश करें।"
+            : "The server could not be reached. Check your internet connection and try again.");
+          networkError.code = "NETWORK_UNAVAILABLE";
+          throw networkError;
+        }
+        throw err;
       } finally {
         clearTimeout(timeoutId);
       }
@@ -7017,6 +7121,7 @@
           if (prevCartShop && prevCartShop !== data.settings.shopId && Object.keys(state.cart || {}).length > 0) {
             state.cart = {};
             state.appliedCoupon = null;
+            resetRiderTip();
             localStorage.setItem("gr_cart", "{}");
           }
           state.cartShopId = data.settings.shopId;
@@ -9035,6 +9140,7 @@
           if (!ok) return;
           state.cart = {};
           state.appliedCoupon = null;
+          resetRiderTip();
         }
         state.cartShopId = targetShopId;
       }
@@ -10009,6 +10115,7 @@
         deliveryCharge,
         baseDeliveryCharge,
         freeDeliveryAbove,
+        riderTip,
         billingError,
         distanceKm, fuelSurcharge, surgeAmount, riderPayout, distanceQuote,
         feeBreakdown,
@@ -10033,6 +10140,7 @@
       if (filledBody) filledBody.classList.remove("hidden");
 
       const isHi = state.lang === "hi";
+      updateRiderTipUI();
       const areaSelect = document.getElementById("checkoutVillageSelect");
       if (areaSelect) {
         const villages = state.bazaarData?.villages?.length ? state.bazaarData.villages : state.marketplace?.villages || [];
@@ -10590,6 +10698,7 @@
         if (!ok) return;
         state.cart = {};
         state.appliedCoupon = null;
+        resetRiderTip();
         saveCart();
       }
 
@@ -11687,7 +11796,7 @@
 
       const customerPinToSend = ""; // Customer authentication is handled by Google + account password.
 
-      const { detailedItems, couponWarning, billingError, total, distanceQuote } = getCartSummary();
+      const { detailedItems, couponWarning, billingError, total, riderTip, distanceQuote } = getCartSummary();
       if (billingError) { errBox.textContent = billingError; errBox.classList.remove("hidden"); return; }
       if (detailedItems.length === 0) return;
       if (state.appliedCoupon && couponWarning) {
@@ -11763,6 +11872,7 @@
               : null,
             customerPin: customerPinToSend,
             expectedTotalAmount: total,
+            riderTip,
             distanceQuote: distanceQuote || undefined,
             couponCode: state.appliedCoupon ? state.appliedCoupon.code : "",
             items: detailedItems.map(({ item, variantId, qty }) => ({
@@ -11808,6 +11918,7 @@
           packagingCharge: res.order.packagingCharge || 0,
           handlingFee: res.order.handlingFee || 0,
           smallCartFee: res.order.smallCartFee || 0,
+          riderTip: res.order.riderTip || 0,
           customerPlatformFee: res.order.customerPlatformFee || 0,
           customerPlatformFeeMrp: res.order.customerPlatformFeeMrp || 0,
           deliveryCharge: res.order.deliveryCharge || 0,
@@ -11833,6 +11944,7 @@
         upsertCustomerOrder(newSavedOrder);
         state.cart = {};
         state.appliedCoupon = null;
+        resetRiderTip();
         saveCart();
 
         // Cleanly reset coupon UI, live GPS watch & note field for next order
@@ -11984,6 +12096,8 @@
 
     function openLoginModal(mode = "SUPER_ADMIN") {
       setLoginMode(mode);
+      const loginError = document.getElementById("adminLoginError");
+      if (loginError) { loginError.textContent = ""; loginError.classList.add("hidden"); }
       document.getElementById("adminPasswordInput").value = "";
       document.getElementById("adminLoginModal").classList.remove("hidden");
       setTimeout(() => {
@@ -13026,6 +13140,7 @@
               </div>
               <div class="text-right">
                 <div class="text-base font-extrabold text-slate-900">₹${ord.totalAmount}</div>
+                ${Number(ord.riderTip || 0) > 0 ? `<div class="text-[11px] font-extrabold text-orange-800">राइडर टिप: ₹${Number(ord.riderTip)}</div>` : ""}
                 ${(() => {
                   const exFee =
                     Number(ord.packagingCharge || 0) +
@@ -13603,6 +13718,7 @@
               <div class="receipt-summary-row flex justify-between text-slate-700"><span>Item Total</span><span class="font-mono font-bold">₹${ord.subtotal}</span></div>
               ${ord.discountAmount ? `<div class="receipt-summary-row flex justify-between text-emerald-700 font-bold"><span>Coupon Discount</span><span class="font-mono">-₹${ord.discountAmount}</span></div>` : ""}
               ${getOrderFeeRows(ord, false).map(f => `<div class="receipt-summary-row flex justify-between text-slate-700"><span>${escapeHtml(f.label)}</span><span class="font-mono font-bold">₹${Number(f.amount).toFixed(Number(f.amount)%1?2:0)}</span></div>`).join("")}
+              ${Number(ord.riderTip || 0) > 0 ? `<div class="receipt-summary-row flex justify-between text-orange-800 font-bold"><span>राइडर टिप</span><span class="font-mono">₹${Number(ord.riderTip)}</span></div>` : ""}
               ${isCancelledReceipt ? `<div class="receipt-grand-total flex justify-center font-extrabold text-sm sm:text-base text-red-700 border-t border-red-300 pt-1">CANCELLED — NO PAYMENT DUE</div>` : `<div class="receipt-grand-total flex justify-between font-extrabold text-sm sm:text-base text-slate-900 border-t border-slate-300 pt-1"><span>TO PAY (Cash / UPI at doorstep)</span><span class="font-mono">₹${ord.totalAmount}</span></div>`}
             </div>
 
@@ -13661,6 +13777,7 @@
         `Item Total: ₹${ord.subtotal}`,
         ...(ord.discountAmount ? [`Discount: -₹${ord.discountAmount}`] : []),
         ...getOrderFeeRows(ord, false).map(f => `${f.label}: ₹${Number(f.amount).toFixed(Number(f.amount)%1?2:0)}`),
+        ...(Number(ord.riderTip || 0) > 0 ? [`राइडर टिप: ₹${Number(ord.riderTip)}`] : []),
         ...(isCancelledReceipt ? [`CANCELLED — NO PAYMENT DUE`] : [`TO PAY (Cash / UPI at doorstep): ₹${ord.totalAmount}`]),
         ...(!isCancelledReceipt && state.settings.upiId ? [`UPI: ${state.settings.upiId}`] : []),
         ``,
@@ -20269,7 +20386,7 @@
         var summary =
           '<div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 space-y-1">' +
           (items ? "<div>" + items + "</div>" : "") +
-          '<div class="font-extrabold text-slate-900 text-sm">' + tx.collect + esc(o.totalAmount) + "</div>" + ((o.distanceKm !== null && o.distanceKm !== undefined) || (o.riderPayout !== null && o.riderPayout !== undefined) ? '<div class="text-[11px] font-bold text-emerald-800">' + (o.distanceKm !== null && o.distanceKm !== undefined ? 'दूरी: ' + Number(o.distanceKm).toFixed(1) + ' KM' : '') + (o.riderPayout !== null && o.riderPayout !== undefined ? ' · राइडर कमाई: ₹' + Number(o.riderPayout).toFixed(0) : '') + '</div>' : '') + "</div>";
+          '<div class="font-extrabold text-slate-900 text-sm">' + tx.collect + esc(o.totalAmount) + "</div>" + ((o.distanceKm !== null && o.distanceKm !== undefined) || (o.riderPayout !== null && o.riderPayout !== undefined) ? '<div class="text-[11px] font-bold text-emerald-800">' + (o.distanceKm !== null && o.distanceKm !== undefined ? 'दूरी: ' + Number(o.distanceKm).toFixed(1) + ' KM' : '') + (o.riderPayout !== null && o.riderPayout !== undefined ? ' · राइडर कमाई: ₹' + Number(o.riderPayout).toFixed(0) : '') + '</div>' : '') + (Number(o.riderTip || 0) > 0 ? '<div class="text-[11px] font-extrabold text-orange-800">राइडर टिप: ₹' + Number(o.riderTip) + '</div>' : '') + "</div>";
         var action = "";
         if (o.claimable) {
           action =
@@ -20350,6 +20467,7 @@
           '<div class="text-xs font-semibold text-slate-600">🏪 ' + esc(shopName || "—") + (villageName ? ' · 📍 ' + esc(villageName) : "") + "</div>" +
           '<div class="text-[11px] font-semibold text-slate-500">' + (isHi ? "डिलीवरी शुल्क" : "Delivery fee") + ': ₹' + esc(o.deliveryCharge || 0) + ' · ' + (isHi ? "समय" : "Delivered") + ': ' + esc(deliveredText) + "</div>" +
           ((o.distanceKm !== null && o.distanceKm !== undefined) || (o.riderPayout !== null && o.riderPayout !== undefined) ? '<div class="text-[11px] font-bold text-emerald-800">' + (o.distanceKm !== null && o.distanceKm !== undefined ? 'दूरी: ' + Number(o.distanceKm).toFixed(1) + ' KM' : '') + (o.riderPayout !== null && o.riderPayout !== undefined ? ' · राइडर कमाई: ₹' + Number(o.riderPayout).toFixed(0) : '') + "</div>" : '') +
+          (Number(o.riderTip || 0) > 0 ? '<div class="text-[11px] font-extrabold text-orange-800">राइडर टिप: ₹' + Number(o.riderTip) + '</div>' : '') +
           '<div class="font-extrabold text-slate-900 text-sm">₹' + esc(o.totalAmount) + ' <span class="text-xs font-bold text-slate-500">(' + (o.paymentCollectedMode === "UPI" ? tx.upi : tx.cash) + ")</span></div></div>";
       }
 
