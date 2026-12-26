@@ -64,6 +64,13 @@
     /* Explicit stacking order: do not depend on optional Tailwind z-[...] utilities compiling. */
     #mapPinModal { z-index: 55 !important; }
     #checkoutBillBreakupModal { z-index: 60 !important; }
+    #placeOrderBtn:disabled {
+      background-color: #e2e8f0;
+      color: #334155;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    #placeOrderBtn:disabled #placeOrderBtnText { color: inherit; }
     #marketplaceModal { z-index: 65 !important; }
     #customerNotificationsModal { z-index: 66 !important; }
     #superWalletModal, #superEditShopModal, #walletLedgerModal { z-index: 80 !important; }
@@ -997,7 +1004,7 @@
 <div id="checkoutDistanceLocationRequired" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
             <div class="font-extrabold text-amber-950">📍 दूरी आधारित डिलीवरी के लिए पहले अपनी लोकेशन चुनें</div>
             <p class="text-xs text-amber-900">दूरी और किराया सही दिखाने के लिए अपनी लोकेशन चुनें या सेव किया हुआ पता इस्तेमाल करें।</p>
-            <button id="distanceLocationGoBtn" type="button" class="rounded-xl bg-amber-700 px-3 py-2 text-xs font-extrabold text-white">अपनी लोकेशन चुनें</button>
+            <button id="distanceLocationGoBtn" type="button" class="rounded-xl bg-amber-700 px-3 py-2 text-xs font-extrabold text-white" style="background:#b45309;color:#ffffff;">अपनी लोकेशन चुनें</button>
           </div>
           <div id="checkoutDeliverySummary" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 flex items-center justify-between gap-2">
             <div class="min-w-0 flex items-center gap-2">
@@ -6134,14 +6141,25 @@
       if (limitReached) limitReached.classList.toggle("hidden", saved.length < 20);
       const last = profile?.lastDelivered;
       const prior = select.value || "new";
-      const hasLast = last?.gpsLocation?.lat != null && last?.gpsLocation?.lng != null;
+      const lastLat = last?.gpsLocation?.lat;
+      const lastLng = last?.gpsLocation?.lng;
+      const hasLast = lastLat != null && lastLng != null && Number.isFinite(Number(lastLat)) && Number.isFinite(Number(lastLng));
+      const firstSavedWithGps = saved.find((a) => a && Number.isFinite(Number(a.lat ?? a.gpsLocation?.lat)) && Number.isFinite(Number(a.lng ?? a.gpsLocation?.lng)));
       const opts = ['<option value="new">नई लोकेशन चुनें</option>'];
       if (hasLast) opts.push(`<option value="last">पिछली डिलीवर लोकेशन${last.address ? ` — ${escapeHtml(last.address)}` : ""}</option>`);
       saved.forEach((a) => opts.push(`<option value="addr:${escapeHtml(String(a._id || ""))}">${escapeHtml(a.label || "सेव किया पता")} — ${escapeHtml(a.address || "")}</option>`));
       select.innerHTML = opts.join("");
       const values = new Set(["new", ...(hasLast ? ["last"] : []), ...saved.map(a => `addr:${String(a._id || "")}`)]);
-      if (selectLast && hasLast) select.value = "last";
-      else if (values.has(prior)) select.value = prior;
+      let autoSelectedSavedAddress = false;
+      if (selectLast && select.dataset.userSelected !== "true") {
+        if (hasLast) {
+          select.value = "last";
+          autoSelectedSavedAddress = select.value === "last";
+        } else if (firstSavedWithGps && firstSavedWithGps._id) {
+          select.value = `addr:${String(firstSavedWithGps._id)}`;
+          autoSelectedSavedAddress = select.value === `addr:${String(firstSavedWithGps._id)}`;
+        } else if (values.has(prior)) select.value = prior;
+      } else if (values.has(prior)) select.value = prior;
       wrap.classList.remove("hidden");
       if (chips) {
         const entries = [];
@@ -6150,11 +6168,12 @@
         entries.push({ value: "new", label: "＋ नया पता / लोकेशन" });
         chips.innerHTML = entries.map(item => `<button type="button" data-select-saved-address="${escapeHtml(item.value)}" class="rounded-full border px-3 py-1.5 text-[11px] font-extrabold ${select.value === item.value ? "border-indigo-500 bg-indigo-100 text-indigo-900" : "border-indigo-200 bg-white text-slate-700"}">${escapeHtml(item.label)}</button>`).join("");
         chips.querySelectorAll("[data-select-saved-address]").forEach(button => button.addEventListener("click", () => {
+          select.dataset.userSelected = "true";
           select.value = button.dataset.selectSavedAddress || "new";
           select.dispatchEvent(new Event("change", { bubbles: true }));
         }));
       }
-      if (select.value !== "new" && (selectLast || select.value !== prior)) select.dispatchEvent(new Event("change", { bubbles: true }));
+      if (select.value !== "new" && (autoSelectedSavedAddress || select.value !== prior)) select.dispatchEvent(new Event("change", { bubbles: true }));
       updateCheckoutCustomerDetails();
     }
     function selectCheckoutSavedAddress(value) {
@@ -6220,6 +6239,7 @@
       }
     }
     document.getElementById("savedAddressSelect")?.addEventListener("change", (event) => {
+      if (event.isTrusted) event.target.dataset.userSelected = "true";
       selectCheckoutSavedAddress(event.target.value);
       document.getElementById("removeSavedAddressBtn")?.classList.toggle("hidden", !String(event.target.value || "").startsWith("addr:"));
       renderCustomerSavedAddresses(state.customerProfile, false);
@@ -6291,7 +6311,7 @@
           customerFields?.classList.remove("hidden");
           if (customerFields) customerFields.dataset.expanded = "true";
           document.getElementById("checkoutCustomerDetails")?.classList.remove("hidden");
-          document.getElementById("checkoutCustomerSummary")?.setAttribute("aria-expanded", "true");
+          document.getElementById("checkoutCustomerEditBtn")?.setAttribute("aria-expanded", "true");
           const addressInput = document.getElementById("custAddress");
           addressInput?.scrollIntoView({ behavior: "smooth", block: "center" });
           addressInput?.focus({ preventScroll: true });
@@ -10623,7 +10643,8 @@
       }
       const placeBtn = document.getElementById('placeOrderBtn');
       if (placeBtn) placeBtn.disabled = Boolean(billingError) || totalItems === 0;
-      const totalText = billingError ? "—" : `₹${Number(total||0).toFixed(Number(total)%1?2:0)}`;
+      const hasTotalCalculationError = Boolean(billingError) || !Number.isFinite(Number(total));
+      const totalText = hasTotalCalculationError ? "—" : `₹${Number(total || 0).toFixed(Number(total) % 1 ? 2 : 0)}`;
       document.getElementById("billTotalVal").textContent = totalText;
       document.getElementById("billBreakupTotalVal").textContent = totalText;
       document.getElementById("billBreakupSubtotalVal").textContent = `₹${Number(subtotal).toFixed(Number(subtotal)%1 ? 2 : 0)}`;
@@ -16104,17 +16125,32 @@
         if (addrEl && !addrEl.value.trim() && savedCust.address) addrEl.value = savedCust.address;
       }
 
+      const cachedCustomerProfile = safeStorageJson("haatlo_customer_profile_v1", null);
+      if ((!state.customerProfile || (!state.customerProfile.lastDelivered && !Array.isArray(state.customerProfile.savedAddresses))) && cachedCustomerProfile) {
+        state.customerProfile = cachedCustomerProfile;
+      }
+      const addressDetailsPanel = document.getElementById("checkoutAddressDetailsPanel");
+      if (addressDetailsPanel) addressDetailsPanel.dataset.userExpanded = "false";
+      const savedAddressSelect = document.getElementById("savedAddressSelect");
+      if (savedAddressSelect) savedAddressSelect.dataset.userSelected = "false";
+      if (state.customerProfile && !hasValidCheckoutGps()) {
+        renderCustomerSavedAddresses(state.customerProfile, true);
+      }
+
       if (getCustomerSessionToken()) {
         apiFetch("/api/customers/profile").then((p) => {
           state.customerProfile = p.profile || state.customerProfile || {};
           try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
-          renderCustomerSavedAddresses(state.customerProfile, false);
+          const shouldAutoSelect = !hasValidCheckoutGps();
+          renderCustomerSavedAddresses(state.customerProfile, shouldAutoSelect);
           const last = state.customerProfile.lastDelivered;
           if (last && !document.getElementById("custAddress").value.trim()) {
             document.getElementById("custName").value = last.customerName || state.customerProfile.customerName || "";
             document.getElementById("custPhone").value = last.phone || state.customerProfile.phone || "";
             document.getElementById("custAddress").value = last.address || "";
           }
+          syncConfirmedGpsUI();
+          syncNewLocationGpsBox();
           updateCheckoutCustomerDetails();
           if (!document.getElementById("checkoutModal").classList.contains("hidden")) renderCheckoutDrawer();
         }).catch(() => {});
