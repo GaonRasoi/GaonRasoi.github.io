@@ -992,122 +992,16 @@
         </div>
 
         <div id="checkoutFilledBody" class="space-y-4">
-        <div id="checkoutItemsList" class="space-y-2.5"></div>
-
-        <!-- Coupon Code Input + Available Coupons Picker -->
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2.5">
-          <div class="flex gap-2">
-            <input id="couponCodeInput" type="text" maxlength="20" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm uppercase font-bold" placeholder="कूपन कोड (जैसे FIRST15)" />
-            <button id="applyCouponBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">लागू करें</button>
-            <button id="removeCouponBtn" type="button" class="hidden px-2.5 py-2 rounded-xl bg-red-100 text-red-700 text-xs font-bold inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
-          </div>
-          <p id="couponFeedbackMsg" class="hidden text-xs font-semibold"></p>
-          <div id="checkoutAvailableCouponsWrap" class="hidden pt-1 border-t border-slate-200/80 space-y-1.5">
-            <div id="checkoutAvailableCouponsTitle" class="text-[11px] font-extrabold text-slate-600">🎟️ उपलब्ध कूपन (1-क्लिक में लागू करें):</div>
-            <div id="checkoutAvailableCouponsList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
-          </div>
-        </div>
-
-        <!-- Swiggy / Zomato / Instamart-Style Smart Bill Summary (No additional tax wording) -->
-        <div id="checkoutBillSummaryCard" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-          <!-- Free Delivery / Small Cart Smart Upsell Progress Bar -->
-          <div id="billFreeDeliveryProgressWrap" class="hidden bg-emerald-50/90 border-b border-emerald-200/80 px-3.5 py-2 space-y-1">
-            <div id="billFreeDeliveryProgressText" aria-live="polite" class="text-[11px] font-extrabold text-emerald-900"></div>
-            <div class="w-full h-1.5 rounded-full bg-emerald-200/70 overflow-hidden">
-              <div id="billFreeDeliveryProgressBar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
-            </div>
-          </div>
-
-          <div class="p-3.5 space-y-2 text-xs sm:text-sm">
-            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-400 pb-0.5">
-              <span id="billDetailsHeaderText">🧾 बिल का विवरण (Bill Summary)</span>
-              <button id="toggleBillFeeInfoBtn" type="button" class="text-[11px] font-bold text-orange-600 hover:underline normal-case">ⓘ शुल्क जानकारी</button>
-            </div>
-
-            <div id="billFeeExplainBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
-              <div>• बिल की गणना सर्वर-सत्यापित subtotal band और चुने हुए शुल्क नियमों के अनुसार होती है।</div>
-              <div>• कुल देय राशि और समूहित शुल्कों का विवरण हमेशा देखा जा सकता है।</div>
-            </div>
-
-            <!-- Item Total (with MRP strikethrough if applicable) -->
-            <div class="flex justify-between items-center text-slate-700">
-              <span id="billSubtotalLabel" class="font-semibold">सामान का कुल मूल्य (Item Total)</span>
-              <span class="font-bold text-slate-900 flex items-center gap-1.5">
-                <span id="billMrpStrikeVal" class="hidden line-through text-xs text-slate-400 font-semibold">₹0</span>
-                <span id="billSubtotalVal">₹0</span>
-              </span>
-            </div>
-
-            <!-- Coupon Discount -->
-            <div id="billDiscountRow" class="hidden flex justify-between items-center text-emerald-700">
-              <span id="billDiscountLabel" class="font-bold">🎟️ कूपन छूट (Coupon Discount)</span>
-              <span id="billDiscountVal" class="font-extrabold">-₹0</span>
-            </div>
-
-            <div id="checkoutDistancePreviewRow" class="hidden flex justify-between items-center text-[11px] font-semibold text-slate-600"><span>दुकान से दूरी</span><span id="checkoutDistancePreviewVal" class="font-extrabold"></span></div>
-            <div id="billDynamicFeeRows" class="space-y-1"></div>
-            <div id="riderTipStrip" class="flex items-center gap-2 min-w-0 py-1">
-              <span class="shrink-0 text-[11px] font-bold text-slate-700">राइडर टिप</span>
-              <div class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5">
-                <button type="button" data-rider-tip-choice="5" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹5</button>
-                <button type="button" data-rider-tip-choice="10" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹10</button>
-                <button type="button" data-rider-tip-choice="20" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹20</button>
-                <button type="button" data-rider-tip-choice="50" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹50</button>
-                <button type="button" data-rider-tip-choice="custom" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">अन्य</button>
-              </div>
-            </div>
-            <div id="customRiderTipWrap" class="hidden pl-[4.5rem]">
-              <input id="customRiderTipInput" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="₹0–500" class="w-24 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold" />
-            </div>
-            <div id="billRiderTipRow" class="hidden flex justify-between items-center text-slate-700 text-xs font-semibold"><span>राइडर टिप</span><span id="billRiderTipVal" class="font-extrabold"></span></div>
-
-            <!-- Grand Total To Pay -->
-            <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
-              <div>
-                <span id="billTotalLabel">कुल देय राशि (To Pay)</span>
-                <div class="text-[10px] font-bold text-slate-600">सभी लागू शुल्क व टैक्स सहित • कैश / दरवाज़े पर UPI</div>
-              </div>
-              <span id="billTotalVal" class="text-lg font-black text-orange-600">₹0</span>
-            </div>
-          </div>
-
-          <!-- Zomato / Swiggy Green Savings Celebration Footer -->
-          <div id="billSavingsBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3.5 py-2 text-xs font-extrabold flex items-center justify-center gap-1.5">
-            <span>🎉</span>
-            <span id="billSavingsBannerText">आपने इस ऑर्डर पर ₹0 की बचत की!</span>
-          </div>
-        </div>
-
-        <div id="minOrderWarning" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-amber-800 font-semibold"></div>
-
-        <form id="checkoutForm" class="space-y-3.5" novalidate>
-          <div>
-            <label for="custName" id="lblCustName" class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम *</label>
-            <input id="custName" type="text" required maxlength="80" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: राहुल शर्मा" />
-          </div>
-
-          <div>
-            <label for="custPhone" id="lblCustPhone" class="block text-xs font-bold text-slate-700 mb-1">10 अंकों का मोबाइल नंबर *</label>
-            <select id="custPhone" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"><option value="">लॉगिन करके अपना रजिस्टर्ड नंबर चुनें</option></select>
-            <p id="phoneErrorMsg" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
-          </div>
-
-          <div id="checkoutPinWrap" class="hidden">
-            <label for="custPin" id="lblCustPin" class="block text-xs font-bold text-slate-700 mb-1">अपना 4-अंकों का ऑर्डर पासकोड 🔑 * <span class="text-[10px] font-semibold text-amber-700"></span></label>
-            <input id="custPin" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm tracking-[0.4em] font-bold focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: 2005" />
-            <p id="custPinHint" class="text-[11px] text-slate-500 mt-1">पहली बार? कोई भी 4 अंक लिखें (जैसे जन्म-साल 2005) — इससे आपके ऑर्डर की हिस्ट्री सुरक्षित रहेगी।</p>
-            <p id="custPinError" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
-            <div id="custPinVerifiedBox" class="hidden mt-1 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-bold text-emerald-800">✅ पासकोड वेरिफाइड — अब पासकोड डालने की ज़रूरत नहीं।</div>
-          </div>
-
-          <div id="checkoutDistanceLocationRequired" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
+<form id="checkoutForm" class="space-y-3.5" novalidate>
+<div id="checkoutDistanceLocationRequired" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
             <div class="font-extrabold text-amber-950">📍 दूरी आधारित डिलीवरी के लिए पहले अपनी लोकेशन चुनें</div>
-            <p class="text-xs text-amber-900">दूरी, डिलीवरी शुल्क और कुल राशि सही दिखाने के लिए 5–10 मीटर तक GPS लॉक करें या सेव किया हुआ पता चुनें।</p>
-            <button id="distanceLocationGoBtn" type="button" class="rounded-xl bg-amber-700 px-3 py-2 text-xs font-extrabold text-white">लोकेशन चुनने के लिए नीचे जाएँ</button>
+            <p class="text-xs text-amber-900">दूरी और किराया सही दिखाने के लिए अपनी लोकेशन चुनें या सेव किया हुआ पता इस्तेमाल करें।</p>
+            <button id="distanceLocationGoBtn" type="button" class="rounded-xl bg-amber-700 px-3 py-2 text-xs font-extrabold text-white">अपनी लोकेशन चुनें</button>
           </div>
-          <div id="savedAddressWrap" class="hidden rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-1.5">
+          <div id="savedAddressWrap" class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-1.5">
             <label for="savedAddressSelect" class="block text-xs font-extrabold text-indigo-900">📍 सेव किया हुआ पता चुनें</label>
-            <select id="savedAddressSelect" class="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2.5 text-sm font-bold"><option value="new">नई लोकेशन चुनें</option></select>
+            <div id="savedAddressChips" class="flex flex-wrap gap-2" aria-label="सेव किए पते"></div>
+            <select id="savedAddressSelect" class="sr-only w-full rounded-lg border border-indigo-200 bg-white px-3 py-2.5 text-sm font-bold"><option value="new">नई लोकेशन चुनें</option></select>
             <div class="flex items-center justify-between gap-2">
               <p class="text-[10px] text-indigo-800">पुराना पता चुनने पर दोबारा GPS लेने की जरूरत नहीं।</p>
               <button id="removeSavedAddressBtn" type="button" class="hidden shrink-0 text-[10px] font-extrabold text-red-700 underline">यह पता हटाएँ</button>
@@ -1118,15 +1012,9 @@
             <select id="checkoutVillageSelect" class="w-full rounded-lg border border-emerald-200 bg-white px-3 py-2.5 text-sm font-bold"><option value="">क्षेत्र चुनें</option></select>
             <p class="text-[10px] text-emerald-800">ऑर्डर के समय GPS से चुने हुए क्षेत्र का डिलीवरी दायरा जाँचा जाएगा।</p>
           </div>
-          <div>
-            <label for="custAddress" id="lblCustAddress" class="block text-xs font-bold text-slate-700 mb-1">क्षेत्र का पता (मोहल्ला / गली / पास की पहचान) *</label>
-            <textarea id="custAddress" rows="2" required maxlength="250" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला"></textarea>
-          </div>
+          
 
-          <div>
-            <label for="custNote" id="lblCustNote" class="block text-xs font-bold text-slate-700 mb-1">ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)</label>
-            <input id="custNote" type="text" maxlength="160" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: कम तीखा, एक्स्ट्रा हरी चटनी" />
-          </div>
+          
 
           <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1144,22 +1032,22 @@
             <div id="gpsLiveAccuracyBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 space-y-2 text-xs">
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 space-y-0.5">
-                  <div id="gpsLiveWaitMsg" class="font-extrabold text-amber-900 animate-pulse">📡 5 से 10 मीटर सटीक सैटेलाइट GPS लॉक किया जा रहा है...</div>
-                  <div id="gpsLiveTargetMsg" class="text-[11px] font-semibold text-amber-800">🎯 जब तक 5–10 मीटर की सटीकता नहीं आएगी, ऑर्डर नहीं लगेगा</div>
+                  <div id="gpsLiveWaitMsg" class="font-extrabold text-amber-900 animate-pulse">📍 लोकेशन खोज रहे हैं…</div>
+                  <div id="gpsLiveTargetMsg" class="text-[11px] font-semibold text-amber-800">सही डिलीवरी और किराया दिखाने के लिए आपकी सटीक जगह पकड़ी जा रही है।</div>
                 </div>
                 <button id="stopGpsWatchBtn" type="button" class="shrink-0 px-2 py-1 rounded-lg bg-white border border-amber-300 text-red-700 text-[11px] font-extrabold">✖️ रोकें</button>
               </div>
               <div class="flex items-center justify-between gap-2">
-                <span id="gpsLiveAccPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 text-[11px] font-black">🎯 सटीकता: जाँच हो रही है...</span>
-                <span id="gpsLiveBestCoords" class="text-[10px] font-mono text-slate-500 truncate"></span>
+                <span id="gpsLiveAccPill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 text-[11px] font-black">📍 लोकेशन खोज रहे हैं…</span>
+                <span id="gpsLiveBestCoords" class="sr-only" aria-hidden="true"></span>
               </div>
               <div class="w-full h-1.5 rounded-full bg-amber-200/80 overflow-hidden">
                 <div id="gpsLiveAccBar" class="h-full rounded-full bg-amber-500 transition-all duration-300" style="width: 15%"></div>
               </div>
               <!-- Urgent 30-second Open Sky Alert Box -->
-              <div id="gpsOpenSky30sAlert" class="hidden rounded-xl bg-red-600 text-white p-2.5 shadow-md space-y-1">
-                <div class="font-black text-xs sm:text-sm leading-snug">🌤️ कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!</div>
-                <div id="gpsOpenSky30sSub" class="text-[11px] font-semibold text-red-100 leading-snug">30 सेकंड हो गए हैं और अभी 5 से 10 मीटर की सटीकता नहीं आई है। केवल 10 सेकंड बाहर खुले आसमान के नीचे खड़े होते ही तुरंत 5–10m GPS लॉक हो जाएगा!</div>
+              <div id="gpsOpenSky30sAlert" class="hidden rounded-xl border border-amber-200 bg-amber-50 text-amber-950 p-2.5 shadow-sm space-y-1">
+                <div class="font-extrabold text-xs sm:text-sm leading-snug">अंदर सिग्नल हल्का है। चाहें तो थोड़ा बाहर आएँ या 1 टैप में नक्शे पर अपना घर चुन लें।</div>
+                <div id="gpsOpenSky30sSub" class="text-[11px] font-semibold text-amber-800 leading-snug">लोकेशन खोज जारी है।</div>
               </div>
               <button id="gpsPickRooftopDuringScanBtn" type="button" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">🗺️ नक्शे पर घर चुनें</button>
               <p id="gpsSkyTipText" class="hidden text-[11px] font-semibold text-amber-900 bg-white/80 border border-amber-200 rounded-lg px-2 py-1.5 leading-snug"></p>
@@ -1170,13 +1058,13 @@
               <div class="flex items-start justify-between gap-2">
                 <div class="min-w-0 space-y-1">
                   <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="font-extrabold" id="gpsSuccessLabel">✅ लोकेशन लॉक हो गई:</span>
-                    <span id="gpsConfirmedAccBadge" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black">🎯 ±10m</span>
-                    <span id="gpsPinAdjustedBadge" class="hidden px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black">🛰️ छत पिन सेट</span>
+                    <span class="font-extrabold" id="gpsSuccessLabel">✅ लोकेशन लॉक हो गई (सटीक)</span>
+                    <span id="gpsConfirmedAccBadge" class="sr-only" aria-hidden="true">सटीक</span>
+                    <span id="gpsPinAdjustedBadge" class="hidden px-2 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black">🗺️ नक्शे पर चुनी लोकेशन</span>
                   </div>
                   <div class="flex items-center gap-2 flex-wrap">
                     <a id="gpsPreviewLink" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold truncate">Google Maps</a>
-                    <button id="adjustConfirmedPinBtn" type="button" class="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-extrabold text-[11px]">🛰️ मैप पर पिन सुधारें</button>
+                    <button id="adjustConfirmedPinBtn" type="button" class="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-extrabold text-[11px]">🗺️ नक्शे पर लोकेशन बदलें</button>
                   </div>
                 </div>
                 <button id="clearGpsBtn" type="button" class="text-red-600 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-red-50 inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
@@ -1190,20 +1078,153 @@
             </div>
           </div>
 
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-800">
+
+        <div id="checkoutItemsList" class="space-y-2.5"></div>
+        <section id="checkoutCouponSection" class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <button id="couponDisclosureButton" type="button" aria-expanded="false" aria-controls="couponInputPanel" class="w-full flex items-center justify-between gap-2 px-3.5 py-3 text-left text-sm font-extrabold text-slate-800">
+            <span>🎟️ कूपन देखें / कोड डालें →</span><span id="couponDisclosureChevron" aria-hidden="true">⌄</span>
+          </button>
+          <div id="couponInputPanel" data-expanded="false" class="hidden border-t border-slate-100 bg-slate-50 p-3 space-y-2.5">
+          <div class="flex gap-2">
+            <input id="couponCodeInput" type="text" maxlength="20" class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm uppercase font-bold" placeholder="कूपन कोड (जैसे FIRST15)" />
+            <button id="applyCouponBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">लागू करें</button>
+            <button id="removeCouponBtn" type="button" class="hidden px-2.5 py-2 rounded-xl bg-red-100 text-red-700 text-xs font-bold inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+          </div>
+          <p id="couponFeedbackMsg" class="hidden text-xs font-semibold"></p>
+          <div id="checkoutAvailableCouponsWrap" class="hidden pt-1 border-t border-slate-200/80 space-y-1.5">
+            <div id="checkoutAvailableCouponsTitle" class="text-[11px] font-extrabold text-slate-600">🎟️ उपलब्ध कूपन (1-क्लिक में लागू करें):</div>
+            <div id="checkoutAvailableCouponsList" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
+          </div>
+        
+          </div>
+        </section>
+<div id="checkoutBillSummaryCard" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
+          <!-- Free Delivery / Small Cart Smart Upsell Progress Bar -->
+          <div id="billFreeDeliveryProgressWrap" class="hidden bg-emerald-50/90 border-b border-emerald-200/80 px-3.5 py-2 space-y-1">
+            <div id="billFreeDeliveryProgressText" aria-live="polite" class="text-[11px] font-extrabold text-emerald-900"></div>
+            <div class="w-full h-1.5 rounded-full bg-emerald-200/70 overflow-hidden">
+              <div id="billFreeDeliveryProgressBar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 space-y-2 text-xs sm:text-sm">
+            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-400 pb-0.5">
+              <span id="billDetailsHeaderText">🧾 बिल का विवरण</span>
+              <button id="toggleBillFeeInfoBtn" type="button" class="text-[11px] font-bold text-orange-600 hover:underline normal-case">ⓘ शुल्क जानकारी</button>
+            </div>
+
+            <div id="billFeeExplainBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
+              <div>• डिलीवरी खर्च दूरी और ऑर्डर की रकम के हिसाब से जुड़ता है।</div>
+              <div>• जो कुल रकम यहाँ दिख रही है, वही दरवाज़े पर देनी है।</div>
+            </div>
+
+            <!-- Item Total (with MRP strikethrough if applicable) -->
+            <div class="flex justify-between items-center text-slate-700">
+              <span id="billSubtotalLabel" class="font-semibold">सामान का कुल मूल्य</span>
+              <span class="font-bold text-slate-900 flex items-center gap-1.5">
+                <span id="billMrpStrikeVal" class="hidden line-through text-xs text-slate-400 font-semibold">₹0</span>
+                <span id="billSubtotalVal">₹0</span>
+              </span>
+            </div>
+
+            <!-- Coupon Discount -->
+            <div id="billDiscountRow" class="hidden flex justify-between items-center text-emerald-700">
+              <span id="billDiscountLabel" class="font-bold">🎟️ कूपन छूट</span>
+              <span id="billDiscountVal" class="font-extrabold">-₹0</span>
+            </div>
+
+            <div id="checkoutDistancePreviewRow" class="hidden flex justify-between items-center text-[11px] font-semibold text-slate-600"><span>दुकान से दूरी</span><span id="checkoutDistancePreviewVal" class="font-extrabold"></span></div>
+            <div id="billDynamicFeeRows" class="space-y-1"></div>
+            
+            
+            
+
+            <!-- Grand Total To Pay -->
+            <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
+              <div>
+                <span id="billTotalLabel">कुल देने हैं</span>
+                <div id="billTotalSubLabel" class="text-[10px] font-bold text-slate-600">सभी लागू शुल्क सहित • कैश / दरवाज़े पर UPI</div>
+              </div>
+              <span id="billTotalVal" class="text-lg font-black text-orange-600">₹0</span>
+            </div>
+          </div>
+
+          <!-- Zomato / Swiggy Green Savings Celebration Footer -->
+          <div id="billSavingsBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3.5 py-2 text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <span>🎉</span>
+            <span id="billSavingsBannerText">आपने इस ऑर्डर पर ₹0 की बचत की!</span>
+          </div>
+        </div>
+        <section id="checkoutTipSection" class="rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
+          <div class="flex items-center gap-2">
+            <div class="flex-1 min-w-0"><div id="riderTipStrip" class="flex items-center gap-2 min-w-0 py-1">
+              <span class="shrink-0 text-[11px] font-bold text-slate-700">राइडर टिप</span>
+              <div class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5">
+                <button type="button" data-rider-tip-choice="5" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹5</button>
+                <button type="button" data-rider-tip-choice="10" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹10</button>
+                <button type="button" data-rider-tip-choice="20" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹20</button>
+                <button type="button" data-rider-tip-choice="50" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹50</button>
+                <button type="button" data-rider-tip-choice="custom" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">अन्य</button>
+              </div>
+            </div></div>
+            <button id="removeRiderTipBtn" type="button" class="hidden shrink-0 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-[11px] font-extrabold text-slate-600">हटाएँ</button>
+          </div>
+          <div id="customRiderTipWrap" class="hidden pl-[4.5rem]">
+              <input id="customRiderTipInput" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="₹0–500" class="w-24 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold" />
+            </div>
+          <div id="billRiderTipRow" class="hidden flex justify-between items-center text-slate-700 text-xs font-semibold"><span>राइडर टिप</span><span id="billRiderTipVal" class="font-extrabold"></span></div>
+        </section>
+        <div id="minOrderWarning" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-amber-800 font-semibold"></div>
+                <section id="checkoutCustomerDetails" class="rounded-2xl border border-slate-200 bg-white p-3 space-y-2 shadow-sm">
+          <div id="checkoutCustomerSummary" class="hidden flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
+            <span id="checkoutCustomerSummaryText" class="min-w-0 truncate text-xs font-bold text-slate-700"></span>
+            <button id="checkoutCustomerEditBtn" type="button" aria-expanded="false" class="shrink-0 text-xs font-extrabold text-orange-700">बदलें</button>
+          </div>
+          <div id="checkoutCustomerFields" class="hidden space-y-3" data-expanded="false">
+            <div>
+              <label for="custName" id="lblCustName" class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम *</label>
+              <input id="custName" type="text" required maxlength="80" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: राहुल शर्मा" />
+            </div>
+            <div>
+              <label for="custPhone" id="lblCustPhone" class="block text-xs font-bold text-slate-700 mb-1">10 अंकों का मोबाइल नंबर *</label>
+              <select id="custPhone" required class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white"><option value="">लॉगिन करके अपना रजिस्टर्ड नंबर चुनें</option></select>
+              <p id="phoneErrorMsg" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
+            </div>
+            <div id="checkoutPinWrap" class="hidden" style="display:none!important" aria-hidden="true">
+              <label for="custPin" id="lblCustPin" class="block text-xs font-bold text-slate-700 mb-1">ऑर्डर पासकोड</label>
+              <input id="custPin" type="tel" inputmode="numeric" autocomplete="off" maxlength="4" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm tracking-[0.4em] font-bold" />
+              <p id="custPinHint" class="text-[11px] text-slate-500 mt-1"></p><p id="custPinError" class="hidden text-xs text-red-600 font-semibold mt-1"></p>
+              <div id="custPinVerifiedBox" class="hidden"></div>
+            </div>
+            <div>
+            <label for="custAddress" id="lblCustAddress" class="block text-xs font-bold text-slate-700 mb-1">क्षेत्र का पता (मोहल्ला / गली / पास की पहचान) *</label>
+            <textarea id="custAddress" rows="2" required maxlength="250" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला"></textarea>
+          </div>
+          </div>
+          <div>
+            <button id="checkoutNoteToggle" type="button" aria-expanded="false" class="text-xs font-bold text-slate-600">＋ ऑर्डर के लिए कुछ विशेष लिखें (वैकल्पिक)</button>
+            <div id="checkoutNotePanel" class="hidden mt-2"><div>
+            <label for="custNote" id="lblCustNote" class="block text-xs font-bold text-slate-700 mb-1">ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)</label>
+            <input id="custNote" type="text" maxlength="160" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: कम तीखा, एक्स्ट्रा हरी चटनी" />
+          </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-800">
             <span>💵</span>
             <span id="codOnlyText">भुगतान का तरीका: केवल कैश ऑन डिलीवरी (COD / UPI at Door)</span>
           </div>
-
-          <div id="checkoutErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs sm:text-sm text-red-700 font-semibold"></div>
-
-          <button id="placeOrderBtn" type="submit" class="w-full py-3.5 rounded-2xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-lg shadow-orange-200 transition flex items-center justify-center gap-2">
-            <span id="placeOrderBtnText">ऑर्डर कन्फर्म करें (COD)</span>
-          </button>
-          <p id="coldStartHint" class="hidden text-center text-[11px] text-slate-500 animate-pulse"></p>
-        </form>
-        </div>
+        <div id="checkoutErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-3 text-xs sm:text-sm text-red-700 font-semibold"></div>
+        <p id="coldStartHint" class="hidden text-center text-[11px] text-slate-500 animate-pulse"></p>
+      </form>
       </div>
+      </div>
+      <footer id="checkoutStickyFooter" class="hidden shrink-0 border-t border-slate-200 bg-white px-3.5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_18px_rgba(15,23,42,0.08)]">
+        <button id="placeOrderBtn" type="submit" form="checkoutForm" class="w-full min-h-12 rounded-2xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-200 transition flex items-center justify-center gap-2">
+          <span id="placeOrderBtnText">ऑर्डर कन्फर्म करें (COD)</span>
+        </button>
+      </footer>
     </div>
   </div>
 
@@ -1457,7 +1478,7 @@
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2 shrink-0">
         <div class="min-w-0">
           <h3 id="mapPinModalTitle" class="text-sm sm:text-base font-extrabold truncate">🗺️ नक्शे पर अपना घर चुनें</h3>
-          <p id="mapPinModalSub" class="text-[11px] text-amber-300 font-semibold truncate">ऑर्डर लॉक करने के लिए 5–10 मीटर सटीक लाइव GPS ज़रूरी है</p>
+          <p id="mapPinModalSub" class="text-[11px] text-amber-300 font-semibold truncate">ऑर्डर के लिए आपकी सही लोकेशन लॉक करना ज़रूरी है</p>
         </div>
         <button id="closeMapPinModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-800 hover:bg-slate-700 text-white font-extrabold shrink-0 items-center justify-center inline-flex"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
@@ -1489,8 +1510,8 @@
 
       <div class="p-3.5 bg-white border-t border-slate-200 space-y-2.5 shrink-0">
         <div class="flex items-center justify-between gap-2 text-xs">
-          <span id="mapPinDistHint" class="font-bold text-slate-700 truncate">🎯 पिन को अपने घर की छत या गली पर रखें</span>
-          <span id="mapPinCoordsLabel" class="font-mono text-[10px] text-slate-500 shrink-0"></span>
+          <span id="mapPinDistHint" class="font-bold text-slate-700 truncate">नक्शे पर घर के दरवाज़े या पास की गली की जगह चुनें</span>
+          <span id="mapPinCoordsLabel" class="sr-only" aria-hidden="true"></span>
         </div>
         <p id="mapPinErrorMsg" class="hidden text-xs font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl px-2.5 py-1.5"></p>
         <button id="confirmMapPinBtn" type="button" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition active:scale-[0.99]">
@@ -1740,8 +1761,8 @@
                   <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="ssShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="ssShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
                   <input id="ssShopCoordinates" type="text" placeholder="या पूरा Google Maps link / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
-                  <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="ss" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की ±10m या बेहतर लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="ss" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="ssShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
-                  <p id="ssShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">लाइव लोकेशन ±10m तक पहुँचने पर ही लॉक होगी। GPS देर करे तो बाहर खुले आसमान के नीचे जाएँ।</p>
+                  <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="ss" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की सटीक लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="ss" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="ssShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
+                  <p id="ssShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">सही लोकेशन मिलते ही अपने-आप लॉक होगी। देर हो तो थोड़ा बाहर आकर कोशिश करें।</p>
                 </div>
                 <input id="ssTaglineHi" type="text" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="विशेषता (जैसे: समोसा, कचौड़ी व चाय)" />
               </div>
@@ -2708,8 +2729,8 @@
             <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="esShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="esShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
             <input id="esShopCoordinates" type="text" placeholder="या पूरा Google Maps link / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
-            <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="es" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की ±10m या बेहतर लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="es" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="esShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
-            <p id="esShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">लाइव लोकेशन ±10m तक पहुँचने पर ही लॉक होगी। देर होने पर खुले आसमान के नीचे जाएँ।</p>
+            <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="es" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की सटीक लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="es" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="esShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
+            <p id="esShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">सही लोकेशन मिलते ही अपने-आप लॉक होगी। देर हो तो थोड़ा बाहर आकर कोशिश करें।</p>
           </div>
           <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान की फ्लैट फ़ीस रखें (ग्लोबल व दूरी-स्लैब की जगह)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">इसी दुकान की फ़्लैट फ़ीस लागू होगी; ग्लोबल बिलिंग व दूरी-स्लैब हटेंगे। Handling/Packaging ₹0 होंगे।</p></div>
                 <section class="sm:col-span-2 rounded-xl border border-sky-200 bg-sky-50 p-3 space-y-2">
@@ -3384,7 +3405,7 @@
         subtotal: "सामान का कुल मूल्य",
         deliveryCharge: "डिलीवरी शुल्क",
         discountLabel: "कूपन छूट",
-        totalCod: "कुल देय राशि (COD)",
+        totalCod: "कुल देने हैं",
         minOrderWarn: (min, diff, sub) => `न्यूनतम खाने का मूल्य (डिलीवरी चार्ज छोड़कर) ₹${min} होना ज़रूरी है। अभी ₹${sub} है — कृपया ₹${diff} का और सामान जोड़ें।`,
         addMoreBtnShort: (diff, min) => `₹${diff} का और सामान जोड़ें (न्यूनतम ₹${min})`,
         lblName: "पूरा नाम *",
@@ -3425,24 +3446,24 @@
         adminPinUpdated: (pin) => `✅ ग्राहक पासकोड सेट: ${pin}`,
         copyPinBtn: "कॉपी",
         shareGps: "📍 अपनी सही लोकेशन ऑटो-पकड़ें",
-        gpsFetching: "📡 5 से 10 मीटर सटीक सैटेलाइट GPS लॉक किया जा रहा है...",
+        gpsFetching: "📡 आपकी सही लोकेशन ढूँढी जा रही है...",
         gpsHint: "नई लोकेशन के लिए अपनी सही जगह चुनें; सेव पता हो तो उसे चुनें।",
-        gpsSkyTip2: "📡 5–10 मीटर की सटीक लोकेशन नहीं आ रही? कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!",
-        gpsOpenSky30sMsg: "🌤️ कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए! (जब तक 5 से 10 मीटर की एक्यूरेसी नहीं आती, ऑर्डर नहीं लगेगा)",
+        gpsSkyTip2: "📡 सही लोकेशन नहीं मिल रही? थोड़ा बाहर या खिड़की के पास आकर कोशिश करें।",
+        gpsOpenSky30sMsg: "📍 सही लोकेशन अभी नहीं मिली। कृपया थोड़ा बाहर आकर 10 सेकंड रुकें — सही जगह मिलते ही ऑर्डर आगे बढ़ेगा।",
         gpsNeededToOrder: "📍 नई लोकेशन चुनने के लिए नीचे अपनी जगह की पुष्टि करें।",
-        gpsSuccess: "✅ 5–10m पक्की लोकेशन लॉक:",
+        gpsSuccess: "✅ आपकी लोकेशन चुन ली गई",
         gpsUnsupported: "आपके ब्राउज़र में GPS लोकेशन उपलब्ध नहीं है।",
         gpsDenied: "GPS अनुमति बंद है। कृपया फ़ोन/ब्राउज़र में Location चालू (Allow) करें।",
-        gpsTargetHint: "🎯 जब तक 5–10 मीटर की सटीकता नहीं आएगी, ऑर्डर नहीं लगेगा",
+        gpsTargetHint: "सही डिलीवरी और किराया दिखाने के लिए लोकेशन ढूँढी जा रही है।",
         gpsStopWatch: "✖️ रोकें",
         gpsAccuracyReading: (m) => `🎯 सटीकता: ±${m} मीटर`,
         gpsAccuracySearching: "🎯 सटीकता: जाँच हो रही है...",
         gpsLockedExact: (m) => `🎯 ±${m}m सटीक`,
-        gpsSkyTip: "💡 5–10 मीटर की सटीक लोकेशन के लिए कृपया बाहर खुले आसमान के नीचे सिर्फ़ 10 सेकंड के लिए खड़े हों और High-Accuracy GPS चालू रखें।",
-        gpsTimeoutTip: "⏳ 5–10 मीटर GPS सिग्नल अभी नहीं मिला — कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए!",
+        gpsSkyTip: "💡 जल्दी और सही लोकेशन के लिए फोन की लोकेशन (GPS) चालू रखें और थोड़ा बाहर या खिड़की के पास आएँ।",
+        gpsTimeoutTip: "⏳ लोकेशन अभी साफ़ नहीं मिली — थोड़ा बाहर आकर फिर से कोशिश करें।",
         gpsUnavailableTip: "📡 GPS सिग्नल उपलब्ध नहीं है — कृपया मोबाइल की Location (High Accuracy) चालू करें।",
-        gpsFallbackTooWide: (m) => `अभी सटीकता ±${m}m मिली है (ऑर्डर के लिए 5–10m चाहिए)। कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए!`,
-        gpsPinAdjustBtn: "📌 मैप पर पिन खिसकाकर ठीक करें (दरवाज़े पर सेट)",
+        gpsFallbackTooWide: (m) => "अभी जगह थोड़ी दूर दिख रही है। कृपया थोड़ा बाहर आकर कुछ सेकंड रुकें।",
+        gpsPinAdjustBtn: "🗺️ नक्शे पर घर की जगह चुनें", 
         gpsPinAdjustedPill: (m) => `📌 दरवाज़े पर सेट (${m}m खिसकाया)`,
         gpsPinMapTitle: "📌 मैप खिसकाकर पिन अपने दरवाज़े पर रखें",
         gpsPinMapHint: "मैप को उंगली से खिसकाएँ या टैप करें — लाल पिन आपके दरवाज़े पर रहना चाहिए",
@@ -3602,7 +3623,7 @@
         lblShopOpenSub: "बंद करने पर ग्राहक ऑर्डर नहीं कर पाएंगे",
         lblShopNameHi: "दुकान का नाम (हिंदी)",
         lblShopNameEn: "Shop Name (English)",
-        lblDeliveryCharge: "ग्राहक बिल शुल्क Super Admin के subtotal bands से तय होंगे",
+        lblDeliveryCharge: "ग्राहक बिल शुल्क Super Admin की दूरी और बिल सेटिंग से तय होंगे",
         lblFreeDeliveryAbove: "ग्राहक शुल्क Super Admin billing rules के अनुसार हैं",
         lblMinOrder: "न्यूनतम ऑर्डर दुकान की सेटिंग के अनुसार",
         lblSupportPhone: "सहायता नंबर (Call)",
@@ -5513,7 +5534,7 @@
 
     function updateRiderTipUI() {
       const amount = Math.max(0, Math.min(500, Math.floor(Number(state.riderTip) || 0)));
-      document.querySelectorAll("[data-rider-tip-choice]").forEach((button) => {
+    document.querySelectorAll("[data-rider-tip-choice]").forEach((button) => {
         const selected = String(button.dataset.riderTipChoice) === String(state.riderTipChoice || "");
         button.setAttribute("aria-pressed", selected ? "true" : "false");
         button.classList.toggle("border-orange-500", selected);
@@ -5531,6 +5552,7 @@
       const value = document.getElementById("billRiderTipVal");
       row?.classList.toggle("hidden", amount <= 0);
       if (value) value.textContent = `₹${amount}`;
+      document.getElementById("removeRiderTipBtn")?.classList.toggle("hidden", amount <= 0);
       if (input && !isCustom) input.value = "";
     }
     function resetRiderTip() {
@@ -5540,6 +5562,11 @@
       if (input) input.value = "";
       updateRiderTipUI();
     }
+    document.getElementById("removeRiderTipBtn")?.addEventListener("click", () => {
+      resetRiderTip();
+      renderFloatingCart();
+      renderCheckoutDrawer();
+    });
     document.querySelectorAll("[data-rider-tip-choice]").forEach((button) => {
       button.addEventListener("click", () => {
         const choice = String(button.dataset.riderTipChoice || "");
@@ -6098,6 +6125,7 @@
     function renderCustomerSavedAddresses(profile, selectLast = false) {
       const wrap = document.getElementById("savedAddressWrap");
       const select = document.getElementById("savedAddressSelect");
+      const chips = document.getElementById("savedAddressChips");
       if (!wrap || !select) return;
       const saved = Array.isArray(profile?.savedAddresses) ? profile.savedAddresses : [];
       const limitInfo = document.getElementById("saveAddressLimitInfo");
@@ -6105,13 +6133,29 @@
       if (limitInfo) limitInfo.classList.toggle("hidden", saved.length >= 20);
       if (limitReached) limitReached.classList.toggle("hidden", saved.length < 20);
       const last = profile?.lastDelivered;
+      const prior = select.value || "new";
+      const hasLast = last?.gpsLocation?.lat != null && last?.gpsLocation?.lng != null;
       const opts = ['<option value="new">नई लोकेशन चुनें</option>'];
-      if (last?.gpsLocation?.lat != null && last?.gpsLocation?.lng != null) opts.push(`<option value="last">पिछली डिलीवर लोकेशन${last.address ? ` — ${escapeHtml(last.address)}` : ""}</option>`);
+      if (hasLast) opts.push(`<option value="last">पिछली डिलीवर लोकेशन${last.address ? ` — ${escapeHtml(last.address)}` : ""}</option>`);
       saved.forEach((a) => opts.push(`<option value="addr:${escapeHtml(String(a._id || ""))}">${escapeHtml(a.label || "सेव किया पता")} — ${escapeHtml(a.address || "")}</option>`));
       select.innerHTML = opts.join("");
-      wrap.classList.toggle("hidden", !(last?.gpsLocation || saved.length));
-      if (selectLast && last?.gpsLocation?.lat != null) select.value = "last";
-      if (select.value && select.value !== "new") select.dispatchEvent(new Event("change"));
+      const values = new Set(["new", ...(hasLast ? ["last"] : []), ...saved.map(a => `addr:${String(a._id || "")}`)]);
+      if (selectLast && hasLast) select.value = "last";
+      else if (values.has(prior)) select.value = prior;
+      wrap.classList.remove("hidden");
+      if (chips) {
+        const entries = [];
+        if (hasLast) entries.push({ value: "last", label: "पिछला पता" });
+        saved.forEach(a => entries.push({ value: `addr:${String(a._id || "")}`, label: a.label || "सेव किया पता" }));
+        entries.push({ value: "new", label: "＋ नया पता / लोकेशन" });
+        chips.innerHTML = entries.map(item => `<button type="button" data-select-saved-address="${escapeHtml(item.value)}" class="rounded-full border px-3 py-1.5 text-[11px] font-extrabold ${select.value === item.value ? "border-indigo-500 bg-indigo-100 text-indigo-900" : "border-indigo-200 bg-white text-slate-700"}">${escapeHtml(item.label)}</button>`).join("");
+        chips.querySelectorAll("[data-select-saved-address]").forEach(button => button.addEventListener("click", () => {
+          select.value = button.dataset.selectSavedAddress || "new";
+          select.dispatchEvent(new Event("change", { bubbles: true }));
+        }));
+      }
+      if (select.value !== "new" && (selectLast || select.value !== prior)) select.dispatchEvent(new Event("change", { bubbles: true }));
+      updateCheckoutCustomerDetails();
     }
     function selectCheckoutSavedAddress(value) {
       const selection = String(value || "");
@@ -6177,6 +6221,8 @@
     document.getElementById("savedAddressSelect")?.addEventListener("change", (event) => {
       selectCheckoutSavedAddress(event.target.value);
       document.getElementById("removeSavedAddressBtn")?.classList.toggle("hidden", !String(event.target.value || "").startsWith("addr:"));
+      renderCustomerSavedAddresses(state.customerProfile, false);
+      updateCheckoutCustomerDetails();
     });
     document.getElementById("removeSavedAddressBtn")?.addEventListener("click", async () => {
       try {
@@ -6223,7 +6269,7 @@
         const address = document.getElementById("accountAddressText")?.value.trim() || "";
         if (!label || label.length > 32) throw new Error("पते का नाम 1 से 32 अक्षरों का होना चाहिए।");
         if (!address || address.length > 250) throw new Error("पूरा पता 1 से 250 अक्षरों का होना चाहिए।");
-        if (!hasValidCheckoutGps()) throw new Error("पहले 5–10 मीटर strict GPS लॉक करें।");
+        if (!hasValidCheckoutGps()) throw new Error("पहले अपनी सही लोकेशन लॉक करें।");
         const gps = state.gps;
         const result = await apiFetch("/api/customers/addresses", { method: "POST", body: JSON.stringify({ label, address, lat: Number(gps.lat), lng: Number(gps.lng), accuracy: Number(gps.accuracy || 0) }) });
         state.customerProfile.savedAddresses = result.savedAddresses || [];
@@ -6252,6 +6298,7 @@
       card.classList.toggle("hidden", !signedIn);
       guestCard?.classList.toggle("hidden", signedIn);
       renderCustomerSavedAddressManager(profile);
+      renderCustomerSavedAddresses(profile, false);
       if (!signedIn) return;
       document.getElementById("customerAccountDisplayName").textContent = profile.customerName || profile.googleName || "HaatLo ग्राहक";
       document.getElementById("customerAccountEmail").textContent = profile.email || profile.googleEmail || "";
@@ -6342,6 +6389,8 @@
         try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
         if (document.getElementById("custName")) document.getElementById("custName").value = customerName;
         renderCustomerSettings(state.customerProfile); renderCustomerAccountSummary(state.customerProfile);
+        updateCheckoutCustomerDetails();
+        if (!document.getElementById("checkoutModal")?.classList.contains("hidden")) renderCheckoutDrawer();
         showToast("आपका नाम अपडेट हो गया।", "info");
       } catch (err) { showToast(err.message || "नाम अपडेट नहीं हुआ।", true); }
     }
@@ -6390,6 +6439,8 @@
             syncConfirmedGpsUI();
           }
         }
+        updateCheckoutCustomerDetails();
+        if (!document.getElementById("checkoutModal")?.classList.contains("hidden")) renderCheckoutDrawer();
       } catch {}
       state.showPhoneLookup = false;
       const historyPhone = state.customerProfile?.phone || state.customerPhone;
@@ -7410,9 +7461,9 @@
       document.getElementById("checkoutAvailableCouponsTitle").textContent = t("checkoutAvailableCouponsTitle");
       document.getElementById("couponCodeInput").placeholder = t("couponPh");
       document.getElementById("applyCouponBtn").textContent = t("applyCoupon");
-      document.getElementById("billSubtotalLabel").textContent = t("subtotal");
-      document.getElementById("billDiscountLabel").textContent = t("discountLabel");
-      document.getElementById("billTotalLabel").textContent = t("totalCod");
+      document.getElementById("billSubtotalLabel").textContent = state.lang === "hi" ? "सामान का कुल मूल्य" : t("subtotal");
+      document.getElementById("billDiscountLabel").textContent = state.lang === "hi" ? "🎟️ कूपन छूट" : t("discountLabel");
+      document.getElementById("billTotalLabel").textContent = state.lang === "hi" ? "कुल देने हैं" : t("totalCod");
       document.getElementById("lblCustName").textContent = t("lblName");
       document.getElementById("custName").placeholder = t("phName");
       document.getElementById("lblCustPhone").textContent = t("lblPhone");
@@ -7440,10 +7491,14 @@
       if (state.gpsWatchId === null) {
         document.getElementById("gpsStatusText").textContent = t("gpsHint");
       }
-      document.getElementById("gpsSuccessLabel").textContent = t("gpsSuccess");
+      document.getElementById("gpsSuccessLabel").textContent = "✅ लोकेशन चुन ली गई";
       const setOptTxt = (id, key) => { const el = document.getElementById(id); if (el) el.textContent = t(key); };
       setOptTxt("gpsLiveWaitMsg", "gpsFetching");
       setOptTxt("gpsLiveTargetMsg", "gpsTargetHint");
+      document.getElementById("gpsSuccessLabel").textContent = "✅ लोकेशन चुन ली गई";
+      document.getElementById("gpsLiveWaitMsg").textContent = "📍 लोकेशन खोज रहे हैं…";
+      document.getElementById("gpsLiveTargetMsg").textContent = "सही डिलीवरी और किराया दिखाने के लिए आपकी सटीक जगह पकड़ी जा रही है।";
+      document.getElementById("gpsLiveAccPill").textContent = "📍 लोकेशन खोज रहे हैं…";
       setOptTxt("stopGpsWatchBtn", "gpsStopWatch");
       setOptTxt("gpsSkyTipText", "gpsSkyTip");
       setOptTxt("mapLayerSatBtn", "gpsPinSatBtn");
@@ -10202,6 +10257,61 @@
       startOrderTrackTimerLoop();
     }
 
+    function updateCheckoutCustomerDetails() {
+      const fields = document.getElementById("checkoutCustomerFields");
+      const summary = document.getElementById("checkoutCustomerSummary");
+      const summaryText = document.getElementById("checkoutCustomerSummaryText");
+      const toggle = document.getElementById("checkoutCustomerEditBtn");
+      if (!fields || !summary || !toggle) return;
+      const name = document.getElementById("custName")?.value.trim() || "";
+      const phone = document.getElementById("custPhone")?.value.trim() || "";
+      const address = document.getElementById("custAddress")?.value.trim() || "";
+      const known = Boolean(getCustomerSessionToken() && name && normalizeIndianPhone(phone));
+      summary.classList.toggle("hidden", !known);
+      if (summaryText) summaryText.textContent = known ? `${name} • ${phone}` : "";
+      const expanded = !known || !address || fields.dataset.expanded === "true";
+      fields.classList.toggle("hidden", !expanded);
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      toggle.textContent = expanded ? "छिपाएँ" : "बदलें";
+    }
+    document.getElementById("checkoutCustomerEditBtn")?.addEventListener("click", () => {
+      const fields = document.getElementById("checkoutCustomerFields");
+      if (fields) fields.dataset.expanded = fields.classList.contains("hidden") ? "true" : "false";
+      updateCheckoutCustomerDetails();
+    });
+    ["custName", "custPhone", "custAddress"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", updateCheckoutCustomerDetails);
+      document.getElementById(id)?.addEventListener("change", updateCheckoutCustomerDetails);
+    });
+    document.getElementById("checkoutNoteToggle")?.addEventListener("click", () => {
+      const panel = document.getElementById("checkoutNotePanel");
+      const button = document.getElementById("checkoutNoteToggle");
+      const open = panel?.classList.contains("hidden");
+      panel?.classList.toggle("hidden", !open);
+      button?.setAttribute("aria-expanded", open ? "true" : "false");
+      if (button) button.textContent = open ? "− विशेष निर्देश छिपाएँ" : "＋ ऑर्डर के लिए कुछ विशेष लिखें (वैकल्पिक)";
+    });
+    document.getElementById("couponDisclosureButton")?.addEventListener("click", () => {
+      const panel = document.getElementById("couponInputPanel");
+      const button = document.getElementById("couponDisclosureButton");
+      const open = panel?.classList.contains("hidden");
+      panel?.classList.toggle("hidden", !open);
+      if (panel) panel.dataset.expanded = open ? "true" : "false";
+      button?.setAttribute("aria-expanded", open ? "true" : "false");
+      const chevron = document.getElementById("couponDisclosureChevron");
+      if (chevron) chevron.textContent = open ? "⌃" : "⌄";
+    });
+    document.getElementById("placeOrderBtn")?.addEventListener("click", event => {
+      const current = getCartSummary();
+      const gate = getDistanceDeliveryDisplay(current.cartShopMeta, state.gps, current.subtotal);
+      if (!gate.active || hasValidCheckoutGps()) return;
+      event.preventDefault();
+      const locationCard = document.getElementById("checkoutDistanceLocationRequired");
+      locationCard?.scrollIntoView({ behavior: "smooth", block: "center" });
+      locationCard?.classList.add("ring-4", "ring-amber-300", "animate-pulse");
+      setTimeout(() => locationCard?.classList.remove("ring-4", "ring-amber-300", "animate-pulse"), 1500);
+    });
+
     function renderCheckoutDrawer() {
       const summary = getCartSummary();
       const {
@@ -10238,10 +10348,13 @@
       if (totalItems === 0) {
         if (emptyBox) emptyBox.classList.remove("hidden");
         if (filledBody) filledBody.classList.add("hidden");
+        document.getElementById("checkoutStickyFooter")?.classList.add("hidden");
         return;
       }
+      document.getElementById("checkoutStickyFooter")?.classList.remove("hidden");
       if (emptyBox) emptyBox.classList.add("hidden");
       if (filledBody) filledBody.classList.remove("hidden");
+      updateCheckoutCustomerDetails();
 
       const isHi = state.lang === "hi";
       const distanceInfo = renderDistanceDeliveryInfo(summary);
@@ -10347,7 +10460,7 @@
 
       const hdrTxt = document.getElementById("billDetailsHeaderText");
       const infoBtn = document.getElementById("toggleBillFeeInfoBtn");
-      if (hdrTxt) hdrTxt.textContent = isHi ? "🧾 बिल का विवरण (Bill Summary)" : "🧾 Bill Summary";
+      if (hdrTxt) hdrTxt.textContent = isHi ? "🧾 बिल का विवरण" : "🧾 Bill Summary";
       if (infoBtn) {
         infoBtn.textContent = isHi ? "ⓘ शुल्क जानकारी" : "ⓘ Fee Info";
         if (!infoBtn.dataset.bound) {
@@ -10384,13 +10497,9 @@
           `<div class="flex justify-between items-center text-slate-700"><span>${escapeHtml(v.label)}</span><span class="font-bold">₹${Number(v.amount).toFixed(Number(v.amount)%1 ? 2 : 0)}</span></div>`
         ).join('');
         const feeInfo = document.getElementById('billFeeExplainBox');
-        if (feeInfo && feeBreakdown.length) {
-          const details = feeBreakdown.map(f=>{
-            const label=(isHi?f.labelHi:f.labelEn)||((UI_BILL_LABELS[f.key]||[f.key,f.key])[isHi?0:1]);
-            return `<div>• ${escapeHtml(label)}: ₹${Number(f.amount||0).toFixed(Number(f.amount)%1?2:0)}${f.visible===false?(isHi?' (समूहित)':' (grouped)'):''}</div>`;
-          }).join('');
-          feeInfo.innerHTML = `<div>${isHi?'छूट के बाद सामान का कुल':'Discounted item subtotal'}: ₹${Number(subtotal-discountAmount).toFixed(2)}</div>${details}`;
-        } else if (feeInfo) feeInfo.innerHTML = `<div>${isHi?'कोई अतिरिक्त शुल्क/टैक्स सेट नहीं है।':'No additional fees or taxes are configured.'}</div>`;
+        if (feeInfo) feeInfo.innerHTML = isHi
+          ? '<div>• डिलीवरी खर्च दूरी और ऑर्डर की रकम के हिसाब से जुड़ता है।</div><div>• जो कुल रकम यहाँ दिख रही है, वही दरवाज़े पर देनी है।</div>'
+          : '<div>• Delivery cost is based on distance and order amount.</div><div>• The amount shown here is what you pay at the door.</div>';
       }
       const billWarn = document.getElementById('couponFeedbackMsg');
       if (billingError && billWarn) {
@@ -10407,6 +10516,11 @@
       const placeBtn = document.getElementById('placeOrderBtn');
       if (placeBtn) placeBtn.disabled = Boolean(billingError) || totalItems === 0;
       document.getElementById("billTotalVal").textContent = billingError ? "—" : `₹${Number(total||0).toFixed(Number(total)%1?2:0)}`;
+      const totalSubLabel = document.getElementById("billTotalSubLabel");
+      const gstAmount = (feeBreakdown || []).reduce((sum, fee) => sum + (String(fee.key || "").toLowerCase() === "gst" ? Number(fee.amount || 0) : 0), 0);
+      if (totalSubLabel) totalSubLabel.textContent = gstAmount > 0
+        ? (isHi ? "GST सहित • सभी लागू शुल्क • कैश / दरवाज़े पर UPI" : "Including GST and all applicable fees • Cash / UPI at door")
+        : (isHi ? "सभी लागू शुल्क सहित • कैश / दरवाज़े पर UPI" : "All applicable fees included • Cash / UPI at door");
 
       // Free Delivery / Small Cart Upsell Progress Bar
       const progWrap = document.getElementById("billFreeDeliveryProgressWrap");
@@ -10456,6 +10570,17 @@
         }
       }
       renderCheckoutAvailableCoupons(subtotal);
+      const couponPanel = document.getElementById("couponInputPanel");
+      const couponButton = document.getElementById("couponDisclosureButton");
+      if (couponPanel) {
+        const expanded = Boolean(state.appliedCoupon) || couponPanel.dataset.expanded === "true";
+        couponPanel.classList.toggle("hidden", !expanded);
+        couponButton?.setAttribute("aria-expanded", expanded ? "true" : "false");
+        const chevron = document.getElementById("couponDisclosureChevron");
+        if (chevron) chevron.textContent = expanded ? "⌃" : "⌄";
+        const label = couponButton?.querySelector("span");
+        if (label) label.textContent = state.appliedCoupon ? `🎟️ कूपन लागू: ${state.appliedCoupon.code}` : "🎟️ कूपन देखें / कोड डालें →";
+      }
 
       const minWarn = document.getElementById("minOrderWarning");
       const submitBtn = document.getElementById("placeOrderBtn");
@@ -10463,8 +10588,8 @@
 
       if (distanceNeedsGps) {
         minWarn.classList.add("hidden");
-        submitBtn.disabled = true;
-        submitBtnText.textContent = state.lang === "hi" ? "📍 पहले डिलीवरी लोकेशन चुनें" : "📍 Choose delivery location first";
+        submitBtn.disabled = false;
+        submitBtnText.textContent = "पहले लोकेशन चुनें →";
       } else if (!state.isLiveServerSynced) {
         minWarn.textContent =
           state.lang === "hi"
@@ -10493,16 +10618,23 @@
         minWarn.classList.add("hidden");
         const hasValid5to10mGps = hasValidCheckoutGps();
         submitBtn.disabled = false;
+        const liveTotalText = `₹${Number(total).toFixed(Number(total) % 1 ? 2 : 0)}`;
         if (!getCustomerSessionToken()) {
-          submitBtnText.textContent = t("loginToOrder");
+          submitBtnText.textContent = `लॉगिन करें • ${liveTotalText} (COD / UPI) →`;
         } else {
           submitBtnText.textContent = hasValid5to10mGps
-            ? t("placeOrderBtn")
+            ? `ऑर्डर कन्फर्म करें • ${liveTotalText} (COD / UPI) →`
             : state.lang === "hi"
-            ? "📍 5–10m GPS लॉक करें व ऑर्डर लगाएँ (COD)"
-            : "📍 Lock 5–10m GPS & Place Order (COD)";
+            ? "पहले लोकेशन चुनें →"
+            : "Choose location first →";
         }
       }
+      submitBtn.classList.toggle("bg-amber-500", distanceNeedsGps);
+      submitBtn.classList.toggle("hover:bg-amber-600", distanceNeedsGps);
+      submitBtn.classList.toggle("bg-orange-600", !distanceNeedsGps);
+      submitBtn.classList.toggle("hover:bg-orange-700", !distanceNeedsGps);
+      submitBtn.classList.toggle("shadow-amber-200", distanceNeedsGps);
+      submitBtn.classList.toggle("shadow-orange-200", !distanceNeedsGps);
     }
 
     function isDeliveryWaiverCoupon(c) {
@@ -11169,20 +11301,16 @@
     function gpsFixTexts() {
       return state.lang === "hi"
         ? {
-            verifying: (n, total) => `🔎 5–10m सटीक लोकेशन पक्की हो रही है (${n}/${total})...`,
-            towerRejected: (accM, remSec) =>
-              `📡 अभी सटीकता ±${accM}m है (ऑर्डर के लिए 5–10 मीटर ज़रूरी है${remSec > 0 ? ` • ${remSec}s` : ""})...`,
-            openSkyTitle: "🌤️ कृपया बाहर खुले आसमान के नीचे जाओ — सिर्फ़ 10 सेकंड के लिए!",
-            openSkySub: (bestAcc) =>
-              `30 सेकंड में 5 से 10 मीटर की एक्यूरेसी नहीं आई${bestAcc ? ` (अभी ±${bestAcc}m)` : ""}। कृपया बाहर खुले आसमान के नीचे सिर्फ़ 10 सेकंड के लिए जाएँ ताकि 5–10m लोकेशन लॉक हो और ऑर्डर लग सके!`,
+            verifying: () => "आपकी लोकेशन की पुष्टि हो रही है…",
+            towerRejected: () => "लोकेशन सिग्नल हल्का है। थोड़ा बाहर आएँ या नक्शे पर घर चुनें।",
+            openSkyTitle: "अंदर सिग्नल हल्का है। चाहें तो थोड़ा बाहर आएँ या नक्शे पर घर चुनें।",
+            openSkySub: () => "लोकेशन खोजने में समय लग रहा है। खुले स्थान में रहना मदद कर सकता है; चाहें तो नक्शे पर घर चुनें.",
           }
         : {
-            verifying: (n, total) => `🔎 Verifying 5–10m GPS precision (${n}/${total})...`,
-            towerRejected: (accM, remSec) =>
-              `📡 Current accuracy is ±${accM}m (strict 5–10m required to order${remSec > 0 ? ` • ${remSec}s` : ""})...`,
-            openSkyTitle: "🌤️ Please step outside under open sky for just 10 seconds!",
-            openSkySub: (bestAcc) =>
-              `5–10m GPS accuracy was not reached in 30 seconds${bestAcc ? ` (currently ±${bestAcc}m)` : ""}. Please step outside under open sky for just 10 seconds so your order can be placed!`,
+            verifying: () => "Confirming your location…",
+            towerRejected: () => "The location signal is weak. Move a little outdoors or choose your home on the map.",
+            openSkyTitle: "The signal is weak indoors. You can step outside a little or choose your home on the map.",
+            openSkySub: () => "This is taking a little longer. Being outdoors may help, or choose your home on the map.",
           };
     }
 
@@ -11274,11 +11402,13 @@
       const pinBadge = document.getElementById("gpsPinAdjustedBadge");
       if (link) {
         link.href = state.gps.mapLink;
-        link.textContent = `${state.gps.lat}, ${state.gps.lng}`;
+        link.textContent = state.lang === "hi" ? "नक्शे पर लोकेशन देखें" : "View location on map";
       }
       if (accBadge) {
         const accVal = state.gps.accuracy !== null && state.gps.accuracy !== undefined ? state.gps.accuracy : 10;
-        accBadge.textContent = t("gpsLockedExact", accVal);
+        accBadge.textContent = "सटीक";
+        const successLabel = document.getElementById("gpsSuccessLabel");
+        if (successLabel) successLabel.textContent = "✅ लोकेशन लॉक हो गई (सटीक)";
       }
       if (pinBadge) {
         pinBadge.classList.toggle("hidden", !state.gps.pinAdjusted);
@@ -11336,19 +11466,19 @@
       const coordsLbl = document.getElementById("mapPinCoordsLabel");
       const distHint = document.getElementById("mapPinDistHint");
       const errEl = document.getElementById("mapPinErrorMsg");
-      if (coordsLbl) coordsLbl.textContent = `${cLat}, ${cLng}`;
+      if (coordsLbl) coordsLbl.textContent = "नक्शे पर चुनी जगह";
       if (errEl) errEl.classList.add("hidden");
       if (_rooftopAnchorLat !== null && _rooftopAnchorLng !== null && distHint) {
         const d = Math.round(gpsDistM(_rooftopAnchorLat, _rooftopAnchorLng, cLat, cLng));
         if (_rooftopAnchorAcc > GPS_STRICT_MAX_ACCURACY_M) {
           distHint.className = "font-extrabold text-amber-700 truncate";
-          distHint.textContent = `⚠️ अभी ±${Math.round(_rooftopAnchorAcc)}m है — ऑर्डर के लिए बाहर खुले आसमान में जाकर 5–10m GPS लें`;
+          distHint.textContent = "लोकेशन सिग्नल हल्का है। थोड़ा बाहर आएँ या नक्शे पर जगह चुनें।";
         } else if (d > GPS_ROOFTOP_MAX_OFFSET_M) {
           distHint.className = "font-extrabold text-red-600 truncate";
-          distHint.textContent = `⚠️ 5–10m GPS से ${d}m दूर (अधिकतम ${GPS_ROOFTOP_MAX_OFFSET_M}m अनुमत)`;
+          distHint.textContent = "यह जगह आपके चुने हुए स्थान से काफी दूर है। घर के पास जगह चुनें।";
         } else {
           distHint.className = "font-bold text-emerald-700 truncate";
-          distHint.textContent = `🎯 5–10m GPS (±${Math.round(_rooftopAnchorAcc)}m) से ${d}m अंतर — छत/दरवाज़े पर पिन रखें`;
+          distHint.textContent = "अच्छा है — घर के दरवाज़े या पास की गली पर जगह रखें।";
         }
       }
     }
@@ -11479,16 +11609,16 @@
       const openSkyBox = document.getElementById("gpsOpenSky30sAlert");
       const openSkySub = document.getElementById("gpsOpenSky30sSub");
       const errBox = document.getElementById("checkoutErrorBox");
-      const gt = gpsFixTexts();
       const titleEl = openSkyBox ? openSkyBox.firstElementChild : null;
-      if (titleEl) titleEl.textContent = gt.openSkyTitle;
+      const gt = gpsFixTexts();
+      if (titleEl) titleEl.textContent = "अंदर सिग्नल हल्का है। चाहें तो थोड़ा बाहर आएँ या 1 टैप में नक्शे पर अपना घर चुन लें।";
       if (openSkySub) openSkySub.textContent = gt.openSkySub(bestAcc ? Math.round(bestAcc) : null);
       if (openSkyBox) openSkyBox.classList.remove("hidden");
       if (errBox && state.pendingOrderAfterGps) {
-        errBox.textContent = t("gpsOpenSky30sMsg");
+        errBox.textContent = "अंदर सिग्नल हल्का है। चाहें तो थोड़ा बाहर आएँ या नक्शे पर घर चुनें।";
         errBox.classList.remove("hidden");
       }
-      showToast(t("gpsOpenSky30sMsg"));
+      showToast("अंदर सिग्नल हल्का है। चाहें तो थोड़ा बाहर आएँ या नक्शे पर घर चुनें।");
     }
 
     function startGpsSearch() {
@@ -11507,7 +11637,7 @@
       };
       if (!navigator.geolocation) {
         setAccountGpsStatus("इस डिवाइस पर GPS उपलब्ध नहीं है। लोकेशन अनुमति और GPS चालू करके फिर कोशिश करें।", "error");
-        statusEl.textContent = t("gpsUnsupported");
+        statusEl.textContent = "इस डिवाइस पर लोकेशन सुविधा उपलब्ध नहीं है।";
         statusEl.className = "text-xs text-red-600 font-semibold text-center";
         statusEl.classList.remove("hidden");
         updatePlaceOrderGpsLockUI();
@@ -11529,7 +11659,7 @@
       if (skyTip) skyTip.classList.add("hidden");
       if (openSkyBox) openSkyBox.classList.add("hidden");
       if (accPill) {
-        accPill.textContent = t("gpsAccuracySearching");
+        accPill.textContent = "📍 लोकेशन खोज रहे हैं…";
         accPill.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-300 text-amber-900 text-[11px] font-black";
       }
       if (accBar) {
@@ -11545,7 +11675,7 @@
         if (searchGeneration === _gpsSearchGeneration && !state.gps && state.gpsWatchId !== null && !state.gpsOpenSkyAlerted) {
           state.gpsOpenSkyAlerted = true;
           showOpenSky30sAlert(state.gpsBestAcc);
-          setAccountGpsStatus(`30 सेकंड में सटीक लॉक नहीं मिला${state.gpsBestAcc != null ? ` · अभी ±${Math.round(state.gpsBestAcc)}m` : ""}। खुले आसमान के नीचे जाएँ और GPS जारी रखें।`, "warn");
+          setAccountGpsStatus(`सही लोकेशन अभी नहीं मिली${state.gpsBestAcc != null ? ` · खोज जारी है` : ""}। थोड़ा बाहर आएँ और इंतज़ार करें।`, "warn");
         }
       }, GPS_OPEN_SKY_TIMEOUT_MS);
 
@@ -11555,16 +11685,17 @@
         const lng = Number(pos.coords.longitude.toFixed(6));
         const acc = Number(pos.coords.accuracy);
         const accRounded = Number.isFinite(acc) ? Math.max(1, Math.round(acc * 10) / 10) : 999;
+        const goodAcc = Number.isFinite(acc) && acc <= GPS_STRICT_MAX_ACCURACY_M;
 
         if (state.gpsBestAcc === null || accRounded < state.gpsBestAcc) {
           state.gpsBestAcc = accRounded;
         }
         setAccountGpsStatus(state.gpsOpenSkyAlerted
-          ? `GPS लाइव: ±${Math.round(accRounded)}m · खुले आसमान के नीचे रहें; 10m या कम पर लॉक होगा।`
-          : `GPS लाइव एक्यूरेसी: ±${Math.round(accRounded)}m · 10m या कम पर लॉक होगा।`, state.gpsOpenSkyAlerted ? "warn" : "info");
+          ? `लोकेशन ढूँढी जा रही है… थोड़ा बाहर या खिड़की के पास रहें; सही जगह मिलते ही लॉक हो जाएगा।`
+          : `लोकेशन ढूँढी जा रही है… थोड़ा बाहर या खिड़की के पास रहें; सही जगह मिलते ही लॉक हो जाएगा।`, state.gpsOpenSkyAlerted ? "warn" : "info");
 
         if (accPill) {
-          accPill.textContent = t("gpsAccuracyReading", Math.round(accRounded));
+          accPill.textContent = goodAcc ? "📍 सही जगह मिल रही है…" : "📍 लोकेशन खोज रहे हैं…";
           accPill.className =
             accRounded <= GPS_STRICT_MAX_ACCURACY_M
               ? "inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-black"
@@ -11598,7 +11729,6 @@
           state.lastRawGps = { lat, lng, acc: accRounded, at: arrivedAt };
         }
 
-        const goodAcc = Number.isFinite(acc) && acc <= GPS_STRICT_MAX_ACCURACY_M;
         if (!Array.isArray(state.gpsFixes)) state.gpsFixes = [];
         const fixes = state.gpsFixes;
         const singleShotMode = state.gpsWatchId === -1;
@@ -11643,20 +11773,17 @@
           if (waited >= GPS_OPEN_SKY_TIMEOUT_MS && !state.gpsOpenSkyAlerted) {
             state.gpsOpenSkyAlerted = true;
             showOpenSky30sAlert(state.gpsBestAcc || accRounded);
-            setAccountGpsStatus(`30 सेकंड में सटीक लॉक नहीं मिला · अभी ±${Math.round(state.gpsBestAcc || accRounded)}m। खुले आसमान के नीचे जाएँ; GPS खोज जारी है।`, "warn");
+            setAccountGpsStatus("सही लोकेशन अभी नहीं मिली। थोड़ा बाहर आएँ; लोकेशन खोज जारी है।", "warn");
           } else if (state.gpsOpenSkyAlerted) {
             const openSkySub = document.getElementById("gpsOpenSky30sSub");
-            if (openSkySub) openSkySub.textContent = gpsFixTexts().openSkySub(Math.round(state.gpsBestAcc || accRounded));
+            if (openSkySub) openSkySub.textContent = "लोकेशन खोज जारी है। चाहें तो नक्शे पर घर चुनें।";
           }
           if (skyTip) {
             const gt = gpsFixTexts();
             const remSec = Math.max(0, Math.ceil((GPS_OPEN_SKY_TIMEOUT_MS - waited) / 1000));
             let tip = "";
-            if (goodAcc && fixes.length) {
-              tip = gt.verifying(Math.min(fixes.length, needFixes), needFixes);
-            } else if (!goodAcc && Number.isFinite(acc)) {
-              tip = gt.towerRejected(Math.round(accRounded), remSec);
-            }
+            if (goodAcc && fixes.length) tip = "आपकी लोकेशन की पुष्टि हो रही है…";
+            else if (!goodAcc && Number.isFinite(acc)) tip = "सिग्नल हल्का है। चाहें तो थोड़ा बाहर आएँ या नक्शे पर घर चुनें।";
             if (tip) {
               skyTip.textContent = tip;
               skyTip.classList.remove("hidden");
@@ -11665,7 +11792,7 @@
           if (singleShotMode && !goodAcc) {
             stopGpsWatch(false);
             statusEl.className = "text-xs text-red-600 font-extrabold text-center";
-            statusEl.textContent = t("gpsFallbackTooWide", Math.round(accRounded));
+            statusEl.textContent = "लोकेशन का सिग्नल अभी हल्का है। थोड़ा बाहर आएँ या नक्शे पर घर चुनें।";
             statusEl.classList.remove("hidden");
             setAccountGpsStatus(`एकल GPS रीडिंग की सटीकता ±${Math.round(accRounded)}m है; strict lock नहीं हुआ। अनुमति/GPS जाँचकर फिर कोशिश करें।`, "warn");
           }
@@ -11688,7 +11815,7 @@
         };
         stopGpsWatch(false);
         syncConfirmedGpsUI();
-        showToast(t("gpsLockedExact", state.gps.accuracy));
+        showToast("✅ लोकेशन लॉक हो गई (सटीक)");
         if (state.pendingOrderAfterGps) {
           state.pendingOrderAfterGps = false;
           const checkoutFormEl = document.getElementById("checkoutForm");
@@ -11706,7 +11833,7 @@
           state.pendingOrderAfterGps = false;
           stopGpsWatch(false);
           statusEl.className = "text-xs text-red-600 font-semibold text-center";
-          statusEl.textContent = t("gpsDenied");
+          statusEl.textContent = "लोकेशन अनुमति बंद है। Browser/फोन की Settings में अनुमति दें।";
           statusEl.classList.remove("hidden");
           setAccountGpsStatus("लोकेशन अनुमति अस्वीकृत है। Browser/डिवाइस Settings में Location permission Allow करें।", "error");
           return;
@@ -11715,7 +11842,7 @@
           state.pendingOrderAfterGps = false;
           stopGpsWatch(false);
           statusEl.className = "text-xs text-amber-700 font-semibold text-center";
-          statusEl.textContent = t("gpsUnavailableTip");
+          statusEl.textContent = "लोकेशन नहीं मिल रही। फोन में Location चालू करके फिर कोशिश करें।";
           statusEl.classList.remove("hidden");
           setAccountGpsStatus("GPS लोकेशन उपलब्ध नहीं है। Location चालू करके खुले स्थान में फिर कोशिश करें।", "error");
           return;
@@ -11729,12 +11856,12 @@
         if (state.gpsWatchId === -1) {
           stopGpsWatch(false);
           statusEl.className = "text-xs text-amber-700 font-semibold text-center";
-          statusEl.textContent = tipText;
+          statusEl.textContent = err?.code === 3 ? "लोकेशन मिलने में देर हो रही है। खुले स्थान में फिर कोशिश करें।" : "लोकेशन सिग्नल हल्का है। थोड़ा बाहर आएँ या नक्शे पर घर चुनें।";
           statusEl.classList.remove("hidden");
           setAccountGpsStatus(err?.code === 3 ? "GPS अनुरोध टाइमआउट हुआ। Location चालू रखें और खुले स्थान में फिर कोशिश करें।" : "GPS सिग्नल नहीं मिला। Location permission और device GPS जाँचें।", "error");
         } else if (skyTip) {
           setAccountGpsStatus(err?.code === 3 ? "GPS रीडिंग टाइमआउट हुई; लाइव GPS खोज जारी है। खुले स्थान में रहें।" : "GPS सिग्नल कमजोर है; permission/GPS जाँचें और खुले स्थान में रहें।", "warn");
-          skyTip.textContent = tipText;
+          skyTip.textContent = err?.code === 3 ? "लोकेशन मिलने में देर हो रही है; खोज जारी है। खुले स्थान में रहना मददगार हो सकता है।" : "सिग्नल हल्का है। चाहें तो थोड़ा बाहर आएँ या नक्शे पर घर चुनें।";
           skyTip.classList.remove("hidden");
         }
       };
@@ -11820,7 +11947,7 @@
       }
       if (!Number.isFinite(_rooftopAnchorAcc) || _rooftopAnchorAcc > GPS_STRICT_MAX_ACCURACY_M) {
         if (errEl) {
-          errEl.textContent = `🌤️ अभी आपकी GPS एक्यूरेसी ±${Math.round(_rooftopAnchorAcc || 99)}m है (ऑर्डर के लिए 5 से 10 मीटर ज़रूरी है)। कृपया बाहर खुले आसमान के नीचे जाओ सिर्फ़ 10 सेकंड के लिए और ऊपर '📍 अपनी सही लोकेशन ऑटो-पकड़ें' दबाएँ!`;
+          errEl.textContent = "📍 अभी आपकी सही लोकेशन नहीं मिली है। कृपया थोड़ा बाहर आकर 10 सेकंड रुकें और ऊपर दिए लोकेशन बटन से फिर से कोशिश करें।";
           errEl.classList.remove("hidden");
         }
         return;
@@ -11848,7 +11975,7 @@
       stopGpsWatch(false);
       closeRooftopMapModal();
       syncConfirmedGpsUI();
-      showToast(`🛰️ ±${state.gps.accuracy}m पक्की लोकेशन व छत पिन लॉक!`);
+      showToast("✅ नक्शे पर लोकेशन चुन ली गई।");
       if (state.pendingOrderAfterGps) {
         state.pendingOrderAfterGps = false;
         const checkoutFormEl = document.getElementById("checkoutForm");
@@ -11933,7 +12060,7 @@
       const distanceGate = getDistanceDeliveryDisplay(cartShopMeta, state.gps, subtotal);
       restoreSelectedSavedGpsIfMissing();
       if (distanceGate.active && !hasValidCheckoutGps()) {
-        errBox.textContent = "दूरी आधारित डिलीवरी के लिए पहले 5–10 मीटर GPS लॉक करें या सेव किया हुआ पता चुनें।";
+        errBox.textContent = "दूरी आधारित डिलीवरी के लिए पहले अपनी सही लोकेशन लॉक करें या सेव किया हुआ पता चुनें।";
         errBox.classList.remove("hidden");
         document.getElementById("checkoutDistanceLocationRequired")?.classList.remove("hidden");
         document.getElementById("savedAddressWrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -15858,6 +15985,8 @@
             document.getElementById("custPhone").value = last.phone || state.customerProfile.phone || "";
             document.getElementById("custAddress").value = last.address || "";
           }
+          updateCheckoutCustomerDetails();
+          if (!document.getElementById("checkoutModal").classList.contains("hidden")) renderCheckoutDrawer();
         }).catch(() => {});
       }
       renderRecentOrderCard();
@@ -18165,13 +18294,13 @@
       const el=getShopGpsElements(prefix); if(!el.status)return;
       if(!navigator.geolocation){el.status.textContent='इस डिवाइस में GPS उपलब्ध नहीं है।';return;}
       const old=shopGpsWatchIds.get(prefix); if(old!==undefined){try{navigator.geolocation.clearWatch(old);}catch{}shopGpsWatchIds.delete(prefix);}
-      el.status.textContent='GPS खोज रहे हैं… ±—m. लोकेशन ±10m तक आने तक खोज जारी रहेगी।';
-      const started=Date.now(); let skyTimer=setTimeout(()=>{if(shopGpsWatchIds.has(prefix))el.status.textContent='GPS अभी ±10m तक नहीं पहुँचा। खुले आसमान के नीचे जाएँ; खोज जारी है।';},30000);
+      el.status.textContent='सही लोकेशन खोज रहे हैं… लॉक होने तक खोज जारी रहेगी।';
+      const started=Date.now(); let skyTimer=setTimeout(()=>{if(shopGpsWatchIds.has(prefix))el.status.textContent='सटीक लोकेशन अभी नहीं मिली। थोड़ा बाहर आएँ; खोज जारी है।';},30000);
       const watch=navigator.geolocation.watchPosition(pos=>{
         if(!shopGpsWatchIds.has(prefix))return;
         const accuracy=Number(pos.coords.accuracy),lat=Number(pos.coords.latitude),lng=Number(pos.coords.longitude);
         if(!Number.isFinite(lat)||!Number.isFinite(lng)||!Number.isFinite(accuracy))return;
-        el.status.textContent=`GPS मिल रहा है: ${lat.toFixed(6)}, ${lng.toFixed(6)} • ±${Math.round(accuracy*10)/10}m${Date.now()-started>30000?' — खुले आसमान के नीचे जाएँ; खोज जारी है।':''}`;
+        el.status.textContent=`GPS मिल रहा है: ${lat.toFixed(6)}, ${lng.toFixed(6)} • ±${Math.round(accuracy*10)/10}m${Date.now()-started>30000?' — थोड़ा बाहर आएँ; खोज जारी है।':''}`;
         if(accuracy<=10){
           el.lat.value=lat.toFixed(6);el.lng.value=lng.toFixed(6);el.coords.value='';
           el.lat.dataset.gpsAccuracy=String(Math.round(accuracy*10)/10);el.lat.dataset.gpsSource='LIVE_LOCK';
@@ -18180,7 +18309,7 @@
         }
       },err=>{
         if(err.code===1){try{navigator.geolocation.clearWatch(watch);}catch{}shopGpsWatchIds.delete(prefix);clearTimeout(skyTimer);el.status.textContent='लोकेशन अनुमति दें, फिर कोशिश करें।';}
-        else el.status.textContent='GPS सिग्नल कमजोर है। खुले आसमान के नीचे जाएँ; लोकेशन ±10m तक आने तक खोज जारी है।';
+        else el.status.textContent='GPS सिग्नल कमज़ोर है। थोड़ा बाहर आएँ; सही लोकेशन मिलने तक खोज जारी है।';
       },{enableHighAccuracy:true,maximumAge:0,timeout:30000});
       shopGpsWatchIds.set(prefix,watch);
     }
@@ -21062,5 +21191,6 @@
   });
 })();
 </script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fd5a3279bb759f',t:'MTc5ODI1OTQ0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fd5a3279bb759f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
