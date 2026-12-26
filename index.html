@@ -1028,17 +1028,17 @@
 
           
 
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <button id="shareGpsBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
-                <span id="shareGpsBtnText">📍 अपनी सही लोकेशन ऑटो-पकड़ें</span>
+          <div id="newLocationGpsBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-3 space-y-2">
+            <div class="flex items-center gap-2">
+              <button id="shareGpsBtn" type="button" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+                <span id="shareGpsBtnText">📍 लोकेशन लें</span>
               </button>
-              <button id="openMapPinModalBtn" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition active:scale-[0.98]">
+              <button id="openMapPinModalBtn" type="button" class="hidden w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-300 text-indigo-800 font-extrabold text-xs sm:text-sm items-center justify-center gap-1.5 transition active:scale-[0.98]">
                 <span>🛰️</span>
                 <span id="openMapPinBtnText">🗺 नक्शे (Map) पर अपना घर चुनें</span>
               </button>
             </div>
-            <p id="gpsStatusText" class="text-[11px] text-slate-600 font-semibold text-center">नई लोकेशन के लिए अपनी सही जगह चुनें; सेव पता हो तो उसे चुनें।</p>
+            <p id="gpsStatusText" class="text-[11px] text-slate-600 font-semibold text-center">लोकेशन लेने के लिए बटन दबाएँ।</p>
 
             <!-- Live GPS Refining / Accuracy Meter -->
             <div id="gpsLiveAccuracyBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-2.5 space-y-2 text-xs">
@@ -1065,6 +1065,15 @@
               <p id="gpsSkyTipText" class="hidden text-[11px] font-semibold text-amber-900 bg-white/80 border border-amber-200 rounded-lg px-2 py-1.5 leading-snug"></p>
             </div>
 
+            <div id="saveNewAddressWrap" class="hidden rounded-xl bg-white border border-emerald-200 p-2.5">
+              <label for="saveNewAddressLabel" class="block text-[11px] font-extrabold text-emerald-900">इस जगह का नाम रखें और सेव करें (वैकल्पिक)</label>
+              <input id="saveNewAddressLabel" type="text" maxlength="32" class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 text-sm" placeholder="घर, दुकान, खेत या ऑफिस" />
+              <button id="saveNewAddressNowBtn" type="button" class="mt-2 rounded-lg bg-emerald-700 px-3 py-2 text-xs font-extrabold text-white">सेव करें</button>
+              <p id="saveAddressLimitInfo" class="text-[10px] text-slate-500 mt-1">अधिकतम 20 पते सेव किए जा सकते हैं।</p>
+              <p id="saveAddressLimitReached" class="hidden text-[10px] font-bold text-amber-700 mt-1">आपके अधिकतम 20 पते सेव हैं। नया जोड़ने से पहले एक हटाएँ।</p>
+            </div>
+          </div>
+
             <!-- Locked Exact GPS Box -->
             <div id="gpsConfirmedBox" class="hidden bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-xs text-emerald-800 space-y-2">
               <div class="flex items-start justify-between gap-2">
@@ -1082,13 +1091,7 @@
                 <button id="clearGpsBtn" type="button" class="text-red-600 font-bold shrink-0 px-1.5 py-0.5 rounded hover:bg-red-50 inline-flex items-center justify-center"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
               </div>
             </div>
-            <div id="saveNewAddressWrap" class="hidden rounded-xl bg-white border border-emerald-200 p-2.5">
-              <label for="saveNewAddressLabel" class="block text-[11px] font-extrabold text-emerald-900">इस जगह को सेव करें (वैकल्पिक)</label>
-              <input id="saveNewAddressLabel" type="text" maxlength="32" class="mt-1 w-full rounded-lg border border-emerald-200 px-3 py-2 text-sm" placeholder="घर, दुकान, खेत या ऑफिस" />
-              <p id="saveAddressLimitInfo" class="text-[10px] text-slate-500 mt-1">अधिकतम 20 पते सेव किए जा सकते हैं।</p>
-              <p id="saveAddressLimitReached" class="hidden text-[10px] font-bold text-amber-700 mt-1">आपके अधिकतम 20 पते सेव हैं। नया जोड़ने से पहले एक हटाएँ।</p>
-            </div>
-          </div>
+
 
 
           </div>
@@ -3442,9 +3445,9 @@
         adminPinPrompt: "इस ग्राहक के लिए नया 4-अंकों का पासकोड डालें (खाली छोड़ने पर रैंडम बनेगा):",
         adminPinUpdated: (pin) => `✅ ग्राहक पासकोड सेट: ${pin}`,
         copyPinBtn: "कॉपी",
-        shareGps: "📍 अपनी सही लोकेशन ऑटो-पकड़ें",
-        gpsFetching: "📡 आपकी सही लोकेशन ढूँढी जा रही है...",
-        gpsHint: "नई लोकेशन के लिए अपनी सही जगह चुनें; सेव पता हो तो उसे चुनें।",
+        shareGps: "📍 लोकेशन लें",
+        gpsFetching: "कृपया प्रतीक्षा करें, लोकेशन ली जा रही है...",
+        gpsHint: "लोकेशन लेने के लिए बटन दबाएँ।",
         gpsSkyTip2: "📡 सही लोकेशन नहीं मिल रही? थोड़ा बाहर या खिड़की के पास आकर कोशिश करें।",
         gpsOpenSky30sMsg: "📍 सही लोकेशन अभी नहीं मिली। कृपया थोड़ा बाहर आकर 10 सेकंड रुकें — सही जगह मिलते ही ऑर्डर आगे बढ़ेगा।",
         gpsNeededToOrder: "📍 नई लोकेशन चुनने के लिए नीचे अपनी जगह की पुष्टि करें।",
@@ -6206,6 +6209,7 @@
         state.gps = null;
       }
       syncConfirmedGpsUI();
+      syncNewLocationGpsBox(savedGpsAvailable);
       if (selectingSavedLocation && !savedGpsAvailable) {
         const statusEl = document.getElementById("gpsStatusText");
         if (statusEl) {
@@ -6276,6 +6280,59 @@
         document.getElementById("accountAddressText").value = "";
         showToast("पता सेव हो गया।");
       } catch (err) { showToast(err.message || "पता सेव नहीं हो सका।", true); }
+    });
+    document.getElementById("saveNewAddressNowBtn")?.addEventListener("click", async () => {
+      const saveBtn = document.getElementById("saveNewAddressNowBtn");
+      const labelInput = document.getElementById("saveNewAddressLabel");
+      try {
+        const address = document.getElementById("custAddress")?.value.trim() || "";
+        if (!address) {
+          const customerFields = document.getElementById("checkoutCustomerFields");
+          customerFields?.classList.remove("hidden");
+          if (customerFields) customerFields.dataset.expanded = "true";
+          document.getElementById("checkoutCustomerDetails")?.classList.remove("hidden");
+          document.getElementById("checkoutCustomerSummary")?.setAttribute("aria-expanded", "true");
+          const addressInput = document.getElementById("custAddress");
+          addressInput?.scrollIntoView({ behavior: "smooth", block: "center" });
+          addressInput?.focus({ preventScroll: true });
+          showToast("कृपया पहले पूरा डिलीवरी पता भरें।");
+          return;
+        }
+        if (!getCustomerSessionToken()) throw new Error("पता सेव करने के लिए पहले ग्राहक खाते में लॉगिन करें।");
+        const label = labelInput?.value.trim() || "";
+        if (!label) throw new Error("पते का नाम लिखें या बिना सेव किए ऑर्डर जारी रखें।");
+        if (label.length > 32) throw new Error("पते का नाम 1 से 32 अक्षरों का होना चाहिए।");
+        if (!hasValidCheckoutGps() || !state.gps || state.gps.savedLocation) throw new Error("पहले नई लोकेशन लॉक करें।");
+        if (saveBtn) saveBtn.disabled = true;
+        const gps = state.gps;
+        const result = await apiFetch("/api/customers/addresses", { method: "POST", body: JSON.stringify({ label, address, lat: Number(gps.lat), lng: Number(gps.lng), accuracy: Number(gps.accuracy || 0) }) });
+        state.customerProfile = { ...(state.customerProfile || {}), savedAddresses: result.savedAddresses || state.customerProfile?.savedAddresses || [] };
+        try { localStorage.setItem("haatlo_customer_profile_v1", JSON.stringify(state.customerProfile)); } catch {}
+        const savedAddresses = Array.isArray(state.customerProfile.savedAddresses) ? state.customerProfile.savedAddresses : [];
+        const matchingSavedAddress = savedAddresses.find(saved => String(saved.label || "").trim() === label && String(saved.address || "").trim() === address);
+        const saved = matchingSavedAddress?._id ? matchingSavedAddress : [...savedAddresses].reverse().find(item => item?._id);
+        state.gps.savedLocation = true;
+        if (labelInput) labelInput.value = "";
+        renderCustomerSavedAddresses(state.customerProfile, false);
+        if (saved?._id) {
+          selectedSavedAddressId = String(saved._id);
+          const savedSelect = document.getElementById("savedAddressSelect");
+          if (savedSelect) savedSelect.value = `addr:${selectedSavedAddressId}`;
+          renderCustomerSavedAddresses(state.customerProfile, false);
+          document.getElementById("removeSavedAddressBtn")?.classList.remove("hidden");
+        }
+        renderCustomerSavedAddressManager(state.customerProfile);
+        syncConfirmedGpsUI();
+        if (saved?._id) {
+          syncNewLocationGpsBox(true);
+          updateCheckoutCustomerDetails();
+        }
+        showToast("यह जगह सेव हो गई।");
+      } catch (err) {
+        showToast(err.message || "पता सेव नहीं हो सका।", true);
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
     });
     document.getElementById("distanceLocationGoBtn")?.addEventListener("click", () => {
       document.getElementById("savedAddressWrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -7493,7 +7550,7 @@
       setOptTxt("gpsLiveWaitMsg", "gpsFetching");
       setOptTxt("gpsLiveTargetMsg", "gpsTargetHint");
       document.getElementById("gpsSuccessLabel").textContent = "✅ लोकेशन चुन ली गई";
-      document.getElementById("gpsLiveWaitMsg").textContent = "📍 लोकेशन खोज रहे हैं…";
+      document.getElementById("gpsLiveWaitMsg").textContent = "कृपया प्रतीक्षा करें, लोकेशन ली जा रही है...";
       document.getElementById("gpsLiveTargetMsg").textContent = "सही डिलीवरी और किराया दिखाने के लिए आपकी सटीक जगह पकड़ी जा रही है।";
       document.getElementById("gpsLiveAccPill").textContent = "📍 लोकेशन खोज रहे हैं…";
       setOptTxt("stopGpsWatchBtn", "gpsStopWatch");
@@ -11423,7 +11480,18 @@
       updatePlaceOrderGpsLockUI();
     }
 
+    function syncNewLocationGpsBox(savedGpsAvailableOverride) {
+      const box = document.getElementById("newLocationGpsBox");
+      if (!box) return;
+      const selection = String(document.getElementById("savedAddressSelect")?.value || "new");
+      const savedSelection = selection === "last" || selection.startsWith("addr:");
+      const savedGpsAvailable = typeof savedGpsAvailableOverride === "boolean" ? savedGpsAvailableOverride : hasValidCheckoutGps();
+      const showBox = selection === "new" || (savedSelection && !savedGpsAvailable);
+      box.classList.toggle("hidden", !showBox);
+    }
+
     function syncConfirmedGpsUI() {
+      syncNewLocationGpsBox();
       const confBox = document.getElementById("gpsConfirmedBox");
       const statusEl = document.getElementById("gpsStatusText");
       if (!confBox) return;
@@ -11696,6 +11764,10 @@
       setAccountGpsStatus("GPS लोकेशन खोज रहे हैं… कृपया लोकेशन अनुमति दें; सटीकता मापी जा रही है।", "info");
       const searchGeneration = ++_gpsSearchGeneration;
       state.gps = null;
+      syncNewLocationGpsBox();
+      document.getElementById("saveNewAddressWrap")?.classList.add("hidden");
+      const liveWaitMessage = document.getElementById("gpsLiveWaitMsg");
+      if (liveWaitMessage) liveWaitMessage.textContent = "कृपया प्रतीक्षा करें, लोकेशन ली जा रही है...";
       state.gpsBestAcc = null;
       state.gpsWatchStartedAt = Date.now();
       state.gpsOpenSkyAlerted = false;
@@ -11861,8 +11933,18 @@
           mapLink,
           lockedAt: Date.now(),
         };
+        if (!state.pendingOrderAfterGps && !state.gps.savedLocation) {
+          const addressPanel = document.getElementById("checkoutAddressDetailsPanel");
+          if (addressPanel) addressPanel.dataset.userExpanded = "true";
+        }
         stopGpsWatch(false);
         syncConfirmedGpsUI();
+        if (!state.pendingOrderAfterGps && state.gps && !state.gps.savedLocation) {
+          const saveWrap = document.getElementById("saveNewAddressWrap");
+          saveWrap?.classList.remove("hidden");
+          saveWrap?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          document.getElementById("saveNewAddressLabel")?.focus({ preventScroll: true });
+        }
         showToast("✅ लोकेशन लॉक हो गई (सटीक)");
         if (state.pendingOrderAfterGps) {
           state.pendingOrderAfterGps = false;
