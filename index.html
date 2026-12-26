@@ -63,6 +63,7 @@
     html[data-theme="dark"] [data-shop-add-billing] { color: #ffffff !important; }
     /* Explicit stacking order: do not depend on optional Tailwind z-[...] utilities compiling. */
     #mapPinModal { z-index: 55 !important; }
+    #checkoutBillBreakupModal { z-index: 60 !important; }
     #marketplaceModal { z-index: 65 !important; }
     #customerNotificationsModal { z-index: 66 !important; }
     #superWalletModal, #superEditShopModal, #walletLedgerModal { z-index: 80 !important; }
@@ -959,12 +960,12 @@
   <!-- ===================================================================== -->
   <div id="checkoutModal" class="hidden fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center">
     <div class="bg-white w-full sm:max-w-lg sm:rounded-3xl rounded-t-3xl max-h-[92vh] max-h-[92dvh] flex flex-col shadow-2xl animate-slide-up overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+      <div class="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
         <h3 id="checkoutTitle" class="text-lg font-extrabold text-slate-900">आपका कार्ट और चेकआउट</h3>
         <button id="closeCheckoutBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-900 font-bold flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
       </div>
 
-      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1 min-h-0 overscroll-contain">
+      <div class="p-3 sm:p-4 overflow-y-auto space-y-2.5 flex-1 min-h-0 overscroll-contain">
         <!-- Recent / Active Order Quick Strip inside Cart -->
         <div id="checkoutActiveOrderStrip" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 p-3 flex items-center justify-between gap-2.5">
           <div class="min-w-0">
@@ -991,13 +992,24 @@
           </button>
         </div>
 
-        <div id="checkoutFilledBody" class="space-y-4">
-<form id="checkoutForm" class="space-y-3.5" novalidate>
+        <div id="checkoutFilledBody" class="space-y-2.5">
+<form id="checkoutForm" class="space-y-2.5" novalidate>
 <div id="checkoutDistanceLocationRequired" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
             <div class="font-extrabold text-amber-950">📍 दूरी आधारित डिलीवरी के लिए पहले अपनी लोकेशन चुनें</div>
             <p class="text-xs text-amber-900">दूरी और किराया सही दिखाने के लिए अपनी लोकेशन चुनें या सेव किया हुआ पता इस्तेमाल करें।</p>
             <button id="distanceLocationGoBtn" type="button" class="rounded-xl bg-amber-700 px-3 py-2 text-xs font-extrabold text-white">अपनी लोकेशन चुनें</button>
           </div>
+          <div id="checkoutDeliverySummary" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex items-center gap-2">
+              <div class="min-w-0"><div class="text-[11px] font-extrabold text-emerald-950">डिलीवरी पता: <span id="checkoutDeliveryAddressText" class="inline-block max-w-[46vw] truncate align-bottom font-bold sm:max-w-[300px]"></span></div><span id="checkoutDeliveryDistancePill" class="hidden mt-0.5 inline-flex rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-emerald-800">✓ GPS लॉक</span></div>
+            </div>
+            <button id="checkoutAddressEditBtn" type="button" class="shrink-0 rounded-full bg-white px-3 py-1.5 text-[11px] font-extrabold text-emerald-800">बदलें ›</button>
+          </div>
+          <div id="checkoutAddressDetailsPanel" data-user-expanded="false" class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 px-1">
+              <span class="text-[11px] font-extrabold text-slate-700">डिलीवरी पता और लोकेशन</span>
+              <button id="checkoutAddressDoneBtn" type="button" class="hidden text-[11px] font-extrabold text-emerald-700">हो गया</button>
+            </div>
           <div id="savedAddressWrap" class="rounded-xl border border-indigo-200 bg-indigo-50/70 p-3 space-y-1.5">
             <label for="savedAddressSelect" class="block text-xs font-extrabold text-indigo-900">📍 सेव किया हुआ पता चुनें</label>
             <div id="savedAddressChips" class="flex flex-wrap gap-2" aria-label="सेव किए पते"></div>
@@ -1079,7 +1091,8 @@
           </div>
 
 
-        <div id="checkoutItemsList" class="space-y-2.5"></div>
+          </div>
+        <div id="checkoutItemsList" class="space-y-1.5"></div>
         <section id="checkoutCouponSection" class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
           <button id="couponDisclosureButton" type="button" aria-expanded="false" aria-controls="couponInputPanel" class="w-full flex items-center justify-between gap-2 px-3.5 py-3 text-left text-sm font-extrabold text-slate-800">
             <span>🎟️ कूपन देखें / कोड डालें →</span><span id="couponDisclosureChevron" aria-hidden="true">⌄</span>
@@ -1098,66 +1111,37 @@
         
           </div>
         </section>
-<div id="checkoutBillSummaryCard" class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm">
-          <!-- Free Delivery / Small Cart Smart Upsell Progress Bar -->
-          <div id="billFreeDeliveryProgressWrap" class="hidden bg-emerald-50/90 border-b border-emerald-200/80 px-3.5 py-2 space-y-1">
-            <div id="billFreeDeliveryProgressText" aria-live="polite" class="text-[11px] font-extrabold text-emerald-900"></div>
-            <div class="w-full h-1.5 rounded-full bg-emerald-200/70 overflow-hidden">
-              <div id="billFreeDeliveryProgressBar" class="h-full rounded-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+        <section id="checkoutInstructionsSection" class="rounded-xl border border-slate-200 bg-white px-3 py-2">
+          <div>
+            <button id="checkoutNoteToggle" type="button" aria-expanded="false" class="text-xs font-bold text-slate-600">ऑर्डर के लिए विशेष निर्देश लिखें (वैकल्पिक)</button>
+            <div id="checkoutNotePanel" class="hidden mt-2"><div>
+            <label for="custNote" id="lblCustNote" class="block text-xs font-bold text-slate-700 mb-1">ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)</label>
+            <input id="custNote" type="text" maxlength="160" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: कम तीखा, एक्स्ट्रा हरी चटनी" />
+          </div>
             </div>
           </div>
+        </section>
 
-          <div class="p-3.5 space-y-2 text-xs sm:text-sm">
-            <div class="flex items-center justify-between text-[11px] font-extrabold uppercase tracking-wider text-slate-400 pb-0.5">
-              <span id="billDetailsHeaderText">🧾 बिल का विवरण</span>
-              <button id="toggleBillFeeInfoBtn" type="button" class="text-[11px] font-bold text-orange-600 hover:underline normal-case">ⓘ शुल्क जानकारी</button>
+<div id="checkoutBillSummaryCard" class="rounded-2xl border border-slate-200 bg-white shadow-sm overflow-hidden">
+          <div class="p-3 space-y-1.5 text-xs">
+            <div class="flex items-center justify-between gap-2 pb-1">
+              <span id="billDetailsHeaderText" class="text-sm font-extrabold text-slate-900">बिल का विवरण</span>
+              <button id="toggleBillFeeInfoBtn" type="button" aria-controls="checkoutBillBreakupModal" class="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-[11px] font-extrabold text-orange-700">पूरा विवरण ⌄</button>
             </div>
-
-            <div id="billFeeExplainBox" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-2.5 text-[11px] text-slate-600 space-y-1 leading-relaxed">
-              <div>• डिलीवरी खर्च दूरी और ऑर्डर की रकम के हिसाब से जुड़ता है।</div>
-              <div>• जो कुल रकम यहाँ दिख रही है, वही दरवाज़े पर देनी है।</div>
+            <div class="flex justify-between items-center text-slate-700"><span id="billSubtotalLabel" class="font-semibold">सामान का कुल मूल्य</span><span class="font-bold text-slate-900 flex items-center gap-1.5"><span id="billMrpStrikeVal" class="hidden line-through text-[10px] text-slate-400 font-semibold">₹0</span><span id="billSubtotalVal">₹0</span></span></div>
+            <div id="checkoutDistancePreviewRow" class="flex justify-between items-center text-slate-700"><span id="billDeliverySummaryLabel" class="font-semibold">डिलीवरी शुल्क</span><span id="checkoutDistancePreviewVal" class="font-bold text-slate-900">₹0</span></div>
+            <div id="billOtherFeesSummaryRow" class="hidden flex justify-between items-center text-slate-700"><span class="font-semibold">प्लेटफ़ॉर्म व अन्य शुल्क</span><span id="billOtherFeesSummaryVal" class="font-bold text-slate-900">₹0</span></div>
+            <div id="billDiscountRow" class="hidden flex justify-between items-center text-emerald-700"><span id="billDiscountLabel" class="font-bold">🎟️ कूपन छूट</span><span id="billDiscountVal" class="font-extrabold">-₹0</span></div>
+            <div id="billRiderTipRow" class="hidden flex justify-between items-center text-slate-700 font-semibold"><span>राइडर टिप</span><span id="billRiderTipVal" class="font-extrabold"></span></div>
+            <div class="border-t border-slate-200 pt-1.5 mt-1 flex justify-between items-center text-sm font-extrabold text-slate-950">
+              <div><span id="billTotalLabel">कुल देने हैं</span><div id="billTotalSubLabel" class="text-[10px] font-medium text-slate-500">कैश ऑन डिलीवरी (COD) / दरवाज़े पर UPI</div></div>
+              <span id="billTotalVal" class="text-base font-black text-orange-600">₹0</span>
             </div>
-
-            <!-- Item Total (with MRP strikethrough if applicable) -->
-            <div class="flex justify-between items-center text-slate-700">
-              <span id="billSubtotalLabel" class="font-semibold">सामान का कुल मूल्य</span>
-              <span class="font-bold text-slate-900 flex items-center gap-1.5">
-                <span id="billMrpStrikeVal" class="hidden line-through text-xs text-slate-400 font-semibold">₹0</span>
-                <span id="billSubtotalVal">₹0</span>
-              </span>
-            </div>
-
-            <!-- Coupon Discount -->
-            <div id="billDiscountRow" class="hidden flex justify-between items-center text-emerald-700">
-              <span id="billDiscountLabel" class="font-bold">🎟️ कूपन छूट</span>
-              <span id="billDiscountVal" class="font-extrabold">-₹0</span>
-            </div>
-
-            <div id="checkoutDistancePreviewRow" class="hidden flex justify-between items-center text-[11px] font-semibold text-slate-600"><span>दुकान से दूरी</span><span id="checkoutDistancePreviewVal" class="font-extrabold"></span></div>
-            <div id="billDynamicFeeRows" class="space-y-1"></div>
-            
-            
-            
-
-            <!-- Grand Total To Pay -->
-            <div class="border-t border-dashed border-slate-300 pt-2.5 mt-1 flex justify-between items-center text-base font-extrabold text-slate-900">
-              <div>
-                <span id="billTotalLabel">कुल देने हैं</span>
-                <div id="billTotalSubLabel" class="text-[10px] font-bold text-slate-600">सभी लागू शुल्क सहित • कैश / दरवाज़े पर UPI</div>
-              </div>
-              <span id="billTotalVal" class="text-lg font-black text-orange-600">₹0</span>
-            </div>
-          </div>
-
-          <!-- Zomato / Swiggy Green Savings Celebration Footer -->
-          <div id="billSavingsBanner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-600 text-white px-3.5 py-2 text-xs font-extrabold flex items-center justify-center gap-1.5">
-            <span>🎉</span>
-            <span id="billSavingsBannerText">आपने इस ऑर्डर पर ₹0 की बचत की!</span>
           </div>
         </div>
-        <section id="checkoutTipSection" class="rounded-2xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
+                <section id="checkoutTipSection" class="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 shadow-sm">
           <div class="flex items-center gap-2">
-            <div class="flex-1 min-w-0"><div id="riderTipStrip" class="flex items-center gap-2 min-w-0 py-1">
+            <div class="flex-1 min-w-0"><div id="riderTipStrip" class="flex items-center gap-2 min-w-0 py-0.5">
               <span class="shrink-0 text-[11px] font-bold text-slate-700">राइडर टिप</span>
               <div class="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto whitespace-nowrap py-0.5">
                 <button type="button" data-rider-tip-choice="5" aria-pressed="false" class="shrink-0 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-extrabold text-slate-700">₹5</button>
@@ -1172,14 +1156,9 @@
           <div id="customRiderTipWrap" class="hidden pl-[4.5rem]">
               <input id="customRiderTipInput" type="number" min="0" max="500" step="1" inputmode="numeric" placeholder="₹0–500" class="w-24 rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-bold" />
             </div>
-          <div id="billRiderTipRow" class="hidden flex justify-between items-center text-slate-700 text-xs font-semibold"><span>राइडर टिप</span><span id="billRiderTipVal" class="font-extrabold"></span></div>
         </section>
         <div id="minOrderWarning" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs sm:text-sm text-amber-800 font-semibold"></div>
                 <section id="checkoutCustomerDetails" class="rounded-2xl border border-slate-200 bg-white p-3 space-y-2 shadow-sm">
-          <div id="checkoutCustomerSummary" class="hidden flex items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2">
-            <span id="checkoutCustomerSummaryText" class="min-w-0 truncate text-xs font-bold text-slate-700"></span>
-            <button id="checkoutCustomerEditBtn" type="button" aria-expanded="false" class="shrink-0 text-xs font-extrabold text-orange-700">बदलें</button>
-          </div>
           <div id="checkoutCustomerFields" class="hidden space-y-3" data-expanded="false">
             <div>
               <label for="custName" id="lblCustName" class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम *</label>
@@ -1201,14 +1180,6 @@
             <textarea id="custAddress" rows="2" required maxlength="250" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="उदाहरण: शिव मंदिर के पास, बड़ा मोहल्ला"></textarea>
           </div>
           </div>
-          <div>
-            <button id="checkoutNoteToggle" type="button" aria-expanded="false" class="text-xs font-bold text-slate-600">＋ ऑर्डर के लिए कुछ विशेष लिखें (वैकल्पिक)</button>
-            <div id="checkoutNotePanel" class="hidden mt-2"><div>
-            <label for="custNote" id="lblCustNote" class="block text-xs font-bold text-slate-700 mb-1">ऑर्डर के लिए विशेष निर्देश (वैकल्पिक)</label>
-            <input id="custNote" type="text" maxlength="160" class="w-full rounded-xl border border-slate-200 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500" placeholder="जैसे: कम तीखा, एक्स्ट्रा हरी चटनी" />
-          </div>
-            </div>
-          </div>
         </section>
 
         <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 flex items-center gap-2 text-xs sm:text-sm font-bold text-emerald-800">
@@ -1220,11 +1191,37 @@
       </form>
       </div>
       </div>
-      <footer id="checkoutStickyFooter" class="hidden shrink-0 border-t border-slate-200 bg-white px-3.5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_18px_rgba(15,23,42,0.08)]">
+      <footer id="checkoutStickyFooter" class="hidden shrink-0 border-t border-slate-200 bg-white px-2.5 py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] space-y-2.5 shadow-[0_-8px_18px_rgba(15,23,42,0.08)]">
+        <div id="checkoutCustomerSummary" class="flex min-w-0 items-center justify-between gap-2 rounded-lg bg-slate-50 px-2.5 py-1.5">
+          <span id="checkoutCustomerSummaryText" class="min-w-0 flex-1 truncate text-[11px] font-semibold text-slate-700"></span>
+          <button id="checkoutCustomerEditBtn" type="button" aria-expanded="false" class="shrink-0 text-[11px] font-extrabold text-orange-700">एडिट</button>
+        </div>
+
         <button id="placeOrderBtn" type="submit" form="checkoutForm" class="w-full min-h-12 rounded-2xl bg-orange-600 hover:bg-orange-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-lg shadow-orange-200 transition flex items-center justify-center gap-2">
           <span id="placeOrderBtnText">ऑर्डर कन्फर्म करें (COD)</span>
         </button>
       </footer>
+    </div>
+    <div id="checkoutBillBreakupModal" class="hidden fixed inset-0 z-[60] flex items-end justify-center" role="dialog" aria-modal="true" aria-labelledby="checkoutBillBreakupTitle">
+      <button id="checkoutBillBreakupBackdrop" type="button" class="absolute inset-0 bg-slate-950/55" aria-label="बंद करें"></button>
+      <section class="relative z-10 w-full max-w-lg max-h-[88vh] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-white px-4 pt-2.5 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-2xl">
+        <div class="mx-auto mb-2 h-1 w-10 rounded-full bg-slate-300" aria-hidden="true"></div>
+        <header class="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <h3 id="checkoutBillBreakupTitle" class="text-base font-extrabold text-slate-950">पूरा बिल विवरण</h3>
+          <button id="closeCheckoutBillBreakupBtn" type="button" class="flex h-8 w-8 items-center justify-center rounded-full bg-slate-100 text-lg font-bold text-slate-700" aria-label="बंद करें">×</button>
+        </header>
+        <div class="space-y-2.5 text-xs">
+          <div class="flex justify-between text-slate-700"><span>सामान का कुल मूल्य</span><span id="billBreakupSubtotalVal" class="font-bold">₹0</span></div>
+          <div id="billDynamicFeeRows" class="space-y-2"></div>
+          <div id="billBreakupDiscountRow" class="hidden flex justify-between text-emerald-700"><span>कूपन छूट</span><span id="billBreakupDiscountVal" class="font-bold">-₹0</span></div>
+          <div id="billBreakupTipRow" class="hidden flex justify-between text-slate-700"><span>राइडर टिप</span><span id="billBreakupTipVal" class="font-bold">₹0</span></div>
+          <div id="billFreeDeliveryProgressWrap" class="hidden rounded-xl bg-emerald-50 px-3 py-2"><div id="billFreeDeliveryProgressText" class="text-[11px] font-bold text-emerald-900"></div><div class="mt-1 h-1.5 overflow-hidden rounded-full bg-emerald-100"><div id="billFreeDeliveryProgressBar" class="h-full rounded-full bg-emerald-600" style="width:0%"></div></div></div>
+          <div id="billSavingsBanner" class="hidden rounded-xl bg-emerald-700 px-3 py-2 text-center text-[11px] font-bold text-white">🎉 <span id="billSavingsBannerText">आपने इस ऑर्डर पर ₹0 की बचत की!</span></div>
+          <div class="flex justify-between border-t border-slate-200 pt-2 text-sm font-extrabold text-slate-950"><span>कुल देय राशि</span><span id="billBreakupTotalVal" class="text-base text-orange-700">₹0</span></div>
+          <div id="billFeeExplainBox" class="rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-[11px] leading-relaxed text-slate-700">सभी शुल्क दूरी और दुकान के नियमों के अनुसार पारदर्शी रूप से जोड़े गए हैं।</div>
+          <button id="checkoutBillBreakupOkayBtn" type="button" class="w-full rounded-xl bg-orange-600 py-2.5 text-sm font-extrabold text-white">ठीक है</button>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -3170,7 +3167,7 @@
 
     // Browser Back closes the topmost app overlay before navigating away.
     const __modalHistoryIds = [
-      "checkoutModal", "productDetailModal", "customerAuthModal", "marketplaceModal",
+      "checkoutModal", "checkoutBillBreakupModal", "productDetailModal", "customerAuthModal", "marketplaceModal",
       "orderSuccessModal", "orderTrackModal", "legalPageModal", "mapPinModal",
       "adminLoginModal", "adCropModal", "manualOrderModal", "receiptModal",
       "customerNotificationsModal", "superWalletModal", "superAddShopModal",
@@ -10257,6 +10254,33 @@
       startOrderTrackTimerLoop();
     }
 
+    function updateCheckoutDeliveryCard(summary = null) {
+      const panel = document.getElementById("checkoutAddressDetailsPanel");
+      const card = document.getElementById("checkoutDeliverySummary");
+      const addressText = document.getElementById("checkoutDeliveryAddressText");
+      const distancePill = document.getElementById("checkoutDeliveryDistancePill");
+      const doneBtn = document.getElementById("checkoutAddressDoneBtn");
+      if (!panel || !card) return;
+      const address = document.getElementById("custAddress")?.value.trim() || "";
+      const village = document.getElementById("checkoutVillageSelect");
+      const villageName = village?.value ? village.selectedOptions?.[0]?.textContent?.trim() || "" : "";
+      const selectedAddress = document.getElementById("savedAddressSelect")?.selectedOptions?.[0]?.textContent?.trim() || "";
+      const displayAddress = [address || selectedAddress, villageName].filter(Boolean).join(" · ");
+      const ready = Boolean(address && hasValidCheckoutGps());
+      const userExpanded = panel.dataset.userExpanded === "true";
+      const collapsed = ready && !userExpanded;
+      card.classList.toggle("hidden", !collapsed);
+      panel.classList.toggle("hidden", collapsed);
+      if (addressText) addressText.textContent = displayAddress || "पता चुनें";
+      if (doneBtn) doneBtn.classList.toggle("hidden", !ready || collapsed);
+      const cartSummary = summary || getCartSummary();
+      const distanceKm = Number(cartSummary?.distanceKm);
+      if (distancePill) {
+        distancePill.classList.toggle("hidden", !collapsed);
+        if (collapsed) distancePill.textContent = Number.isFinite(distanceKm) && distanceKm > 0 ? `✓ GPS लॉक (${distanceKm.toFixed(1)} km)` : "✓ GPS लॉक";
+      }
+    }
+
     function updateCheckoutCustomerDetails() {
       const fields = document.getElementById("checkoutCustomerFields");
       const summary = document.getElementById("checkoutCustomerSummary");
@@ -10267,17 +10291,31 @@
       const phone = document.getElementById("custPhone")?.value.trim() || "";
       const address = document.getElementById("custAddress")?.value.trim() || "";
       const known = Boolean(getCustomerSessionToken() && name && normalizeIndianPhone(phone));
-      summary.classList.toggle("hidden", !known);
-      if (summaryText) summaryText.textContent = known ? `${name} • ${phone}` : "";
+      summary.classList.remove("hidden");
+      if (summaryText) summaryText.textContent = `${name || "नाम"} · ${phone || "मोबाइल"} · ${address || "पता"}`;
       const expanded = !known || !address || fields.dataset.expanded === "true";
       fields.classList.toggle("hidden", !expanded);
+      document.getElementById("checkoutCustomerDetails")?.classList.toggle("hidden", !expanded);
       toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
-      toggle.textContent = expanded ? "छिपाएँ" : "बदलें";
+      toggle.textContent = "एडिट";
+      updateCheckoutDeliveryCard();
     }
     document.getElementById("checkoutCustomerEditBtn")?.addEventListener("click", () => {
       const fields = document.getElementById("checkoutCustomerFields");
       if (fields) fields.dataset.expanded = fields.classList.contains("hidden") ? "true" : "false";
       updateCheckoutCustomerDetails();
+      if (fields && !fields.classList.contains("hidden")) fields.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    document.getElementById("checkoutAddressEditBtn")?.addEventListener("click", () => {
+      const panel = document.getElementById("checkoutAddressDetailsPanel");
+      if (panel) panel.dataset.userExpanded = "true";
+      updateCheckoutDeliveryCard();
+      panel?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.getElementById("checkoutAddressDoneBtn")?.addEventListener("click", () => {
+      const panel = document.getElementById("checkoutAddressDetailsPanel");
+      if (panel) panel.dataset.userExpanded = "false";
+      updateCheckoutDeliveryCard();
     });
     ["custName", "custPhone", "custAddress"].forEach(id => {
       document.getElementById(id)?.addEventListener("input", updateCheckoutCustomerDetails);
@@ -10289,7 +10327,7 @@
       const open = panel?.classList.contains("hidden");
       panel?.classList.toggle("hidden", !open);
       button?.setAttribute("aria-expanded", open ? "true" : "false");
-      if (button) button.textContent = open ? "− विशेष निर्देश छिपाएँ" : "＋ ऑर्डर के लिए कुछ विशेष लिखें (वैकल्पिक)";
+      if (button) button.textContent = open ? "विशेष निर्देश छिपाएँ" : "ऑर्डर के लिए विशेष निर्देश लिखें (वैकल्पिक)";
     });
     document.getElementById("couponDisclosureButton")?.addEventListener("click", () => {
       const panel = document.getElementById("couponInputPanel");
@@ -10301,6 +10339,12 @@
       const chevron = document.getElementById("couponDisclosureChevron");
       if (chevron) chevron.textContent = open ? "⌃" : "⌄";
     });
+    const checkoutBillBreakupModalEl = document.getElementById("checkoutBillBreakupModal");
+    const closeCheckoutBillBreakup = () => checkoutBillBreakupModalEl?.classList.add("hidden");
+    document.getElementById("closeCheckoutBillBreakupBtn")?.addEventListener("click", closeCheckoutBillBreakup);
+    document.getElementById("checkoutBillBreakupOkayBtn")?.addEventListener("click", closeCheckoutBillBreakup);
+    document.getElementById("checkoutBillBreakupBackdrop")?.addEventListener("click", closeCheckoutBillBreakup);
+
     document.getElementById("placeOrderBtn")?.addEventListener("click", event => {
       const current = getCartSummary();
       const gate = getDistanceDeliveryDisplay(current.cartShopMeta, state.gps, current.subtotal);
@@ -10364,8 +10408,10 @@
       document.getElementById("checkoutDistanceLocationRequired")?.classList.toggle("hidden", !distanceNeedsGps);
       const distancePreview = document.getElementById("checkoutDistancePreviewRow");
       const distancePreviewVal = document.getElementById("checkoutDistancePreviewVal");
-      if (distancePreview) distancePreview.classList.toggle("hidden", !distanceInfo.active || distanceKm == null);
-      if (distancePreviewVal && distanceKm != null) distancePreviewVal.textContent = billingError ? `${Number(distanceKm).toFixed(1)} km · ${billingError}` : `${Number(distanceKm).toFixed(1)} km · डिलीवरी ₹${deliveryCharge} + प्लेटफ़ॉर्म ₹${customerPlatformFee}`;
+      distancePreview?.classList.remove("hidden");
+      const deliverySummaryLabel = document.getElementById("billDeliverySummaryLabel");
+      if (deliverySummaryLabel) deliverySummaryLabel.textContent = Number.isFinite(Number(distanceKm)) && Number(distanceKm) > 0 ? `डिलीवरी शुल्क (${Number(distanceKm).toFixed(1)} km)` : "डिलीवरी शुल्क";
+      if (distancePreviewVal) distancePreviewVal.textContent = `₹${Number(deliveryCharge || 0).toFixed(Number(deliveryCharge || 0) % 1 ? 2 : 0)}`;
       updateRiderTipUI();
       const areaSelect = document.getElementById("checkoutVillageSelect");
       if (areaSelect) {
@@ -10379,8 +10425,9 @@
           : villages.some(v => String(v._id) === String(prior)) ? prior : fallbackVillage;
         if (preferred && villages.some(v => String(v._id) === String(preferred))) areaSelect.value = String(preferred);
         state.checkoutDeliveryVillageId = areaSelect.value;
-        areaSelect.onchange = () => { state.checkoutDeliveryVillageId = areaSelect.value; };
+        areaSelect.onchange = () => { state.checkoutDeliveryVillageId = areaSelect.value; updateCheckoutDeliveryCard(); };
       }
+      updateCheckoutDeliveryCard(summary);
       const checkoutShopType = String(cartShopMeta?.shopType || state.settings.shopType || "").toUpperCase();
       const noteLabel = document.getElementById("lblCustNote");
       if (noteLabel) noteLabel.textContent = checkoutShopType === "FOOD_BAKERY"
@@ -10460,14 +10507,12 @@
 
       const hdrTxt = document.getElementById("billDetailsHeaderText");
       const infoBtn = document.getElementById("toggleBillFeeInfoBtn");
-      if (hdrTxt) hdrTxt.textContent = isHi ? "🧾 बिल का विवरण" : "🧾 Bill Summary";
+      if (hdrTxt) hdrTxt.textContent = isHi ? "बिल का विवरण" : "Bill Summary";
       if (infoBtn) {
-        infoBtn.textContent = isHi ? "ⓘ शुल्क जानकारी" : "ⓘ Fee Info";
+        infoBtn.textContent = isHi ? "पूरा विवरण ⌄" : "Full details ⌄";
         if (!infoBtn.dataset.bound) {
           infoBtn.dataset.bound = "1";
-          infoBtn.addEventListener("click", () => {
-            document.getElementById("billFeeExplainBox")?.classList.toggle("hidden");
-          });
+          infoBtn.addEventListener("click", () => document.getElementById("checkoutBillBreakupModal")?.classList.remove("hidden"));
         }
       }
 
@@ -10483,23 +10528,29 @@
       if (feeRows) {
         const isHi = state.lang === 'hi';
         const visibleRows = new Map();
-        const grouped = new Map();
         (feeBreakdown || []).forEach(f => {
-          const generic = (UI_BILL_LABELS[f.key] || [f.key,f.key])[isHi ? 0 : 1];
-          const label = (isHi ? f.labelHi : f.labelEn) || generic;
-          if (f.visible !== false) visibleRows.set(f.key,{label,amount:Number(f.amount||0)});
-          else grouped.set(f.groupInto,(grouped.get(f.groupInto)||0)+Number(f.amount||0));
+          const key = String(f.key || "");
+          const generic = (UI_BILL_LABELS[key] || [key,key])[isHi ? 0 : 1];
+          const rowLabel = key === "deliveryPartner" ? (isHi ? "डिलीवरी शुल्क" : "Delivery fee")
+            : key === "gst" ? (isHi ? "GST और टैक्स" : "GST and taxes")
+            : (isHi ? f.labelHi : f.labelEn) || generic;
+          visibleRows.set(key,{label:rowLabel,amount:(visibleRows.get(key)?.amount || 0)+Number(f.amount||0)});
         });
-        grouped.forEach((amount,key)=>{
-          if (visibleRows.has(key)) visibleRows.get(key).amount += amount;
-        });
-        feeRows.innerHTML = [...visibleRows.entries()].filter(([,v])=>v.amount>0).map(([key,v])=>
+        const rowOrder = {deliveryPartner:0, packaging:1, handling:2, platform:3, gst:4, fuelSurcharge:5, surgeAmount:6};
+        const displayRows = [...visibleRows.entries()].filter(([,v])=>v.amount>0).sort((a,b)=>(rowOrder[a[0]] ?? 7)-(rowOrder[b[0]] ?? 7));
+        feeRows.innerHTML = displayRows.map(([,v])=>
           `<div class="flex justify-between items-center text-slate-700"><span>${escapeHtml(v.label)}</span><span class="font-bold">₹${Number(v.amount).toFixed(Number(v.amount)%1 ? 2 : 0)}</span></div>`
         ).join('');
+        const deliveryKeys = new Set(["deliveryPartner","fuelSurcharge","surgeAmount"]);
+        const otherFeeTotal = displayRows.filter(([key])=>!deliveryKeys.has(key)).reduce((sum,[,v])=>sum+Number(v.amount||0),0);
+        const otherFeeRow = document.getElementById("billOtherFeesSummaryRow");
+        const otherFeeVal = document.getElementById("billOtherFeesSummaryVal");
+        if (otherFeeRow) otherFeeRow.classList.toggle("hidden", otherFeeTotal <= 0);
+        if (otherFeeVal) otherFeeVal.textContent = `₹${Number(otherFeeTotal).toFixed(otherFeeTotal % 1 ? 2 : 0)}`;
         const feeInfo = document.getElementById('billFeeExplainBox');
-        if (feeInfo) feeInfo.innerHTML = isHi
-          ? '<div>• डिलीवरी खर्च दूरी और ऑर्डर की रकम के हिसाब से जुड़ता है।</div><div>• जो कुल रकम यहाँ दिख रही है, वही दरवाज़े पर देनी है।</div>'
-          : '<div>• Delivery cost is based on distance and order amount.</div><div>• The amount shown here is what you pay at the door.</div>';
+        if (feeInfo) feeInfo.textContent = isHi
+          ? "सभी शुल्क दूरी और दुकान के नियमों के अनुसार पारदर्शी रूप से जोड़े गए हैं।"
+          : "All fees are shown transparently according to distance and shop rules.";
       }
       const billWarn = document.getElementById('couponFeedbackMsg');
       if (billingError && billWarn) {
@@ -10515,12 +10566,18 @@
       }
       const placeBtn = document.getElementById('placeOrderBtn');
       if (placeBtn) placeBtn.disabled = Boolean(billingError) || totalItems === 0;
-      document.getElementById("billTotalVal").textContent = billingError ? "—" : `₹${Number(total||0).toFixed(Number(total)%1?2:0)}`;
+      const totalText = billingError ? "—" : `₹${Number(total||0).toFixed(Number(total)%1?2:0)}`;
+      document.getElementById("billTotalVal").textContent = totalText;
+      document.getElementById("billBreakupTotalVal").textContent = totalText;
+      document.getElementById("billBreakupSubtotalVal").textContent = `₹${Number(subtotal).toFixed(Number(subtotal)%1 ? 2 : 0)}`;
+      const breakupDiscountRow = document.getElementById("billBreakupDiscountRow");
+      breakupDiscountRow?.classList.toggle("hidden", discountAmount <= 0);
+      if (discountAmount > 0) document.getElementById("billBreakupDiscountVal").textContent = `-₹${Number(discountAmount).toFixed(Number(discountAmount)%1 ? 2 : 0)}`;
+      const breakupTipRow = document.getElementById("billBreakupTipRow");
+      breakupTipRow?.classList.toggle("hidden", riderTip <= 0);
+      if (riderTip > 0) document.getElementById("billBreakupTipVal").textContent = `₹${Number(riderTip).toFixed(Number(riderTip)%1 ? 2 : 0)}`;
       const totalSubLabel = document.getElementById("billTotalSubLabel");
-      const gstAmount = (feeBreakdown || []).reduce((sum, fee) => sum + (String(fee.key || "").toLowerCase() === "gst" ? Number(fee.amount || 0) : 0), 0);
-      if (totalSubLabel) totalSubLabel.textContent = gstAmount > 0
-        ? (isHi ? "GST सहित • सभी लागू शुल्क • कैश / दरवाज़े पर UPI" : "Including GST and all applicable fees • Cash / UPI at door")
-        : (isHi ? "सभी लागू शुल्क सहित • कैश / दरवाज़े पर UPI" : "All applicable fees included • Cash / UPI at door");
+      if (totalSubLabel) totalSubLabel.textContent = isHi ? "कैश ऑन डिलीवरी (COD) / दरवाज़े पर UPI" : "Cash on Delivery (COD) / UPI at door";
 
       // Free Delivery / Small Cart Upsell Progress Bar
       const progWrap = document.getElementById("billFreeDeliveryProgressWrap");
@@ -10616,18 +10673,9 @@
         submitBtnText.textContent = state.lang === "hi" ? "अभी ऑर्डर नहीं हो सकता" : "Ordering unavailable";
       } else {
         minWarn.classList.add("hidden");
-        const hasValid5to10mGps = hasValidCheckoutGps();
         submitBtn.disabled = false;
         const liveTotalText = `₹${Number(total).toFixed(Number(total) % 1 ? 2 : 0)}`;
-        if (!getCustomerSessionToken()) {
-          submitBtnText.textContent = `लॉगिन करें • ${liveTotalText} (COD / UPI) →`;
-        } else {
-          submitBtnText.textContent = hasValid5to10mGps
-            ? `ऑर्डर कन्फर्म करें • ${liveTotalText} (COD / UPI) →`
-            : state.lang === "hi"
-            ? "पहले लोकेशन चुनें →"
-            : "Choose location first →";
-        }
+        submitBtnText.textContent = `ऑर्डर कन्फर्म करें • ${liveTotalText} (COD / UPI) →`;
       }
       submitBtn.classList.toggle("bg-amber-500", distanceNeedsGps);
       submitBtn.classList.toggle("hover:bg-amber-600", distanceNeedsGps);
@@ -19148,6 +19196,7 @@
           "productDetailModal",
           "orderSuccessModal",
           "orderTrackModal",
+          "checkoutBillBreakupModal",
           "checkoutModal"
         ];
         for (const id of priorityModals) {
@@ -21191,6 +21240,6 @@
   });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6fd5a3279bb759f',t:'MTc5ODI1OTQ0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6fd5a3279bb759f',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
