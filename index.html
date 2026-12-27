@@ -502,6 +502,9 @@ body{background-image:linear-gradient(180deg,#fff7ed 0%,#ffffff 360px)!important
 .hl-product:active{transform:scale(.985)}
 .hl-product-media{border-radius:14px!important}
 .hl-product-media img{width:100%;height:100%;object-fit:cover}
+.hl-product-media{height:122px!important}
+@media (max-width:640px){.hl-product-media{height:116px!important}}
+.hl-product-media>div.grid{height:100%!important}
 #menuGrid{gap:14px!important}
 #bazaarHomeFeedWrap div:has(>div>img):has(span[src]){border-radius:20px!important;box-shadow:0 10px 26px rgba(15,23,42,.07)!important;border:1px solid #ffedd5!important;background:#fff!important;overflow:hidden}
 #bazaarSuperCatPills button{border-radius:9999px!important;box-shadow:0 3px 10px rgba(15,23,42,.06)}
@@ -21634,6 +21637,25 @@ button[class*="bg-orange-600"]{background-image:linear-gradient(135deg,#fb923c,#
       }
     }catch(err){}
   }, true);
+  // होम (बाज़ार) बटन दबने पर कैटेगरी अपने-आप "सब कुछ" हो जाए
+  document.addEventListener("click", function(e){
+    try{
+      var navBtn = (e.target && e.target.closest) ? e.target.closest("#customerBottomNav button, #customerBottomNav a") : null;
+      if(!navBtn) return;
+      var isFirst = navBtn === document.querySelector("#customerBottomNav button");
+      var txt = (navBtn.textContent||"").trim();
+      if(!(isFirst || txt.indexOf("बाज़ार")===0 || txt.indexOf("Bazaar")===0 || txt.indexOf("Home")===0)) return;
+      setTimeout(function(){
+        try{
+          var pills = document.querySelectorAll("#bazaarSuperCatPills button");
+          var allBtn = null;
+          pills.forEach(function(b){ var t=(b.textContent||"").trim(); if(!allBtn && (t.indexOf("सब कुछ")>=0 || t.indexOf("All Bazaar")>=0)) allBtn=b; });
+          if(!allBtn && pills.length) allBtn = pills[0];
+          if(allBtn && String(allBtn.className||"").indexOf("bg-orange-600")<0) allBtn.click();
+        }catch(err2){}
+      }, 60);
+    }catch(err){}
+  }, true);
   applyAll();
   setTimeout(applyAll,800); setTimeout(applyAll,2200);
   document.querySelectorAll("[data-tip-msg]").forEach(function(btn){
@@ -21651,6 +21673,6 @@ button[class*="bg-orange-600"]{background-image:linear-gradient(135deg,#fb923c,#
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70891a3ca9247e9',t:'MTc5ODM3NzA2Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70891a3ca9247e9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
