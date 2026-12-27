@@ -5428,6 +5428,10 @@
       return legacy.filter(([,amount])=>Number(amount||0)>0).map(([key,amount])=>({label:(UI_BILL_LABELS[key]||[key,key])[isHi?0:1],amount:Number(amount)}));
     }
 
+    function roundMoney(value) {
+      return Math.round((Number(value) + Number.EPSILON) * 100) / 100;
+    }
+
     function recomputeBillGst(amounts, detail, netItems, gstEnabled) {
       const gstIndex = detail.findIndex((fee) => fee?.key === 'gst');
       const gstFee = gstIndex >= 0 ? detail[gstIndex] : null;
@@ -5704,10 +5708,10 @@
               smallCartWaived = true; // legacy coupon flag; fee bands are recalculated separately
             } else {
               if (cp.discountType === "FLAT") {
-                discountAmount = Math.min(eligibleSubtotal, Math.round(cp.discountValue ?? cp.discountAmount ?? 0));
+                discountAmount = Math.min(eligibleSubtotal, roundMoney(cp.discountValue ?? cp.discountAmount ?? 0));
               } else if (cp.discountType === "PERCENT") {
-                let calc = Math.round((eligibleSubtotal * (cp.discountValue || 0)) / 100);
-                if (cp.maxDiscount > 0) calc = Math.min(calc, cp.maxDiscount);
+                let calc = roundMoney((eligibleSubtotal * (cp.discountValue || 0)) / 100);
+                if (cp.maxDiscount > 0) calc = Math.min(calc, roundMoney(cp.maxDiscount));
                 discountAmount = Math.min(eligibleSubtotal, calc);
               }
               if (target === "BOTH" || cp.freeDeliveryIncluded) {
@@ -5759,7 +5763,11 @@
           amounts.deliveryPartner = distanceQuote.customerDeliveryFee;
           baseDeliveryCharge = distanceQuote.customerDeliveryFee;
           deliveryCharge = distanceQuote.deliveryCharge;
-          feeBreakdown = feeBreakdown.filter(f => !['platform','deliveryPartner','fuelSurcharge','surgeAmount'].includes(f.key));
+          feeBreakdown = feeBreakdown.filter(f => !['platform','deliveryPartner','fuelSurcharge','surgeAmount'].includes(f.key)).map(f => {
+            if (f.key === 'handling') return { ...f, labelHi: 'हैंडलिंग शुल्क (ऑर्डर-राशि नियम अनुसार)', labelEn: 'Handling fee (order-amount rules)' };
+            if (f.key === 'packaging') return { ...f, labelHi: 'पैकिंग शुल्क (ऑर्डर-राशि नियम अनुसार)', labelEn: 'Packaging fee (order-amount rules)' };
+            return f;
+          });
           feeBreakdown.push({key:'platform',amount:distanceQuote.platformFee,labelHi:'प्लेटफ़ॉर्म शुल्क',labelEn:'Platform fee'});
           feeBreakdown.push({key:'deliveryPartner',amount:distanceQuote.customerDeliveryFee,labelHi:'डिलीवरी शुल्क',labelEn:'Delivery fee'});
           if (distanceQuote.fuelSurcharge > 0) feeBreakdown.push({key:'fuelSurcharge',amount:distanceQuote.fuelSurcharge,labelHi:'ईंधन सरचार्ज',labelEn:'Fuel surcharge'});
