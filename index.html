@@ -1001,12 +1001,7 @@
 
         <div id="checkoutFilledBody" class="space-y-2.5">
 <form id="checkoutForm" class="space-y-2.5" novalidate>
-<div id="checkoutDistanceLocationRequired" class="hidden rounded-xl border-2 border-amber-300 bg-amber-50 p-3 space-y-2">
-            <div class="font-extrabold text-amber-950">📍 दूरी आधारित डिलीवरी के लिए पहले अपनी लोकेशन चुनें</div>
-            <p class="text-xs text-amber-900">दूरी और किराया सही दिखाने के लिए अपनी लोकेशन चुनें या सेव किया हुआ पता इस्तेमाल करें।</p>
-            <button id="distanceLocationGoBtn" type="button" class="rounded-xl bg-amber-700 px-3 py-2 text-xs font-extrabold text-white" style="background:#b45309;color:#ffffff;">अपनी लोकेशन चुनें</button>
-          </div>
-          <div id="checkoutDeliverySummary" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 flex items-center justify-between gap-2">
+ <div id="checkoutDeliverySummary" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 flex items-center justify-between gap-2">
             <div class="min-w-0 flex items-center gap-2">
               <div class="min-w-0"><div class="text-[11px] font-extrabold text-emerald-950">डिलीवरी पता: <span id="checkoutDeliveryAddressText" class="inline-block max-w-[46vw] truncate align-bottom font-bold sm:max-w-[300px]"></span></div><span id="checkoutDeliveryDistancePill" class="hidden mt-0.5 inline-flex rounded-full bg-white px-2 py-0.5 text-[10px] font-bold text-emerald-800">✓ GPS लॉक</span></div>
             </div>
@@ -5525,7 +5520,9 @@
       const banner = document.getElementById("freeDeliveryHintBanner");
       const meta = summary.cartShopMeta || getShopMetaForCart(state.cartShopId || state.selectedShopId || "");
       const info = getDistanceDeliveryDisplay(meta, state.gps, summary.subtotal || 0);
-      if (banner) {
+      if (banner && (summary.totalItems === 0 || summary.isBelowMinOrder)) {
+        banner.classList.add("hidden");
+      } else if (banner) {
         if (info.active) {
           const ranges = info.slabs.map(s => `${Number(s.minKm)}–${Number(s.maxKm)} km: डिलीवरी ₹${Number(s.customerDeliveryFee)}, प्लेटफ़ॉर्म ₹${Number(s.platformFee)}`).join(" · ");
           const q = info.quote;
@@ -5667,6 +5664,7 @@
       const cartShopMeta = getShopMetaForCart(activeCartShopId);
       const effectiveFreeAbove = 0;
       const effectiveMinOrder = Math.max(0, Number(cartShopMeta?.minOrderAmount ?? state.settings.minOrderAmount ?? 0) || 0);
+      const isBelowMinOrder = effectiveMinOrder > 0 && subtotal < effectiveMinOrder;
       const effectiveIsOpen = cartShopMeta ? Boolean(cartShopMeta.isOpen) : Boolean(state.settings.isOpen);
       const candidateCoupons = state.bazaarMode
         ? (state.bazaarData?.coupons || []).filter((c) => Boolean(activeCartShopId) && String(c.shopId || "") === activeCartShopId)
@@ -5747,7 +5745,7 @@
       let baseDeliveryCharge = amounts.deliveryPartner;
       let billingError = bill.error || '';
       const distanceConfig = getDistanceDeliveryConfig(cartShopMeta);
-      const distanceQuote = totalItems > 0 ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
+      const distanceQuote = totalItems > 0 && !isBelowMinOrder ? getClientDistanceDeliveryQuote(cartShopMeta, state.gps, distanceConfig, subtotal) : { active: false };
       let distanceQuotePayload = null;
       let total = totalItems > 0 ? (bill.error ? Math.max(0, subtotal - discountAmount) : bill.total) : 0;
       if (distanceQuote.active) {
@@ -5768,6 +5766,17 @@
           const netItems = Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100);
           const gstAmount = recomputeBillGst(amounts, feeBreakdown, netItems, gstEnabled);
           total = Math.round((netItems + Number(packagingCharge || 0) + Number(handlingFee || 0) + gstAmount + Number(distanceQuote.platformFee || 0) + Number(distanceQuote.deliveryCharge || 0)) * 100) / 100;
+        }
+      }
+      if (isBelowMinOrder) {
+        deliveryCharge = 0;
+        baseDeliveryCharge = 0;
+        amounts.deliveryPartner = 0;
+        feeBreakdown = feeBreakdown.filter((fee) => !["deliveryPartner", "fuelSurcharge", "surgeAmount"].includes(fee.key));
+        if (!bill.error && totalItems > 0) {
+          const netItems = Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100);
+          const gstAmount = recomputeBillGst(amounts, feeBreakdown, netItems, gstEnabled);
+          total = Math.round((netItems + Object.values(amounts).reduce((sum, amount) => sum + Number(amount || 0), 0) + Number.EPSILON) * 100) / 100;
         }
       }
       if (freeDeliveryWaived && totalItems > 0) {
@@ -5816,6 +5825,7 @@
         cartShopId: activeCartShopId,
         cartShopMeta,
         effectiveMinOrder,
+        isBelowMinOrder,
         effectiveIsOpen,
         candidateCoupons,
       };
@@ -6354,11 +6364,6 @@
         if (saveBtn) saveBtn.disabled = false;
       }
     });
-    document.getElementById("distanceLocationGoBtn")?.addEventListener("click", () => {
-      document.getElementById("savedAddressWrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
-      document.getElementById("shareGpsBtn")?.focus({ preventScroll: true });
-    });
-
     function customerAvatarStorageKey(profile = state.customerProfile) {
       const phone = normalizeIndianPhone(String(profile?.phone || ""));
       return phone ? `haatlo_customer_avatar_v1_${phone}` : "";
@@ -7473,10 +7478,15 @@
       }
 
       const freeBanner = document.getElementById("freeDeliveryHintBanner");
+      const freeBannerSummary = getCartSummary();
       if (freeBanner) {
-        freeBanner.textContent = t("freeDeliveryBanner", 0);
-        freeBanner.classList.remove("hidden");
-        renderDistanceDeliveryInfo(getCartSummary());
+        if (freeBannerSummary.totalItems === 0 || freeBannerSummary.isBelowMinOrder) {
+          freeBanner.classList.add("hidden");
+        } else {
+          freeBanner.textContent = t("freeDeliveryBanner", 0);
+          freeBanner.classList.remove("hidden");
+          renderDistanceDeliveryInfo(freeBannerSummary);
+        }
       }
 
       document.getElementById("orderTrackModalTitle").textContent = t("orderTrackModalTitle");
@@ -9400,7 +9410,7 @@
       const bar = document.getElementById("floatingCartBar");
       const headerBadge = document.getElementById("headerCartBadge");
       const summary = getCartSummary();
-      const { totalItems, subtotal, total, billingError, distanceKm } = summary;
+      const { totalItems, subtotal, total, billingError, distanceKm, isBelowMinOrder } = summary;
       const distanceDisplay = renderDistanceDeliveryInfo(summary);
       if (headerBadge) {
         headerBadge.textContent = totalItems;
@@ -9413,9 +9423,11 @@
       }
       document.getElementById("cartBadgeCount").textContent = totalItems;
       document.getElementById("cartBarItemsText").textContent = `${totalItems} ${t("itemsSelected")}`;
-      document.getElementById("cartBarTotalText").textContent = distanceDisplay.active && !hasValidCheckoutGps()
-        ? `₹${subtotal} + दूरी शुल्क · लोकेशन चुनें`
-        : billingError ? `₹${subtotal} · ${billingError}` : `₹${total}${distanceKm != null ? ` · ${Number(distanceKm).toFixed(1)} km` : ""}`;
+      document.getElementById("cartBarTotalText").textContent = isBelowMinOrder
+        ? `₹${subtotal}`
+        : distanceDisplay.active && !hasValidCheckoutGps()
+          ? `₹${subtotal} + दूरी शुल्क · लोकेशन चुनें`
+          : billingError ? `₹${subtotal} · ${billingError}` : `₹${total}${distanceKm != null ? ` · ${Number(distanceKm).toFixed(1)} km` : ""}`;
       document.getElementById("cartBarActionText").textContent = t("viewCart");
       bar.classList.remove("hidden");
     }
@@ -10422,17 +10434,6 @@
     document.getElementById("checkoutBillBreakupOkayBtn")?.addEventListener("click", closeCheckoutBillBreakup);
     document.getElementById("checkoutBillBreakupBackdrop")?.addEventListener("click", closeCheckoutBillBreakup);
 
-    document.getElementById("placeOrderBtn")?.addEventListener("click", event => {
-      const current = getCartSummary();
-      const gate = getDistanceDeliveryDisplay(current.cartShopMeta, state.gps, current.subtotal);
-      if (!gate.active || hasValidCheckoutGps()) return;
-      event.preventDefault();
-      const locationCard = document.getElementById("checkoutDistanceLocationRequired");
-      locationCard?.scrollIntoView({ behavior: "smooth", block: "center" });
-      locationCard?.classList.add("ring-4", "ring-amber-300", "animate-pulse");
-      setTimeout(() => locationCard?.classList.remove("ring-4", "ring-amber-300", "animate-pulse"), 1500);
-    });
-
     function renderCheckoutDrawer() {
       const summary = getCartSummary();
       const {
@@ -10460,6 +10461,7 @@
         couponWarning,
         cartShopMeta,
         effectiveMinOrder,
+        isBelowMinOrder,
         effectiveIsOpen,
       } = summary;
       const list = document.getElementById("checkoutItemsList");
@@ -10479,13 +10481,10 @@
 
       const isHi = state.lang === "hi";
       const distanceInfo = renderDistanceDeliveryInfo(summary);
-      const distanceNeedsGps = distanceInfo.active && !hasValidCheckoutGps();
-      const billCard = document.getElementById("checkoutBillSummaryCard");
-      billCard?.classList.toggle("hidden", distanceNeedsGps);
-      document.getElementById("checkoutDistanceLocationRequired")?.classList.toggle("hidden", !distanceNeedsGps);
+      const distanceNeedsGps = !isBelowMinOrder && distanceInfo.active && !hasValidCheckoutGps();
       const distancePreview = document.getElementById("checkoutDistancePreviewRow");
       const distancePreviewVal = document.getElementById("checkoutDistancePreviewVal");
-      distancePreview?.classList.remove("hidden");
+      distancePreview?.classList.toggle("hidden", isBelowMinOrder || distanceNeedsGps);
       const deliverySummaryLabel = document.getElementById("billDeliverySummaryLabel");
       if (deliverySummaryLabel) deliverySummaryLabel.textContent = Number.isFinite(Number(distanceKm)) && Number(distanceKm) > 0 ? `डिलीवरी शुल्क (${Number(distanceKm).toFixed(1)} km)` : "डिलीवरी शुल्क";
       if (distancePreviewVal) distancePreviewVal.textContent = `₹${Number(deliveryCharge || 0).toFixed(Number(deliveryCharge || 0) % 1 ? 2 : 0)}`;
@@ -10614,11 +10613,11 @@
           visibleRows.set(key,{label:rowLabel,amount:(visibleRows.get(key)?.amount || 0)+Number(f.amount||0)});
         });
         const rowOrder = {deliveryPartner:0, packaging:1, handling:2, platform:3, gst:4, fuelSurcharge:5, surgeAmount:6};
-        const displayRows = [...visibleRows.entries()].filter(([,v])=>v.amount>0).sort((a,b)=>(rowOrder[a[0]] ?? 7)-(rowOrder[b[0]] ?? 7));
+        const deliveryKeys = new Set(["deliveryPartner","fuelSurcharge","surgeAmount"]);
+        const displayRows = [...visibleRows.entries()].filter(([key,v])=>v.amount>0 && !(isBelowMinOrder && deliveryKeys.has(key))).sort((a,b)=>(rowOrder[a[0]] ?? 7)-(rowOrder[b[0]] ?? 7));
         feeRows.innerHTML = displayRows.map(([,v])=>
           `<div class="flex justify-between items-center text-slate-700"><span>${escapeHtml(v.label)}</span><span class="font-bold">₹${Number(v.amount).toFixed(Number(v.amount)%1 ? 2 : 0)}</span></div>`
         ).join('');
-        const deliveryKeys = new Set(["deliveryPartner","fuelSurcharge","surgeAmount"]);
         const otherFeeTotal = displayRows.filter(([key])=>!deliveryKeys.has(key)).reduce((sum,[,v])=>sum+Number(v.amount||0),0);
         const otherFeeRow = document.getElementById("billOtherFeesSummaryRow");
         const otherFeeVal = document.getElementById("billOtherFeesSummaryVal");
@@ -10721,7 +10720,13 @@
       const submitBtn = document.getElementById("placeOrderBtn");
       const submitBtnText = document.getElementById("placeOrderBtnText");
 
-      if (distanceNeedsGps) {
+      if (isBelowMinOrder) {
+        const diff = effectiveMinOrder - subtotal;
+        minWarn.textContent = t("minOrderWarn", effectiveMinOrder, diff, subtotal);
+        minWarn.classList.remove("hidden");
+        submitBtn.disabled = true;
+        submitBtnText.textContent = t("addMoreBtnShort", diff, effectiveMinOrder);
+      } else if (distanceNeedsGps) {
         minWarn.classList.add("hidden");
         submitBtn.disabled = false;
         submitBtnText.textContent = "पहले लोकेशन चुनें →";
@@ -10738,12 +10743,6 @@
         minWarn.classList.remove("hidden");
         submitBtn.disabled = true;
         submitBtnText.textContent = t("closed");
-      } else if (subtotal < effectiveMinOrder) {
-        const diff = effectiveMinOrder - subtotal;
-        minWarn.textContent = t("minOrderWarn", effectiveMinOrder, diff, subtotal);
-        minWarn.classList.remove("hidden");
-        submitBtn.disabled = true;
-        submitBtnText.textContent = t("addMoreBtnShort", diff, effectiveMinOrder);
       } else if (billingError) {
         minWarn.textContent = billingError;
         minWarn.classList.remove("hidden");
@@ -12213,7 +12212,6 @@
       if (distanceGate.active && !hasValidCheckoutGps()) {
         errBox.textContent = "दूरी आधारित डिलीवरी के लिए पहले अपनी सही लोकेशन लॉक करें या सेव किया हुआ पता चुनें।";
         errBox.classList.remove("hidden");
-        document.getElementById("checkoutDistanceLocationRequired")?.classList.remove("hidden");
         document.getElementById("savedAddressWrap")?.scrollIntoView({ behavior: "smooth", block: "center" });
         document.getElementById("shareGpsBtn")?.focus({ preventScroll: true });
         renderCheckoutDrawer();
@@ -21358,6 +21356,6 @@
   });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7070de8c922fdfc',t:'MTc5ODM2MTE4MQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7070de8c922fdfc',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
