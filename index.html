@@ -493,6 +493,39 @@ header{box-shadow:0 2px 16px rgba(15,23,42,.07)}
 .tip-msg-chip[aria-pressed="true"]{background:linear-gradient(135deg,#0f2a43,#1e3a56);color:#fff;border-color:#0f2a43;box-shadow:0 4px 12px rgba(15,42,67,.3)}
 img{user-select:none}
 </style>
+
+<style id="premiumVisual2">
+body{background-image:linear-gradient(180deg,#fff7ed 0%,#ffffff 360px)!important;background-attachment:fixed}
+#storefrontHeader{box-shadow:0 10px 30px rgba(234,88,12,.10)!important;border-bottom:1px solid #ffedd5!important}
+#customerMenuSearch{border-radius:9999px!important;box-shadow:0 8px 22px rgba(234,88,12,.10)!important;border-color:#fed7aa!important}
+.hl-product{border-radius:20px!important;border:1px solid #ffedd5!important;box-shadow:0 10px 26px rgba(15,23,42,.07)!important;transition:transform .15s ease,box-shadow .15s ease}
+.hl-product:active{transform:scale(.985)}
+.hl-product-media{border-radius:14px!important}
+.hl-product-media img{width:100%;height:100%;object-fit:cover}
+#menuGrid{gap:14px!important}
+#bazaarHomeFeedWrap div:has(>div>img):has(span[src]){border-radius:20px!important;box-shadow:0 10px 26px rgba(15,23,42,.07)!important;border:1px solid #ffedd5!important;background:#fff!important;overflow:hidden}
+#bazaarSuperCatPills button{border-radius:9999px!important;box-shadow:0 3px 10px rgba(15,23,42,.06)}
+#bazaarSuperCatPills button.bg-orange-600{background:linear-gradient(135deg,#fb923c,#ea580c)!important;border-color:transparent!important;box-shadow:0 6px 16px rgba(249,115,22,.35)!important}
+button[class*="bg-orange-600"]{background-image:linear-gradient(135deg,#fb923c,#ea580c)!important}
+#openCheckoutBtn{background:linear-gradient(135deg,#0f2a43,#1e3a56)!important;border-radius:20px!important;box-shadow:0 14px 30px rgba(15,42,67,.35)!important}
+#customerBottomNav{box-shadow:0 -8px 28px rgba(15,23,42,.10)!important;border-top:1px solid #ffedd5!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#menuHeading{font-size:1.06rem!important;letter-spacing:.1px}
+.hl-icon-button{box-shadow:0 4px 12px rgba(15,23,42,.08);border:1px solid #ffedd5}
+#storefrontMain{padding-top:14px}
+#mobileCategoryTiles button{transition:transform .15s ease}
+#mobileCategoryTiles button:active{transform:scale(.94)}
+</style>
+
+<style id="premiumVisual3">
+#headerShopName{background:linear-gradient(90deg,#9a3412,#ea580c 70%);-webkit-background-clip:text;background-clip:text;color:transparent!important;font-size:19px!important;letter-spacing:.2px}
+.hl-product h4{font-size:15px!important}
+.hl-product-buy>div>span.font-extrabold{font-size:17px!important;color:#c2410c!important}
+.hl-product-buy button[class*="bg-orange-50"]{background:linear-gradient(180deg,#fff7ed,#ffedd5)!important;border-color:#fdba74!important;border-radius:12px!important;box-shadow:0 4px 12px rgba(249,115,22,.18);padding-left:16px!important;padding-right:16px!important}
+@media (hover:hover){.hl-product:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,23,42,.10)!important}}
+#customerBottomNav button.text-orange-600{background:linear-gradient(180deg,#fff7ed,#ffedd5)!important;box-shadow:inset 0 0 0 1px #fed7aa,0 4px 12px rgba(249,115,22,.16)}
+.hl-cart-count{background:linear-gradient(135deg,#fb923c,#ea580c)!important;box-shadow:0 4px 10px rgba(249,115,22,.4)}
+#menuHeading{color:#7c2d12!important}
+</style>
 </head>
 <body class="bg-orange-50/40 text-slate-900 min-h-screen pb-36">
 
@@ -21574,6 +21607,7 @@ img{user-select:none}
     try{ if(obs) obs.disconnect(); }catch(e){}
     try{
       fixTitle(lang);
+      try{ var bn=document.getElementById("freeDeliveryHintBanner"); if(bn){ var bt=bn.textContent||""; if(bt.indexOf("दूरी आधारित")>=0) bn.style.display="none"; else if(bn.style.display==="none") bn.style.display=""; } }catch(e){}
       var walker=document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode:function(n){
         if(!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         var pn=n.parentNode; if(!pn) return NodeFilter.FILTER_REJECT;
@@ -21618,5 +21652,5 @@ img{user-select:none}
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70876086b32441e',t:'MTc5ODM3NTkzMg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70876086b32441e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
