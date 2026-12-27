@@ -1712,12 +1712,12 @@
                 <input id="ssOwnerPhone" type="tel" required maxlength="13" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="लॉगिन मोबाइल (10 अंक)*" />
                 <input id="ssPassword" type="text" required minlength="4" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" placeholder="दुकानदार पासवर्ड (कम से कम 4 अक्षर)*" />
                 <div>
-                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Slab से बाहर के ऑर्डर की fallback वॉलेट फीस (₹)</label>
+                  <label class="block text-[10px] font-bold text-slate-500 mb-0.5">हर ऑर्डर पर दुकान के वॉलेट से कटने वाला प्लेटफ़ॉर्म पैसा (₹)</label>
                   <input id="ssPlatformFee" type="number" min="0" step="1" value="5" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold" />
                 </div>
                 <div class="sm:col-span-3 rounded-xl border border-amber-200 bg-amber-50 p-2.5 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div><div class="text-xs font-extrabold text-amber-950">ऑर्डर रकम के हिसाब से वॉलेट फीस स्लैब</div><div class="text-[10px] text-amber-900">कूपन/छूट के बाद सामान subtotal पर लागू। हर सीमा “तक” है; सबसे ऊँची सीमा से ऊपर fallback फीस लगेगी।</div></div>
+                    <div><div class="text-xs font-extrabold text-amber-950">ऑर्डर राशि के हिसाब से वॉलेट फीस के स्लैब</div><div class="text-[10px] text-amber-900">कूपन/छूट के बाद सामान की कुल राशि पर लागू। हर सीमा “तक” है; सबसे ऊँची सीमा से ऊपर वाली (प्लेटफ़ॉर्म) फीस लगेगी।</div></div>
                     <button type="button" data-add-order-fee-band="ssFeeBandsRows" class="rounded-lg bg-amber-200 px-2.5 py-1.5 text-[10px] font-extrabold text-amber-950">＋ स्लैब जोड़ें</button>
                   </div>
                   <div id="ssFeeBandsRows" class="space-y-1.5"></div>
@@ -1734,36 +1734,36 @@
                   <label for="ssMinOrder" class="block text-[10px] font-bold text-slate-500 mb-0.5">न्यूनतम ऑर्डर (₹; 0 = कोई न्यूनतम नहीं)</label>
                   <input id="ssMinOrder" type="number" min="0" step="1" value="0" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm" />
                 </div>
-                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान की फ्लैट फ़ीस रखें (ग्लोबल व दूरी-स्लैब की जगह)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर केवल इसी दुकान की फ़ीस लागू होगी; ग्लोबल बिलिंग व दूरी-स्लैब नहीं लगेंगे। Handling और Packaging ₹0 रहेंगे।</p></div>
+                <div class="sm:col-span-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="ssUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> तय फीस (फ़्लैट) लगाओ — ग्लोबल व दूरी-स्लैब की जगह</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="ssCustomDeliveryFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="ssCustomPlatformFee" type="number" min="0" step="0.01" value="0" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">चालू करने पर केवल इसी दुकान की फ़ीस लागू होगी; ग्लोबल बिलिंग व दूरी-स्लैब नहीं लगेंगे। Handling और Packaging ₹0 रहेंगे।</p></div>
                 <section class="sm:col-span-3 rounded-xl border border-sky-200 bg-sky-50 p-3 space-y-2">
-                  <label class="flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="ssUseCustomDistanceDelivery" type="checkbox" class="accent-sky-700"/> इस दुकान के लिए अलग दूरी व पेट्रोल डिलीवरी नियम लागू करें</label>
-                  <p id="ssCustomDistanceGlobalNote" class="text-[10px] text-slate-600">ग्लोबल दूरी व पेट्रोल नियम लागू होंगे।</p>
-                  <p id="ssCustomDistanceFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">फ़्लैट बिलिंग चालू है; दूरी डिलीवरी लागू नहीं होगी। यह कस्टम नियम ड्राफ़्ट के रूप में सहेजा रहेगा।</p>
+                  <label class="flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="ssUseCustomDistanceDelivery" type="checkbox" class="accent-sky-700"/> दूरी के हिसाब से फीस लगाओ — इस दुकान के अलग दूरी व पेट्रोल नियम</label>
+                  <p id="ssCustomDistanceGlobalNote" class="text-[10px] text-slate-600">ℹ️ अलग दूरी नियम बंद हैं — ग्लोबल दूरी व पेट्रोल नियम लागू होंगे।</p>
+                  <p id="ssCustomDistanceFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">⚠️ ध्यान दें: तय फीस (फ़्लैट) चालू है, इसलिए दूरी डिलीवरी लागू नहीं होगी। नीचे भरे दूरी नियम सहेजे रहेंगे — तय फीस बंद करते ही वे लागू हो जाएंगे।</p>
                   <div id="ssCustomDistancePanel" class="hidden space-y-2">
-                    <label class="flex items-center gap-2 text-[10px] font-bold"><input id="ssDistanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> इस दुकान की दूरी-आधारित डिलीवरी चालू करें</label>
+                    <label class="flex items-center gap-2 text-[10px] font-bold"><input id="ssDistanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> ✅ इस दुकान की दूरी-आधारित डिलीवरी चालू करें</label>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       <label class="text-[10px] font-bold">Road factor<input id="ssDistanceRoadFactor" type="number" min="1" max="3" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
                       <label class="text-[10px] font-bold">बेस पेट्रोल ₹/L<input id="ssDistanceBasePetrol" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
                       <label class="text-[10px] font-bold">आज का पेट्रोल ₹/L<input id="ssDistanceCurrentPetrol" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
                       <label class="text-[10px] font-bold">बाइक km/L<input id="ssDistanceBikeMileage" type="number" min="1" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
                     </div>
-                    <div class="flex flex-wrap items-end gap-2"><label class="flex items-center gap-1 text-[10px] font-bold"><input id="ssDistanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain/Night surcharge चालू</label><label class="text-[10px] font-bold">सरचार्ज ₹<input id="ssDistanceRainNightAmount" type="number" min="0" step="1" class="mt-1 w-28 rounded-lg border px-2 py-1.5"/></label></div>
+                    <div class="flex flex-wrap items-end gap-2"><label class="flex items-center gap-1 text-[10px] font-bold"><input id="ssDistanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> बारिश या रात में अतिरिक्त पैसा लगाओ</label><label class="text-[10px] font-bold">सरचार्ज ₹<input id="ssDistanceRainNightAmount" type="number" min="0" step="1" class="mt-1 w-28 rounded-lg border px-2 py-1.5"/></label></div>
                     <p id="ssCustomDistanceGpsWarning" class="hidden rounded-lg border border-rose-300 bg-rose-50 p-2 text-[10px] font-bold text-rose-800">दूरी डिलीवरी चलाने के लिए दुकान की latitude और longitude लोकेशन सेट करें।</p>
                     <div class="flex items-center justify-between gap-2"><b class="text-[10px]">दूरी स्लैब</b><button type="button" data-shop-add-distance="ss" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#0369a1;color:#ffffff;">＋ दुकान-दूरी स्लैब जोड़ें</button></div>
                     <div id="ssCustomDistanceSlabs" class="space-y-2"></div>
                   </div>
                 </section>
                 <section class="sm:col-span-3 rounded-xl border border-violet-200 bg-violet-50 p-3 space-y-2">
-                  <label class="flex items-center gap-2 text-xs font-extrabold text-violet-950"><input id="ssUseCustomBillingBands" type="checkbox" class="accent-violet-700"/> इस दुकान के लिए अलग बिलिंग नियम (स्लैब) लागू करें</label>
-                  <p id="ssCustomBillingGlobalNote" class="text-[10px] text-slate-600">ग्लोबल बिलिंग नियम लागू होंगे (जब तक फ़्लैट फ़ीस चालू न हो)।</p>
-                  <p id="ssCustomBillingFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">फ़्लैट बिलिंग चालू है; वही प्राथमिकता पाएगी। यह स्लैब संपादक सहेजा रहेगा लेकिन लागू नहीं होगा।</p>
-                  <div id="ssCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="ss" class="rounded-lg bg-violet-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#6d28d9;color:#ffffff;">＋ कस्टम बिलिंग स्लैब जोड़ें</button></div><div id="ssCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST केवल global toggle और global GST सेटिंग से नियंत्रित है; यहाँ GST दर नहीं है।</p></div>
+                  <label class="flex items-center gap-2 text-xs font-extrabold text-violet-950"><input id="ssUseCustomBillingBands" type="checkbox" class="accent-violet-700"/> इस दुकान के अपने बिलिंग नियम (स्लैब) लगाओ</label>
+                  <p id="ssCustomBillingGlobalNote" class="text-[10px] text-slate-600">ℹ️ बंद है — ग्लोबल बिलिंग नियम लागू होंगे: ₹300 तक हैंडलिंग ₹5 + पैकिंग ₹2, ऊपर दोनों ₹0। दूरी नियम चालू होने पर भी हैंडलिंग-पैकिंग बिलिंग नियमों से ही जुड़ते हैं।</p>
+                  <p id="ssCustomBillingFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">⚠️ ध्यान दें: तय फीस (फ़्लैट) चालू है; वही प्राथमिकता पाएगी। यह बिलिंग स्लैब सहेजा रहेगा लेकिन लागू नहीं होगा — तय फीस बंद करते ही लागू होगा।</p>
+                  <div id="ssCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="ss" class="rounded-lg bg-violet-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#6d28d9;color:#ffffff;">＋ कस्टम बिलिंग स्लैब जोड़ें</button></div><div id="ssCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST (सरकार का टैक्स) केवल ऊपर ग्लोबल बिलिंग वाले स्विच से चालू-बंद होता है; यहाँ GST की दर नहीं भरनी है।</p></div>
                 </section>
-                <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="ssDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-2.5 py-2 text-xs" /></label>
+                <label class="block text-[10px] font-bold text-slate-600">दुकान से कितनी दूर तक ऑर्डर मिलेगा (km, खाली = क्षेत्र की सीमा)<input id="ssDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-2.5 py-2 text-xs" /></label>
                 <div class="sm:col-span-3 rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
                   <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="ssShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="ssShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
-                  <input id="ssShopCoordinates" type="text" placeholder="या पूरा Google Maps link / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="ssShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude (उत्तर अक्षांश)" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="ssShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude (पूर्व देशांतर)" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
+                  <input id="ssShopCoordinates" type="text" placeholder="पूरा Google Maps link यहाँ चिपकाएँ / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
                   <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="ss" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की सटीक लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="ss" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="ssShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
                   <p id="ssShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">सही लोकेशन मिलते ही अपने-आप लॉक होगी। देर हो तो थोड़ा बाहर आकर कोशिश करें।</p>
                 </div>
@@ -1776,17 +1776,17 @@
         </div>
         <div data-network-subpanel="distance" class="hidden">
           <section class="rounded-xl border border-sky-200 bg-sky-50/50 p-3 space-y-3">
-              <div><h3 class="text-sm font-black text-sky-950">🛣️ दूरी व पेट्रोल डिलीवरी नियम</h3><p class="text-[11px] text-slate-600">सभी मान खाली रहेंगे जब तक Super Admin उन्हें सेव न करे। अनुपलब्ध सेटिंग पर मौजूदा billing bands लागू होंगे।</p></div>
-              <label class="inline-flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="distanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> Distance-Based Delivery चालू करें</label>
+              <div><h3 class="text-sm font-black text-sky-950">🛣️ दूरी व पेट्रोल डिलीवरी नियम</h3><p class="text-[11px] text-slate-600">यह नियम सभी दुकानों पर लागू होता है, जब तक किसी दुकान ने अपने अलग दूरी नियम न बनाए हों। खाली बॉक्स का मतलब: वहाँ पुराना (default) हिसाब चलेगा — जो बॉक्स भरोगे, वही चलेगा।</p></div>
+              <label class="inline-flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="distanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> ✅ दूरी के हिसाब से डिलीवरी फीस लगाओ</label><p class="text-[10px] text-blue-700 font-semibold">बंद करोगे तो हर दुकान पुराने बिलिंग नियमों पर लौट जाएगी।</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                <label class="text-[10px] font-bold text-slate-600">Road Factor<input id="distanceRoadFactor" type="number" min="1" max="3" step="0.01" placeholder="Road factor" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">बेस पेट्रोल भाव (₹/L)<input id="distanceBasePetrol" type="number" min="0" step="0.01" placeholder="बेस भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">आज का पेट्रोल भाव (₹/L)<input id="distanceCurrentPetrol" type="number" min="0" step="0.01" placeholder="आज का भाव" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
-                <label class="text-[10px] font-bold text-slate-600">बाइक माइलेज (km/L)<input id="distanceBikeMileage" type="number" min="1" step="0.01" placeholder="माइलेज" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /></label>
+                <label class="text-[10px] font-bold text-slate-600">सड़क की दूरी का हिसाब<input id="distanceRoadFactor" type="number" min="1" max="3" step="0.01" placeholder="जैसे 1.4" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /><span class="block text-[9px] font-semibold text-blue-700 mt-0.5">1 km सीधा × 1.4 = सड़क से 1.4 km। आम तौर पर 1.4 ही रखें।</span></label>
+                <label class="text-[10px] font-bold text-slate-600">पुराना पेट्रोल भाव (₹/लीटर)<input id="distanceBasePetrol" type="number" min="0" step="0.01" placeholder="जैसे 95" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /><span class="block text-[9px] font-semibold text-blue-700 mt-0.5">वह भाव जिससे शुल्क जुड़ा था।</span></label>
+                <label class="text-[10px] font-bold text-slate-600">आज का पेट्रोल भाव (₹/लीटर)<input id="distanceCurrentPetrol" type="number" min="0" step="0.01" placeholder="जैसे 112" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /><span class="block text-[9px] font-semibold text-blue-700 mt-0.5">पंप वाला आज का भाव लिखें। ₹17 बढ़ा, बाइक 45 km/L → 1 km पर लगभग ₹1 पेट्रोल शुल्क (आना-जाना मिलाकर)।</span></label>
+                <label class="text-[10px] font-bold text-slate-600">बाइक 1 लीटर में कितने km चलती है<input id="distanceBikeMileage" type="number" min="1" step="0.01" placeholder="जैसे 45" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" /><span class="block text-[9px] font-semibold text-blue-700 mt-0.5">जैसे 45 — आम बाइक का माइलेज लिखें।</span></label>
               </div>
-              <div class="flex flex-wrap items-center gap-2"><label class="inline-flex items-center gap-2 text-xs font-extrabold"><input id="distanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain / Night Surge</label><label class="text-[10px] font-bold text-slate-600">₹ amount<input id="distanceRainNightAmount" type="number" min="0" step="1" placeholder="Surge राशि" class="mt-1 w-36 rounded-lg border px-2 py-1.5 text-sm" /></label></div>
-              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">Min शामिल; Max अगली सीमा तक। स्लैब overlap नहीं कर सकते।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-indigo-700 hover:bg-indigo-800 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
-              <div id="distanceSlabsEditor" class="space-y-2"><p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p></div>
+              <div class="flex flex-wrap items-center gap-2"><label class="inline-flex items-center gap-2 text-xs font-extrabold"><input id="distanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> बारिश या रात में अतिरिक्त पैसा लगाओ</label><label class="text-[10px] font-bold text-slate-600">राशि (₹)<input id="distanceRainNightAmount" type="number" min="0" step="1" placeholder="जैसे 8" class="mt-1 w-36 rounded-lg border px-2 py-1.5 text-sm" /></label></div><p class="text-[10px] font-bold text-amber-800">⚠️ यह अभी बंद है तो राशि भरी होने पर भी बिल में नहीं जुड़ेगा — चालू करोगे तभी जुड़ेगा।</p>
+              <div class="flex flex-wrap items-center justify-between gap-2"><div><b class="text-xs text-sky-950">दूरी के स्लैब</b><p class="text-[10px] text-slate-600">“कितने km से” शामिल है; “कितने km तक” अगली सीमा तक। स्लैब आपस में टकराएँ नहीं (overlap न हो) और बीच में खाली जगह न रहे।</p></div><button id="distanceAddSlabBtn" type="button" class="rounded-lg bg-indigo-700 hover:bg-indigo-800 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button></div>
+              <div id="distanceSlabsEditor" class="space-y-2"><p class="rounded-lg border border-dashed border-slate-300 bg-white p-3 text-center text-xs text-slate-500">अभी कोई दूरी स्लैब नहीं है।</p></div><div class="rounded-lg border border-emerald-300 bg-emerald-50 p-2.5 text-[11px] font-semibold text-emerald-900">🔎 उदाहरण (अभी के भावों से): सीधी दूरी 1.0 km → सड़क की दूरी 1.4 km → ग्राहक डिलीवरी ₹10, प्लेटफ़ॉर्म ₹5, पेट्रोल ₹1, राइडर को ₹10 + पेट्रोल ₹1 = ₹11। भाव बदलने पर असली बिल नए भावों से बनेगा।</div><p class="text-[10px] font-bold text-rose-700">⚠️ राइडर भुगतान ₹0 न रखें — किसी स्लैब में ₹0 दिखे तो उसे ठीक करें, वरना राइडर को सिर्फ़ पेट्रोल-पैसा मिलेगा।</p>
               <div class="flex justify-end"><button id="distanceDeliverySaveBtn" type="button" class="rounded-xl bg-indigo-700 hover:bg-indigo-800 px-4 py-2 text-xs font-extrabold text-white">💾 सेव करें</button></div>
             </section>
         </div>
@@ -1794,19 +1794,19 @@
           <section class="rounded-xl border border-indigo-200 bg-indigo-50/50 p-3 space-y-3">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div><h3 class="text-sm font-black text-indigo-950">🧾 कुल राशि के अनुसार बिलिंग नियम</h3>
-                  <p class="text-[11px] text-slate-600">छूट के बाद सामान के कुल पर लागू असीमित स्लैब। पहला स्लैब ₹0 से शुरू करें और सीमाओं में overlap/gap न रखें। कोई शुल्क/रेंज/GST पहले से नहीं भरा है; सबसे ऊँची सीमा से अधिक राशि पर अंतिम स्लैब लागू होगा।</p></div>
+                  <p class="text-[11px] text-slate-600">यह नियम सामान की कीमत (छूट के बाद) से शुल्क तय करता है, दूरी से नहीं — दूरी वाला हिसाब ऊपर वाले फ़ॉर्म से बनता है, दोनों मिलकर बिल बनता है। पहला स्लैब ₹0 से शुरू करें; एक स्लैब की आखिरी कीमत, अगले स्लैब की पहली कीमत से एक रुपये कम रखें। सबसे ऊँची सीमा से ऊपर भी आखिरी स्लैब ही लगेगा।</p></div>
                 <button id="billingAddBandBtn" type="button" class="rounded-lg bg-indigo-700 px-3 py-2 text-xs font-extrabold text-white">＋ स्लैब जोड़ें</button>
               </div>
               <label class="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-xs font-extrabold text-amber-950">
                 <input id="gstEnabledToggle" type="checkbox" class="mt-0.5 h-4 w-4 shrink-0 accent-amber-700" />
-                <span>GST सिस्टम चालू करें (अभी बंद — कंपनी रजिस्टर होने पर ही चालू करें)<span class="mt-0.5 block text-[10px] font-semibold text-amber-900">बंद रहने पर सभी बिलों में GST ₹0 रहेगा। चालू करने से पहले दर और taxable base CA से सत्यापित करें।</span></span>
+                <span>सरकार का टैक्स (GST) लगाओ — अभी बंद रखें<span class="mt-0.5 block text-[10px] font-semibold text-amber-900">कंपनी रजिस्टर होने पर ही चालू करें। बंद रहने पर हर बिल में GST ₹0 रहेगा। चालू करने से पहले दर CA (चार्टर्ड अकाउंटेंट) से सत्यापित करें।</span></span>
               </label>
               <div id="billingBandsEditor" class="space-y-3"><p class="text-xs text-slate-500">स्लैब लोड हो रहे हैं…</p></div>
               <div class="grid grid-cols-1 sm:grid-cols-[1fr_1fr_auto] gap-2 items-end rounded-lg border border-indigo-200 bg-white p-2.5">
-                <label class="text-[10px] font-bold text-slate-600">Preview: सामान का कुल (₹)<input id="billingPreviewSubtotal" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="राशि डालें" /></label>
+                <label class="text-[10px] font-bold text-slate-600">सामान का कुल — छूट के बाद (₹)<input id="billingPreviewSubtotal" type="number" min="0" step="1" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="राशि डालें" /></label>
                 <label class="text-[10px] font-bold text-slate-600">कूपन छूट (₹)<input id="billingPreviewDiscount" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5 text-sm" placeholder="छूट डालें" /></label>
                 <button id="billingPreviewBtn" type="button" class="rounded-lg bg-slate-800 px-3 py-2 text-xs font-extrabold text-white">बिल Preview</button>
-                <div id="billingPreviewResult" class="sm:col-span-3 text-xs text-slate-600" aria-live="polite">Subtotal और छूट भरकर preview देखें।</div>
+                <div id="billingPreviewResult" class="sm:col-span-3 text-xs text-slate-600" aria-live="polite">उदाहरण: सामान ₹104, छूट ₹0 डालकर बटन दबाएँ — दूरी नियम बंद होने पर कुल ₹141 बनेगा (हैंडलिंग ₹5 + पैकिंग ₹2 + प्लेटफ़ॉर्म ₹5 + डिलीवरी ₹25)। दूरी नियम चालू हो तो डिलीवरी वहाँ से आएगी, बाकी पंक्तियाँ यही रहेंगी।</div>
               </div>
               <p class="text-[10px] leading-relaxed text-amber-900">GST की दर, taxable base, invoice responsibility और fee classification लागू कानून/व्यवसाय मॉडल के अनुसार CA से सत्यापित करके ही सक्रिय करें। ग्राहक का कुल देय हमेशा दिखेगा; hidden line को किसी दृश्यमान मद में समूहित करना होगा।</p>
               <div class="flex justify-end"><button id="billingSaveBtn" type="button" class="rounded-xl bg-indigo-700 px-4 py-2 text-xs font-extrabold text-white">💾 Billing rules सेव करें</button></div>
@@ -2691,10 +2691,11 @@
       </div>
       <form id="superEditShopForm" class="space-y-2.5">
         <input id="esShopId" type="hidden" />
+        <div id="esModeStatus" class="rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 px-3 py-2 text-xs font-extrabold">दुकान के नियम लोड हो रहे हैं…</div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">क्षेत्र</label>
-            <select id="esVillageId" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold"></select>
+            <select id="esVillageId" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-bold"></select><p class="text-[10px] text-blue-700 font-semibold mt-0.5">दुकान किस गाँव/क्षेत्र में दिखेगी।</p>
           </div>
           <div>
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">दुकान का प्रकार</label>
@@ -2709,68 +2710,73 @@
               <option value="MEDICAL">💊 मेडिकल स्टोर</option>
               <option value="STATIONERY">📚 स्टेशनरी</option>
               <option value="GENERAL">🛍️ जनरल स्टोर</option>
-            </select>
+            </select><p class="text-[10px] text-blue-700 font-semibold mt-0.5">दुकान कैसी चीज़ बेचती है।</p>
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">दुकानदार लॉगिन मोबाइल</label>
-            <input id="esOwnerPhone" type="tel" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">दुकानदार लॉगिन मोबाइल <span class="text-rose-600">*</span></label>
+            <p class="text-[10px] text-rose-700 font-semibold mt-0.5">⚠️ दुकानदार इसी नंबर से लॉगिन करेगा। नंबर बदलोगे तो उसका पुराना लॉगिन बंद हो जाएगा।</p>
+            <input id="esOwnerPhone" type="tel" required style="border-color:#e11d48" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-bold" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">नाम (हिंदी)</label>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">नाम (हिंदी) <span class="text-rose-600">*</span></label>
             <input id="esNameHi" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Name (English)</label>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">नाम (English) <span class="text-rose-600">*</span></label>
             <input id="esNameEn" type="text" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">Slab से बाहर के ऑर्डर की fallback वॉलेट फीस (₹)</label>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">हर ऑर्डर पर दुकान के वॉलेट से कटने वाला प्लेटफ़ॉर्म पैसा (₹)</label>
             <input id="esPlatformFee" type="number" min="0" step="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
+            <p class="text-[10px] text-blue-700 font-semibold mt-0.5">उदाहरण: 10 लिखोगे तो हर ऑर्डर पर दुकान के वॉलेट से ₹10 कटेगा — यही प्लेटफ़ॉर्म का शुल्क है।</p>
           </div>
-          <label class="block text-[10px] font-bold text-slate-600">दुकान की अधिकतम दूरी (KM, खाली = क्षेत्र की सीमा)<input id="esDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-3 py-2 text-xs" /></label>
+          <label class="block text-[10px] font-bold text-slate-600">दुकान से कितनी दूर तक ऑर्डर मिलेगा (km, खाली = क्षेत्र की सीमा)<input id="esDeliveryRadiusKm" type="number" min="0" step="any" placeholder="वैकल्पिक दुकान दायरा" class="mt-1 w-full rounded-lg border px-3 py-2 text-xs" /></label><p class="text-[10px] text-blue-700 font-semibold mt-0.5">उदाहरण: 2 लिखोगे तो दुकान से 2 किलोमीटर तक ऑर्डर मिलेगा। खाली छोड़ोगे तो क्षेत्र (गाँव) की सीमा लागू होगी।</p><p class="text-[10px] font-bold text-amber-800 mt-0.5">⚠️ ध्यान दें: गाँव की सेवा-क्षेत्र सीमा अभी 3 km है — यहाँ बड़ी दूरी लिखने पर भी 3 km से आगे ऑर्डर नहीं आएगा, छोटी सीमा ही लागू होगी।</p>
           <div class="rounded-xl border border-cyan-200 bg-cyan-50/60 p-3 space-y-2">
-            <b class="text-xs font-extrabold text-cyan-950">📍 दुकान की GPS लोकेशन</b>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="esShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="esShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
-            <input id="esShopCoordinates" type="text" placeholder="या पूरा Google Maps link / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
+            <b class="text-xs font-extrabold text-cyan-950">📍 दुकान कहाँ है (नक्शा)</b>
+            <p class="text-[10px] text-blue-700 font-semibold">सबसे आसान: नीचे Google Maps link चिपकाएँ — नंबर अपने-आप भर जाएंगे। सीधे नंबर भी लिख सकते हैं।</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="esShopLat" type="number" step="any" min="-90" max="90" placeholder="Latitude (उत्तर अक्षांश)" class="rounded-lg border px-2.5 py-2 text-xs"/><input id="esShopLng" type="number" step="any" min="-180" max="180" placeholder="Longitude (पूर्व देशांतर)" class="rounded-lg border px-2.5 py-2 text-xs"/></div>
+            <input id="esShopCoordinates" type="text" placeholder="पूरा Google Maps link यहाँ चिपकाएँ / lat,lng" class="w-full rounded-lg border px-2.5 py-2 text-xs"/>
             <div class="flex flex-wrap items-center gap-2"><button type="button" data-shop-gps-lock="es" class="rounded-lg bg-cyan-700 px-3 py-2 text-[11px] font-extrabold text-white">📍 दुकान की सटीक लोकेशन पकड़ें</button><button type="button" data-shop-gps-clear="es" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[11px] font-bold">लोकेशन साफ़ करें</button><a id="esShopMapLink" class="hidden text-[11px] font-bold text-blue-700 underline" target="_blank" rel="noopener noreferrer">नक़्शे पर जाँचें</a></div>
             <p id="esShopGpsStatus" class="text-[10px] font-semibold text-slate-600" aria-live="polite"></p><p class="text-[10px] text-amber-800">सही लोकेशन मिलते ही अपने-आप लॉक होगी। देर हो तो थोड़ा बाहर आकर कोशिश करें।</p>
           </div>
-          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> इस दुकान की फ्लैट फ़ीस रखें (ग्लोबल व दूरी-स्लैब की जगह)</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">इसी दुकान की फ़्लैट फ़ीस लागू होगी; ग्लोबल बिलिंग व दूरी-स्लैब हटेंगे। Handling/Packaging ₹0 होंगे।</p></div>
+          <div class="sm:col-span-2 rounded-xl border border-indigo-200 bg-indigo-50 p-3 space-y-2"><label class="flex items-center gap-2 text-xs font-extrabold text-indigo-900"><input id="esUseCustomCustomerBilling" type="checkbox" class="accent-indigo-600"/> तय फीस (फ़्लैट) लगाओ — ग्लोबल व दूरी-स्लैब की जगह</label><div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-indigo-900">डिलीवरी पार्टनर शुल्क ₹<input id="esCustomDeliveryFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label><label class="text-[10px] font-bold text-indigo-900">प्लेटफ़ॉर्म शुल्क ₹<input id="esCustomPlatformFee" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border border-indigo-200 px-2 py-1.5"/></label></div><p class="text-[10px] text-indigo-800">✅ यह चालू है तो इसी दुकान की तय फीस लगेगी; ग्लोबल बिलिंग व दूरी-स्लैब इस दुकान पर लागू नहीं होंगे। हैंडलिंग/पैकिंग ₹0 होंगे।</p></div>
                 <section class="sm:col-span-2 rounded-xl border border-sky-200 bg-sky-50 p-3 space-y-2">
-                  <label class="flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="esUseCustomDistanceDelivery" type="checkbox" class="accent-sky-700"/> इस दुकान के लिए अलग दूरी व पेट्रोल डिलीवरी नियम लागू करें</label>
-                  <p id="esCustomDistanceGlobalNote" class="text-[10px] text-slate-600">ग्लोबल दूरी व पेट्रोल नियम लागू होंगे।</p>
-                  <p id="esCustomDistanceFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">फ़्लैट बिलिंग चालू है; दूरी डिलीवरी लागू नहीं होगी। यह कस्टम नियम ड्राफ़्ट के रूप में सहेजा रहेगा।</p>
+                  <label class="flex items-center gap-2 text-xs font-extrabold text-sky-950"><input id="esUseCustomDistanceDelivery" type="checkbox" class="accent-sky-700"/> दूरी के हिसाब से फीस लगाओ — इस दुकान के अलग दूरी व पेट्रोल नियम</label>
+                  <p id="esCustomDistanceGlobalNote" class="text-[10px] text-slate-600">ℹ️ अलग दूरी नियम बंद हैं — ग्लोबल दूरी व पेट्रोल नियम लागू होंगे।</p>
+                  <p id="esCustomDistanceFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">⚠️ ध्यान दें: तय फीस (फ़्लैट) चालू है, इसलिए दूरी डिलीवरी लागू नहीं होगी। नीचे भरे दूरी नियम सहेजे रहेंगे — तय फीस बंद करते ही वे लागू हो जाएंगे।</p>
                   <div id="esCustomDistancePanel" class="hidden space-y-2">
-                    <label class="flex items-center gap-2 text-[10px] font-bold"><input id="esDistanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> इस दुकान की दूरी-आधारित डिलीवरी चालू करें</label>
+                    <label class="flex items-center gap-2 text-[10px] font-bold"><input id="esDistanceDeliveryEnabled" type="checkbox" class="accent-sky-700"/> ✅ इस दुकान की दूरी-आधारित डिलीवरी चालू करें</label>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                      <label class="text-[10px] font-bold">Road factor<input id="esDistanceRoadFactor" type="number" min="1" max="3" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
+                      <label class="text-[10px] font-bold">सड़क की दूरी का हिसाब<input id="esDistanceRoadFactor" type="number" min="1" max="3" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/><span class="block text-[9px] font-semibold text-blue-700 mt-0.5">1 km सीधा × 1.45 = सड़क से 1.45 km</span></label>
                       <label class="text-[10px] font-bold">बेस पेट्रोल ₹/L<input id="esDistanceBasePetrol" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
                       <label class="text-[10px] font-bold">आज का पेट्रोल ₹/L<input id="esDistanceCurrentPetrol" type="number" min="0" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
-                      <label class="text-[10px] font-bold">बाइक km/L<input id="esDistanceBikeMileage" type="number" min="1" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
+                      <label class="text-[10px] font-bold">बाइक 1 लीटर में कितने km<input id="esDistanceBikeMileage" type="number" min="1" step="0.01" class="mt-1 w-full rounded-lg border px-2 py-1.5"/></label>
                     </div>
-                    <div class="flex flex-wrap items-end gap-2"><label class="flex items-center gap-1 text-[10px] font-bold"><input id="esDistanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> Rain/Night surcharge चालू</label><label class="text-[10px] font-bold">सरचार्ज ₹<input id="esDistanceRainNightAmount" type="number" min="0" step="1" class="mt-1 w-28 rounded-lg border px-2 py-1.5"/></label></div>
+                    <div class="flex flex-wrap items-end gap-2"><label class="flex items-center gap-1 text-[10px] font-bold"><input id="esDistanceRainNightEnabled" type="checkbox" class="accent-sky-700"/> बारिश या रात में अतिरिक्त पैसा लगाओ</label><label class="text-[10px] font-bold">राशि (₹)<input id="esDistanceRainNightAmount" type="number" min="0" step="1" class="mt-1 w-28 rounded-lg border px-2 py-1.5"/></label></div>
                     <p id="esCustomDistanceGpsWarning" class="hidden rounded-lg border border-rose-300 bg-rose-50 p-2 text-[10px] font-bold text-rose-800">दूरी डिलीवरी चलाने के लिए दुकान की latitude और longitude लोकेशन सेट करें।</p>
                     <div class="flex items-center justify-between gap-2"><b class="text-[10px]">दूरी स्लैब</b><button type="button" data-shop-add-distance="es" class="rounded-lg bg-sky-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#0369a1;color:#ffffff;">＋ दुकान-दूरी स्लैब जोड़ें</button></div>
                     <div id="esCustomDistanceSlabs" class="space-y-2"></div>
                   </div>
                 </section>
                 <section class="sm:col-span-2 rounded-xl border border-violet-200 bg-violet-50 p-3 space-y-2">
-                  <label class="flex items-center gap-2 text-xs font-extrabold text-violet-950"><input id="esUseCustomBillingBands" type="checkbox" class="accent-violet-700"/> इस दुकान के लिए अलग बिलिंग नियम (स्लैब) लागू करें</label>
-                  <p id="esCustomBillingGlobalNote" class="text-[10px] text-slate-600">ग्लोबल बिलिंग नियम लागू होंगे (जब तक फ़्लैट फ़ीस चालू न हो)।</p>
-                  <p id="esCustomBillingFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">फ़्लैट बिलिंग चालू है; वही प्राथमिकता पाएगी। यह स्लैब संपादक सहेजा रहेगा लेकिन लागू नहीं होगा।</p>
-                  <div id="esCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="es" class="rounded-lg bg-violet-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#6d28d9;color:#ffffff;">＋ कस्टम बिलिंग स्लैब जोड़ें</button></div><div id="esCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST केवल global toggle और global GST सेटिंग से नियंत्रित है; यहाँ GST दर नहीं है।</p></div>
+                  <label class="flex items-center gap-2 text-xs font-extrabold text-violet-950"><input id="esUseCustomBillingBands" type="checkbox" class="accent-violet-700"/> इस दुकान के अपने बिलिंग नियम (स्लैब) लगाओ</label>
+                  <p id="esCustomBillingGlobalNote" class="text-[10px] text-slate-600">ℹ️ बंद है — ग्लोबल बिलिंग नियम लागू होंगे: ₹300 तक हैंडलिंग ₹5 + पैकिंग ₹2, ऊपर दोनों ₹0। दूरी नियम चालू होने पर भी हैंडलिंग-पैकिंग बिलिंग नियमों से ही जुड़ते हैं।</p>
+                  <p id="esCustomBillingFlatNote" class="hidden rounded-lg bg-amber-100 p-2 text-[10px] font-bold text-amber-900">⚠️ ध्यान दें: तय फीस (फ़्लैट) चालू है; वही प्राथमिकता पाएगी। यह बिलिंग स्लैब सहेजा रहेगा लेकिन लागू नहीं होगा — तय फीस बंद करते ही लागू होगा।</p>
+                  <div id="esCustomBillingPanel" class="hidden space-y-2"><div class="flex justify-end"><button type="button" data-shop-add-billing="es" class="rounded-lg bg-violet-700 px-3 py-2 text-xs font-extrabold text-white" style="background-color:#6d28d9;color:#ffffff;">＋ कस्टम बिलिंग स्लैब जोड़ें</button></div><div id="esCustomBillingBands" class="space-y-2"></div><p class="text-[9px] text-violet-900">GST (सरकार का टैक्स) केवल ऊपर ग्लोबल बिलिंग वाले स्विच से चालू-बंद होता है; यहाँ GST की दर नहीं भरनी है।</p></div>
                 </section>
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">ऑटो-पॉज़ वॉलेट लिमिट (₹)</label>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">वॉलेट में इतने रुपये बचे तो दुकान अपने आप बंद (₹) <span class="text-rose-600">*</span></label>
             <input id="esWalletMinLimit" type="number" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
+            <p class="text-[10px] text-blue-700 font-semibold mt-0.5">उदाहरण: 10 लिखोगे तो वॉलेट ₹10 से नीचे जाते ही दुकान के ऑर्डर रुक जाएंगे।</p>
           </div>
           <div>
-            <label for="esMinOrderAmount" class="block text-[10px] font-bold text-slate-500 mb-0.5">न्यूनतम ऑर्डर (₹; 0 = कोई न्यूनतम नहीं)</label>
+            <label for="esMinOrderAmount" class="block text-[10px] font-bold text-slate-500 mb-0.5">कम से कम ऑर्डर राशि (₹; 0 = कोई सीमा नहीं) <span class="text-rose-600">*</span></label>
             <input id="esMinOrderAmount" type="number" min="0" step="1" required class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs font-extrabold" />
+            <p class="text-[10px] text-blue-700 font-semibold mt-0.5">₹100 से कम का ऑर्डर रुकेगा। कोई सीमा नहीं चाहिए तो 0 लिखें।</p>
           </div>
           <div class="sm:col-span-2 rounded-xl border border-amber-200 bg-amber-50 p-2.5 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div><div class="text-xs font-extrabold text-amber-950">ऑर्डर रकम के हिसाब से वॉलेट फीस स्लैब</div><div class="text-[10px] text-amber-900">कूपन/छूट के बाद सामान subtotal पर लागू। हर सीमा “तक” है; सबसे ऊँची सीमा से ऊपर fallback फीस लगेगी।</div></div>
+              <div><div class="text-xs font-extrabold text-amber-950">ऑर्डर राशि के हिसाब से वॉलेट फीस के स्लैब</div><div class="text-[10px] text-amber-900">कूपन/छूट के बाद सामान की कुल राशि पर लागू। हर सीमा “तक” है; सबसे ऊँची सीमा से ऊपर वाली (प्लेटफ़ॉर्म) फीस लगेगी।</div></div>
               <button type="button" data-add-order-fee-band="esFeeBandsRows" class="rounded-lg bg-amber-200 px-2.5 py-1.5 text-[10px] font-extrabold text-amber-950">＋ स्लैब जोड़ें</button>
             </div>
             <div id="esFeeBandsRows" class="space-y-1.5"></div>
@@ -2780,13 +2786,16 @@
             <input id="esOwnerName" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
           </div>
           <div>
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">FSSAI नंबर</label>
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">खाने का लाइसेंस नंबर (FSSAI)</label>
             <input id="esFssai" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+          <p class="text-[10px] text-blue-700 font-semibold mt-0.5">केवल खाने-पीने की दुकान के लिए। बाकी दुकानें खाली छोड़ें।</p>
           </div>
         </div>
         <div>
-          <label class="block text-[10px] font-bold text-slate-500 mb-0.5">नया पासवर्ड (खाली छोड़ें अगर नहीं बदलना)</label>
-          <input id="esNewPassword" type="text" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="नया पासवर्ड (कम से कम 4 अक्षर)" />
+          <label class="block text-[10px] font-bold text-slate-500 mb-0.5">नया पासवर्ड</label>
+          <input id="esNewPassword" type="password" style="border-color:#e11d48" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" placeholder="नया पासवर्ड (कम से कम 4 अक्षर)" />
+          <button type="button" onclick="var i=document.getElementById('esNewPassword');i.type=(i.type==='password'?'text':'password');this.textContent=(i.type==='password'?'दिखाएँ':'छिपाएँ');" class="mt-1 rounded-lg border border-slate-300 bg-white px-3 py-1 text-[10px] font-bold">दिखाएँ</button>
+          <p class="text-[10px] text-rose-700 font-semibold mt-0.5">खाली छोड़ोगे तो पुराना पासवर्ड ही रहेगा।</p>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm shadow">💾 बदलाव सेव करें</button>
       </form>
@@ -17585,8 +17594,8 @@
     });
 
     const BILLING_FEE_META = {
-      handling: ['हैंडलिंग शुल्क','Handling fee'], packaging: ['पैकेजिंग शुल्क','Packaging fee'],
-      platform: ['प्लेटफ़ॉर्म शुल्क','Platform fee'], deliveryPartner: ['डिलीवरी-पार्टनर शुल्क','Delivery-partner fee']
+      handling: ['हैंडलिंग (सामान उठाने-सजाने) शुल्क','Handling fee'], packaging: ['पैकिंग (डिब्बा/झोला) शुल्क','Packaging fee'],
+      platform: ['प्लेटफ़ॉर्म शुल्क','Platform fee'], deliveryPartner: ['डिलीवरी शुल्क','Delivery-partner fee']
     };
     function collectBillingBandsFromEditor() {
       return [...(document.querySelectorAll('[data-billing-band]') || [])].map(card => {
@@ -17619,7 +17628,7 @@
           const f=b.fees?.[key]||{}; const checked=f.visible!==false;
           return `<div class="rounded-lg border border-slate-200 bg-white p-2 space-y-1.5">
             <div class="flex items-center justify-between gap-2"><b class="text-[11px]">${BILLING_FEE_META[key][0]}</b><label class="text-[10px] flex items-center gap-1"><input data-billing-field="${key}-visible" type="checkbox" ${checked?'checked':''}> अलग लाइन दिखाएँ</label></div>
-            <div class="grid grid-cols-[1fr_90px] gap-1.5">${field(`${key}-value`,f.value,'₹ / % राशि')}<select data-billing-field="${key}-mode" class="rounded-md border px-2 py-1 text-xs"><option value="FIXED" ${f.mode==='PERCENT'?'':'selected'}>₹ तय</option><option value="PERCENT" ${f.mode==='PERCENT'?'selected':''}>%</option></select></div>
+            <div class="grid grid-cols-[1fr_90px] gap-1.5">${field(`${key}-value`,f.value,'राशि डालें')}<select data-billing-field="${key}-mode" class="rounded-md border px-2 py-1 text-xs"><option value="FIXED" ${f.mode==='PERCENT'?'':'selected'}>तय रुपये (₹)</option><option value="PERCENT" ${f.mode==='PERCENT'?'selected':''}>प्रतिशत (%)</option></select></div>
             <div class="grid grid-cols-2 gap-1.5">${field(`${key}-hi`,f.labelHi,'बिल नाम हिन्दी (वैकल्पिक)')}${field(`${key}-en`,f.labelEn,'Customer label (optional)')}</div>
             <div data-group-wrap="${key}" class="${checked?'hidden':''} text-[10px]">दूसरी दृश्यमान लाइन में जोड़ें: ${selector(`${key}-group`,f.groupInto,key)}</div>
           </div>`;
@@ -17629,11 +17638,11 @@
         const baseLabels={items:'छूट के बाद सामान',handling:'हैंडलिंग',packaging:'पैकेजिंग',platform:'प्लेटफ़ॉर्म',deliveryPartner:'डिलीवरी-पार्टनर'};
         return `<article data-billing-band="${escapeHtml(b.id||`band-${index}`)}" class="rounded-xl border border-indigo-200 bg-white p-3 space-y-2">
           <div class="flex items-center justify-between gap-2"><b class="text-xs text-indigo-950">स्लैब ${index+1}</b><button type="button" data-billing-remove="${index}" class="text-[10px] font-bold text-rose-700">हटाएँ</button></div>
-          <div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-slate-600">न्यूनतम ₹ ${field('min',b.minSubtotal,'राशि')}</label><label class="text-[10px] font-bold text-slate-600">अधिकतम ₹ ${field('max',b.maxSubtotal,'राशि')}</label></div>
+          <div class="grid grid-cols-2 gap-2"><label class="text-[10px] font-bold text-slate-600">सामान कुल कितने ₹ से ${field('min',b.minSubtotal,'राशि')}</label><label class="text-[10px] font-bold text-slate-600">सामान कुल कितने ₹ तक ${field('max',b.maxSubtotal,'राशि')}</label></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${feeCards}</div>
           <div class="rounded-lg border border-amber-200 bg-amber-50 p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2"><b class="text-[11px]">GST — कोई दर prefilled नहीं</b><label class="text-[10px] flex items-center gap-1"><input data-billing-field="gst-visible" type="checkbox" ${gstChecked?'checked':''}> अलग लाइन दिखाएँ</label></div>
-            <div class="grid grid-cols-2 gap-1.5"><label class="text-[10px]">GST दर (%) ${field('gst-rate',g.rate,'दर')}</label><label class="text-[10px]">Taxable base (एक या अधिक)<span class="block text-[9px] font-normal">इन विकल्पों में कोई पहले से चुना नहीं है</span></label></div>
+            <div class="flex items-center justify-between gap-2"><b class="text-[11px]">GST (सरकार का टैक्स) — कोई दर भरी नहीं है</b><label class="text-[10px] flex items-center gap-1"><input data-billing-field="gst-visible" type="checkbox" ${gstChecked?'checked':''}> अलग लाइन दिखाएँ</label></div>
+            <div class="grid grid-cols-2 gap-1.5"><label class="text-[10px]">GST दर (%) ${field('gst-rate',g.rate,'दर')}</label><label class="text-[10px]">किस पर टैक्स लगेगा (एक या अधिक चुनें)<span class="block text-[9px] font-normal">इन विकल्पों में कोई पहले से चुना नहीं है</span></label></div>
             <div class="flex flex-wrap gap-x-3 gap-y-1">${bases.map(base=>`<label class="text-[10px] flex items-center gap-1"><input data-gst-base type="checkbox" value="${base}" ${(g.taxableBases||[]).includes(base)?'checked':''}>${baseLabels[base]}</label>`).join('')}</div>
             <div class="grid grid-cols-2 gap-1.5">${field('gst-hi',g.labelHi,'GST नाम हिन्दी')}${field('gst-en',g.labelEn,'GST customer label')}</div>
             <div data-group-wrap="gst" class="${gstChecked?'hidden':''} text-[10px]">दूसरी दृश्यमान लाइन में जोड़ें: ${selector('gst-group',g.groupInto)}</div>
@@ -17661,8 +17670,8 @@
         return;
       }
       const fields = [
-        ["minKm", "Min KM"], ["maxKm", "Max KM"], ["customerDeliveryFee", "ग्राहक डिलीवरी ₹"],
-        ["platformFee", "प्लेटफ़ॉर्म ₹"], ["minOrderAmount", "न्यूनतम ऑर्डर ₹"], ["riderPayout", "राइडर पेआउट ₹"],
+        ["minKm", "कितने km से"], ["maxKm", "कितने km तक"], ["customerDeliveryFee", "ग्राहक डिलीवरी ₹"],
+        ["platformFee", "प्लेटफ़ॉर्म ₹"], ["minOrderAmount", "न्यूनतम ऑर्डर ₹"], ["riderPayout", "राइडर को भुगतान ₹"],
       ];
       host.innerHTML = slabs.map((row, index) => `<div data-distance-slab="${index}" class="rounded-xl border border-sky-200 bg-white p-2.5 space-y-2">
         <div class="flex items-center justify-between"><b class="text-[11px] text-sky-950">स्लैब ${index + 1}</b><button type="button" data-distance-remove="${index}" class="text-[10px] font-bold text-rose-700">हटाएँ</button></div>
@@ -17678,8 +17687,8 @@
       });
     }
     const SHOP_CUSTOM_BILLING_META = {
-      handling: "हैंडलिंग शुल्क", packaging: "पैकेजिंग शुल्क",
-      platform: "प्लेटफ़ॉर्म शुल्क", deliveryPartner: "डिलीवरी-पार्टनर शुल्क",
+      handling: "हैंडलिंग (सामान उठाने-सजाने) शुल्क", packaging: "पैकिंग (डिब्बा/झोला) शुल्क",
+      platform: "प्लेटफ़ॉर्म शुल्क", deliveryPartner: "डिलीवरी शुल्क",
     };
     function collectShopDistanceSlabs(prefix) {
       return [...document.querySelectorAll(`#${prefix}CustomDistanceSlabs [data-shop-distance-slab]`)].map((card) => {
@@ -17695,7 +17704,7 @@
         host.innerHTML = '<p class="rounded-lg border border-dashed border-sky-200 bg-white p-2 text-center text-[10px] text-slate-500">अभी कोई दुकान-दूरी स्लैब नहीं है।</p>';
         return;
       }
-      const fields = [["minKm", "Min KM"], ["maxKm", "Max KM"], ["customerDeliveryFee", "ग्राहक डिलीवरी ₹"], ["platformFee", "प्लेटफ़ॉर्म ₹"], ["minOrderAmount", "न्यूनतम ऑर्डर ₹"], ["riderPayout", "राइडर पेआउट ₹"]];
+      const fields = [["minKm", "कितने km से"], ["maxKm", "कितने km तक"], ["customerDeliveryFee", "ग्राहक डिलीवरी ₹"], ["platformFee", "प्लेटफ़ॉर्म ₹"], ["minOrderAmount", "न्यूनतम ऑर्डर ₹"], ["riderPayout", "राइडर को भुगतान ₹"]];
       host.innerHTML = slabs.map((row, index) => `<div data-shop-distance-slab class="rounded-lg border border-sky-200 bg-white p-2 space-y-1.5">
         <div class="flex items-center justify-between"><b class="text-[10px]">दूरी स्लैब ${index + 1}</b><button type="button" data-shop-distance-remove="${index}" class="text-[10px] font-bold text-rose-700">हटाएँ</button></div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">${fields.map(([key, label]) => `<label class="text-[9px] font-bold text-slate-600">${label}<input data-shop-distance-field="${key}" type="number" min="0" step="any" value="${escapeHtml(row?.[key] ?? "")}" class="mt-0.5 w-full rounded border px-1.5 py-1 text-[10px]" /></label>`).join("")}</div>
@@ -17782,6 +17791,15 @@
       const gps = shopGpsMapCoords(prefix);
       const hasValidGps = Boolean(gps && Number.isFinite(gps.lat) && gps.lat >= -90 && gps.lat <= 90 && Number.isFinite(gps.lng) && gps.lng >= -180 && gps.lng <= 180);
       document.getElementById(`${prefix}CustomDistanceGpsWarning`)?.classList.toggle('hidden', !useDistance || !distanceEnabled || hasValidGps);
+      const esStatusEl = prefix === 'es' ? document.getElementById('esModeStatus') : null;
+      if (esStatusEl) {
+        let esMsg = '';
+        if (flat) esMsg = '✅ अभी यह दुकान तय फीस (फ़्लैट) पर चल रही है — ग्लोबल बिलिंग व दूरी-स्लैब इस दुकान पर लागू नहीं होंगे।';
+        else if (useDistance && distanceEnabled) esMsg = '✅ अभी यह दुकान अपने अलग दूरी नियमों पर चल रही है — ग्लोबल दूरी नियम इस दुकान पर लागू नहीं होंगे।';
+        else if (useDistance) esMsg = '⚠️ दूरी विकल्प चुना है, लेकिन दूरी-डिलीवरी चालू नहीं है — नीचे “दूरी-आधारित डिलीवरी चालू करें” टिक करें, वरना ग्लोबल नियम लागू होंगे।';
+        else esMsg = 'ℹ️ अभी यह दुकान पूरे सिस्टम (ग्लोबल) नियमों पर चल रही है।';
+        esStatusEl.textContent = esMsg;
+      }
     }
     ["ss", "es"].forEach((prefix) => {
       document.getElementById(`${prefix}UseCustomDistanceDelivery`)?.addEventListener('change', () => updateShopRuleSectionState(prefix));
@@ -21352,5 +21370,6 @@
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70857511dd05539',t:'MTc5ODM3NDY3NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70857511dd05539',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
