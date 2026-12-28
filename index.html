@@ -1142,14 +1142,19 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
 .hl-fx-node{position:absolute;will-change:transform,opacity;pointer-events:none;opacity:1}
 .hl-fx-staticnode{animation:none !important;opacity:1 !important}
 html,body{overscroll-behavior-y:none}
-#hlPtr{position:fixed;top:0;left:50%;z-index:70;transform:translate(-50%,-54px);opacity:0;pointer-events:none}
-#hlPtr.hl-ptr-anim{transition:transform .28s ease,opacity .28s ease}
-#hlPtr .hl-ptr-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.94);border:1.5px solid #ffffff;border-radius:9999px;padding:8px 14px 8px 10px;box-shadow:0 10px 24px -8px rgba(100,145,185,.45);color:#192020;font-size:12.5px;font-weight:800;white-space:nowrap}
-html[data-theme="dark"] #hlPtr .hl-ptr-pill{background:rgba(30,41,59,.94);border-color:#475569;color:#e2e8f0}
-html[data-theme="warm"] #hlPtr .hl-ptr-pill{background:rgba(255,247,237,.95);border-color:#fed7aa;color:#431407}
-#hlPtrSpin{width:20px;height:20px;border-radius:50%;border:3px solid rgba(249,115,22,.25);border-top-color:#ea580c;flex-shrink:0}
-#hlPtr.hl-ptr-refreshing #hlPtrSpin{animation:hlPtrSpin .7s linear infinite}
+#hlPtr{position:fixed;top:10px;left:50%;z-index:70;width:48px;height:48px;border-radius:50%;background:#ffffff;border:1px solid rgba(249,115,22,.4);box-shadow:0 6px 20px -4px rgba(15,23,42,.28),0 2px 6px rgba(15,23,42,.14);display:flex;align-items:center;justify-content:center;transform:translate(-50%,-62px);opacity:0;pointer-events:none;will-change:transform,opacity}
+html[data-theme="dark"] #hlPtr{background:#1e293b;box-shadow:0 6px 20px -4px rgba(0,0,0,.65),0 2px 6px rgba(0,0,0,.45)}
+html[data-theme="warm"] #hlPtr{background:#fff7ed}
+#hlPtr.hl-ptr-anim{transition:transform .34s cubic-bezier(.22,.9,.28,1),opacity .3s ease}
+#hlPtrSpin{width:27px;height:27px;flex-shrink:0}
+#hlPtr.hl-ptr-refreshing #hlPtrSpin{animation:hlPtrSpin 1.3s linear infinite}
 @keyframes hlPtrSpin{to{transform:rotate(360deg)}}
+#hlPtrCheck{width:24px;height:24px;display:none}
+#hlPtr.hl-ptr-done #hlPtrCheck{display:block}
+#hlPtr.hl-ptr-done #hlPtrSpin{display:none}
+.hl-ptr-content-anim{transition:transform .34s cubic-bezier(.22,.9,.28,1)!important}
+.hl-ptr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){#hlPtr.hl-ptr-refreshing #hlPtrSpin{animation-duration:2.6s}}
 .hl-fx-node svg{width:100%;height:100%;display:block;overflow:visible}
 #hlFxLayer.hl-fx-paused .hl-fx-node{animation-play-state:paused !important}
 #hlFxLayer.hl-fx-front{z-index:999 !important}
@@ -23163,24 +23168,33 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
 })();
 </script>
 <script id="hlPtrScript">
-/* HaatLo — Pull-to-Refresh (top se neeche kheecho -> soft data refresh, page reload nahi) */
+/* HaatLo - Pull-to-Refresh v2 (professional, YouTube/Material style):
+   content finger ke saath follow karta hai, circular disc spinner ki arc
+   pull distance ke saath badhti hai, threshold (72px effective) cross karke
+   release karne par FULL page refresh: bazaar+settings, ads, (profile tab par
+   profile) fresh fetch + full re-render. Page reload NAHI hota (jaise YouTube
+   app sirf content refresh karta hai) - cart/login/scroll safe rehte hain. */
 (function(){
   "use strict";
-  var TH=78, MAXDY=84;
-  var bar=null, spinEl=null, txtEl=null;
-  var pulling=false, refreshing=false, armed=false, doneTimer=null;
-  var startX=0, startY=0, lastDy=0, pid=null;
+  var TH=72, SLOP=8, PARK_Y=12, PARK_CONTENT=38, CIRC=2*Math.PI*15.5;
+  var bar=null, arcSvg=null, arcEl=null, liveEl=null;
+  var pulling=false, refreshing=false, armed=false, pid=null;
+  var startX=0, startY=0, lastEff=0, contentEl=null, contentTimer=null, reduced=false;
+  try{ reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
   function lang(){ try{ return (typeof state!=='undefined' && state && state.lang==='en')?'en':'hi'; }catch(e){ return 'hi'; } }
   function L(hi,en){ return lang()==='en'?en:hi; }
   function ensureBar(){
     if(bar) return bar;
     bar=document.createElement('div'); bar.id='hlPtr'; bar.setAttribute('aria-hidden','true');
-    bar.innerHTML='<div class="hl-ptr-pill"><span id="hlPtrSpin"></span><span id="hlPtrTxt"></span></div>';
+    bar.innerHTML='<svg id="hlPtrSpin" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="rgba(234,88,12,.18)" stroke-width="3.5"/><circle id="hlPtrArc" cx="18" cy="18" r="15.5" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" transform="rotate(-90 18 18)"/></svg>'
+      +'<svg id="hlPtrCheck" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#16a34a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     document.body.appendChild(bar);
-    spinEl=bar.querySelector('#hlPtrSpin'); txtEl=bar.querySelector('#hlPtrTxt');
+    arcSvg=document.getElementById('hlPtrSpin'); arcEl=document.getElementById('hlPtrArc');
+    if(arcSvg) arcSvg.style.transformOrigin='center center';
+    if(arcEl) arcEl.setAttribute('stroke-dasharray','0 '+CIRC);
+    if(!liveEl){ liveEl=document.createElement('div'); liveEl.id='hlPtrLive'; liveEl.className='hl-ptr-sr'; liveEl.setAttribute('aria-live','polite'); document.body.appendChild(liveEl); }
     return bar;
   }
-  function setTxt(t){ if(txtEl) txtEl.textContent=t; }
   function modalVisible(){
     var ids=['adminDashboard','riderApp','adminLoginModal','checkoutModal','productDetailModal','customerAuthModal','marketplaceModal','manualOrderModal','customConfirmModal','mapPinModal','orderTrackModal','customerNotificationsModal'];
     var i,el;
@@ -23192,55 +23206,91 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
   function blocked(target){
     try{ if(typeof state!=='undefined' && state && state.isPlacingOrder) return true; }catch(e){}
     if(document.hidden) return true;
-    if(target && target.closest && target.closest('input,textarea,select,[contenteditable="true"]')) return true;
+    if(target && target.closest){
+      if(target.closest('input,textarea,select,[contenteditable="true"]')) return true;
+      if(target.closest('[data-no-pull]')) return true;
+      var hs=target.closest('.overflow-x-auto,.overflow-x-scroll');
+      if(hs && hs.scrollWidth>hs.clientWidth+4) return true;
+      var n=target;
+      while(n && n!==document.body){ var cs=getComputedStyle(n); if((cs.overflowY==='auto'||cs.overflowY==='scroll') && n.scrollTop>2) return true; n=n.parentElement; }
+    }
     if(modalVisible()) return true;
     var sc=document.scrollingElement||document.documentElement;
     if(sc && sc.scrollTop>2) return true;
     return false;
   }
-  function showAt(damped, isArmed){
+  function contentTarget(){
+    var ids=['storefrontMain','customerProfilePanel'], i, el;
+    for(i=0;i<ids.length;i++){ el=document.getElementById(ids[i]); if(el && !el.classList.contains('hidden') && getComputedStyle(el).display!=='none') return el; }
+    var m=document.querySelector('main');
+    if(m && getComputedStyle(m).display!=='none') return m;
+    return null;
+  }
+  function effOf(raw){ var e=raw*0.6; if(e>TH) e=TH+(e-TH)/3; return Math.min(e,112); }
+  function setContent(y, anim){
+    if(!contentEl || reduced) return;
+    if(contentTimer){ clearTimeout(contentTimer); contentTimer=null; }
+    if(anim) contentEl.classList.add('hl-ptr-content-anim');
+    contentEl.style.transform=y?('translate3d(0,'+y+'px,0)'):'';
+    if(anim){ contentTimer=setTimeout(function(){ if(contentEl && !refreshing){ contentEl.classList.remove('hl-ptr-content-anim'); contentEl.style.transform=''; } contentTimer=null; },380); }
+  }
+  function render(eff){
     ensureBar();
     bar.classList.remove('hl-ptr-anim');
-    bar.style.transform='translate(-50%,'+(-54+damped)+'px)';
-    bar.style.opacity='1';
-    if(spinEl && !refreshing) spinEl.style.transform='rotate('+(damped*3)+'deg)';
-    setTxt(isArmed ? L('↻ छोड़ें — रिफ्रेश होगा','↻ Release to refresh') : L('↻ रिफ्रेश के लिए नीचे खींचें','↻ Pull to refresh'));
+    var y=Math.min(-62+eff*1.02, PARK_Y);
+    bar.style.transform='translate(-50%,'+y+'px)';
+    bar.style.opacity= eff<1 ? '0' : String(Math.min(1, 0.25+0.75*(eff/TH)));
+    if(!refreshing){
+      if(arcEl){ var frac=Math.min(eff/TH,1); arcEl.setAttribute('stroke-dasharray',(CIRC*(0.05+frac*0.70))+' '+CIRC); }
+      if(arcSvg) arcSvg.style.transform='rotate('+(eff*1.6)+'deg)';
+    }
+    if(contentEl && !reduced) contentEl.style.transform='translate3d(0,'+Math.min(eff*0.45,52)+'px,0)';
   }
   function hideBar(anim){
     if(!bar) return;
     if(anim) bar.classList.add('hl-ptr-anim');
-    bar.style.transform='translate(-50%,-54px)';
+    bar.style.transform='translate(-50%,-62px)';
     bar.style.opacity='0';
   }
   function startRefresh(){
     refreshing=true; pulling=false; armed=false;
     ensureBar();
     bar.classList.add('hl-ptr-anim','hl-ptr-refreshing');
-    bar.style.transform='translate(-50%,10px)'; bar.style.opacity='1';
-    if(spinEl) spinEl.style.transform='';
-    setTxt(L('रिफ्रेश हो रहा है…','Refreshing…'));
-    try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){}
-    var p=null;
-    try{ if(typeof loadStoreData==='function') p=loadStoreData(0,true); }catch(e){}
-    try{ if(typeof state!=='undefined' && state && state.activeBottomTab==='profile' && typeof loadCustomerAccountProfile==='function') loadCustomerAccountProfile().catch(function(){}); }catch(e){}
-    var finished=false;
+    bar.classList.remove('hl-ptr-done');
+    bar.style.transform='translate(-50%,'+PARK_Y+'px)'; bar.style.opacity='1';
+    if(arcSvg) arcSvg.style.transform='';
+    if(arcEl) arcEl.setAttribute('stroke-dasharray',(CIRC*0.25)+' '+CIRC);
+    setContent(PARK_CONTENT, true);
+    try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
+    var tasks=[];
+    function push(fn){ try{ var r=fn(); if(r && r.then) tasks.push(r.catch(function(){})); }catch(e){} }
+    push(function(){ return (typeof loadStoreData==='function') ? loadStoreData(0,true) : null; });
+    push(function(){ return (typeof loadStoreAds==='function') ? loadStoreAds() : null; });
+    try{ if(typeof state!=='undefined' && state && state.activeBottomTab==='profile') push(function(){ return loadCustomerAccountProfile(); }); }catch(e){}
+    var started=Date.now(), finished=false;
     function fin(){
       if(finished) return; finished=true;
-      setTxt(L('✓ रिफ्रेश हो गया','✓ Refreshed'));
-      if(spinEl) spinEl.style.transform='';
-      bar.classList.remove('hl-ptr-refreshing');
-      doneTimer=setTimeout(function(){ hideBar(true); refreshing=false; },650);
+      var wait=Math.max(0, 650-(Date.now()-started));
+      setTimeout(function(){
+        try{ if(typeof renderAll==='function') renderAll(); }catch(e){}
+        bar.classList.remove('hl-ptr-refreshing');
+        bar.classList.add('hl-ptr-done');
+        if(liveEl) liveEl.textContent=L('रिफ्रेश हो गया','Refreshed');
+        setTimeout(function(){ bar.classList.remove('hl-ptr-done'); hideBar(true); setContent(0,true); refreshing=false; },600);
+      }, wait);
     }
-    if(p && p.then) p.then(fin).catch(fin); else setTimeout(fin,700);
-    setTimeout(fin,4500);
+    if(tasks.length) Promise.all(tasks).then(fin).catch(fin); else setTimeout(fin,650);
+    setTimeout(fin,8000);
   }
-  function cancelPull(){ pulling=false; armed=false; pid=null; hideBar(true); }
+  function cancelPull(){ pulling=false; armed=false; pid=null; lastEff=0; hideBar(true); setContent(0,true); }
   document.addEventListener('touchstart', function(e){
     if(refreshing || pulling) return;
     if(!e.touches || e.touches.length!==1) return;
     var t=e.touches[0];
     if(blocked(e.target)) return;
-    pid=t.identifier; startX=t.clientX; startY=t.clientY; lastDy=0; armed=false;
+    pid=t.identifier; startX=t.clientX; startY=t.clientY; lastEff=0; armed=false;
+    contentEl=contentTarget();
+    if(contentEl){ if(contentTimer){ clearTimeout(contentTimer); contentTimer=null; } contentEl.classList.remove('hl-ptr-content-anim'); }
     pulling=true;
   }, {passive:true});
   document.addEventListener('touchmove', function(e){
@@ -23249,26 +23299,27 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     var t=e.touches[0];
     if(t.identifier!==pid){ cancelPull(); return; }
     var dx=t.clientX-startX, dy=t.clientY-startY;
-    if(dy<=0){ lastDy=0; armed=false; hideBar(false); return; }
+    if(dy<=SLOP){ if(lastEff>0){ lastEff=0; armed=false; render(0); } return; }
     if(Math.abs(dx)>dy && Math.abs(dx)>24){ cancelPull(); return; }
-    lastDy=dy;
+    var eff=effOf(dy); lastEff=eff;
     e.preventDefault();
-    showAt(Math.min(MAXDY, dy*0.55), dy>=TH);
-    if(dy>=TH && !armed){ armed=true; try{ if(navigator.vibrate) navigator.vibrate(6); }catch(err){} }
-    if(dy<TH) armed=false;
+    render(eff);
+    if(eff>=TH && !armed){ armed=true; try{ if(navigator.vibrate) navigator.vibrate(6); }catch(err){} }
+    if(eff<TH) armed=false;
   }, {passive:false});
   function endTouch(e){
     if(!pulling) return;
     var ct=e.changedTouches, found=false, i;
     if(ct){ for(i=0;i<ct.length;i++){ if(ct[i].identifier===pid) found=true; } }
     if(ct && !found) return;
-    var dy=lastDy; pulling=false; pid=null; armed=false;
-    if(dy>=TH && !refreshing) startRefresh(); else hideBar(true);
+    var eff=lastEff; pulling=false; pid=null; armed=false; lastEff=0;
+    if(eff>=TH && !refreshing) startRefresh(); else { hideBar(true); setContent(0,true); }
   }
   document.addEventListener('touchend', endTouch, {passive:true});
   document.addEventListener('touchcancel', function(){ if(pulling) cancelPull(); }, {passive:true});
+  window.HaatLoPTR={ refresh:function(){ if(!refreshing) startRefresh(); } };
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a710ad40cbd57b7a',t:'MTc5ODQ2MjA4MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a710ad40cbd57b7a',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
