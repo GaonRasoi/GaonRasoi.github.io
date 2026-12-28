@@ -43,7 +43,7 @@
   }
   </script>
   <link rel="stylesheet" href="./tailwind.css" />
-  <link rel="stylesheet" href="./haatlo-design.css" />
+  <link rel="stylesheet" href="./haatlo-design.css?v=20261228" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -945,15 +945,18 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble {
   will-change: transform, opacity;
   animation: hlBubbleFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite !important;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble::after {
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble::after,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
   content: "";
   position: absolute;
-  top: 18%;
-  left: 22%;
-  width: 26%;
-  height: 26%;
+  top: 16%;
+  left: 20%;
+  width: 30%;
+  height: 22%;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
+  transform: rotate(-28deg);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 7px 9px 0 -2px rgba(255, 255, 255, 0.85);
 }
 @keyframes hlBubbleFloat {
   0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
@@ -973,33 +976,30 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
   will-change: transform, opacity;
   animation: hlDropRise var(--tdur, 1.8s) ease-out forwards !important;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
-  content: "";
-  position: absolute;
-  top: 18%; left: 22%;
-  width: 26%; height: 26%;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.95);
-}
 @keyframes hlDropRise {
   0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
   15% { opacity: 0.95; }
   100% { transform: translate(calc(-50% + var(--sway, 0px)), -115px) scale(1.05); opacity: 0; }
 }
 
-/* Zyada dikhne wale crystal droplets (cards ke upar tairte hue, header/modals ke neeche) */
+/* Vivid diamond prism spheres — cyan/violet/gold chamak, safed cards par bhi saaf dikhte hain */
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble,
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
+  position: absolute;
+  border-radius: 50%;
   background: radial-gradient(circle at 30% 28%,
     rgba(255, 255, 255, 0.98) 0%,
-    rgba(224, 242, 254, 0.55) 35%,
-    rgba(56, 189, 248, 0.28) 72%,
-    rgba(251, 146, 60, 0.28) 100%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+    rgba(186, 230, 253, 0.55) 30%,
+    rgba(56, 189, 248, 0.38) 62%,
+    rgba(168, 85, 247, 0.28) 85%,
+    rgba(249, 115, 22, 0.35) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
   box-shadow:
-    inset -3px -3px 8px rgba(14, 165, 233, 0.35),
-    inset 3px 3px 6px rgba(255, 255, 255, 1),
-    0 6px 16px rgba(14, 165, 233, 0.22) !important;
+    inset -4px -4px 10px rgba(2, 132, 199, 0.45),
+    inset 3px 3px 7px rgba(255, 255, 255, 1),
+    inset 0 0 8px rgba(192, 132, 252, 0.35),
+    0 8px 20px rgba(14, 116, 144, 0.25) !important;
+  will-change: transform, opacity;
 }
 </style>
 </head>
@@ -21876,7 +21876,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
       window.addEventListener("hashchange", function () { if (/^#rider$/i.test(location.hash || "")) openApp(); });
     })();
   </script>
-<script src="./haatlo-design.js" defer></script>
+<script src="./haatlo-design.js?v=20261228" defer></script>
 
 <script id="premium2050Script">
 (function(){
@@ -22211,15 +22211,14 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
 /* HaatLo — 3D Water Bubbles & Liquid Glass (Light Mode only, zero-lag) */
 (function(){
   function isLight(){ var t=document.documentElement.getAttribute('data-theme'); return t!=='dark' && t!=='warm'; }
-  function reducedMotion(){ try{ return window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){ return false; } }
   function rand(min,max){ return min + Math.random()*(max-min); }
   var container=null;
   function spawnBubble(){
     var b=document.createElement('span');
     b.className='hl-water-bubble';
-    var size=Math.round(rand(16,44));
+    var size=Math.round(rand(18,44));
     var dur=rand(9,18);
-    b.style.left=rand(5,92).toFixed(1)+'%';
+    b.style.left=rand(4,92).toFixed(1)+'%';
     b.style.width=size+'px';
     b.style.height=size+'px';
     b.style.setProperty('--dur', dur.toFixed(1)+'s');
@@ -22229,7 +22228,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
   }
   function spawnDrops(x,y){
     if(!container) return;
-    for(var i=0;i<3;i++){
+    var dropCount=(Math.random()<0.5?3:4); for(var i=0;i<dropCount;i++){
       var d=document.createElement('span');
       d.className='hl-water-touch';
       var size=Math.round(rand(8,16));
@@ -22251,7 +22250,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
     container=document.createElement('div');
     container.id='hlWaterBubbles';
     document.body.appendChild(container);
-    for(var i=0;i<20;i++){ spawnBubble(); }
+    for(var i=0;i<22;i++){ spawnBubble(); }
   }
   function destroy(){
     if(container){ container.remove(); container=null; }
@@ -22273,6 +22272,6 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', build); } else { build(); }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70ea5adee083b2e',t:'MTc5ODQ0MDc5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70ea5adee083b2e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70eb11c5e4246ae',t:'MTc5ODQ0MTI2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70eb11c5e4246ae',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
