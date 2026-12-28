@@ -1131,6 +1131,100 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
 html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl-water-bubble{
   animation-direction: reverse !important;
 }
+/* 🎉 All-India Festival FX Layer — ≤26 nodes, sirf transform/opacity, scroll-paused, Dark/Warm off */
+#hlFxLayer{display:none}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #hlFxLayer{
+  display:block;position:fixed;inset:0;z-index:36;overflow:hidden;pointer-events:none;contain:layout paint style;
+}
+@media (prefers-reduced-motion: reduce){ #hlFxLayer{display:none !important} }
+.hl-fx-node{position:absolute;will-change:transform,opacity;pointer-events:none;opacity:0}
+.hl-fx-node svg{width:100%;height:100%;display:block;overflow:visible}
+#hlFxLayer.hl-fx-paused .hl-fx-node{animation-play-state:paused !important}
+#hlFxLayer.hl-fx-front{z-index:999 !important}
+.fx-fall{animation-name:hlFxFall;animation-timing-function:linear;animation-fill-mode:forwards}
+.fx-rise{animation-name:hlFxRise;animation-timing-function:linear;animation-fill-mode:forwards}
+.fx-float{animation-name:hlFxFloat;animation-timing-function:ease-in-out;animation-fill-mode:forwards}
+.fx-twinkle{animation-name:hlFxTwinkle;animation-timing-function:ease-in-out;animation-fill-mode:forwards}
+.fx-kite{animation-name:hlFxKite;animation-timing-function:linear;animation-fill-mode:forwards}
+.fx-jet{animation-name:hlFxJet;animation-timing-function:ease-out;animation-fill-mode:forwards}
+.fx-rocket{animation-name:hlFxRocket;animation-timing-function:cubic-bezier(.2,.7,.4,1);animation-fill-mode:forwards}
+.fx-burst{animation-name:hlFxBurst;animation-timing-function:ease-out;animation-fill-mode:forwards}
+.fx-splash{animation-name:hlFxSplash;animation-timing-function:ease-out;animation-fill-mode:forwards}
+@keyframes hlFxFall{
+  0%{transform:translate3d(0,-6vh,0) rotate(0deg);opacity:0}
+  8%{opacity:1}
+  50%{transform:translate3d(var(--sway,18px),52vh,0) rotate(calc(var(--rot,160deg)*.5))}
+  92%{opacity:1}
+  100%{transform:translate3d(calc(var(--sway,18px)*-1),110vh,0) rotate(var(--rot,160deg));opacity:0}
+}
+@keyframes hlFxRise{
+  0%{transform:translate3d(0,6vh,0) rotate(0deg);opacity:0}
+  10%{opacity:1}
+  50%{transform:translate3d(var(--sway,16px),-54vh,0) rotate(calc(var(--rot,120deg)*.5))}
+  90%{opacity:1}
+  100%{transform:translate3d(calc(var(--sway,16px)*-1),-114vh,0) rotate(var(--rot,120deg));opacity:0}
+}
+@keyframes hlFxFloat{
+  0%{transform:translate3d(0,10px,0) rotate(-5deg) scale(.92);opacity:0}
+  18%{opacity:1}
+  50%{transform:translate3d(var(--sway,10px),-16px,0) rotate(5deg) scale(1.06)}
+  82%{opacity:1}
+  100%{transform:translate3d(0,6px,0) rotate(-3deg) scale(.96);opacity:0}
+}
+@keyframes hlFxTwinkle{
+  0%{transform:translate3d(0,0,0) rotate(0deg) scale(.35);opacity:0}
+  25%{opacity:1}
+  50%{transform:translate3d(0,var(--bob,-8px),0) rotate(24deg) scale(1.12)}
+  75%{opacity:1}
+  100%{transform:translate3d(0,0,0) rotate(0deg) scale(.45);opacity:0}
+}
+@keyframes hlFxKite{
+  0%{transform:translate3d(0,8vh,0) rotate(-10deg);opacity:0}
+  10%{opacity:1}
+  25%{transform:translate3d(var(--sway,60px),-26vh,0) rotate(16deg)}
+  50%{transform:translate3d(calc(var(--sway,60px)*-.7),-56vh,0) rotate(-14deg)}
+  75%{transform:translate3d(var(--sway,60px),-86vh,0) rotate(15deg)}
+  92%{opacity:1}
+  100%{transform:translate3d(calc(var(--sway,60px)*-.4),-116vh,0) rotate(-8deg);opacity:0}
+}
+@keyframes hlFxJet{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:1}
+  55%{transform:translate3d(calc(var(--dx,120px)*.55),var(--dy,-220px),0) scale(1)}
+  100%{transform:translate3d(var(--dx,120px),calc(var(--dy,-220px)*.15),0) scale(.5);opacity:0}
+}
+@keyframes hlFxRocket{
+  0%{transform:translate3d(0,0,0) rotate(var(--tilt,0deg));opacity:1}
+  85%{opacity:1}
+  100%{transform:translate3d(var(--dx,12px),-74vh,0) rotate(var(--tilt,0deg));opacity:0}
+}
+.fx-rocket::after{
+  content:"";position:absolute;left:50%;top:84%;width:3px;height:26px;margin-left:-1.5px;border-radius:2px;
+  background:linear-gradient(to top,rgba(249,115,22,0),#fbbf24);opacity:.9;
+  animation:hlFxTrailFlicker .16s ease-in-out infinite alternate;
+}
+@keyframes hlFxTrailFlicker{from{opacity:.45}to{opacity:1}}
+@keyframes hlFxBurst{
+  0%{transform:translate3d(0,0,0) scale(1);opacity:1}
+  100%{transform:translate3d(var(--bx,40px),var(--by,-40px),0) scale(.3);opacity:0}
+}
+@keyframes hlFxSplash{
+  0%{transform:translate3d(0,0,0) scale(1) rotate(0deg);opacity:1}
+  60%{opacity:1}
+  100%{transform:translate3d(var(--bx,30px),var(--by,-60px),0) scale(.55) rotate(var(--rot,180deg));opacity:0}
+}
+/* 🎉 Festival pill tints (naye presets) */
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sankranti"] #hlFestivalPill{background:linear-gradient(90deg,#f97316,#facc15)!important;color:#431407!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="rakhi"] #hlFestivalPill{background:linear-gradient(90deg,#b91c1c,#f59e0b)!important;color:#fff7ed!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="ganesh"] #hlFestivalPill{background:linear-gradient(90deg,#f59e0b,#fde68a)!important;color:#451a03!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="janmashtami"] #hlFestivalPill{background:linear-gradient(90deg,#1d4ed8,#059669)!important;color:#ffffff!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="shivratri"] #hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#0c4a6e!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="eid"] #hlFestivalPill{background:linear-gradient(90deg,#065f46,#047857)!important;color:#fef3c7!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="gurupurab"] #hlFestivalPill{background:linear-gradient(90deg,#ea580c,#f97316)!important;color:#fff7ed!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="gangaur"] #hlFestivalPill{background:linear-gradient(90deg,#be185d,#f9a8d4)!important;color:#ffffff!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="christmas"] #hlFestivalPill{background:linear-gradient(90deg,#14532d,#166534)!important;color:#fef9c3!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="cricket"] #hlFestivalPill{background:linear-gradient(90deg,#1e3a8a,#2563eb)!important;color:#ffffff!important}
+html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#075985!important}
+
 </style>
 </head>
 <body class="bg-orange-50/40 text-slate-900 min-h-screen pb-36">
@@ -2523,35 +2617,75 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
           <!-- 🎉 Festival / Special Day Engine (Super Admin) -->
           <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200 shadow-sm space-y-3">
             <div>
-              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🎉 1-Click &amp; Auto-Scheduled Festival Engine</h3>
-              <p class="text-[11px] text-slate-500">थीम चुनो, तारीख़ दो — स्टोरफ्रंट पर अपने आप उसी समय चालू होगा और समय ख़त्म होते ही Crystal Glass वापस आ जाएगा। (केवल Super Admin)</p>
+              <h3 class="font-extrabold text-slate-900 text-sm sm:text-base">🎉 All-India Festival &amp; Occasion Engine</h3>
+              <p class="text-[11px] text-slate-500">16 त्योहार प्रीसेट — कार्ड चुनो, तारीख़ दो, स्टोरफ्रंट पर अपने आप उसी समय चालू होगा और समय ख़त्म होते ही Crystal Glass वापस आ जाएगा। (केवल Super Admin)</p>
             </div>
             <div>
               <div class="block text-[10px] font-bold text-slate-600 mb-1.5">थीम प्रीसेट — 1-क्लिक चुनें</div>
               <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                <button type="button" data-festival-preset="normal" aria-pressed="true" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
-                  <span class="block text-xs font-extrabold text-slate-800">💎 Normal</span>
-                  <span class="block text-[10px] leading-tight text-slate-500">Pure Crystal Glass + Clear Water Droplets</span>
+                <button type="button" data-festival-preset="off" aria-pressed="true" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🚫 बंद — साफ़ कांच</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Zero Particles • Pure Crystal Glass</span>
                 </button>
-                <button type="button" data-festival-preset="diwali" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
-                  <span class="block text-xs font-extrabold text-slate-800">🪔 Diwali / Dhanteras</span>
-                  <span class="block text-[10px] leading-tight text-slate-500">Warm Golden Crystal Glass + Floating Golden Sparkles/Fireflies</span>
+<button type="button" data-festival-preset="bubbles" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">💧 कांच के बुलबुले</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Crystal Water Droplets • Tap to Splash</span>
                 </button>
-                <button type="button" data-festival-preset="holi" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
-                  <span class="block text-xs font-extrabold text-slate-800">🎨 Holi</span>
-                  <span class="block text-[10px] leading-tight text-slate-500">Pastel Rainbow Glass + Floating Colorful Water Splash Droplets</span>
+<button type="button" data-festival-preset="diwali" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🪔 दीपावली / धनतेरस / छठ</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Rockets • Fireworks • Diya Flames</span>
                 </button>
-                <button type="button" data-festival-preset="tiranga" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
-                  <span class="block text-xs font-extrabold text-slate-800">🇮🇳 Republic / Independence Day</span>
-                  <span class="block text-[10px] leading-tight text-slate-500">Saffron-White-Green Prism Glow + Tricolor Sparkles</span>
+<button type="button" data-festival-preset="holi" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🎨 होली / धुलंडी</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Pichkari Jets • Gulal Splash (Tap!)</span>
                 </button>
-                <button type="button" data-festival-preset="navratri" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
-                  <span class="block text-xs font-extrabold text-slate-800">🔱 Navratri / Mata Rani</span>
-                  <span class="block text-[10px] leading-tight text-slate-500">Crimson-Gold Royal Glass + Golden Petals/Sparkles</span>
+<button type="button" data-festival-preset="sankranti" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🪁 संक्रांति / लोहड़ी / बसंत</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Diamond Kites • Golden Sparks</span>
                 </button>
-                <button type="button" data-festival-preset="sale" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
-                  <span class="block text-xs font-extrabold text-slate-800">🎊 Mega Sale / New Year</span>
-                  <span class="block text-[10px] leading-tight text-slate-500">Diamond-Violet Luxury Glass + Falling Starlight Confetti</span>
+<button type="button" data-festival-preset="rakhi" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🧵 रक्षाबंधन / भाई दूज</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Golden Rakhis • Rose Petals</span>
+                </button>
+<button type="button" data-festival-preset="navratri" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🔱 नवरात्रि / दुर्गा पूजा / दशहरा</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Marigold • Crimson Petals</span>
+                </button>
+<button type="button" data-festival-preset="ganesh" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🐘 गणेश चतुर्थी</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Modaks • Marigold • Gold Sparkles</span>
+                </button>
+<button type="button" data-festival-preset="janmashtami" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🦚 जन्माष्टमी / राधाष्टमी</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Peacock Feathers • Petals</span>
+                </button>
+<button type="button" data-festival-preset="shivratri" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🕉️ महाशिवरात्रि / सावन सोमवार</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Belpatra • Rudraksha • Ice Glints</span>
+                </button>
+<button type="button" data-festival-preset="eid" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🌙 ईद-उल-फ़ित्र / ईद-उल-अज़हा</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Golden Moons • Emerald Stars</span>
+                </button>
+<button type="button" data-festival-preset="gurupurab" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🪯 गुरु पर्व / बैसाखी</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Wheat Stalks • Saffron Sparkles</span>
+                </button>
+<button type="button" data-festival-preset="gangaur" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🌸 तीज / गणगौर / करवा चौथ</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Leheriya Petals • Moon Glints</span>
+                </button>
+<button type="button" data-festival-preset="christmas" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🎄 क्रिसमस / नया साल</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Snowfall • Bells • Gold Fireworks</span>
+                </button>
+<button type="button" data-festival-preset="tiranga" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🇮🇳 गणतंत्र / स्वतंत्रता / गांधी जयंती</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Tricolor Petals • Fireworks</span>
+                </button>
+<button type="button" data-festival-preset="cricket" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
+                  <span class="block text-xs font-extrabold text-slate-800">🏏 टीम इंडिया / मैच डे / महासेल</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Blue-Gold Confetti • Fireworks</span>
                 </button>
               </div>
             </div>
@@ -2559,12 +2693,22 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
               <div>
                 <label class="block text-[10px] font-bold text-slate-600 mb-0.5">थीम (चुनी हुई)</label>
                 <select id="festivalThemeSelect" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-bold text-slate-800 bg-white">
-                  <option value="normal">💎 Normal — Pure Crystal Glass + Clear Water Droplets</option>
-                  <option value="diwali">🪔 Diwali / Dhanteras — Warm Golden Crystal Glass + Golden Sparkles</option>
-                  <option value="holi">🎨 Holi — Pastel Rainbow Glass + Color Splash Droplets</option>
-                  <option value="tiranga">🇮🇳 Republic / Independence Day — Saffron-White-Green Prism Glow</option>
-                  <option value="navratri">🔱 Navratri / Mata Rani — Crimson-Gold Royal Glass + Golden Petals</option>
-                  <option value="sale">🎊 Mega Sale / New Year — Diamond-Violet Luxury Glass + Falling Starlight</option>
+                                    <option value="off">🚫 बंद — साफ़ कांच — Zero Particles • Pure Crystal Glass</option>
+                  <option value="bubbles">💧 कांच के बुलबुले — Crystal Water Droplets • Tap to Splash</option>
+                  <option value="diwali">🪔 दीपावली / धनतेरस / छठ — Rockets • Fireworks • Diya Flames</option>
+                  <option value="holi">🎨 होली / धुलंडी — Pichkari Jets • Gulal Splash (Tap!)</option>
+                  <option value="sankranti">🪁 संक्रांति / लोहड़ी / बसंत — Diamond Kites • Golden Sparks</option>
+                  <option value="rakhi">🧵 रक्षाबंधन / भाई दूज — Golden Rakhis • Rose Petals</option>
+                  <option value="navratri">🔱 नवरात्रि / दुर्गा पूजा / दशहरा — Marigold • Crimson Petals</option>
+                  <option value="ganesh">🐘 गणेश चतुर्थी — Modaks • Marigold • Gold Sparkles</option>
+                  <option value="janmashtami">🦚 जन्माष्टमी / राधाष्टमी — Peacock Feathers • Petals</option>
+                  <option value="shivratri">🕉️ महाशिवरात्रि / सावन सोमवार — Belpatra • Rudraksha • Ice Glints</option>
+                  <option value="eid">🌙 ईद-उल-फ़ित्र / ईद-उल-अज़हा — Golden Moons • Emerald Stars</option>
+                  <option value="gurupurab">🪯 गुरु पर्व / बैसाखी — Wheat Stalks • Saffron Sparkles</option>
+                  <option value="gangaur">🌸 तीज / गणगौर / करवा चौथ — Leheriya Petals • Moon Glints</option>
+                  <option value="christmas">🎄 क्रिसमस / नया साल — Snowfall • Bells • Gold Fireworks</option>
+                  <option value="tiranga">🇮🇳 गणतंत्र / स्वतंत्रता / गांधी जयंती — Tricolor Petals • Fireworks</option>
+                  <option value="cricket">🏏 टीम इंडिया / मैच डे / महासेल — Blue-Gold Confetti • Fireworks</option>
                 </select>
               </div>
               <div>
@@ -2585,8 +2729,9 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2 pt-1">
+              <button id="festivalPreviewBtn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm transition">👁 5-Second Live Preview</button>
               <button id="festivalSaveBtn" type="button" class="px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">🚀 लाइव लागू करें (Save &amp; Go Live)</button>
-              <button id="festivalResetBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">🔄 तुरंत नॉर्मल करें (Reset to Crystal Glass)</button>
+              <button id="festivalResetBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">🚫 तुरंत बंद करें (Turn Off Effects)</button>
               <span class="text-[10px] font-semibold text-slate-400">तारीख़ें खाली छोड़ने पर थीम तुरंत लागू होगी</span>
             </div>
           </div>
@@ -22446,9 +22591,10 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     var drops=container.querySelectorAll('.hl-water-touch');
     if(drops.length>30){ for(var j=0;j<drops.length-30;j++){ drops[j].remove(); } }
   }
+  function festIsBubbles(){ return document.documentElement.getAttribute('data-festival')==='bubbles'; }
   function build(){
     if(container || document.getElementById('hlWaterBubbles')) return;
-    if(!isLight()) return;
+    if(!isLight() || !festIsBubbles()) return;
     container=document.createElement('div');
     container.id='hlWaterBubbles';
     document.body.appendChild(container);
@@ -22469,16 +22615,18 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     scrollTimer=setTimeout(function(){ if(container) container.classList.remove('hl-scrolling'); }, 160);
   }, { passive:true, capture:true });
   new MutationObserver(function(){
-    if(isLight()){ build(); } else { destroy(); }
-  }).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+    if(isLight() && festIsBubbles()){ build(); } else { destroy(); }
+  }).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme','data-festival'] });
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', build); } else { build(); }
 })();
 </script>
 <script id="hlFestivalEngineScript">
 /* HaatLo — Festival / Special Day Engine (Super Admin panel + Light storefront) */
 (function(){
-  var FESTIVAL_THEMES=['normal','diwali','holi','tiranga','navratri','sale'];
+  var FESTIVAL_THEMES=['off','bubbles','diwali','holi','sankranti','rakhi','navratri','ganesh','janmashtami','shivratri','eid','gurupurab','gangaur','christmas','tiranga','cricket'];
   var LS_KEY='hlFestivalConfig';
+  var FESTIVAL_WISHES={off:'',bubbles:'',diwali:'🪔 शुभ दीपावली! माँ लक्ष्मी की कृपा बनी रहे — आज हर ऑर्डर पर खास बचत!',holi:'🎨 होली है! रंगों और खुशियों के साथ मंगाएँ गरमा-गरम मिठाई और नाश्ता!',sankranti:'🪁 मकर संक्रांति व लोहड़ी की हार्दिक शुभकामनाएँ! छत पर पतंग उड़ाएँ, खाना HaatLo से मंगाएँ!',rakhi:'🧵 रक्षाबंधन के पावन पर्व की शुभकामनाएँ! भाई-बहन के प्यार के साथ मिठाई और गिफ़्ट मंगाएँ!',navratri:'🔱 शुभ नवरात्रि व दशहरा! माता रानी की कृपा से हर घर में सुख-समृद्धि आए!',ganesh:'🐘 गणपति बप्पा मोरया! गणेश चतुर्थी की हार्दिक शुभकामनाएँ!',janmashtami:'🦚 नंद घर आनंद भयो, जय कन्हैया लाल की! श्रीकृष्ण जन्माष्टमी की शुभकामनाएँ!',shivratri:'🕉️ हर हर महादेव! महाशिवरात्रि व सावन के पावन पर्व की हार्दिक शुभकामनाएँ!',eid:'🌙 ईद मुबारक! अपनों के साथ खुशियाँ बाँटें और दावत का सामान घर बैठे मंगाएँ!',gurupurab:'🪯 गुरु पर्व व बैसाखी की लख-लख बधाइयाँ! वाहेगुरु जी का खालसा, वाहेगुरु जी की फ़तेह!',gangaur:'🌸 तीज व गणगौर के पावन पर्व की हार्दिक शुभकामनाएँ!',christmas:'🎄 Merry Christmas & Happy New Year! नए साल का जश्न मनाएँ शानदार ऑफ़र्स के साथ!',tiranga:'🇮🇳 जय हिंद! राष्ट्रीय पर्व की हार्दिक शुभकामनाएँ!',cricket:'🏏 जीतेगा भाई जीतेगा, इंडिया जीतेगा! मैच का मज़ा लें गरमा-गरम नाश्ते के साथ!'};
+  function hlFestNormTheme(t){ t=String(t||'off').trim().toLowerCase(); if(t==='normal') t='off'; if(t==='sale') t='cricket'; return FESTIVAL_THEMES.indexOf(t)>=0?t:'off'; }
   function hlFestLocalCfg(){ try{ var v=JSON.parse(localStorage.getItem(LS_KEY)||'{}'); return (v&&typeof v==='object')?v:{}; }catch(e){ return {}; } }
   function hlFestStateSettings(){ try{ return (typeof state!=='undefined' && state && state.settings) || {}; }catch(e){ return {}; } }
   function hlFestCfg(){
@@ -22497,14 +22645,13 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     return now;
   }
   function hlActiveFestivalTheme(cfg){
-    var theme=(cfg&&cfg.festivalTheme)||'normal';
-    if(FESTIVAL_THEMES.indexOf(theme)<0) theme='normal';
-    if(theme==='normal') return 'normal';
+    var theme=hlFestNormTheme((cfg&&cfg.festivalTheme)||'off');
+    if(theme==='off') return 'off';
     var now=hlFestNow();
     var start=cfg.festivalStartAt?new Date(cfg.festivalStartAt).getTime():null;
     var end=cfg.festivalEndAt?new Date(cfg.festivalEndAt).getTime():null;
-    if(start && !isNaN(start) && now<start) return 'normal';
-    if(end && !isNaN(end) && now>end) return 'normal';
+    if(start && !isNaN(start) && now<start) return 'off';
+    if(end && !isNaN(end) && now>end) return 'off';
     return theme;
   }
   function hlFestEscape(s){
@@ -22523,11 +22670,11 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
   function applyFestivalEngine(){
     var cfg=hlFestCfg();
     var active=hlActiveFestivalTheme(cfg);
-    document.documentElement.setAttribute('data-festival', active);
+    document.documentElement.setAttribute('data-festival', active==='off'?'normal':(active==='cricket'?'sale':active));
     var pill=document.getElementById('hlFestivalPill');
     var banner=String(cfg.festivalBannerText||'').trim();
     var code=String(cfg.festivalCouponCode||'').trim().toUpperCase();
-    if(active!=='normal' && banner){
+    if(active!=='off' && banner){
       if(!pill){
         pill=document.createElement('div');
         pill.id='hlFestivalPill';
@@ -22544,6 +22691,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     } else if(pill){
       pill.remove();
     }
+    try{ if(window.hlFxApply) window.hlFxApply(active); }catch(e){}
   }
   function hlApplyFestivalCoupon(code){
     try{
@@ -22555,7 +22703,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
   }
   function syncFestivalPresetButtons(){
     var sel=document.getElementById('festivalThemeSelect');
-    var val=sel?sel.value:'normal';
+    var val=sel?sel.value:'off';
     var btns=document.querySelectorAll('[data-festival-preset]');
     for(var i=0;i<btns.length;i++){
       var on=btns[i].getAttribute('data-festival-preset')===val;
@@ -22570,7 +22718,10 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     var preset=(t&&t.closest)?t.closest('[data-festival-preset]'):null;
     if(preset){
       var sel=document.getElementById('festivalThemeSelect');
-      if(sel){ sel.value=preset.getAttribute('data-festival-preset')||'normal'; }
+      var pk=hlFestNormTheme(preset.getAttribute('data-festival-preset')||'off');
+      if(sel){ sel.value=pk; }
+      var bt=document.getElementById('festivalBannerText');
+      if(bt) bt.value=(FESTIVAL_WISHES[pk]!==undefined?FESTIVAL_WISHES[pk]:'');
       syncFestivalPresetButtons();
     }
   });
@@ -22581,7 +22732,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     for(i=0;i<keys.length;i++){ k=keys[i]; if(local[k]!==undefined) src[k]=local[k]; }
     if(s){ for(i=0;i<keys.length;i++){ k=keys[i]; if(s[k]!==undefined) src[k]=s[k]; } }
     var sel=document.getElementById('festivalThemeSelect');
-    if(sel){ sel.value=(FESTIVAL_THEMES.indexOf(src.festivalTheme)>=0?src.festivalTheme:'normal'); syncFestivalPresetButtons(); }
+    if(sel){ sel.value=hlFestNormTheme(src.festivalTheme); syncFestivalPresetButtons(); }
     var st=document.getElementById('festivalStartAt'); if(st) st.value=hlFestInputValue(src.festivalStartAt);
     var en=document.getElementById('festivalEndAt'); if(en) en.value=hlFestInputValue(src.festivalEndAt);
     var bt=document.getElementById('festivalBannerText'); if(bt) bt.value=src.festivalBannerText||'';
@@ -22594,7 +22745,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     var bt=document.getElementById('festivalBannerText');
     var cp=document.getElementById('festivalCouponCode');
     return {
-      festivalTheme: sel?sel.value:'normal',
+      festivalTheme: sel?sel.value:'off',
       festivalStartAt: hlFestIsoFromInput(st?st.value:''),
       festivalEndAt: hlFestIsoFromInput(en?en.value:''),
       festivalBannerText: bt?bt.value.trim().slice(0,200):'',
@@ -22629,7 +22780,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
   }
   function hlFestivalReset(){
     var sel=document.getElementById('festivalThemeSelect');
-    if(sel) sel.value='normal';
+    if(sel) sel.value='off';
     syncFestivalPresetButtons();
     ['festivalStartAt','festivalEndAt','festivalBannerText','festivalCouponCode'].forEach(function(id){
       var el=document.getElementById(id); if(el) el.value='';
@@ -22641,8 +22792,19 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
     if(saveBtn) saveBtn.addEventListener('click', function(){ hlFestivalSave(); });
     var resetBtn=document.getElementById('festivalResetBtn');
     if(resetBtn) resetBtn.addEventListener('click', function(){ hlFestivalReset(); });
+    var previewBtn=document.getElementById('festivalPreviewBtn');
+    if(previewBtn) previewBtn.addEventListener('click', function(){
+      var ps=document.getElementById('festivalThemeSelect');
+      var ptheme=hlFestNormTheme(ps?ps.value:'off');
+      try{ if(window.hlFxPreview) window.hlFxPreview(ptheme); }catch(e){}
+    });
     var sel=document.getElementById('festivalThemeSelect');
-    if(sel) sel.addEventListener('change', syncFestivalPresetButtons);
+    if(sel) sel.addEventListener('change', function(){
+      syncFestivalPresetButtons();
+      var bt2=document.getElementById('festivalBannerText');
+      var pk2=hlFestNormTheme(sel.value);
+      if(bt2) bt2.value=(FESTIVAL_WISHES[pk2]!==undefined?FESTIVAL_WISHES[pk2]:'');
+    });
     syncFestivalPresetButtons();
   }
   window.applyFestivalEngine=applyFestivalEngine;
@@ -22659,6 +22821,278 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
 })();
 
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70ecc5bbcff34ca',t:'MTc5ODQ0MjM4Mg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70ecc5bbcff34ca',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+
+<script id="hlFestivalFxScript">
+/* HaatLo — All-India Festival FX Layer (≤26 nodes • transform/opacity only • scroll-paused • Dark/Warm off) */
+(function(){
+  "use strict";
+  var MAXN=26;
+  var layer=null, pool=[], idle=[], current='off', tickCount=0, previewTimer=null, scrollTimer=null, started=false;
+  var reduced=false;
+  try{ reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+  function rnd(a,b){ return a+Math.random()*(b-a); }
+  function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+  function isDarkWarm(){ var t=document.documentElement.getAttribute('data-theme'); return t==='dark'||t==='warm'; }
+  var SVG={
+    sparkle:'<svg viewBox="0 0 24 24"><path d="M12 1 L14.2 9.8 L23 12 L14.2 14.2 L12 23 L9.8 14.2 L1 12 L9.8 9.8 Z" fill="COLOR"/></svg>',
+    dot:'<svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="COLOR"/></svg>',
+    diya:'<svg viewBox="0 0 32 24"><path d="M3 12 Q16 22 29 12 L26.5 10 Q16 15.5 5.5 10 Z" fill="#b45309"/><ellipse cx="16" cy="7.5" rx="3.1" ry="5" fill="#facc15"/><ellipse cx="16" cy="9.2" rx="1.5" ry="2.5" fill="#fff7ed"/></svg>',
+    rocket:'<svg viewBox="0 0 20 34"><path d="M10 1 L15 12 L13.2 24 L6.8 24 L5 12 Z" fill="COLOR"/><path d="M6.8 24 L13.2 24 L10 31 Z" fill="#f97316"/></svg>',
+    kite:'<svg viewBox="0 0 40 50"><path d="M20 2 L37 20 L20 39 L3 20 Z" fill="COLOR"/><path d="M20 2 L37 20 L20 20 Z" fill="rgba(255,255,255,.4)"/><path d="M3 20 L20 39 L20 20 Z" fill="rgba(0,0,0,.20)"/><path d="M20 39 L15 45 L22 48" stroke="COLOR" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+    marigold:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ea580c"/><circle cx="12" cy="12" r="6.8" fill="#f97316"/><circle cx="12" cy="12" r="3.8" fill="#facc15"/></svg>',
+    modak:'<svg viewBox="0 0 24 28"><path d="M12 2 Q20 12 18 20 Q16.5 26 12 26 Q7.5 26 6 20 Q4 12 12 2Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/><path d="M12 3 Q14.5 11 12 19" stroke="#d97706" fill="none" stroke-width="1.2"/></svg>',
+    feather:'<svg viewBox="0 0 24 36"><path d="M12 2 Q21 10 19 20 Q17 29 12 33 Q7 29 5 20 Q3 10 12 2Z" fill="#2563eb"/><path d="M12 8 Q17 13.5 15.6 20.5 Q14.4 26 12 27.4 Q9.6 26 8.4 20.5 Q7 13.5 12 8Z" fill="#10b981"/><ellipse cx="12" cy="16" rx="2.9" ry="4.8" fill="#f59e0b"/><path d="M12 27 L12 34" stroke="#059669" stroke-width="2" stroke-linecap="round"/></svg>',
+    leaf:'<svg viewBox="0 0 28 30"><path d="M14 2 Q18.5 9.5 14 15 Q9.5 9.5 14 2Z" fill="#16a34a"/><path d="M3.5 12.5 Q11.5 14 14 20 Q6.5 21.5 3.5 12.5Z" fill="#15803d"/><path d="M24.5 12.5 Q16.5 14 14 20 Q21.5 21.5 24.5 12.5Z" fill="#22c55e"/><rect x="13" y="19" width="2" height="7" rx="1" fill="#166534"/></svg>',
+    moon:'<svg viewBox="0 0 24 24"><path d="M19.2 14.6 A8.6 8.6 0 1 1 9.4 4.8 A7.1 7.1 0 0 0 19.2 14.6Z" fill="COLOR"/></svg>',
+    wheat:'<svg viewBox="0 0 16 36"><path d="M8 35 L8 13" stroke="#d97706" stroke-width="1.8"/><path d="M8 13 Q2.8 9 3.8 3.5 Q8 6.5 8 13Z" fill="#f59e0b"/><path d="M8 13 Q13.2 9 12.2 3.5 Q8 6.5 8 13Z" fill="#fbbf24"/><path d="M8 20 Q2.8 16 3.8 10.5 Q8 13.5 8 20Z" fill="#f59e0b"/><path d="M8 20 Q13.2 16 12.2 10.5 Q8 13.5 8 20Z" fill="#fbbf24"/><path d="M8 27 Q2.8 23 3.8 17.5 Q8 20.5 8 27Z" fill="#f59e0b"/><path d="M8 27 Q13.2 23 12.2 17.5 Q8 20.5 8 27Z" fill="#fbbf24"/></svg>',
+    bell:'<svg viewBox="0 0 24 24"><path d="M12 3 a7 7 0 0 1 7 7 c0 3.6 1.4 5.4 1.4 5.4 H3.6 S5 13.6 5 10 a7 7 0 0 1 7-7Z" fill="COLOR"/><circle cx="12" cy="19.2" r="2.2" fill="#92400e"/></svg>',
+    snow:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.5v19M4.5 7l15 10M19.5 7l-15 10"/></svg>',
+    rakhi:'<svg viewBox="0 0 36 24"><path d="M2 12 Q9 5.5 14.5 10.8" stroke="#dc2626" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M34 12 Q27 18.5 21.5 13.2" stroke="#dc2626" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="18" cy="12" r="7" fill="#f59e0b"/><circle cx="18" cy="12" r="4.1" fill="#dc2626"/><circle cx="18" cy="12" r="1.8" fill="#fde68a"/></svg>',
+    petal:'<svg viewBox="0 0 24 26"><path d="M12 2 Q21 9 12 24 Q3 9 12 2Z" fill="COLOR"/></svg>',
+    drop:'<svg viewBox="0 0 16 22"><path d="M8 1 Q14 9 13 14 Q12.2 20 8 20 Q3.8 20 3 14 Q2 9 8 1Z" fill="COLOR" opacity="0.88"/></svg>',
+    ribbon:'<svg viewBox="0 0 10 16"><rect x="1" y="1" width="8" height="14" rx="2" fill="COLOR"/></svg>'
+  };
+  var ANIMNAME={fall:'hlFxFall',rise:'hlFxRise',float:'hlFxFloat',twinkle:'hlFxTwinkle',kite:'hlFxKite',jet:'hlFxJet',rocket:'hlFxRocket',burst:'hlFxBurst',splash:'hlFxSplash'};
+  var RECIPES={
+    diwali:[
+      {svg:'diya',anim:'float',w:3,size:[26,40],dur:[3.6,5.2],colors:['#f59e0b']},
+      {svg:'sparkle',anim:'rise',w:4,size:[10,18],dur:[5,8.5],colors:['#facc15','#fbbf24','#ffffff','#fb923c']},
+      {svg:'sparkle',anim:'twinkle',w:2,size:[9,15],dur:[2.2,3.6],colors:['#fde68a','#ffffff']}
+    ],
+    holi:[
+      {svg:'drop',anim:'fall',w:5,size:[10,19],dur:[3.2,5.2],colors:['#ec4899','#06b6d4','#eab308','#84cc16','#8b5cf6']},
+      {svg:'sparkle',anim:'rise',w:2,size:[9,15],dur:[4.5,7],colors:['#f9a8d4','#67e8f9','#fde047']}
+    ],
+    sankranti:[
+      {svg:'kite',anim:'kite',w:3,size:[38,60],dur:[11,16],colors:['#ef4444','#3b82f6','#22c55e','#eab308','#ec4899','#8b5cf6']},
+      {svg:'sparkle',anim:'rise',w:3,size:[8,14],dur:[4.5,7.5],colors:['#facc15','#fbbf24','#fb923c']},
+      {svg:'dot',anim:'rise',w:2,size:[5,9],dur:[5,8],colors:['#f59e0b','#fde68a']}
+    ],
+    rakhi:[
+      {svg:'rakhi',anim:'float',w:3,size:[30,44],dur:[3.8,5.4],colors:['#f59e0b']},
+      {svg:'petal',anim:'fall',w:4,size:[12,20],dur:[6,9.5],colors:['#f9a8d4','#f472b6','#fbcfe8']},
+      {svg:'sparkle',anim:'twinkle',w:2,size:[8,13],dur:[2.2,3.4],colors:['#fbbf24','#fde68a']}
+    ],
+    navratri:[
+      {svg:'marigold',anim:'fall',w:4,size:[16,26],dur:[6.5,10],colors:['#f97316']},
+      {svg:'petal',anim:'fall',w:4,size:[12,20],dur:[6,9.5],colors:['#dc2626','#ef4444','#be123c']},
+      {svg:'sparkle',anim:'rise',w:2,size:[9,15],dur:[4.5,7.5],colors:['#facc15','#fbbf24']}
+    ],
+    ganesh:[
+      {svg:'modak',anim:'fall',w:3,size:[18,28],dur:[7,11],colors:['#fef3c7']},
+      {svg:'marigold',anim:'fall',w:4,size:[15,24],dur:[6.5,10],colors:['#f97316']},
+      {svg:'sparkle',anim:'twinkle',w:3,size:[8,14],dur:[2.2,3.6],colors:['#f59e0b','#facc15','#ffffff']}
+    ],
+    janmashtami:[
+      {svg:'feather',anim:'fall',w:3,size:[20,32],dur:[8,12],colors:['#2563eb']},
+      {svg:'petal',anim:'fall',w:4,size:[11,18],dur:[6,9.5],colors:['#f9a8d4','#fde047','#ffffff']},
+      {svg:'sparkle',anim:'twinkle',w:2,size:[8,13],dur:[2.2,3.4],colors:['#fbbf24','#10b981']}
+    ],
+    shivratri:[
+      {svg:'leaf',anim:'fall',w:4,size:[16,26],dur:[7,11],colors:['#16a34a']},
+      {svg:'dot',anim:'rise',w:3,size:[6,11],dur:[5,8.5],colors:['#a5f3fc','#e2e8f0','#f59e0b']},
+      {svg:'sparkle',anim:'rise',w:2,size:[8,14],dur:[4.5,7.5],colors:['#bae6fd','#ffffff']}
+    ],
+    eid:[
+      {svg:'moon',anim:'twinkle',w:3,size:[24,40],dur:[2.8,4.2],colors:['#facc15','#fbbf24']},
+      {svg:'sparkle',anim:'twinkle',w:4,size:[9,16],dur:[2.2,3.8],colors:['#34d399','#facc15','#a7f3d0']},
+      {svg:'sparkle',anim:'rise',w:2,size:[8,13],dur:[5,8],colors:['#6ee7b7','#fde68a']}
+    ],
+    gurupurab:[
+      {svg:'wheat',anim:'fall',w:3,size:[16,26],dur:[7,11],colors:['#f59e0b']},
+      {svg:'marigold',anim:'fall',w:3,size:[15,24],dur:[6.5,10],colors:['#f97316']},
+      {svg:'sparkle',anim:'rise',w:3,size:[9,15],dur:[4.5,7.5],colors:['#fb923c','#facc15','#ffffff']}
+    ],
+    gangaur:[
+      {svg:'petal',anim:'fall',w:5,size:[12,21],dur:[6,9.5],colors:['#e11d48','#f43f5e','#f9a8d4','#fbbf24']},
+      {svg:'moon',anim:'twinkle',w:2,size:[16,26],dur:[2.6,4],colors:['#fde68a','#facc15']},
+      {svg:'diya',anim:'float',w:1,size:[22,32],dur:[3.6,5],colors:['#f59e0b']},
+      {svg:'sparkle',anim:'twinkle',w:2,size:[8,13],dur:[2.2,3.4],colors:['#fbbf24','#fbcfe8']}
+    ],
+    christmas:[
+      {svg:'snow',anim:'fall',w:5,size:[11,19],dur:[6,10],colors:['#ffffff']},
+      {svg:'bell',anim:'twinkle',w:2,size:[14,22],dur:[2.4,3.8],colors:['#facc15','#f59e0b']},
+      {svg:'sparkle',anim:'twinkle',w:2,size:[9,15],dur:[2.2,3.6],colors:['#fde68a','#ffffff']}
+    ],
+    tiranga:[
+      {svg:'petal',anim:'fall',w:6,size:[12,20],dur:[6,9.5],colors:['#fb923c','#ffffff','#16a34a']},
+      {svg:'sparkle',anim:'rise',w:2,size:[9,15],dur:[4.5,7.5],colors:['#fb923c','#ffffff','#22c55e']}
+    ],
+    cricket:[
+      {svg:'ribbon',anim:'fall',w:6,size:[9,15],dur:[5,8],colors:['#2563eb','#60a5fa','#facc15','#fbbf24','#ffffff']},
+      {svg:'sparkle',anim:'rise',w:2,size:[9,15],dur:[4.5,7.5],colors:['#93c5fd','#fde68a']}
+    ]
+  };
+  function ensureLayer(){
+    if(layer) return layer;
+    var el=document.getElementById('hlFxLayer');
+    if(el){ layer=el; return layer; }
+    layer=document.createElement('div'); layer.id='hlFxLayer'; layer.setAttribute('aria-hidden','true');
+    document.body.appendChild(layer);
+    return layer;
+  }
+  function getNode(){
+    if(idle.length) return idle.pop();
+    if(pool.length>=MAXN) return null;
+    var d=document.createElement('div'); d.className='hl-fx-node'; d.style.display='none';
+    ensureLayer().appendChild(d); pool.push(d); return d;
+  }
+  function releaseNode(d){
+    try{ d.onanimationend=null; }catch(e){}
+    d.className='hl-fx-node'; d.innerHTML=''; d.style.display='none';
+    d.style.left=''; d.style.top=''; d.style.bottom='';
+    d.style.width=''; d.style.height=''; d.style.animationDuration=''; d.style.animationDelay='';
+    ['--sway','--rot','--dx','--dy','--bx','--by','--bob','--tilt'].forEach(function(k){ d.style.removeProperty(k); });
+    delete d._fxAnim;
+    idle.push(d);
+  }
+  function clearAll(){
+    for(var i=0;i<pool.length;i++){ var d=pool[i]; try{ d.onanimationend=null; }catch(e){} d.className='hl-fx-node'; d.innerHTML=''; d.style.display='none'; }
+    idle=pool.slice(0);
+  }
+  function spawn(o){
+    var d=getNode(); if(!d) return null;
+    d.style.left=(o.left!=null?o.left:'');
+    d.style.top=(o.top!=null?o.top:'');
+    d.style.bottom=(o.bottom!=null?o.bottom:'');
+    d.style.width=o.size+'px'; d.style.height=o.size+'px';
+    var props=o.props||{}, k;
+    for(k in props){ if(Object.prototype.hasOwnProperty.call(props,k)) d.style.setProperty(k,props[k]); }
+    d.innerHTML=(SVG[o.svg]||SVG.sparkle).split('COLOR').join(o.color||'#ffffff');
+    d.className='hl-fx-node fx-'+o.anim;
+    d._fxAnim=ANIMNAME[o.anim]||'';
+    d.style.animationDuration=o.dur+'s';
+    d.style.animationDelay='0s';
+    d.style.display='block';
+    var cb=o.onend||null;
+    d.onanimationend=function(ev){
+      if(ev && ev.target===d && ev.animationName===d._fxAnim){
+        var f=cb; releaseNode(d); if(f){ try{ f(o); }catch(e){} }
+      }
+    };
+    return d;
+  }
+  function areaPos(anim){
+    if(anim==='fall'){ return {left:rnd(2,96).toFixed(1)+'%', top:'-50px'}; }
+    if(anim==='rise'||anim==='kite'){ return {left:rnd(3,95).toFixed(1)+'%', bottom:'-50px'}; }
+    if(anim==='float'){ return {left:rnd(4,88).toFixed(1)+'%', top:rnd(14,78).toFixed(1)+'%'}; }
+    if(anim==='twinkle'){ return {left:rnd(3,94).toFixed(1)+'%', top:rnd(5,82).toFixed(1)+'%'}; }
+    return {left:rnd(5,90).toFixed(1)+'%', top:rnd(10,70).toFixed(1)+'%'};
+  }
+  function spawnRecipeItem(r){
+    var pos=areaPos(r.anim);
+    var o={svg:r.svg, anim:r.anim, color:pick(r.colors), size:Math.round(rnd(r.size[0],r.size[1])),
+      dur:+rnd(r.dur[0],r.dur[1]).toFixed(2), left:pos.left, top:pos.top||null, bottom:pos.bottom||null,
+      props:{}};
+    if(r.anim==='fall'||r.anim==='rise'||r.anim==='kite'){
+      o.props['--sway']=Math.round(rnd(r.anim==='kite'?34:10, r.anim==='kite'?72:30))+'px';
+      o.props['--rot']=Math.round(rnd(90,240))+'deg';
+    }
+    if(r.anim==='float'){ o.props['--sway']=Math.round(rnd(6,18))+'px'; }
+    if(r.anim==='twinkle'){ o.props['--bob']=Math.round(rnd(-14,-4))+'px'; }
+    return spawn(o);
+  }
+  function pickRecipe(list){
+    var total=0, i;
+    for(i=0;i<list.length;i++) total+=list[i].w||1;
+    var x=Math.random()*total;
+    for(i=0;i<list.length;i++){ x-=list[i].w||1; if(x<=0) return list[i]; }
+    return list[0];
+  }
+  function burstAt(leftPct, topPct, colors, n, spread){
+    for(var i=0;i<n;i++){
+      var ang=(Math.PI*2*i)/n + rnd(-0.25,0.25);
+      var dist=rnd(spread*0.55, spread);
+      spawn({svg:pick(['sparkle','dot']), anim:'burst', color:pick(colors),
+        size:Math.round(rnd(7,13)), dur:+rnd(0.75,1.25).toFixed(2),
+        left:leftPct+'%', top:topPct+'%',
+        props:{'--bx':Math.round(Math.cos(ang)*dist)+'px','--by':Math.round(Math.sin(ang)*dist)+'px'}});
+    }
+  }
+  function spawnRocket(rocketColor){
+    var left=rnd(10,88);
+    var tilt=rnd(-7,7);
+    var endLeft=Math.max(4,Math.min(94,left+rnd(-3,3)));
+    spawn({svg:'rocket', anim:'rocket', color:rocketColor||'#fbbf24',
+      size:Math.round(rnd(20,28)), dur:+rnd(1.05,1.3).toFixed(2),
+      left:left.toFixed(1)+'%', bottom:'-30px',
+      props:{'--dx':Math.round(rnd(-14,14))+'px','--tilt':tilt.toFixed(1)+'deg'},
+      onend:function(){
+        burstAt(endLeft, 15, ['#facc15','#ef4444','#22d3ee','#fb923c','#ffffff'], 7, 105);
+      }});
+  }
+  function spawnJet(){
+    var fromLeft=Math.random()<0.5;
+    var colors=['#ec4899','#06b6d4','#eab308','#84cc16','#8b5cf6'];
+    for(var i=0;i<4;i++){
+      spawn({svg:'drop', anim:'jet', color:pick(colors),
+        size:Math.round(rnd(10,18)), dur:+rnd(1.1,1.5).toFixed(2),
+        left:fromLeft? rnd(1,4).toFixed(1)+'%':rnd(93,97).toFixed(1)+'%', bottom:'-16px',
+        props:{'--dx':Math.round((fromLeft?1:-1)*rnd(90,190))+'px','--dy':Math.round(-rnd(170,300))+'px'}});
+    }
+  }
+  function splashAt(x,y){
+    var colors=['#ec4899','#06b6d4','#eab308','#84cc16','#8b5cf6'];
+    for(var i=0;i<5;i++){
+      spawn({svg:'drop', anim:'splash', color:pick(colors),
+        size:Math.round(rnd(9,16)), dur:+rnd(0.8,1.2).toFixed(2),
+        left:Math.round(x-8)+'px', top:Math.round(y-10)+'px',
+        props:{'--bx':Math.round(rnd(-80,80))+'px','--by':Math.round(rnd(-110,-30))+'px','--rot':Math.round(rnd(90,260))+'deg'}});
+    }
+  }
+  function tick(){
+    if(!current || current==='off' || current==='bubbles') return;
+    if(document.hidden || isDarkWarm()) return;
+    var list=RECIPES[current]; if(!list) return;
+    tickCount++;
+    if(Math.random()<0.82) spawnRecipeItem(pickRecipe(list));
+    if(current==='diwali' && tickCount%6===0) spawnRocket(pick(['#fbbf24','#facc15','#fb923c']));
+    if(current==='holi' && tickCount%4===0) spawnJet();
+    if(current==='christmas' && tickCount%15===0) burstAt(rnd(12,88), rnd(10,26), ['#facc15','#ffffff','#fbbf24'], 7, 100);
+    if(current==='tiranga' && tickCount%17===0) burstAt(rnd(12,88), rnd(10,26), ['#fb923c','#ffffff','#22c55e'], 7, 100);
+    if(current==='cricket' && tickCount%13===0) burstAt(rnd(12,88), rnd(10,26), ['#60a5fa','#facc15','#ffffff'], 7, 105);
+  }
+  function hlFxSet(theme){
+    var t=String(theme||'off');
+    if(t==='normal') t='off';
+    if(t==='sale') t='cricket';
+    if(current===t && started) return;
+    current=t; started=true;
+    if(layer) layer.classList.remove('hl-fx-front');
+    clearAll();
+    if(t==='off' || t==='bubbles' || reduced) return;
+    ensureLayer();
+  }
+  window.hlFxApply=hlFxSet;
+  window.hlFxPreview=function(theme){
+    hlFxSet(theme);
+    ensureLayer();
+    if(layer) layer.classList.add('hl-fx-front');
+    if(previewTimer) clearTimeout(previewTimer);
+    previewTimer=setTimeout(function(){
+      if(layer) layer.classList.remove('hl-fx-front');
+      try{ if(window.applyFestivalEngine) window.applyFestivalEngine(); }catch(e){}
+    },5000);
+  };
+  window.hlFxNodeCount=function(){ return pool.filter(function(d){ return d.style.display!=='none'; }).length; };
+  document.addEventListener('pointerdown', function(e){
+    if(current!=='holi') return;
+    if(isDarkWarm()) return;
+    splashAt(e.clientX, e.clientY);
+  }, {passive:true});
+  document.addEventListener('scroll', function(){
+    if(!layer) return;
+    layer.classList.add('hl-fx-paused');
+    if(scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(function(){ if(layer) layer.classList.remove('hl-fx-paused'); },160);
+  }, {passive:true, capture:true});
+  setInterval(tick, 240);
+  function boot(){
+    try{ if(window.applyFestivalEngine) window.applyFestivalEngine(); }catch(e){}
+  }
+  if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70fe17bdce4d3cf',t:'MTc5ODQ1MzczMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70fe17bdce4d3cf',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
