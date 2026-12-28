@@ -1029,7 +1029,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
    (sirf Light mode; Dark/Warm aur saare flows untouched)
    ============================================================ */
 #hlFestivalPill{ display:none; }
-html:not([data-theme="dark"]):not([data-theme="warm"]) #hlFestivalPill{
+#hlFestivalPill{
   display:flex; align-items:center; gap:10px;
   margin:10px 10px 0; padding:10px 12px; border-radius:18px;
   position:relative; z-index:30;
@@ -1038,12 +1038,12 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #hlFestivalPill{
   box-shadow:0 12px 26px -8px rgba(100,145,185,0.28), inset 0 1.5px 2px #ffffff !important;
   color:#192020; font-size:13px; font-weight:700; line-height:1.45;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"]) #hlFestivalPill .hl-festival-text{ flex:1; min-width:0; }
-html:not([data-theme="dark"]):not([data-theme="warm"]) #hlFestivalPill .hl-festival-code{
+#hlFestivalPill .hl-festival-text{ flex:1; min-width:0; }
+#hlFestivalPill .hl-festival-code{
   display:inline-block; padding:1px 8px; border-radius:9999px;
   background:#192020; color:#fff; font-weight:800; letter-spacing:0.5px;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"]) #hlFestivalCouponBtn{
+#hlFestivalCouponBtn{
   flex-shrink:0; padding:8px 14px; border-radius:9999px; cursor:pointer;
   border:1.5px solid rgba(255,255,255,0.9); color:#fff;
   background:linear-gradient(135deg,#ff8c3b,#eb570f 55%,#c2410c);
@@ -1052,23 +1052,23 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #hlFestivalCouponBtn{
 }
 .festival-preset-on{ box-shadow:inset 0 0 0 2px #f97316, 0 0 0 1px #f97316 !important; background:#fff7ed !important; }
 /* Per-theme pill accents */
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="diwali"] #hlFestivalPill{
+html[data-festival="diwali"] #hlFestivalPill{
   border-color:#fde68a !important;
   box-shadow:0 12px 26px -8px rgba(217,119,6,0.40), inset 0 1.5px 2px #ffffff, 0 0 18px rgba(251,191,36,0.35) !important;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="holi"] #hlFestivalPill{
+html[data-festival="holi"] #hlFestivalPill{
   border-color:#f9a8d4 !important;
   box-shadow:0 12px 26px -8px rgba(236,72,153,0.35), inset 0 1.5px 2px #ffffff, 0 0 18px rgba(103,232,249,0.30) !important;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="tiranga"] #hlFestivalPill{
+html[data-festival="tiranga"] #hlFestivalPill{
   border-color:#ffffff !important;
   box-shadow:0 12px 26px -8px rgba(22,163,74,0.30), inset 0 3px 0 #fb923c, inset 0 -3px 0 #16a34a, inset 0 1.5px 2px #ffffff !important;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="navratri"] #hlFestivalPill{
+html[data-festival="navratri"] #hlFestivalPill{
   border-color:#fecaca !important;
   box-shadow:0 12px 26px -8px rgba(185,28,28,0.35), inset 0 1.5px 2px #ffffff, 0 0 18px rgba(245,158,11,0.40) !important;
 }
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] #hlFestivalPill{
+html[data-festival="sale"] #hlFestivalPill{
   border-color:#ddd6fe !important;
   box-shadow:0 12px 26px -8px rgba(124,58,237,0.35), inset 0 1.5px 2px #ffffff, 0 0 18px rgba(167,139,250,0.40) !important;
 }
@@ -1216,17 +1216,17 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sale"] .hl
   100%{transform:translate3d(var(--bx,30px),var(--by,-60px),0) scale(.55) rotate(var(--rot,180deg));opacity:0}
 }
 /* 🎉 Festival pill tints (naye presets) */
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="sankranti"] #hlFestivalPill{background:linear-gradient(90deg,#f97316,#facc15)!important;color:#431407!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="rakhi"] #hlFestivalPill{background:linear-gradient(90deg,#b91c1c,#f59e0b)!important;color:#fff7ed!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="ganesh"] #hlFestivalPill{background:linear-gradient(90deg,#f59e0b,#fde68a)!important;color:#451a03!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="janmashtami"] #hlFestivalPill{background:linear-gradient(90deg,#1d4ed8,#059669)!important;color:#ffffff!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="shivratri"] #hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#0c4a6e!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="eid"] #hlFestivalPill{background:linear-gradient(90deg,#065f46,#047857)!important;color:#fef3c7!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="gurupurab"] #hlFestivalPill{background:linear-gradient(90deg,#ea580c,#f97316)!important;color:#fff7ed!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="gangaur"] #hlFestivalPill{background:linear-gradient(90deg,#be185d,#f9a8d4)!important;color:#ffffff!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="christmas"] #hlFestivalPill{background:linear-gradient(90deg,#14532d,#166534)!important;color:#fef9c3!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="cricket"] #hlFestivalPill{background:linear-gradient(90deg,#1e3a8a,#2563eb)!important;color:#ffffff!important}
-html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#075985!important}
+html[data-festival="sankranti"] #hlFestivalPill{background:linear-gradient(90deg,#f97316,#facc15)!important;color:#431407!important}
+html[data-festival="rakhi"] #hlFestivalPill{background:linear-gradient(90deg,#b91c1c,#f59e0b)!important;color:#fff7ed!important}
+html[data-festival="ganesh"] #hlFestivalPill{background:linear-gradient(90deg,#f59e0b,#fde68a)!important;color:#451a03!important}
+html[data-festival="janmashtami"] #hlFestivalPill{background:linear-gradient(90deg,#1d4ed8,#059669)!important;color:#ffffff!important}
+html[data-festival="shivratri"] #hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#0c4a6e!important}
+html[data-festival="eid"] #hlFestivalPill{background:linear-gradient(90deg,#065f46,#047857)!important;color:#fef3c7!important}
+html[data-festival="gurupurab"] #hlFestivalPill{background:linear-gradient(90deg,#ea580c,#f97316)!important;color:#fff7ed!important}
+html[data-festival="gangaur"] #hlFestivalPill{background:linear-gradient(90deg,#be185d,#f9a8d4)!important;color:#ffffff!important}
+html[data-festival="christmas"] #hlFestivalPill{background:linear-gradient(90deg,#14532d,#166534)!important;color:#fef9c3!important}
+html[data-festival="cricket"] #hlFestivalPill{background:linear-gradient(90deg,#1e3a8a,#2563eb)!important;color:#ffffff!important}
+html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#075985!important}
 
 </style>
 </head>
@@ -8393,7 +8393,9 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
         statusBadge.className = "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-800";
         statusBadge.querySelector("span").className = "w-1.5 h-1.5 rounded-full bg-red-500";
         statusText.textContent = t("closed");
-        document.getElementById("shopClosedBannerText").textContent = t("shopClosedBanner");
+        const _pausedShop = (state.bazaarData && Array.isArray(state.bazaarData.shops)) ? state.bazaarData.shops.find(x => String(x._id) === String(state.selectedShopId || state.settings.shopId || '')) : null;
+        const _walletPaused = Boolean(s.isWalletPaused || (_pausedShop && _pausedShop.isWalletPaused));
+        document.getElementById("shopClosedBannerText").textContent = _walletPaused ? (state.lang === "hi" ? "दुकानदार का वॉलेट बैलेंस खत्म है — दुकान अस्थायी रूप से रुकी है। वॉलेट रिचार्ज होते ही ऑर्डर फिर शुरू होंगे।" : "Shop wallet balance is empty — shop is temporarily paused. Orders resume after recharge.") : t("shopClosedBanner");
         document.getElementById("shopClosedBanner").classList.remove("hidden");
       }
 
@@ -9767,6 +9769,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       const qty = Number(state.cart[activeCartKey] || 0);
       const detailShopMeta = item.shopId ? getShopMetaForCart(item.shopId) : state.settings;
       const detailShopClosed = detailShopMeta && detailShopMeta.isOpen === false;
+      const detailWalletPaused = Boolean(detailShopMeta && detailShopMeta.isWalletPaused);
       const detailOpenHours = (isHi ? detailShopMeta?.openHoursHi : detailShopMeta?.openHoursEn) || detailShopMeta?.openHoursHi || detailShopMeta?.openHoursEn || "";
       const primaryName = isHi ? item.nameHi : item.nameEn;
       const secondaryName = isHi ? item.nameEn : item.nameHi;
@@ -9944,7 +9947,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
 
       const actionWrap = document.getElementById("pdActionWrap");
       if (detailShopClosed) {
-        actionWrap.innerHTML = `<span class="inline-flex flex-col items-center gap-1 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-500 text-sm font-bold opacity-75" aria-disabled="true">${state.lang === "hi" ? "दुकान बंद है" : "Shop is closed"}${detailOpenHours ? `<small class="font-semibold">${escapeHtml(detailOpenHours)}</small>` : ""}</span>`;
+        actionWrap.innerHTML = `<span class="inline-flex flex-col items-center gap-1 px-4 py-2.5 rounded-xl bg-slate-100 text-slate-500 text-sm font-bold opacity-75" aria-disabled="true">${detailWalletPaused ? (state.lang === "hi" ? "💳 दुकानदार का वॉलेट खत्म — दुकान रुकी है" : "💳 Shop wallet empty — paused") : (state.lang === "hi" ? "दुकान बंद है" : "Shop is closed")}${detailOpenHours && !detailWalletPaused ? `<small class="font-semibold">${escapeHtml(detailOpenHours)}</small>` : ""}</span>`;
       } else if (!effInStock) {
         actionWrap.innerHTML = `<span class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-500 text-sm font-bold">${escapeHtml(
           t("outOfStock")
@@ -10134,9 +10137,10 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
           let actionHtml = "";
           const itemShopMeta = item.shopId ? getShopMetaForCart(item.shopId) : state.settings;
           const itemShopClosed = itemShopMeta && itemShopMeta.isOpen === false;
+          const itemWalletPaused = Boolean(itemShopMeta && itemShopMeta.isWalletPaused);
           const shopOpenHours = (state.lang === "hi" ? itemShopMeta?.openHoursHi : itemShopMeta?.openHoursEn) || itemShopMeta?.openHoursHi || itemShopMeta?.openHoursEn || "";
           if (itemShopClosed) {
-            actionHtml = `<span class="inline-flex flex-col items-end gap-0.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-[10px] font-extrabold opacity-75" aria-disabled="true">${state.lang === "hi" ? "दुकान बंद" : "Shop closed"}${shopOpenHours ? `<small class="font-semibold">${escapeHtml(shopOpenHours)}</small>` : ""}</span>`;
+            actionHtml = `<span class="inline-flex flex-col items-end gap-0.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-[10px] font-extrabold opacity-75" aria-disabled="true">${itemWalletPaused ? (state.lang === "hi" ? "💳 वॉलेट खत्म — दुकान रुकी" : "💳 Wallet empty — paused") : (state.lang === "hi" ? "दुकान बंद" : "Shop closed")}${shopOpenHours && !itemWalletPaused ? `<small class="font-semibold">${escapeHtml(shopOpenHours)}</small>` : ""}</span>`;
           } else if (!item.inStock || (item.stockCount !== null && item.stockCount === 0)) {
             actionHtml = `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-500 text-xs font-bold">${escapeHtml(
               t("outOfStock")
@@ -11896,6 +11900,12 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       } catch (err) {
         state.appliedCoupon = null;
         state.couponErrorMsg = err.message || "Coupon could not be applied.";
+        if (state.lang === "hi") {
+          if (/invalid or inactive/i.test(state.couponErrorMsg)) state.couponErrorMsg = "यह कूपन कोड ग़लत है या बंद है।";
+          else if (/expired/i.test(state.couponErrorMsg)) state.couponErrorMsg = "यह कूपन एक्सपायर हो चुका है।";
+          else if (/not found|does not exist/i.test(state.couponErrorMsg)) state.couponErrorMsg = "यह कूपन कोड नहीं मिला।";
+          else if (/before validating its coupon|add items from this shop/i.test(state.couponErrorMsg)) state.couponErrorMsg = "कूपन लगाने से पहले इस दुकान का सामान कार्ट में जोड़ें।";
+        }
         msgEl.textContent = state.couponErrorMsg;
         msgEl.className = "text-xs font-semibold text-red-600";
         msgEl.classList.remove("hidden");
@@ -12203,13 +12213,14 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
                     )}</span>
                     <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
                       s.isOpen ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700"
-                    }">${s.isOpen ? (isHi ? "🟢 खुला है" : "🟢 Open") : isHi ? "🔴 बंद" : "🔴 Closed"}</span>
+                    }">${s.isOpen ? (isHi ? "🟢 खुला है" : "🟢 Open") : s.isWalletPaused ? (isHi ? "💳 वॉलेट बंद" : "💳 Wallet paused") : isHi ? "🔴 बंद" : "🔴 Closed"}</span>
                   </div>
                   <div class="font-extrabold text-sm text-slate-900 mt-1.5">🏪 ${escapeHtml(sName)}</div>
                   <div class="text-[11px] font-bold text-slate-500 mt-0.5">${vName ? `📍 ${escapeHtml(vName)} • ` : ""}⏱️ ${escapeHtml(
                 s.deliveryEtaText || "20–35 min"
               )}</div>
                   <div class="text-[11px] font-semibold text-slate-600 mt-1">🛵 ${isHi ? "लागू शुल्क checkout पर" : "Applicable fees at checkout"}</div>
+                  ${s.isWalletPaused ? `<div class="text-[11px] font-bold text-red-600 mt-1">💳 ${isHi ? "दुकानदार का वॉलेट खत्म — रिचार्ज पर दुकान फिर खुलेगी" : "Shop wallet empty — reopens after recharge"}</div>` : ""}
                 </div>
                 <button type="button" data-dir-shop="${escapeHtml(String(s._id))}" class="w-full py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold shadow-sm transition">
                   ${isHi ? "पूरी दुकान देखें →" : "Visit Shop →"}
@@ -16860,6 +16871,15 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       const s = state.adminSettingsData;
       if (s) {
         document.getElementById("settingIsOpen").checked = Boolean(s.isOpen);
+        (function(){
+          const chk = document.getElementById("settingIsOpen");
+          const sub = document.getElementById("lblShopOpenSub");
+          const upd = () => { if (sub) sub.textContent = chk.checked ? (state.lang === "hi" ? "अभी खुली है — ग्राहक ऑर्डर कर सकते हैं" : "Open now — customers can order") : (state.lang === "hi" ? "बंद करने पर ग्राहक ऑर्डर नहीं कर पाएंगे" : "Customers cannot place orders when closed"); };
+          if (chk && !chk._hlWire) { chk._hlWire = true; chk.addEventListener('change', upd); }
+          const tog = document.getElementById("lblShopOpenToggle");
+          if (tog && !tog._hlWire) { tog._hlWire = true; const row = tog.parentElement; if (row) { row.style.cursor = 'pointer'; row.addEventListener('click', function(ev){ if (ev.target.closest && ev.target.closest('label')) return; if (chk) chk.click(); }); } }
+          upd();
+        })();
         const stTypeEl = document.getElementById("settingShopType");
         if (stTypeEl) stTypeEl.value = s.shopType || "FOOD_BAKERY";
         const fssaiEl = document.getElementById("settingFssaiNumber");
@@ -21993,6 +22013,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
           if (typeof openLoginModal === "function") openLoginModal("RIDER");
           return;
         }
+        try { var fb = $("footerRiderLoginBtn"); if (fb) fb.textContent = "🛵 राइडर पैनल"; } catch (e) {}
         $("riderApp").classList.remove("hidden");
         var bnav = document.getElementById("customerBottomNav");
         if (bnav) bnav.classList.add("hidden");
@@ -22215,6 +22236,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
           isOnline = false;
         }
         token = ""; setToken(""); lockUntil = {}; lastData = null; lastActiveCount = null; stopTimers(); stopHeartbeat();
+        try { var fb2 = $("footerRiderLoginBtn"); if (fb2) fb2.textContent = "🛵 राइडर लॉगिन"; } catch (e) {}
         $("riderApp").classList.add("hidden");
         if (typeof syncBrowserBgOrderPulseLoop === "function") syncBrowserBgOrderPulseLoop();
       });
@@ -22234,7 +22256,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       document.addEventListener("visibilitychange", function () {
         if (!document.hidden && token && !$("riderApp").classList.contains("hidden")) loadOrders(true);
       });
-      if (/^#rider$/i.test(location.hash || "")) openApp();
+      if ((/^#rider$/i.test(location.hash || "")) || getToken()) openApp();
       window.addEventListener("hashchange", function () { if (/^#rider$/i.test(location.hash || "")) openApp(); });
     })();
   </script>
