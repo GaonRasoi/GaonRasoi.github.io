@@ -666,6 +666,205 @@ html[data-theme="dark"] #checkoutBillBreakupModal>section{background:linear-grad
 #closeProductDetailBtn{background:rgba(15,23,42,.82)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.8)!important;box-shadow:0 6px 18px rgba(0,0,0,.4)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #closeProductDetailBtn:hover{background:rgba(15,23,42,.95)!important}
 html[data-theme="dark"] #closeProductDetailBtn{border-color:rgba(249,115,22,.65)!important;box-shadow:0 6px 18px rgba(0,0,0,.5),0 0 14px rgba(249,115,22,.35)!important}
+/* ============================================================
+   CRYSTAL DIAMOND GLASS — LIGHT MODE (reference: futuristic
+   liquid-crystal / diamond-glass storefront)
+   Scoped to Light only: html:not([data-theme="dark"]):not([data-theme="warm"])
+   Dark Mode aur Warm theme bilkul untouched.
+   ============================================================ */
+/* 1) Luminous pearl & prism backdrop */
+html:not([data-theme="dark"]):not([data-theme="warm"]) body{
+  background:
+    radial-gradient(900px 520px at 88% -8%, rgba(254,215,170,0.50), transparent 62%),
+    radial-gradient(820px 560px at -12% 18%, rgba(186,230,253,0.55), transparent 62%),
+    radial-gradient(700px 500px at 108% 62%, rgba(224,231,255,0.45), transparent 65%),
+    radial-gradient(640px 460px at -10% 108%, rgba(186,230,253,0.38), transparent 62%),
+    linear-gradient(180deg, #f4f8fc, #eef6fb 45%, #f7fbff) !important;
+  background-attachment: fixed !important;
+}
+/* 2) Diamond-cut frosted crystal surfaces */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openMarketplaceBtn,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #shuffleMenuBtn,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #refreshMenuBtn,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #adBannerSection,
+html:not([data-theme="dark"]):not([data-theme="warm"]) div:has(>div > #currentShopBadge),
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-icon-button{
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.38)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(104%);
+  backdrop-filter: blur(28px) saturate(200%) brightness(104%);
+  border: 1.5px solid rgba(255,255,255,0.95) !important;
+  box-shadow: 0 18px 36px rgba(125,170,205,0.28), 0 4px 14px rgba(15,23,42,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.95), inset 1px 0 0 rgba(186,230,253,0.45),
+    inset -1px 0 0 rgba(254,215,170,0.50), inset 0 14px 28px rgba(255,255,255,0.35) !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #menuGrid > .hl-product{
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.38)) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(190%) brightness(103%);
+  backdrop-filter: blur(20px) saturate(190%) brightness(103%);
+  border: 1.5px solid rgba(255,255,255,0.95) !important;
+  border-radius: 22px !important;
+  box-shadow: 0 20px 40px rgba(125,170,205,0.30), 0 5px 16px rgba(15,23,42,0.08),
+    inset 0 1px 0 rgba(255,255,255,0.95), inset 1px 0 0 rgba(186,230,253,0.45),
+    inset -1px 0 0 rgba(254,215,170,0.50), inset 0 14px 28px rgba(255,255,255,0.32) !important;
+  position: relative;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media{
+  border: 1.5px solid rgba(255,255,255,0.90) !important;
+  box-shadow: inset 0 0 0 1px rgba(186,230,253,0.35), inset 0 1px 0 rgba(255,255,255,0.9), 0 6px 14px rgba(125,170,205,0.18) !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #adBannerSection{ border-radius: 24px !important; }
+/* Floating header slab (reference) */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader{
+  margin: 10px 10px 0 !important; top: 10px !important; border-radius: 22px !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader > div{ position: relative; z-index: 1; }
+/* Diagonal glossy glare on every crystal surface */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-search::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openMarketplaceBtn::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #shuffleMenuBtn::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #refreshMenuBtn::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #menuGrid > .hl-product::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #adBannerSection::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #shopLogoBtn::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-icon-button::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-buy button[class*="bg-orange-50"]::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openCheckoutBtn::before{
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: linear-gradient(125deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.12) 42%, transparent 68%);
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-search::before{ border-radius: 9999px; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #shuffleMenuBtn,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #refreshMenuBtn,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-icon-button,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-buy button[class*="bg-orange-50"]{
+  position: relative; overflow: hidden;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button > *,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #shuffleMenuBtn > *,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #refreshMenuBtn > *,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openMarketplaceBtn > *,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav > *,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openCheckoutBtn > *{ position: relative; z-index: 1; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media{ position: relative; z-index: 1; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-info{ position: relative; z-index: 1; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media > span.absolute{ z-index: 3; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #adBannerTrack{ position: relative; z-index: 1; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #adBannerDots{ z-index: 2; }
+/* Search field crystal (input) + wrapper glare sits above it via z-index */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerMenuSearch{
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.38)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(104%);
+  backdrop-filter: blur(28px) saturate(200%) brightness(104%);
+  border: 1.5px solid rgba(255,255,255,0.95) !important; border-radius: 9999px !important;
+  box-shadow: 0 16px 32px rgba(125,170,205,0.25), inset 0 1px 0 rgba(255,255,255,0.95),
+    inset 1px 0 0 rgba(186,230,253,0.45), inset -1px 0 0 rgba(254,215,170,0.50) !important;
+  color: #192020 !important; position: relative; z-index: 1;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerMenuSearch:focus{
+  border-color: rgba(235,87,15,0.65) !important;
+  box-shadow: 0 0 0 4px rgba(235,87,15,0.15), 0 16px 32px rgba(125,170,205,0.25) !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #voiceMenuSearchBtn{
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(255,255,255,0.40)) !important;
+  border: 1.5px solid rgba(255,255,255,0.95) !important; border-radius: 9999px !important;
+  color: #64748b !important;
+  box-shadow: 0 6px 14px rgba(125,170,205,0.25), inset 0 1px 0 rgba(255,255,255,0.95) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
+}
+/* Category pills: squarish crystal tiles, bigger icons */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button{ border-radius: 20px !important; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button > span:first-child{ font-size: 21px !important; line-height: 1.15; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #shuffleMenuBtn,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #refreshMenuBtn{ border-radius: 12px !important; color: #eb570f !important; }
+/* 3) Liquid-amber logo + active pill */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #shopLogoBtn{
+  background: linear-gradient(135deg, #ff8c3b, #eb570f 55%, #c2410c) !important;
+  border: 1.5px solid rgba(255,255,255,0.85) !important;
+  box-shadow: 0 10px 22px rgba(235,87,15,0.45), inset 0 1px 0 rgba(255,255,255,0.90), inset 0 -3px 8px rgba(124,45,18,0.35) !important;
+  color: #fff !important; position: relative; overflow: hidden;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button.bg-orange-600{
+  background: linear-gradient(135deg, #ff8c3b, #eb570f 55%, #c2410c) !important;
+  border-color: rgba(255,255,255,0.85) !important; color: #fff !important;
+  box-shadow: 0 12px 26px rgba(235,87,15,0.50), inset 0 1px 0 rgba(255,255,255,0.90), inset 0 -3px 8px rgba(124,45,18,0.35) !important;
+  text-shadow: 0 1px 3px rgba(124,45,18,0.50);
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > button.bg-orange-600 span{ color: #fff !important; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openMarketplaceBtn{
+  background: linear-gradient(135deg, #ff8c3b, #eb570f 55%, #c2410c) !important;
+  border-color: rgba(255,255,255,0.85) !important; border-radius: 9999px !important;
+  color: #fff !important; box-shadow: 0 12px 26px rgba(235,87,15,0.45), inset 0 1px 0 rgba(255,255,255,0.90) !important;
+  text-shadow: 0 1px 3px rgba(124,45,18,0.50);
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #marketplaceCountPill{ background-color: #9a3412 !important; color: #fff !important; }
+/* Buy buttons + quantity stepper: warm crystal pills */
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-buy button[class*="bg-orange-50"]{
+  background-image: linear-gradient(145deg, rgba(255,244,230,0.92), rgba(255,214,165,0.75)) !important;
+  border: 1.5px solid rgba(255,170,80,0.95) !important; border-radius: 9999px !important;
+  color: #eb570f !important;
+  box-shadow: 0 8px 18px rgba(235,87,15,0.22), inset 0 1px 0 rgba(255,255,255,0.95), inset 0 -2px 6px rgba(254,215,170,0.70) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(180%); backdrop-filter: blur(14px) saturate(180%);
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-buy div[class*="bg-orange-600"],
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-buy button[class*="bg-orange-600"]{
+  background: linear-gradient(135deg, #ff8c3b, #eb570f 55%, #c2410c) !important;
+  border-radius: 9999px !important; color: #fff !important;
+  box-shadow: 0 8px 18px rgba(235,87,15,0.40), inset 0 1px 0 rgba(255,255,255,0.85) !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-secondary span[class*="bg-amber-100"]{
+  background: linear-gradient(135deg, #ff8c3b, #eb570f) !important; border-color: transparent !important;
+  border-radius: 9999px !important; color: #fff !important;
+}
+/* Sharp text colors (spec rule 5) */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #menuGrid .hl-product h4{ color: #192020 !important; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-buy > div > span.font-extrabold{ color: #eb570f !important; }
+/* 4) Floating crystal bottom dock */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav{
+  left: 10px !important; right: 10px !important;
+  bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important; width: auto !important;
+  border-radius: 28px !important;
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.38)) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(104%);
+  backdrop-filter: blur(28px) saturate(200%) brightness(104%);
+  border: 1.5px solid rgba(255,255,255,0.95) !important;
+  box-shadow: 0 22px 44px rgba(125,170,205,0.32), 0 6px 18px rgba(15,23,42,0.10),
+    inset 0 1px 0 rgba(255,255,255,0.95), inset 1px 0 0 rgba(186,230,253,0.45),
+    inset -1px 0 0 rgba(254,215,170,0.50) !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav::before{ border-radius: 28px; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav button{ color: #475569 !important; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav button.text-orange-600{
+  background: linear-gradient(135deg, #ff8c3b, #eb570f 55%, #c2410c) !important;
+  color: #fff !important; border-radius: 9999px !important;
+  box-shadow: 0 10px 22px rgba(235,87,15,0.45), inset 0 1px 0 rgba(255,255,255,0.90) !important;
+  text-shadow: 0 1px 2px rgba(124,45,18,0.45);
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #hlCartCount{
+  background: #dc2626 !important; color: #fff !important;
+  box-shadow: 0 4px 10px rgba(220,38,38,0.40) !important;
+}
+/* Floating cart bar harmonised with the amber crystal theme */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openCheckoutBtn{
+  background-image: linear-gradient(135deg, #ff8c3b, #eb570f 55%, #c2410c) !important;
+  border: 1.5px solid rgba(255,255,255,0.85) !important; border-radius: 22px !important;
+  color: #fff !important; position: relative; overflow: hidden;
+  box-shadow: 0 18px 36px rgba(235,87,15,0.40), inset 0 1px 0 rgba(255,255,255,0.90) !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openCheckoutBtn > div:last-child{
+  background: #ffffff !important; color: #eb570f !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #cartBadgeCount{
+  background: #dc2626 !important; color: #fff !important; border-radius: 9999px !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #cartBarItemsText{ color: #ffedd5 !important; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #voiceMenuSearchBtn{font-size:18px !important}
 </style>
 </head>
 <body class="bg-orange-50/40 text-slate-900 min-h-screen pb-36">
@@ -21872,6 +22071,6 @@ html[data-theme="dark"] #closeProductDetailBtn{border-color:rgba(249,115,22,.65)
   setTimeout(syncTipMsgChips, 900);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70e3397fd0d23e2',t:'MTc5ODQzNjEyNQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70e3397fd0d23e2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
