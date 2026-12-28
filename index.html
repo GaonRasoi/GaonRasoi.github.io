@@ -631,6 +631,37 @@ html[data-theme="dark"] .hl-product::before{content:"";position:absolute;inset:0
 html[data-theme="dark"] .hl-product-media{border-color:rgba(56,189,248,.55)!important;box-shadow:0 0 18px rgba(56,189,248,.18)!important}
 html[data-theme="dark"] .hl-product-buy button[class*="bg-orange-50"]{background:linear-gradient(180deg,rgba(22,32,52,.95),rgba(8,13,24,.95)) padding-box,linear-gradient(135deg,rgba(251,146,60,.9),rgba(34,211,238,.55)) border-box!important;border:1.5px solid transparent!important;box-shadow:0 0 14px rgba(249,115,22,.18)!important}
 html[data-theme="dark"] .hl-icon-button{border-color:rgba(249,115,22,.55)!important;box-shadow:0 0 16px rgba(249,115,22,.25)!important}
+/* नियॉन ग्लो-4: काँच असर + चुना संदेश साफ़ */
+.tip-msg-chip[aria-pressed="true"]::before{content:"✓ ";font-weight:900}
+html[data-theme="dark"] .tip-msg-chip[aria-pressed="true"]{background:linear-gradient(135deg,#fb923c,#ea580c)!important;border-color:#fdba74!important;color:#fff!important;box-shadow:0 0 16px rgba(249,115,22,.55)!important}
+html[data-theme="dark"] #customerMenuSearch{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme="dark"] div:has(>div>#currentShopBadge){-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html[data-theme="dark"] #checkoutModal{background:rgba(3,6,12,.62)!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html[data-theme="dark"] #openCheckoutBtn{background:linear-gradient(135deg,rgba(20,44,70,.88),rgba(10,20,36,.92))!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+html[data-theme="dark"] #placeOrderBtn{box-shadow:0 10px 26px rgba(249,115,22,.35),0 0 20px rgba(249,115,22,.25)!important}
+html[data-theme="dark"] .hl-product{background:linear-gradient(165deg,rgba(28,42,66,.90),rgba(8,12,22,.94) 58%) padding-box,linear-gradient(140deg,rgba(251,146,60,1),rgba(249,115,22,.65) 32%,rgba(34,211,238,.75) 68%,rgba(14,116,233,.45)) border-box!important}
+html[data-theme="dark"] .hl-product::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,0) 42%)}
+html[data-theme="dark"] #bazaarCategoriesBigGrid>button{background:linear-gradient(160deg,rgba(28,42,66,.88),rgba(8,12,22,.93) 58%) padding-box,linear-gradient(140deg,rgba(251,146,60,.85),rgba(34,211,238,.5)) border-box!important}
+/* राउंड-5: गहरा ऑडिट — काँच पैनल + चुनी टिप-राशि + प्रोफ़ाइल गेस्ट-कार्ड + disabled बटन */
+html[data-theme="dark"] #customerGuestAuthCard{background:linear-gradient(90deg,#431407,#292524)!important;border-color:#7c2d12!important}
+html[data-theme="dark"] #customerAccountSummaryCard{background:#431407!important;border-color:#7c2d12!important}
+html[data-theme="dark"] [data-rider-tip-choice][aria-pressed="true"]{color:#ffffff!important;border-color:#fdba74!important;text-shadow:0 1px 3px rgba(124,45,18,.65);box-shadow:0 0 16px rgba(249,115,22,.5)!important}
+html[data-theme="dark"] #placeOrderBtn:disabled{background-color:#1e293b!important;background-image:none!important;color:#94a3b8!important;box-shadow:none!important}
+html[data-theme="dark"] #placeOrderBtn:disabled #placeOrderBtnText{color:#94a3b8!important}
+html[data-theme="dark"] #checkoutModal>div:first-child,html[data-theme="dark"] #productDetailModal>div:first-child,html[data-theme="dark"] #orderTrackModal>div:first-child,html[data-theme="dark"] #customerAuthModal>div:first-child,html[data-theme="dark"] #orderSuccessModal>div:first-child{background:linear-gradient(180deg,rgba(13,20,36,.93),rgba(5,8,15,.97))!important;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border:1px solid rgba(249,115,22,.28)!important;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 30px rgba(249,115,22,.10),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-theme="dark"] #checkoutBillBreakupModal>section{background:linear-gradient(180deg,rgba(13,20,36,.94),rgba(5,8,15,.97))!important;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border-top:1.5px solid rgba(249,115,22,.35)!important;box-shadow:0 -18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08)!important}
+html[data-theme="dark"] #checkoutModal>div:first-child>div:first-child{background:rgba(8,13,24,.72)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom-color:rgba(249,115,22,.25)!important}
+html[data-theme="dark"] #checkoutBillSummaryCard,html[data-theme="dark"] #checkoutTipSection,html[data-theme="dark"] #checkoutCustomerDetails{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02))!important;border:1px solid rgba(148,197,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 20px rgba(0,0,0,.25)!important}
+html[data-theme="dark"] #checkoutStickyFooter{background:rgba(6,10,18,.88)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top-color:rgba(249,115,22,.25)!important}
+html[data-theme="dark"] #pdMediaWrap{background-color:#0a101d!important}
+.tip-msg-chip.tip-on{background:linear-gradient(135deg,#0f2a43,#1e3a56);color:#fff;border-color:#0f2a43;box-shadow:0 4px 12px rgba(15,42,67,.3)}
+html[data-theme="dark"] .tip-msg-chip.tip-on,html[data-theme="dark"] .tip-msg-chip[aria-pressed="true"]{text-shadow:0 1px 3px rgba(124,45,18,.55)}
+html[data-theme="dark"] #marketplaceCountPill{background-color:#c2410c!important}
+html[data-theme="dark"] #bazaarSuperCatPills button[class*="bg-orange-600"]{text-shadow:0 1px 3px rgba(124,45,18,.55)}
+/* राउंड-5बी: काँच थोड़ा और पारदर्शी + disabled बटन दोनों थीम में साफ़ */
+#placeOrderBtn:disabled{background-image:none!important}
+html[data-theme="dark"] #checkoutModal>div:first-child,html[data-theme="dark"] #productDetailModal>div:first-child,html[data-theme="dark"] #orderTrackModal>div:first-child,html[data-theme="dark"] #customerAuthModal>div:first-child,html[data-theme="dark"] #orderSuccessModal>div:first-child{background:linear-gradient(180deg,rgba(13,20,36,.86),rgba(5,8,15,.92))!important}
+html[data-theme="dark"] #checkoutBillBreakupModal>section{background:linear-gradient(180deg,rgba(13,20,36,.88),rgba(5,8,15,.93))!important}
 </style>
 </head>
 <body class="bg-orange-50/40 text-slate-900 min-h-screen pb-36">
@@ -21807,8 +21838,20 @@ html[data-theme="dark"] .hl-icon-button{border-color:rgba(249,115,22,.55)!import
   }, true);
   applyAll();
   setTimeout(applyAll,800); setTimeout(applyAll,2200);
-  document.querySelectorAll("[data-tip-msg]").forEach(function(btn){
-    btn.addEventListener("click", function(){
+  function syncTipMsgChips(){
+    var cur="";
+    try{ if(typeof state!=="undefined" && state) cur=state.riderTipMessage||""; }catch(e){}
+    document.querySelectorAll("[data-tip-msg]").forEach(function(b){
+      var on = cur!=="" && b.getAttribute("data-tip-msg")===cur;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("tip-on", on);
+    });
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    var btn = t.closest("[data-tip-msg]");
+    if(btn){
       var msg=btn.getAttribute("data-tip-msg")||"";
       var sel=false;
       try{
@@ -21817,11 +21860,14 @@ html[data-theme="dark"] .hl-icon-button{border-color:rgba(249,115,22,.55)!import
           sel = state.riderTipMessage===msg && msg!=="";
         }
       }catch(e){}
-      document.querySelectorAll("[data-tip-msg]").forEach(function(b){ b.setAttribute("aria-pressed", (b===btn && sel) ? "true" : "false"); });
-    });
-  });
+      document.querySelectorAll("[data-tip-msg]").forEach(function(b){ var on=(b===btn && sel); b.setAttribute("aria-pressed", on ? "true" : "false"); b.classList.toggle("tip-on", on); });
+      return;
+    }
+    if(t.closest("#checkoutTipSection") || t.closest("#openCheckoutBtn")) setTimeout(syncTipMsgChips, 120);
+  }, true);
+  setTimeout(syncTipMsgChips, 900);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a7098e83ce1996ed',t:'MTc5ODM4NzQyMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a7098e83ce1996ed',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
