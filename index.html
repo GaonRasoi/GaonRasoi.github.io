@@ -23168,12 +23168,15 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
 })();
 </script>
 <script id="hlPtrScript">
-/* HaatLo - Pull-to-Refresh v2 (professional, YouTube/Material style):
+/* HaatLo - Pull-to-Refresh v3 (FULL SITE REFRESH):
    content finger ke saath follow karta hai, circular disc spinner ki arc
    pull distance ke saath badhti hai, threshold (72px effective) cross karke
-   release karne par FULL page refresh: bazaar+settings, ads, (profile tab par
-   profile) fresh fetch + full re-render. Page reload NAHI hota (jaise YouTube
-   app sirf content refresh karta hai) - cart/login/scroll safe rehte hain. */
+   release karne par indicator park hokar ghumta hai aur phir location.reload()
+   se POORI SITE refresh hoti hai (Chrome native pull-to-refresh jaisi full
+   reload). Reload ke baad current tab restore + done tick dikhta hai.
+   Chrome ka native PTR overscroll-behavior:none se band hai taaki double
+   animation na ho - reload hamara custom gesture hi trigger karta hai,
+   isliye installed app / iOS par bhi kaam karega jahan native PTR nahi hota. */
 (function(){
   "use strict";
   var TH=72, SLOP=8, PARK_Y=12, PARK_CONTENT=38, CIRC=2*Math.PI*15.5;
@@ -23262,25 +23265,13 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     if(arcEl) arcEl.setAttribute('stroke-dasharray',(CIRC*0.25)+' '+CIRC);
     setContent(PARK_CONTENT, true);
     try{ if(navigator.vibrate) navigator.vibrate(10); }catch(e){}
-    var tasks=[];
-    function push(fn){ try{ var r=fn(); if(r && r.then) tasks.push(r.catch(function(){})); }catch(e){} }
-    push(function(){ return (typeof loadStoreData==='function') ? loadStoreData(0,true) : null; });
-    push(function(){ return (typeof loadStoreAds==='function') ? loadStoreAds() : null; });
-    try{ if(typeof state!=='undefined' && state && state.activeBottomTab==='profile') push(function(){ return loadCustomerAccountProfile(); }); }catch(e){}
-    var started=Date.now(), finished=false;
-    function fin(){
-      if(finished) return; finished=true;
-      var wait=Math.max(0, 650-(Date.now()-started));
-      setTimeout(function(){
-        try{ if(typeof renderAll==='function') renderAll(); }catch(e){}
-        bar.classList.remove('hl-ptr-refreshing');
-        bar.classList.add('hl-ptr-done');
-        if(liveEl) liveEl.textContent=L('रिफ्रेश हो गया','Refreshed');
-        setTimeout(function(){ bar.classList.remove('hl-ptr-done'); hideBar(true); setContent(0,true); refreshing=false; },600);
-      }, wait);
-    }
-    if(tasks.length) Promise.all(tasks).then(fin).catch(fin); else setTimeout(fin,650);
-    setTimeout(fin,8000);
+    try{
+      sessionStorage.setItem('hlPtrDoneAt', String(Date.now()));
+      var tab='home'; try{ if(typeof state!=='undefined' && state && state.activeBottomTab) tab=state.activeBottomTab; }catch(e2){}
+      sessionStorage.setItem('hlPtrTab', tab);
+    }catch(e){}
+    if(liveEl) liveEl.textContent=L('रिफ्रेश हो रहा है…','Refreshing…');
+    setTimeout(function(){ try{ location.reload(); }catch(e){} }, 800);
   }
   function cancelPull(){ pulling=false; armed=false; pid=null; lastEff=0; hideBar(true); setContent(0,true); }
   document.addEventListener('touchstart', function(e){
@@ -23317,6 +23308,20 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
   }
   document.addEventListener('touchend', endTouch, {passive:true});
   document.addEventListener('touchcancel', function(){ if(pulling) cancelPull(); }, {passive:true});
+  (function restoreAfterReload(){
+    var at=null, tab=null;
+    try{ at=sessionStorage.getItem('hlPtrDoneAt'); tab=sessionStorage.getItem('hlPtrTab'); sessionStorage.removeItem('hlPtrDoneAt'); sessionStorage.removeItem('hlPtrTab'); }catch(e){}
+    if(!at) return;
+    if(Date.now()-Number(at)>15000) return;
+    setTimeout(function(){
+      if(tab && tab!=='home'){ try{ if(typeof switchCustomerBottomTab==='function') switchCustomerBottomTab(tab); }catch(e){} }
+      ensureBar();
+      bar.classList.add('hl-ptr-anim','hl-ptr-done');
+      bar.style.transform='translate(-50%,'+PARK_Y+'px)'; bar.style.opacity='1';
+      if(liveEl) liveEl.textContent=L('रिफ्रेश हो गया','Refreshed');
+      setTimeout(function(){ bar.classList.remove('hl-ptr-done'); hideBar(true); },1500);
+    },350);
+  })();
   window.HaatLoPTR={ refresh:function(){ if(!refreshing) startRefresh(); } };
 })();
 </script>
