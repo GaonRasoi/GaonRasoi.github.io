@@ -742,6 +742,28 @@ html[data-theme="dark"] body{background-image:none!important}
 html[data-theme="warm"] body{background-image:linear-gradient(180deg,#fff8ed,#fffbf4)!important}
 
   </style>
+
+  <style id="haatlo-glass-layout-correction">
+  /* Layout correction: compact product cards, prevent stretched empty space and nav overlap. */
+  #menuGrid{align-items:start!important;grid-auto-rows:max-content!important;row-gap:14px!important}
+  #menuGrid>.hl-product{height:auto!important;min-height:0!important;align-self:start!important;justify-self:stretch!important}
+  #menuGrid>.hl-product .hl-product-info{flex:0 0 auto!important;min-height:0!important;height:auto!important;justify-content:flex-start!important}
+  #menuGrid>.hl-product .hl-product-info>div{min-height:0!important}
+  #menuGrid>.hl-product .hl-product-buy{margin-top:10px!important;padding-top:9px!important}
+  #storefrontMain{padding-bottom:calc(118px + env(safe-area-inset-bottom))!important}
+  #customerBottomNav{z-index:50!important;bottom:max(7px,env(safe-area-inset-bottom))!important}
+  #floatingCartBar{z-index:49!important;bottom:calc(78px + env(safe-area-inset-bottom))!important}
+  @media(max-width:390px){
+    #menuGrid{column-gap:9px!important;row-gap:12px!important}
+    #menuGrid>.hl-product{padding:7px!important;border-radius:18px!important}
+    #menuGrid>.hl-product .hl-product-media{height:clamp(105px,33vw,132px)!important;min-height:105px!important}
+    #menuGrid>.hl-product .hl-product-info{padding:7px 2px 1px!important;gap:5px!important}
+    #menuGrid>.hl-product .hl-product-info h4{min-height:0!important;font-size:13px!important;line-height:1.3!important}
+    #menuGrid>.hl-product .hl-product-buy button{min-height:32px!important;padding:6px 8px!important;font-size:10px!important}
+  }
+  @media(min-width:640px){#storefrontMain{padding-bottom:130px!important}}
+  </style>
+
 </head>
 <body class="bg-orange-50/40 text-slate-900 min-h-screen pb-36">
 
