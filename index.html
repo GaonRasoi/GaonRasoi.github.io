@@ -945,18 +945,35 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble {
   will-change: transform, opacity;
   animation: hlBubbleFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite !important;
 }
+/* Sharp curved glass reflection arc (top-left) */
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble::before,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 12% !important;
+  left: 16% !important;
+  width: 42% !important;
+  height: 24% !important;
+  border-radius: 50% !important;
+  border-top: 2px solid rgba(255, 255, 255, 0.98) !important;
+  transform: rotate(-32deg) !important;
+  pointer-events: none !important;
+}
+
+/* Diamond 4-point star glint inside the crystal droplet */
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble::after,
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
-  content: "";
-  position: absolute;
-  top: 16%;
-  left: 20%;
-  width: 30%;
-  height: 22%;
-  border-radius: 50%;
-  transform: rotate(-28deg);
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow: 7px 9px 0 -2px rgba(255, 255, 255, 0.85);
+  content: "" !important;
+  position: absolute !important;
+  top: 18% !important;
+  left: 22% !important;
+  width: 28% !important;
+  height: 28% !important;
+  background: radial-gradient(circle, #ffffff 15%, rgba(255,255,255,0) 70%) !important;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%) !important;
+  transform: none !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
 }
 @keyframes hlBubbleFloat {
   0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
@@ -982,23 +999,28 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
   100% { transform: translate(calc(-50% + var(--sway, 0px)), -115px) scale(1.05); opacity: 0; }
 }
 
-/* Vivid diamond prism spheres — cyan/violet/gold chamak, safed cards par bhi saaf dikhte hain */
+/* ============================================================
+   PURE TRANSPARENT CRYSTAL GLASS & DIAMOND DROPLETS (60FPS)
+   ============================================================ */
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble,
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
-  position: absolute;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 28%,
-    rgba(255, 255, 255, 0.98) 0%,
-    rgba(186, 230, 253, 0.55) 30%,
-    rgba(56, 189, 248, 0.38) 62%,
-    rgba(168, 85, 247, 0.28) 85%,
-    rgba(249, 115, 22, 0.35) 100%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
+  position: absolute !important;
+  border-radius: 50% !important;
+  /* Crystal clear center so food photos & text show right through */
+  background: radial-gradient(circle at 32% 30%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.12) 22%,
+    rgba(255, 255, 255, 0.02) 68%,
+    rgba(186, 230, 253, 0.25) 88%,
+    rgba(255, 255, 255, 0.65) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.95) !important;
+  /* Razor-sharp glass rim + subtle rainbow diamond refraction */
   box-shadow:
-    inset -4px -4px 10px rgba(2, 132, 199, 0.45),
-    inset 3px 3px 7px rgba(255, 255, 255, 1),
-    inset 0 0 8px rgba(192, 132, 252, 0.35),
-    0 8px 20px rgba(14, 116, 144, 0.25) !important;
+    inset 0 2px 3px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px rgba(56, 189, 248, 0.45),
+    inset 2px 0 3px rgba(244, 114, 182, 0.30),
+    inset -2px 0 3px rgba(251, 146, 60, 0.35),
+    0 4px 10px rgba(15, 23, 42, 0.12) !important;
   will-change: transform, opacity;
 }
 </style>
@@ -22272,6 +22294,6 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', build); } else { build(); }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70eb11c5e4246ae',t:'MTc5ODQ0MTI2Ng=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70eb11c5e4246ae',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70ebaa76c9fff45',t:'MTc5ODQ0MTY1Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70ebaa76c9fff45',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
