@@ -22828,8 +22828,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
   "use strict";
   var MAXN=26;
   var layer=null, pool=[], idle=[], current='off', tickCount=0, previewTimer=null, scrollTimer=null, started=false;
-  var reduced=false;
-  try{ reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+  function isReduced(){ try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
   function rnd(a,b){ return a+Math.random()*(b-a); }
   function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
   function isDarkWarm(){ var t=document.documentElement.getAttribute('data-theme'); return t==='dark'||t==='warm'; }
@@ -22846,9 +22845,9 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
     moon:'<svg viewBox="0 0 24 24"><path d="M19.2 14.6 A8.6 8.6 0 1 1 9.4 4.8 A7.1 7.1 0 0 0 19.2 14.6Z" fill="COLOR"/></svg>',
     wheat:'<svg viewBox="0 0 16 36"><path d="M8 35 L8 13" stroke="#d97706" stroke-width="1.8"/><path d="M8 13 Q2.8 9 3.8 3.5 Q8 6.5 8 13Z" fill="#f59e0b"/><path d="M8 13 Q13.2 9 12.2 3.5 Q8 6.5 8 13Z" fill="#fbbf24"/><path d="M8 20 Q2.8 16 3.8 10.5 Q8 13.5 8 20Z" fill="#f59e0b"/><path d="M8 20 Q13.2 16 12.2 10.5 Q8 13.5 8 20Z" fill="#fbbf24"/><path d="M8 27 Q2.8 23 3.8 17.5 Q8 20.5 8 27Z" fill="#f59e0b"/><path d="M8 27 Q13.2 23 12.2 17.5 Q8 20.5 8 27Z" fill="#fbbf24"/></svg>',
     bell:'<svg viewBox="0 0 24 24"><path d="M12 3 a7 7 0 0 1 7 7 c0 3.6 1.4 5.4 1.4 5.4 H3.6 S5 13.6 5 10 a7 7 0 0 1 7-7Z" fill="COLOR"/><circle cx="12" cy="19.2" r="2.2" fill="#92400e"/></svg>',
-    snow:'<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"><path d="M12 2.5v19M4.5 7l15 10M19.5 7l-15 10"/></svg>',
+    snow:'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><path d="M12 2.5v19M4.5 7l15 10M19.5 7l-15 10" stroke="#6b93bd" stroke-width="3.6"/><path d="M12 2.5v19M4.5 7l15 10M19.5 7l-15 10" stroke="#ffffff" stroke-width="1.9"/></svg>',
     rakhi:'<svg viewBox="0 0 36 24"><path d="M2 12 Q9 5.5 14.5 10.8" stroke="#dc2626" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M34 12 Q27 18.5 21.5 13.2" stroke="#dc2626" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="18" cy="12" r="7" fill="#f59e0b"/><circle cx="18" cy="12" r="4.1" fill="#dc2626"/><circle cx="18" cy="12" r="1.8" fill="#fde68a"/></svg>',
-    petal:'<svg viewBox="0 0 24 26"><path d="M12 2 Q21 9 12 24 Q3 9 12 2Z" fill="COLOR"/></svg>',
+    petal:'<svg viewBox="0 0 24 26"><path d="M12 2 Q21 9 12 24 Q3 9 12 2Z" fill="COLOR" stroke="rgba(100,116,139,.38)" stroke-width="1"/></svg>',
     drop:'<svg viewBox="0 0 16 22"><path d="M8 1 Q14 9 13 14 Q12.2 20 8 20 Q3.8 20 3 14 Q2 9 8 1Z" fill="COLOR" opacity="0.88"/></svg>',
     ribbon:'<svg viewBox="0 0 10 16"><rect x="1" y="1" width="8" height="14" rx="2" fill="COLOR"/></svg>'
   };
@@ -22881,7 +22880,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
     ganesh:[
       {svg:'modak',anim:'fall',w:3,size:[18,28],dur:[7,11],colors:['#fef3c7']},
       {svg:'marigold',anim:'fall',w:4,size:[15,24],dur:[6.5,10],colors:['#f97316']},
-      {svg:'sparkle',anim:'twinkle',w:3,size:[8,14],dur:[2.2,3.6],colors:['#f59e0b','#facc15','#ffffff']}
+      {svg:'sparkle',anim:'twinkle',w:3,size:[8,14],dur:[2.2,3.6],colors:['#dc2626','#f59e0b','#facc15','#ffffff']}
     ],
     janmashtami:[
       {svg:'feather',anim:'fall',w:3,size:[20,32],dur:[8,12],colors:['#2563eb']},
@@ -22910,7 +22909,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       {svg:'sparkle',anim:'twinkle',w:2,size:[8,13],dur:[2.2,3.4],colors:['#fbbf24','#fbcfe8']}
     ],
     christmas:[
-      {svg:'snow',anim:'fall',w:5,size:[11,19],dur:[6,10],colors:['#ffffff']},
+      {svg:'snow',anim:'fall',w:8,size:[13,24],dur:[6,10],colors:['#ffffff']},
       {svg:'bell',anim:'twinkle',w:2,size:[14,22],dur:[2.4,3.8],colors:['#facc15','#f59e0b']},
       {svg:'sparkle',anim:'twinkle',w:2,size:[9,15],dur:[2.2,3.6],colors:['#fde68a','#ffffff']}
     ],
@@ -22962,7 +22961,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
     d.className='hl-fx-node fx-'+o.anim;
     d._fxAnim=ANIMNAME[o.anim]||'';
     d.style.animationDuration=o.dur+'s';
-    d.style.animationDelay='0s';
+    d.style.animationDelay=(o.delay!=null?o.delay:'0s');
     d.style.display='block';
     var cb=o.onend||null;
     d.onanimationend=function(ev){
@@ -22979,7 +22978,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
     if(anim==='twinkle'){ return {left:rnd(3,94).toFixed(1)+'%', top:rnd(5,82).toFixed(1)+'%'}; }
     return {left:rnd(5,90).toFixed(1)+'%', top:rnd(10,70).toFixed(1)+'%'};
   }
-  function spawnRecipeItem(r){
+  function spawnRecipeItem(r, delayOverride){
     var pos=areaPos(r.anim);
     var o={svg:r.svg, anim:r.anim, color:pick(r.colors), size:Math.round(rnd(r.size[0],r.size[1])),
       dur:+rnd(r.dur[0],r.dur[1]).toFixed(2), left:pos.left, top:pos.top||null, bottom:pos.bottom||null,
@@ -22990,6 +22989,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
     }
     if(r.anim==='float'){ o.props['--sway']=Math.round(rnd(6,18))+'px'; }
     if(r.anim==='twinkle'){ o.props['--bob']=Math.round(rnd(-14,-4))+'px'; }
+    if(delayOverride!=null) o.delay=delayOverride;
     return spawn(o);
   }
   function pickRecipe(list){
@@ -23018,7 +23018,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       left:left.toFixed(1)+'%', bottom:'-30px',
       props:{'--dx':Math.round(rnd(-14,14))+'px','--tilt':tilt.toFixed(1)+'deg'},
       onend:function(){
-        burstAt(endLeft, 15, ['#facc15','#ef4444','#22d3ee','#fb923c','#ffffff'], 7, 105);
+        burstAt(endLeft, 23, ['#facc15','#ef4444','#22d3ee','#fb923c','#ffffff'], 7, 105);
       }});
   }
   function spawnJet(){
@@ -23042,7 +23042,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
   }
   function tick(){
     if(!current || current==='off' || current==='bubbles') return;
-    if(document.hidden || isDarkWarm()) return;
+    if(document.hidden || isDarkWarm() || isReduced()) return;
     var list=RECIPES[current]; if(!list) return;
     tickCount++;
     if(Math.random()<0.82) spawnRecipeItem(pickRecipe(list));
@@ -23060,8 +23060,15 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
     current=t; started=true;
     if(layer) layer.classList.remove('hl-fx-front');
     clearAll();
-    if(t==='off' || t==='bubbles' || reduced) return;
+    if(t==='off' || t==='bubbles' || isReduced()){ current='off'; return; }
     ensureLayer();
+    var list0=RECIPES[t];
+    if(list0){
+      for(var wi=0;wi<10;wi++){
+        var rr=pickRecipe(list0);
+        spawnRecipeItem(rr, (-rnd(0,(rr.dur[1]||6)*0.65)).toFixed(2)+'s');
+      }
+    }
   }
   window.hlFxApply=hlFxSet;
   window.hlFxPreview=function(theme){
@@ -23093,6 +23100,6 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70fe17bdce4d3cf',t:'MTc5ODQ1MzczMw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70fe17bdce4d3cf',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
