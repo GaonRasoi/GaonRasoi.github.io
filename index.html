@@ -1152,6 +1152,9 @@ html[data-theme="warm"] #hlPtr{background:#fff7ed}
 #hlPtrCheck{width:24px;height:24px;display:none}
 #hlPtr.hl-ptr-done #hlPtrCheck{display:block}
 #hlPtr.hl-ptr-done #hlPtrSpin{display:none}
+#hlPtrBar{position:fixed;top:0;left:0;height:3px;width:0;z-index:71;background:linear-gradient(90deg,#f97316,#fbbf24);opacity:0;transition:width .35s ease,opacity .25s ease;pointer-events:none}
+#hlPtrLabel{position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:71;padding:5px 12px;border-radius:9999px;background:#0f172a;color:#fff;font-size:12px;font-weight:600;box-shadow:0 6px 18px -6px rgba(15,23,42,.5);opacity:0;pointer-events:none;transition:opacity .25s ease;white-space:nowrap}
+html[data-theme="dark"] #hlPtrLabel{background:#ea580c}
 .hl-ptr-content-anim{transition:transform .34s cubic-bezier(.22,.9,.28,1)!important}
 .hl-ptr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion: reduce){#hlPtr.hl-ptr-refreshing #hlPtrSpin{animation-duration:2.6s}}
@@ -23180,7 +23183,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
 (function(){
   "use strict";
   var TH=72, SLOP=8, PARK_Y=12, PARK_CONTENT=38, CIRC=2*Math.PI*15.5;
-  var bar=null, arcSvg=null, arcEl=null, liveEl=null;
+  var bar=null, arcSvg=null, arcEl=null, liveEl=null, progBar=null, labelEl=null;
   var pulling=false, refreshing=false, armed=false, pid=null;
   var startX=0, startY=0, lastEff=0, contentEl=null, contentTimer=null, reduced=false;
   try{ reduced=!!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
@@ -23196,6 +23199,8 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     if(arcSvg) arcSvg.style.transformOrigin='center center';
     if(arcEl) arcEl.setAttribute('stroke-dasharray','0 '+CIRC);
     if(!liveEl){ liveEl=document.createElement('div'); liveEl.id='hlPtrLive'; liveEl.className='hl-ptr-sr'; liveEl.setAttribute('aria-live','polite'); document.body.appendChild(liveEl); }
+    if(!progBar){ progBar=document.createElement('div'); progBar.id='hlPtrBar'; document.body.appendChild(progBar); }
+    if(!labelEl){ labelEl=document.createElement('div'); labelEl.id='hlPtrLabel'; document.body.appendChild(labelEl); }
     return bar;
   }
   function modalVisible(){
@@ -23254,10 +23259,14 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     if(anim) bar.classList.add('hl-ptr-anim');
     bar.style.transform='translate(-50%,-62px)';
     bar.style.opacity='0';
+    if(progBar){ progBar.style.width='0'; progBar.style.opacity='0'; }
+    if(labelEl){ labelEl.style.opacity='0'; }
   }
   function startRefresh(){
     refreshing=true; pulling=false; armed=false;
     ensureBar();
+    if(progBar){ progBar.style.opacity='1'; progBar.style.width='82%'; }
+    if(labelEl){ labelEl.textContent=L('रिफ्रेश हो रहा है…','Refreshing…'); labelEl.style.opacity='1'; }
     bar.classList.add('hl-ptr-anim','hl-ptr-refreshing');
     bar.classList.remove('hl-ptr-done');
     bar.style.transform='translate(-50%,'+PARK_Y+'px)'; bar.style.opacity='1';
@@ -23316,6 +23325,8 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     setTimeout(function(){
       if(tab && tab!=='home'){ try{ if(typeof switchCustomerBottomTab==='function') switchCustomerBottomTab(tab); }catch(e){} }
       ensureBar();
+      if(progBar){ progBar.style.width='100%'; }
+      if(labelEl){ labelEl.textContent=L('रिफ्रेश हो गया','Refreshed'); labelEl.style.opacity='1'; }
       bar.classList.add('hl-ptr-anim','hl-ptr-done');
       bar.style.transform='translate(-50%,'+PARK_Y+'px)'; bar.style.opacity='1';
       if(liveEl) liveEl.textContent=L('रिफ्रेश हो गया','Refreshed');
