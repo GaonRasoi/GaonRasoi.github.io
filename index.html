@@ -920,7 +920,11 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) div:has(> div > #currentS
 
 /* 3D Water Bubbles & Liquid Glass (sirf transform/opacity — 0% blur, 60fps) */
 html:not([data-theme="dark"]):not([data-theme="warm"]) #hlWaterBubbles{
-  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 35 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
   contain: layout paint style;
 }
 /* Scroll ke dauran bubbles pause — scroll bilkul makhan, chhodte hi wapas float */
@@ -939,7 +943,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble {
     inset 3px 3px 6px rgba(255, 255, 255, 0.95),
     0 6px 16px rgba(100, 145, 185, 0.14);
   will-change: transform, opacity;
-  animation: hlBubbleFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+  animation: hlBubbleFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite !important;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble::after {
   content: "";
@@ -967,7 +971,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
   box-shadow: inset -2px -2px 6px rgba(56, 189, 248, 0.25), inset 2px 2px 4px rgba(255, 255, 255, 0.95), 0 4px 10px rgba(100, 145, 185, 0.14);
   transform: translate(-50%, -50%);
   will-change: transform, opacity;
-  animation: hlDropRise var(--tdur, 1.8s) ease-out forwards;
+  animation: hlDropRise var(--tdur, 1.8s) ease-out forwards !important;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
   content: "";
@@ -982,9 +986,20 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
   15% { opacity: 0.95; }
   100% { transform: translate(calc(-50% + var(--sway, 0px)), -115px) scale(1.05); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce){
-  html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble,
-  html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch{ animation: none !important; opacity: 0 !important; }
+
+/* Zyada dikhne wale crystal droplets (cards ke upar tairte hue, header/modals ke neeche) */
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble,
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
+  background: radial-gradient(circle at 30% 28%,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(224, 242, 254, 0.55) 35%,
+    rgba(56, 189, 248, 0.28) 72%,
+    rgba(251, 146, 60, 0.28) 100%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset -3px -3px 8px rgba(14, 165, 233, 0.35),
+    inset 3px 3px 6px rgba(255, 255, 255, 1),
+    0 6px 16px rgba(14, 165, 233, 0.22) !important;
 }
 </style>
 </head>
@@ -22202,7 +22217,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
   function spawnBubble(){
     var b=document.createElement('span');
     b.className='hl-water-bubble';
-    var size=Math.round(rand(14,46));
+    var size=Math.round(rand(16,44));
     var dur=rand(9,18);
     b.style.left=rand(5,92).toFixed(1)+'%';
     b.style.width=size+'px';
@@ -22232,11 +22247,11 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
   }
   function build(){
     if(container || document.getElementById('hlWaterBubbles')) return;
-    if(!isLight() || reducedMotion()) return;
+    if(!isLight()) return;
     container=document.createElement('div');
     container.id='hlWaterBubbles';
     document.body.appendChild(container);
-    for(var i=0;i<16;i++){ spawnBubble(); }
+    for(var i=0;i<20;i++){ spawnBubble(); }
   }
   function destroy(){
     if(container){ container.remove(); container=null; }
@@ -22258,6 +22273,6 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
   if(document.readyState==='loading'){ document.addEventListener('DOMContentLoaded', build); } else { build(); }
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70e995f4ae22fe2',t:'MTc5ODQ0MDI5NA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70e995f4ae22fe2',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70ea5adee083b2e',t:'MTc5ODQ0MDc5OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70ea5adee083b2e',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
