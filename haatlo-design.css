@@ -324,3 +324,72 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #openMarketplaceBtn,
 html:not([data-theme="dark"]):not([data-theme="warm"]) div:has(> div > #currentShopBadge){
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
+
+/* 3D Water Bubbles & Liquid Glass (sirf transform/opacity — 0% blur, 60fps) */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #hlWaterBubbles{
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  contain: layout paint style;
+}
+/* Scroll ke dauran bubbles pause — scroll bilkul makhan, chhodte hi wapas float */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #hlWaterBubbles.hl-scrolling .hl-water-bubble{ animation-play-state: paused; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontMain{ position: relative; z-index: 1; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader{ z-index: 40; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav{ z-index: 40; }
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble {
+  position: absolute;
+  bottom: -60px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 28%, rgba(186, 230, 253, 0.22) 65%, rgba(254, 215, 170, 0.28) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset -3px -3px 8px rgba(56, 189, 248, 0.25),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.95),
+    0 6px 16px rgba(100, 145, 185, 0.14);
+  will-change: transform, opacity;
+  animation: hlBubbleFloat var(--dur, 12s) ease-in-out var(--delay, 0s) infinite;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble::after {
+  content: "";
+  position: absolute;
+  top: 18%;
+  left: 22%;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+}
+@keyframes hlBubbleFloat {
+  0% { transform: translate3d(0, 0, 0) scale(0.75); opacity: 0; }
+  12% { opacity: 0.9; }
+  50% { transform: translate3d(var(--sway, 18px), -52vh, 0) scale(1); }
+  88% { opacity: 0.85; }
+  100% { transform: translate3d(calc(var(--sway, 18px) * -0.7), -110vh, 0) scale(1.08); opacity: 0; }
+}
+/* Touch point par banne wali chhoti crystal droplets (upar uthke gayab) */
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 28%, rgba(186, 230, 253, 0.22) 65%, rgba(254, 215, 170, 0.28) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow: inset -2px -2px 6px rgba(56, 189, 248, 0.25), inset 2px 2px 4px rgba(255, 255, 255, 0.95), 0 4px 10px rgba(100, 145, 185, 0.14);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+  animation: hlDropRise var(--tdur, 1.8s) ease-out forwards;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch::after {
+  content: "";
+  position: absolute;
+  top: 18%; left: 22%;
+  width: 26%; height: 26%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+}
+@keyframes hlDropRise {
+  0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translate(calc(-50% + var(--sway, 0px)), -115px) scale(1.05); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce){
+  html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-bubble,
+  html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-water-touch{ animation: none !important; opacity: 0 !important; }
+}
