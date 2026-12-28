@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#ea580c" />
+  <meta name="theme-color" content="#eef5fc" />
   <meta name="author" content="Pawan Verma" />
   <meta name="copyright" content="© 2026 HaatLo (हाटलो) — Developed by Pawan Verma" />
   <meta name="description" content="हाटलो (HaatLo) — आपके शहर की हर दुकान एक ही जगह! किराना, गरमा-गरम खाना, मिठाई, कपड़े, फुटवियर, मोबाइल एक्सेसरीज़ व दवाइयों की तेज़ होम डिलीवरी (COD / UPI)।" />
@@ -677,15 +677,24 @@ html[data-theme="dark"] #closeProductDetailBtn{border-color:rgba(249,115,22,.65)
 /* Luminous backdrop + fixed glowing ambient orbs (true refraction) */
 html:not([data-theme="dark"]):not([data-theme="warm"]) body{
   position: relative !important;
-  background: linear-gradient(160deg, #eaf1f8 0%, #e1ecf7 48%, #f5ece3 100%) !important;
   overflow-x: hidden !important;
+  background-color: #e9f1f8 !important;
+  /* SVG crystal prism & light-waves: background image ek baar rasterize hota hai,
+     scroll par sirf composite hota hai — 0% GPU blur, zero lag.
+     Poori lambi page par cover stretch hone se behtar pehli screen (100vh) par rakha,
+     neeche scroll par fixed orbs rang dete rehte hain. */
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27600%27%20height%3D%27900%27%20viewBox%3D%270%200%20600%20900%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cdefs%3E%3CradialGradient%20id%3D%27p%27%20cx%3D%2782%25%27%20cy%3D%276%25%27%20r%3D%2760%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23fb923c%27%20stop-opacity%3D%27.5%27%2F%3E%3Cstop%20offset%3D%2760%25%27%20stop-color%3D%27%23fdba74%27%20stop-opacity%3D%27.12%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23fdba74%27%20stop-opacity%3D%270%27%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%27s%27%20cx%3D%274%25%27%20cy%3D%2796%25%27%20r%3D%2765%25%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%2338bdf8%27%20stop-opacity%3D%27.45%27%2F%3E%3Cstop%20offset%3D%2755%25%27%20stop-color%3D%27%23a78bfa%27%20stop-opacity%3D%27.18%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23a78bfa%27%20stop-opacity%3D%270%27%2F%3E%3C%2FradialGradient%3E%3ClinearGradient%20id%3D%27w%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%27.55%27%2F%3E%3Cstop%20offset%3D%2745%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%27.08%27%2F%3E%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27600%27%20height%3D%27900%27%20fill%3D%27url%28%23p%29%27%2F%3E%3Crect%20width%3D%27600%27%20height%3D%27900%27%20fill%3D%27url%28%23s%29%27%2F%3E%3Cpolygon%20points%3D%27600%2C0%20600%2C300%20330%2C0%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.14%27%2F%3E%3Cpolygon%20points%3D%27600%2C300%20600%2C520%20380%2C180%27%20fill%3D%27%23bae6fd%27%20opacity%3D%27.16%27%2F%3E%3Cpolygon%20points%3D%270%2C900%200%2C560%20260%2C900%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.12%27%2F%3E%3Cpolygon%20points%3D%270%2C560%20210%2C700%200%2C900%27%20fill%3D%27%23ddd6fe%27%20opacity%3D%27.14%27%2F%3E%3Cpolygon%20points%3D%27120%2C0%20330%2C0%20120%2C260%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.10%27%2F%3E%3Cpolygon%20points%3D%270%2C300%20180%2C430%200%2C560%27%20fill%3D%27%23ffffff%27%20opacity%3D%27.08%27%2F%3E%3Crect%20width%3D%27600%27%20height%3D%27900%27%20fill%3D%27url%28%23w%29%27%2F%3E%3Cpath%20d%3D%27M-20%2C210%20L620%2C60%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%27.45%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M-20%2C250%20L620%2C105%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%27.22%27%20stroke-width%3D%271.2%27%2F%3E%3Cpath%20d%3D%27M-20%2C700%20L620%2C540%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%27.18%27%20stroke-width%3D%271.5%27%2F%3E%3C%2Fsvg%3E"), linear-gradient(160deg, #eaf1f8 0%, #e1ecf7 48%, #f5ece3 100%) !important;
+  background-size: 100% 100vh, auto !important;
+  background-position: top center, top left !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-attachment: scroll, scroll !important;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) body::before,
 html:not([data-theme="dark"]):not([data-theme="warm"]) body::after{
   content: "" !important;
   position: fixed !important;
   border-radius: 50% !important;
-  filter: blur(52px) !important;
+  filter: none !important;
   z-index: -1 !important;
   pointer-events: none !important;
 }
@@ -707,7 +716,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #refreshMenuBtn,
 html:not([data-theme="dark"]):not([data-theme="warm"]) #adBannerSection,
 html:not([data-theme="dark"]):not([data-theme="warm"]) div:has(>div > #currentShopBadge),
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-icon-button{
-  background: linear-gradient(145deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.20) 55%, rgba(255,255,255,0.42) 100%) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,0.70) 0%, rgba(255,255,255,0.30) 55%, rgba(255,255,255,0.52) 100%) !important;
   border: 1.5px solid rgba(255,255,255,0.98) !important;
   box-shadow:
     0 14px 30px -6px rgba(15, 23, 42, 0.12),
@@ -719,8 +728,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-icon-button{
 /* Asli blur sirf in akeli badi surfaces par — hang nahi hota */
 html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader{
   margin: 10px 10px 0 !important; top: 10px !important; border-radius: 24px !important;
-  -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(104%);
-  backdrop-filter: blur(20px) saturate(200%) brightness(104%);
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader::after{
   content: ""; position: absolute; inset: 7px; border: 1.5px solid rgba(255,255,255,0.85);
@@ -728,38 +736,32 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader::after{
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) #storefrontHeader > div{ position: relative; z-index: 2; }
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-icon-button{
-  -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%);
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   border-radius: 9999px !important; color: #334155 !important;
 }
 /* Product cards — deep 3D translucent crystal (orbs ka rang andar se dikhega) */
 html:not([data-theme="dark"]):not([data-theme="warm"]) #menuGrid > .hl-product{
   position: relative !important;
   border-radius: 24px !important;
-  background: linear-gradient(145deg, rgba(255,255,255,0.60) 0%, rgba(255,255,255,0.18) 55%, rgba(255,255,255,0.42) 100%) !important;
-  /* backdrop-filter yahan JANBOOJHKAR nahi hai — yehi scroll hang ki jad thi.
-     Peeche wale orbs translucent fill ke through bina blur ke dikhte hain. */
-  border: 1.5px solid rgba(255,255,255,0.98) !important;
+  background: linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(248,252,255,0.45) 50%, rgba(255,255,255,0.75) 100%) !important;
+  /* backdrop-filter yahan bilkul nahi — scroll hang ki jad yahi thi.
+     Bevels + gloss se hi crystal depth milti hai, GPU free rehta hai. */
+  border: 1.5px solid #ffffff !important;
   box-shadow:
-    0 18px 36px -8px rgba(15, 23, 42, 0.15),
-    0 4px 12px rgba(56, 189, 248, 0.14),
-    inset 0 2.5px 3px rgba(255,255,255,1),
-    inset 0 -2.5px 6px rgba(100,116,139,0.22),
-    inset 1.5px 0 3px rgba(186,230,253,0.55),
-    inset -1.5px 0 3px rgba(254,215,170,0.55) !important;
+    0 12px 24px -6px rgba(100,145,185,0.22),
+    inset 0 2px 2px #ffffff,
+    inset 1.5px 0 0 rgba(186,230,253,0.7),
+    inset -1.5px 0 0 rgba(254,215,170,0.7) !important;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) #menuGrid > .hl-product::after{
-  content: ""; position: absolute; inset: 8px; border: 1.5px solid rgba(255,255,255,0.85);
+  content: ""; position: absolute; inset: 6px; border: 1px solid rgba(255,255,255,0.85);
   border-radius: 17px; pointer-events: none; z-index: 1;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media{
   border-radius: 16px !important;
-  border: 1.5px solid rgba(255,255,255,0.95) !important;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10), inset 0 1px 0 #fff !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 4px 12px rgba(15,23,42,0.06), inset 0 1px 0 #ffffff !important;
   position: relative; z-index: 2;
-}
-html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media::after{
-  content: ""; position: absolute; inset: 5px; border: 1.5px solid rgba(255,255,255,0.75);
-  border-radius: 11px; pointer-events: none; z-index: 1;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-info{ position: relative; z-index: 2; }
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media > span.absolute{ z-index: 3; }
@@ -788,9 +790,8 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #openCheckoutBtn > *{ pos
 html:not([data-theme="dark"]):not([data-theme="warm"]) #adBannerTrack{ position: relative; z-index: 1; }
 /* Crystal search bar (akela element — halki blur theek hai) */
 html:not([data-theme="dark"]):not([data-theme="warm"]) #customerMenuSearch{
-  background: linear-gradient(145deg, rgba(255,255,255,0.65), rgba(255,255,255,0.24)) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(200%) brightness(104%);
-  backdrop-filter: blur(20px) saturate(200%) brightness(104%);
+  background: linear-gradient(145deg, rgba(255,255,255,0.74), rgba(255,255,255,0.38)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
   border: 1.5px solid rgba(255,255,255,0.98) !important;
   border-radius: 9999px !important;
   box-shadow: 0 12px 26px -6px rgba(15, 23, 42, 0.12), inset 0 2px 3px #fff !important;
@@ -827,7 +828,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #bazaarSuperCatPills > bu
 html:not([data-theme="dark"]):not([data-theme="warm"]) #openMarketplaceBtn{ border-radius: 9999px !important; position: relative; overflow: hidden; }
 html:not([data-theme="dark"]):not([data-theme="warm"]) #marketplaceCountPill{ background-color: #9a3412 !important; color: #fff !important; }
 html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav button.text-orange-600{
-  border-radius: 9999px !important;
+  padding: 4px 6px !important; border-radius: 18px !important;
 }
 html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav button.text-orange-600 span{ color: #fff !important; }
 html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav button.text-orange-600 svg{ color: #fff !important; }
@@ -857,8 +858,8 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) #customerBottomNav{
   bottom: calc(10px + env(safe-area-inset-bottom, 0px)) !important; width: auto !important;
   border-radius: 28px !important;
   background: linear-gradient(145deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.22) 55%, rgba(255,255,255,0.42) 100%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(210%) brightness(104%);
-  backdrop-filter: blur(22px) saturate(210%) brightness(104%);
+  -webkit-backdrop-filter: blur(10px) saturate(170%) brightness(104%);
+  backdrop-filter: blur(10px) saturate(170%) brightness(104%);
   border: 1.5px solid rgba(255,255,255,0.98) !important;
   box-shadow:
     0 20px 40px -6px rgba(15, 23, 42, 0.20),
@@ -909,6 +910,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-buy div[class
 html:not([data-theme="dark"]):not([data-theme="warm"]) .hl-product-media,
 html:not([data-theme="dark"]):not([data-theme="warm"]) #voiceMenuSearchBtn,
 html:not([data-theme="dark"]):not([data-theme="warm"]) #shopLogoBtn,
+html:not([data-theme="dark"]):not([data-theme="warm"]) #openMarketplaceBtn,
 html:not([data-theme="dark"]):not([data-theme="warm"]) div:has(> div > #currentShopBadge){
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
@@ -22118,6 +22120,6 @@ html:not([data-theme="dark"]):not([data-theme="warm"]) div:has(> div > #currentS
   setTimeout(syncTipMsgChips, 900);
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70e77c0fcd3b2a6',t:'MTc5ODQzODkxNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70e77c0fcd3b2a6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a70e832f2f614019',t:'MTc5ODQzOTM4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a70e832f2f614019',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
