@@ -5482,6 +5482,18 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       try {
         localStorage.setItem("gr_brand_cfg_v1", JSON.stringify(state.brand));
       } catch {}
+      try {
+        var bf = brandObj || {};
+        if (('festivalTheme' in bf) || ('festivalBannerText' in bf) || ('festivalStartAt' in bf) || ('festivalEndAt' in bf) || ('festivalCouponCode' in bf)) {
+          state.settings = { ...(state.settings || {}) };
+          if (typeof bf.festivalTheme === 'string' && bf.festivalTheme) state.settings.festivalTheme = bf.festivalTheme;
+          if (typeof bf.festivalBannerText === 'string') state.settings.festivalBannerText = bf.festivalBannerText;
+          if (typeof bf.festivalCouponCode === 'string') state.settings.festivalCouponCode = bf.festivalCouponCode;
+          if ('festivalStartAt' in bf) state.settings.festivalStartAt = bf.festivalStartAt || null;
+          if ('festivalEndAt' in bf) state.settings.festivalEndAt = bf.festivalEndAt || null;
+          if (typeof window !== 'undefined' && window.applyFestivalEngine) window.applyFestivalEngine();
+        }
+      } catch {}
       document.title = `${state.brand.brandNameHi} | ${state.brand.brandNameEn} - Local Bazaar Delivery`;
     }
 
