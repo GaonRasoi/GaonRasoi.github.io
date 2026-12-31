@@ -1166,7 +1166,7 @@ html[data-theme="dark"] #hlPtrLabel{background:#ea580c}
 .fx-float{animation-name:hlFxFloat;animation-timing-function:ease-in-out;animation-fill-mode:forwards}
 .fx-twinkle{animation-name:hlFxTwinkle;animation-timing-function:ease-in-out;animation-fill-mode:forwards}
 .fx-kite{animation-name:hlFxKite;animation-timing-function:linear;animation-fill-mode:forwards}
-.fx-jet{animation-name:hlFxJet;animation-timing-function:ease-out;animation-fill-mode:forwards}
+.fx-jet{animation-name:hlFxJet;animation-timing-function:cubic-bezier(.17,.67,.35,1);animation-fill-mode:forwards}
 .fx-rocket{animation-name:hlFxRocket;animation-timing-function:cubic-bezier(.2,.7,.4,1);animation-fill-mode:forwards}
 .fx-burst{animation-name:hlFxBurst;animation-timing-function:ease-out;animation-fill-mode:forwards}
 .fx-splash{animation-name:hlFxSplash;animation-timing-function:ease-out;animation-fill-mode:forwards}
@@ -22912,7 +22912,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
 /* HaatLo — All-India Festival FX Layer (≤26 nodes • transform/opacity only • scroll-paused • Dark/Warm off) */
 (function(){
   "use strict";
-  var MAXN=26;
+  var MAXN=36;
   var layer=null, pool=[], idle=[], current='off', tickCount=0, previewTimer=null, scrollTimer=null, started=false;
   function isReduced(){ try{ return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return false; } }
   function rnd(a,b){ return a+Math.random()*(b-a); }
@@ -23111,11 +23111,13 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
   function spawnJet(){
     var fromLeft=Math.random()<0.5;
     var colors=['#ec4899','#06b6d4','#eab308','#84cc16','#8b5cf6'];
-    for(var i=0;i<6;i++){
+    var vw=window.innerWidth||360;
+    for(var i=0;i<9;i++){
       spawn({svg:'drop', anim:'jet', color:pick(colors),
-        size:Math.round(rnd(14,24)), dur:+rnd(1.2,1.7).toFixed(2),
-        left:fromLeft? rnd(0,3).toFixed(1)+'%':rnd(94,98).toFixed(1)+'%', bottom:'-16px',
-        props:{'--dx':Math.round((fromLeft?1:-1)*rnd(130,240))+'px','--dy':Math.round(-rnd(240,380))+'px'}});
+        size:Math.round(rnd(10,19)), dur:+rnd(0.9,1.35).toFixed(2),
+        left:fromLeft? rnd(0,2.5).toFixed(1)+'%':rnd(95,99).toFixed(1)+'%', bottom:'-14px',
+        delay:rnd(0,0.14).toFixed(2)+'s',
+        props:{'--dx':Math.round((fromLeft?1:-1)*vw*rnd(0.36,0.6))+'px','--dy':Math.round(-rnd(300,520))+'px'}});
     }
   }
   function splashAt(x,y){
@@ -23139,7 +23141,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     tickCount++;
     if(Math.random()<0.82) spawnRecipeItem(pickRecipe(list));
     if(current==='diwali' && tickCount%6===0) spawnRocket(pick(['#fbbf24','#facc15','#fb923c']));
-    if(current==='holi' && tickCount%4===0) spawnJet();
+    if(current==='holi' && tickCount%2===0) spawnJet();
     if(current==='holi' && tickCount%18===0) burstAt(Math.random()<0.5?rnd(8,28):rnd(72,92), rnd(16,30), ['#ec4899','#06b6d4','#eab308','#84cc16','#8b5cf6'], 6, 115);
     if(current==='christmas' && tickCount%15===0) burstAt(rnd(12,88), rnd(10,26), ['#facc15','#ffffff','#fbbf24'], 7, 100);
     if(current==='tiranga' && tickCount%17===0) burstAt(rnd(12,88), rnd(10,26), ['#fb923c','#ffffff','#22c55e'], 7, 100);
@@ -23370,5 +23372,5 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a727d6530ac9491b',t:'MTc5ODcwNDkzNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a727d6530ac9491b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
