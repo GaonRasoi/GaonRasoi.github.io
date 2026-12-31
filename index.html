@@ -2701,7 +2701,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
                 </button>
 <button type="button" data-festival-preset="tiranga" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
                   <span class="block text-xs font-extrabold text-slate-800">🇮🇳 गणतंत्र / स्वतंत्रता / गांधी जयंती</span>
-                  <span class="block text-[10px] leading-tight text-slate-500">Tricolor Petals • Fireworks</span>
+                  <span class="block text-[10px] leading-tight text-slate-500">Tricolor Glass Bubbles • Tap to Splash</span>
                 </button>
 <button type="button" data-festival-preset="cricket" aria-pressed="false" class="festival-preset-btn text-left rounded-xl border border-slate-300 bg-white px-3 py-2 hover:border-orange-400 transition">
                   <span class="block text-xs font-extrabold text-slate-800">🏏 टीम इंडिया / मैच डे / महासेल</span>
@@ -2727,7 +2727,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
                   <option value="gurupurab">🪯 गुरु पर्व / बैसाखी — Wheat Stalks • Saffron Sparkles</option>
                   <option value="gangaur">🌸 तीज / गणगौर / करवा चौथ — Leheriya Petals • Moon Glints</option>
                   <option value="christmas">🎄 क्रिसमस / नया साल — Snowfall • Bells • Gold Fireworks</option>
-                  <option value="tiranga">🇮🇳 गणतंत्र / स्वतंत्रता / गांधी जयंती — Tricolor Petals • Fireworks</option>
+                  <option value="tiranga">🇮🇳 गणतंत्र / स्वतंत्रता / गांधी जयंती — Tricolor Glass Bubbles • Tap to Splash</option>
                   <option value="cricket">🏏 टीम इंडिया / मैच डे / महासेल — Blue-Gold Confetti • Fireworks</option>
                 </select>
               </div>
@@ -8357,7 +8357,13 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
         if (silent && hadCachedMenu) {
           return;
         }
-        if (retryAttempt < 1) {
+        // Render free tier cold-starts: a sleeping server needs up to ~50s to wake.
+        // Keep showing the blue "server waking" banner and auto-retrying until 55s
+        // have elapsed since the first attempt; only then show the red error, which
+        // by then means the server is truly unreachable.
+        if (retryAttempt === 0) state._storeLoadStartedAt = Date.now();
+        const coldLoadElapsedMs = Date.now() - (state._storeLoadStartedAt || Date.now());
+        if (coldLoadElapsedMs < 55000) {
           banner.className = "rounded-2xl p-3 text-xs sm:text-sm font-semibold border bg-blue-50 border-blue-200 text-blue-800";
           banner.textContent = t("serverWaking");
           banner.classList.remove("hidden");
@@ -22671,7 +22677,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     var drops=container.querySelectorAll('.hl-water-touch');
     if(drops.length>30){ for(var j=0;j<drops.length-30;j++){ drops[j].remove(); } }
   }
-  function festIsBubbles(){ return document.documentElement.getAttribute('data-festival')==='bubbles'; }
+  function festIsBubbles(){ var f=document.documentElement.getAttribute('data-festival'); return f==='bubbles' || f==='tiranga'; }
   function build(){
     if(container || document.getElementById('hlWaterBubbles')) return;
     if(!isLight() || !festIsBubbles()) return;
@@ -23147,7 +23153,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     current=t; started=true;
     if(layer) layer.classList.remove('hl-fx-front');
     clearAll();
-    if(t==='off' || t==='bubbles'){ current='off'; return; }
+    if(t==='off' || t==='bubbles' || t==='tiranga'){ current='off'; return; }
     ensureLayer();
     var list0=RECIPES[t];
     if(list0 && isReduced()){
@@ -23363,6 +23369,6 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a726834f08645513',t:'MTc5ODY5MTA0OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a726834f08645513',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
