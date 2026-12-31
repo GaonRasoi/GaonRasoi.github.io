@@ -6453,6 +6453,11 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
       if (banner && (summary.totalItems === 0 || summary.isBelowMinOrder)) {
         banner.classList.add("hidden");
       } else if (banner) {
+        if (info.active && !hasValidCheckoutGps() && summary.totalItems > 0 && !summary.isBelowMinOrder) {
+          banner.textContent = state.lang === 'en' ? "📍 Distance-based delivery charges will appear after you pick your location." : "📍 दूरी आधारित डिलीवरी शुल्क लोकेशन चुनने के बाद दिखेगा।";
+          banner.classList.remove("hidden");
+          return info;
+        }
         if (info.active) {
           const ranges = info.slabs.map(s => `${Number(s.minKm)}–${Number(s.maxKm)} km: डिलीवरी ₹${Number(s.customerDeliveryFee)}, प्लेटफ़ॉर्म ₹${Number(s.platformFee)}`).join(" · ");
           const q = info.quote;
@@ -6726,6 +6731,10 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
         const gstAmount = recomputeBillGst(amounts, feeBreakdown, netItems, gstEnabled);
         total = Math.round((Math.max(0, Number(total || 0) - priorDelivery - priorGst + gstAmount) + Number.EPSILON) * 100) / 100;
       }
+      const _shopBillingMode = cartShopMeta?.billingMode;
+      const _isDistanceSlabShop = _shopBillingMode === 'DISTANCE' || _shopBillingMode === 'GLOBAL' ? _shopBillingMode === 'DISTANCE' : getDistanceDeliveryDisplay(cartShopMeta, state.gps, subtotal).active;
+      const distanceAwaitingGps = totalItems > 0 && !isBelowMinOrder && !billingError && _isDistanceSlabShop && !hasValidCheckoutGps();
+      const displayTotalAmount = distanceAwaitingGps ? Math.max(0, Math.round((Number(subtotal || 0) - Number(discountAmount || 0)) * 100) / 100) : Math.round((Number(total || 0) + Math.max(0, Math.min(500, Math.floor(Number(state.riderTip || 0))))) * 100) / 100;
       const mrpSavings = Math.max(0, mrpSubtotal - subtotal);
       const deliverySavings = 0;
       const platformSavings = 0;
@@ -6763,6 +6772,8 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
         effectiveMinOrder,
         isBelowMinOrder,
         effectiveIsOpen,
+        distanceAwaitingGps,
+        displayTotalAmount,
         candidateCoupons,
       };
     }
@@ -10349,7 +10360,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
       const bar = document.getElementById("floatingCartBar");
       const headerBadge = document.getElementById("headerCartBadge");
       const summary = getCartSummary();
-      const { totalItems, subtotal, total, billingError, distanceKm, isBelowMinOrder } = summary;
+      const { totalItems, subtotal, total, billingError, distanceKm, isBelowMinOrder, distanceAwaitingGps } = summary;
       const distanceDisplay = renderDistanceDeliveryInfo(summary);
       if (headerBadge) {
         headerBadge.textContent = totalItems;
@@ -10362,11 +10373,11 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
       }
       document.getElementById("cartBadgeCount").textContent = totalItems;
       document.getElementById("cartBarItemsText").textContent = `${totalItems} ${t("itemsSelected")}`;
-      document.getElementById("cartBarTotalText").textContent = isBelowMinOrder
+      document.getElementById("cartBarTotalText").textContent = distanceAwaitingGps
         ? `₹${subtotal}`
-        : distanceDisplay.active && !hasValidCheckoutGps()
-          ? `₹${subtotal} + दूरी शुल्क · लोकेशन चुनें`
-          : billingError ? `₹${subtotal} · ${billingError}` : `₹${total}${distanceKm != null ? ` · ${Number(distanceKm).toFixed(1)} km` : ""}`;
+        : isBelowMinOrder
+        ? `₹${subtotal}`
+        : billingError ? `₹${subtotal} · ${billingError}` : `₹${total}${distanceKm != null ? ` · ${Number(distanceKm).toFixed(1)} km` : ""}`;
       document.getElementById("cartBarActionText").textContent = t("viewCart");
       bar.classList.remove("hidden");
     }
@@ -11402,6 +11413,8 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
         effectiveMinOrder,
         isBelowMinOrder,
         effectiveIsOpen,
+        distanceAwaitingGps,
+        displayTotalAmount,
       } = summary;
       const list = document.getElementById("checkoutItemsList");
       const emptyBox = document.getElementById("checkoutEmptyCartBox");
@@ -11428,6 +11441,15 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
       if (deliverySummaryLabel) deliverySummaryLabel.textContent = Number.isFinite(Number(distanceKm)) && Number(distanceKm) > 0 ? `डिलीवरी शुल्क (${Number(distanceKm).toFixed(1)} km)` : "डिलीवरी शुल्क";
       if (distancePreviewVal) distancePreviewVal.textContent = `₹${Number(deliveryCharge || 0).toFixed(Number(deliveryCharge || 0) % 1 ? 2 : 0)}`;
       updateRiderTipUI();
+      {
+        const tipSec = document.getElementById("checkoutTipSection");
+        if (tipSec) {
+          if (distanceAwaitingGps) tipSec.classList.add("hidden");
+          else tipSec.classList.remove("hidden");
+          const tipRow = document.getElementById("billRiderTipRow");
+          if (tipRow) tipRow.classList.toggle("hidden", distanceAwaitingGps || riderTip <= 0);
+        }
+      }
       const areaSelect = document.getElementById("checkoutVillageSelect");
       if (areaSelect) {
         const villages = state.bazaarData?.villages?.length ? state.bazaarData.villages : state.marketplace?.villages || [];
@@ -11553,7 +11575,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
         });
         const rowOrder = {deliveryPartner:0, packaging:1, handling:2, platform:3, gst:4, fuelSurcharge:5, surgeAmount:6};
         const deliveryKeys = new Set(["deliveryPartner","fuelSurcharge","surgeAmount"]);
-        const displayRows = [...visibleRows.entries()].filter(([key,v])=>v.amount>0 && !(isBelowMinOrder && deliveryKeys.has(key))).sort((a,b)=>(rowOrder[a[0]] ?? 7)-(rowOrder[b[0]] ?? 7));
+        const displayRows = distanceAwaitingGps ? [] : [...visibleRows.entries()].filter(([key,v])=>v.amount>0 && !(isBelowMinOrder && deliveryKeys.has(key))).sort((a,b)=>(rowOrder[a[0]] ?? 7)-(rowOrder[b[0]] ?? 7));
         feeRows.innerHTML = displayRows.map(([,v])=>
           `<div class="flex justify-between items-center text-slate-700"><span>${escapeHtml(v.label)}</span><span class="font-bold">₹${Number(v.amount).toFixed(Number(v.amount)%1 ? 2 : 0)}</span></div>`
         ).join('');
@@ -11563,6 +11585,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
         if (otherFeeRow) otherFeeRow.classList.toggle("hidden", otherFeeTotal <= 0);
         if (otherFeeVal) otherFeeVal.textContent = `₹${Number(otherFeeTotal).toFixed(otherFeeTotal % 1 ? 2 : 0)}`;
         const feeInfo = document.getElementById('billFeeExplainBox');
+        if (feeInfo) feeInfo.classList.toggle("hidden", Boolean(distanceAwaitingGps));
         if (feeInfo) feeInfo.textContent = isHi
           ? "सभी शुल्क दूरी और दुकान के नियमों के अनुसार पारदर्शी रूप से जोड़े गए हैं।"
           : "All fees are shown transparently according to distance and shop rules.";
@@ -11582,15 +11605,17 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
       const placeBtn = document.getElementById('placeOrderBtn');
       if (placeBtn) placeBtn.disabled = Boolean(billingError) || totalItems === 0;
       const hasTotalCalculationError = Boolean(billingError) || !Number.isFinite(Number(total));
-      const totalText = hasTotalCalculationError ? "—" : `₹${Number(total || 0).toFixed(Number(total) % 1 ? 2 : 0)}`;
+      const totalText = hasTotalCalculationError ? "—" : `₹${Number(distanceAwaitingGps ? displayTotalAmount : total || 0).toFixed(Number(distanceAwaitingGps ? displayTotalAmount : total) % 1 ? 2 : 0)}`;
       document.getElementById("billTotalVal").textContent = totalText;
       document.getElementById("billBreakupTotalVal").textContent = totalText;
+      const _tl = document.getElementById("billTotalLabel");
+      if (_tl) _tl.textContent = distanceAwaitingGps ? (isHi ? "सामान का कुल मूल्य (शुल्क लोकेशन बाद)" : "Items total (fees after location)") : (isHi ? "कुल देने हैं" : t("totalCod"));
       document.getElementById("billBreakupSubtotalVal").textContent = `₹${Number(subtotal).toFixed(Number(subtotal)%1 ? 2 : 0)}`;
       const breakupDiscountRow = document.getElementById("billBreakupDiscountRow");
       breakupDiscountRow?.classList.toggle("hidden", discountAmount <= 0);
       if (discountAmount > 0) document.getElementById("billBreakupDiscountVal").textContent = `-₹${Number(discountAmount).toFixed(Number(discountAmount)%1 ? 2 : 0)}`;
       const breakupTipRow = document.getElementById("billBreakupTipRow");
-      breakupTipRow?.classList.toggle("hidden", riderTip <= 0);
+      breakupTipRow?.classList.toggle("hidden", Boolean(distanceAwaitingGps) || riderTip <= 0);
       if (riderTip > 0) document.getElementById("billBreakupTipVal").textContent = `₹${Number(riderTip).toFixed(Number(riderTip)%1 ? 2 : 0)}`;
       const totalSubLabel = document.getElementById("billTotalSubLabel");
       if (totalSubLabel) totalSubLabel.textContent = isHi ? "कैश ऑन डिलीवरी / दरवाज़े पर यूपीआई" : "Cash on Delivery (COD) / UPI at door";
@@ -22497,7 +22522,7 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
     try{ if(obs) obs.disconnect(); }catch(e){}
     try{
       fixTitle(lang);
-      try{ var bn=document.getElementById("freeDeliveryHintBanner"); if(bn){ var bt=bn.textContent||""; if(bt.indexOf("दूरी आधारित")>=0) bn.style.display="none"; else if(bn.style.display==="none") bn.style.display=""; } }catch(e){}
+      try{ var bn=document.getElementById("freeDeliveryHintBanner"); if(bn){ var bt=bn.textContent||""; var isQuote=(bt.indexOf("दूरी आधारित डिलीवरी ·")>=0 || bt.indexOf("Distance-based delivery ·")>=0 || bt.indexOf("लोकेशन चुनने के बाद दिखेगा")>=0 || bt.indexOf("charges will appear after")>=0); if(isQuote) bn.style.display="none"; else if(bn.style.display==="none") bn.style.display=""; } }catch(e){}
       try{
         var warnEl=document.getElementById("minOrderWarning");
         var belowMin=!!(warnEl && (warnEl.textContent||"").trim().length>0 && getComputedStyle(warnEl).display!=="none");
@@ -23337,5 +23362,6 @@ html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#
 })();
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a726284e1a4b46f3',t:'MTc5ODY4NzMyMQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a726284e1a4b46f3',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
