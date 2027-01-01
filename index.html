@@ -1273,6 +1273,64 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="cricket"] 
 html[data-festival="bubbles"] #hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#075985!important}
 html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] div#hlFestivalPill{background:linear-gradient(90deg,#e0f2fe,#bae6fd)!important;color:#075985!important}
 
+/* ===== External Ads Engine v2 (additive only — existing ad CSS untouched) ===== */
+html:not([data-theme="dark"]):not([data-theme="warm"]) #extHomeBannerSection{
+  background: linear-gradient(145deg, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.58) 100%) !important;
+  border: 1.5px solid rgba(255,255,255,0.98) !important;
+  box-shadow: 0 14px 30px -6px rgba(15,23,42,0.12), inset 0 2px 3px rgba(255,255,255,1), inset 1.5px 0 3px rgba(186,230,253,0.55) !important;
+  border-radius: 24px !important;
+}
+html:not([data-theme="dark"]):not([data-theme="warm"]) #extHomeBannerTrack{ position: relative; z-index: 1; }
+#extHomeBannerSection .ext-ad-badge{ position:absolute; top:8px; left:8px; z-index:4; }
+#extHomeBannerDots button{ width:7px; height:7px; border-radius:9999px; background:rgba(148,163,184,.75); transition:all .2s; }
+#extHomeBannerDots button[data-active="true"]{ width:18px; background:#ea580c; }
+.ext-ad-badge{
+  display:inline-flex; align-items:center; gap:3px; padding:2px 7px; border-radius:9999px;
+  background:rgba(15,23,42,.82); color:#fff; font-size:9px; font-weight:800; letter-spacing:.02em;
+  border:1px solid rgba(255,255,255,.35); pointer-events:none;
+}
+.ext-feed-ad{
+  position:relative; width:100%; overflow:hidden; border-radius:20px;
+  border:1px solid #fed7aa; background:linear-gradient(135deg,#fff7ed,#ffffff 55%,#fff1f2);
+  box-shadow:0 6px 20px -8px rgba(234,88,12,.18); padding:10px;
+}
+html[data-theme="dark"] .ext-feed-ad{ background:linear-gradient(135deg,#1e293b,#0f172a); border-color:rgba(251,146,60,.35); }
+.ext-feed-ad .ext-ad-badge{ position:absolute; top:14px; left:14px; z-index:5; }
+.ext-cta-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  padding:7px 14px; border-radius:9999px; background:#ea580c; color:#fff !important;
+  font-size:11px; font-weight:800; text-decoration:none; box-shadow:0 4px 10px -3px rgba(234,88,12,.5);
+  transition:transform .15s, background .15s; white-space:nowrap;
+}
+.ext-cta-btn:hover{ background:#c2410c; transform:translateY(-1px); }
+.ext-yt-facade{ position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:14px; background:#0f172a; cursor:pointer; }
+.ext-yt-facade img{ width:100%; height:100%; object-fit:cover; display:block; }
+.ext-yt-facade .ext-play-btn{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:60px; height:60px; border-radius:9999px; background:rgba(255,255,255,.94);
+  display:flex; align-items:center; justify-content:center; box-shadow:0 6px 22px rgba(0,0,0,.35);
+  color:#dc2626; font-size:24px; transition:transform .15s;
+}
+.ext-yt-facade:hover .ext-play-btn{ transform:translate(-50%,-50%) scale(1.08); }
+.ext-yt-facade iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.ext-custom-video-card{
+  position:relative; width:100%; aspect-ratio:16/9; border-radius:14px; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
+  padding:18px; background:linear-gradient(135deg,#1e293b,#0f172a 60%,#7c2d12); color:#fff; cursor:pointer;
+}
+.ext-subtab-btn{ flex:0 0 auto; border-radius:10px; padding:6px 12px; font-size:11px; font-weight:800; white-space:nowrap; }
+.ext-subtab-btn[data-active="true"]{ background:#ea580c; color:#fff; }
+.ext-subtab-btn[data-active="false"]{ background:#f1f5f9; color:#475569; }
+html[data-theme="dark"] .ext-subtab-btn[data-active="false"]{ background:#1e293b; color:#cbd5e1; }
+.ext-kpi{ border-radius:14px; border:1px solid #e2e8f0; background:#fff; padding:10px 12px; }
+html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
+.ext-status-pill{ display:inline-block; border-radius:9999px; padding:2px 8px; font-size:9px; font-weight:800; }
+.ext-paid{ background:#dcfce7; color:#166534; }
+.ext-unpaid{ background:#fee2e2; color:#991b1b; }
+.ext-live{ background:#dcfce7; color:#166534; }
+.ext-paused{ background:#fef3c7; color:#92400e; }
+.ext-draft{ background:#e2e8f0; color:#475569; }
+
 </style>
 </head>
 <body class="bg-orange-50/40 text-slate-900 min-h-screen pb-36">
@@ -1611,6 +1669,10 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
         <section id="adBannerSection" class="hidden relative overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm" aria-label="विज्ञापन">
           <div id="adBannerTrack" class="relative w-full overflow-hidden touch-pan-y"></div>
           <div id="adBannerDots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5"></div>
+        </section>
+        <section id="extHomeBannerSection" class="hidden relative overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm" aria-label="विज्ञापन">
+          <div id="extHomeBannerTrack" class="relative w-full overflow-hidden"></div>
+          <div id="extHomeBannerDots" class="absolute bottom-2 left-1/2 -translate-x-1/2 flex gap-1.5"></div>
         </section>
         <div id="searchResultCountBadge" class="hidden text-[11px] font-bold text-slate-600"></div>
         <div id="searchCrossCatHint" class="hidden text-[11px] font-bold text-orange-700 bg-orange-50 border border-orange-200 rounded-xl px-3 py-1.5"></div>
@@ -3080,8 +3142,16 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       <section id="adminTabAds" class="hidden space-y-4">
         <div class="rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 p-4 text-white shadow-sm">
           <h3 class="text-base font-black">📢 विज्ञापन Manager</h3>
-          <p class="mt-1 text-xs text-orange-50">Banner campaigns की एकमुश्त fee सेव/activate करते समय shop prepaid wallet से कटेगी। Schedule बाद में शुरू हो सकता है। Expired campaign स्वतः storefront से हटेगा।</p>
+          <p class="mt-1 text-xs text-orange-50">Shop ads + बाहरी विज्ञापन (Poster / YouTube link) एक ही जगह · Cash/UPI · वीडियो सर्वर पर 0 MB</p>
         </div>
+        <div id="extAdSubtabBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist" aria-label="विज्ञापन उप-टैब">
+          <button type="button" data-ext-subtab="shop" data-active="true" aria-pressed="true" class="ext-subtab-btn">🏪 Shop Ads (पुराना)</button>
+          <button type="button" data-ext-subtab="campaigns" data-active="false" aria-pressed="false" class="ext-subtab-btn">🎯 बाहरी Campaigns</button>
+          <button type="button" data-ext-subtab="slots" data-active="false" aria-pressed="false" class="ext-subtab-btn">📍 Slots & Rules</button>
+          <button type="button" data-ext-subtab="billing" data-active="false" aria-pressed="false" class="ext-subtab-btn">🧾 Cash / UPI & Report</button>
+          <button type="button" data-ext-subtab="overview" data-active="false" aria-pressed="false" class="ext-subtab-btn">📊 Overview</button>
+        </div>
+        <div data-ext-subpanel="shop" class="space-y-4">
         <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-4">
           <form id="adminAdForm" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <input id="adEditId" type="hidden" value="" />
@@ -3110,6 +3180,125 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm"><div class="mb-3 flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900">Campaigns · views / clicks</h4><button id="adRefreshButton" type="button" class="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold"><svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 11V5m0 6h-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button></div><div id="adminAdsList" class="space-y-2"><div class="text-xs text-slate-500">लोड हो रहा है…</div></div></div>
         <div id="adCropModal" class="hidden fixed inset-0 z-[130] bg-black/70 p-3 sm:p-6 flex items-center justify-center"><div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl space-y-3"><div class="flex items-center justify-between"><h4 class="font-extrabold">Banner crop & zoom</h4><button id="adCropClose" type="button" class="rounded-lg bg-slate-100 px-3 py-1 items-center justify-center shrink-0 text-slate-700 inline-flex"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><p id="adCropRatioHint" class="text-[11px] text-slate-500">Drag to position; use slider to zoom.</p><div id="adCropViewport" class="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-900 touch-none" style="height:180px"><img id="adCropImage" draggable="false" class="absolute max-w-none select-none" alt="Crop image"/></div><label class="block text-xs font-bold">Zoom <input id="adCropZoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full"/></label><div class="flex justify-end gap-2"><button id="adCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द</button><button id="adCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">Crop, compress & upload</button></div></div></div>
+      </div>
+
+      <!-- ================= EXTERNAL ADS SUBPANELS (Super Admin only) ================= -->
+      <div data-ext-subpanel="overview" class="hidden space-y-4">
+        <div class="rounded-2xl bg-gradient-to-r from-slate-900 to-orange-700 p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div><h3 class="text-base font-black">📊 बाहरी विज्ञापन — Overview</h3><p class="mt-1 text-[11px] text-orange-100">Coaching / Clinic / Poster / YouTube link · Cash/UPI · सर्वर पर वीडियो = 0 MB</p></div>
+          <div class="flex gap-2">
+            <button id="extOverviewRefresh" type="button" class="rounded-xl bg-white/15 hover:bg-white/25 px-3 py-1.5 text-[11px] font-extrabold">🔄 रिफ्रेश</button>
+            <button id="extKillSwitchBtn" type="button" class="rounded-xl bg-red-600 hover:bg-red-500 px-3 py-1.5 text-[11px] font-extrabold">🛑 सभी विज्ञापन बंद करें</button>
+          </div>
+        </div>
+        <div id="extOverviewStats" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2"></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-2">
+          <div class="flex items-center justify-between"><h4 class="font-extrabold text-sm">Campaigns · Views / Clicks / Plays</h4><span class="text-[10px] text-slate-500">लाइव आँकड़े</span></div>
+          <div id="extOverviewChart" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+      <div data-ext-subpanel="campaigns" class="hidden space-y-4">
+        <div class="rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 p-4 text-white shadow-sm">
+          <h3 class="text-base font-black">🎯 बाहरी विज्ञापन Campaign बनाएँ</h3>
+          <p class="mt-1 text-xs text-orange-50">Poster, YouTube वीडियो लिंक या Text+Link · क्लिक पर Call / WhatsApp / Website · Home banner + हर 10 आइटम बाद · Cash/UPI</p>
+        </div>
+        <form id="extAdForm" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <input id="extEditId" type="hidden" />
+          <div class="flex items-center justify-between gap-2"><h4 class="font-extrabold text-slate-900 text-sm">Campaign फ़ॉर्म</h4><button id="extCancelEditBtn" type="button" class="hidden rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold">✏️ नया campaign</button></div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="text-[11px] font-bold text-slate-700">Advertiser / संस्था का नाम*<input id="extAdvertiserName" required maxlength="100" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="जैसे: श्री राम कोचिंग सेंटर" /></label>
+            <label class="text-[11px] font-bold text-slate-700">श्रेणी*<select id="extAdvertiserCategory" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="EDUCATION">🎓 शिक्षा / Coaching</option><option value="CLINIC">🏥 क्लिनिक / हॉस्पिटल</option><option value="RETAIL">🛍️ दुकान / Retail</option><option value="REAL_ESTATE">🏠 प्रॉपर्टी</option><option value="SERVICES">🛠️ सेवाएँ</option><option value="OTHER">📌 अन्य</option></select></label>
+            <label class="text-[11px] font-bold text-slate-700">संपर्क मोबाइल<input id="extAdvertiserPhone" maxlength="20" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="10-अंकीय नंबर" /></label>
+            <label class="text-[11px] font-bold text-slate-700">ईमेल (वैकल्पिक)<input id="extAdvertiserEmail" maxlength="120" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></label>
+            <label class="text-[11px] font-bold text-slate-700">GSTIN (वैकल्पिक)<input id="extAdvertiserGstin" maxlength="20" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm uppercase" /></label>
+            <label class="text-[11px] font-bold text-slate-700">Campaign शीर्षक*<input id="extTitle" required maxlength="100" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="जैसे: नए बैच एडमिशन" /></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-100">
+            <label class="text-[11px] font-bold text-slate-700">विज्ञापन का प्रकार*<select id="extFormat" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="POSTER_IMAGE">🖼️ Poster / फोटो</option><option value="YOUTUBE_AD">▶️ YouTube वीडियो लिंक (0 MB storage)</option><option value="LINK_CARD">🔗 Text + Link Card</option></select></label>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[10px] font-bold text-emerald-800 flex items-center">🛡️ हर विज्ञापन पर <span class="mx-1 rounded bg-slate-900 text-white px-1.5 py-0.5">विज्ञापन / Ad</span> badge अपने आप लगेगा</div>
+          </div>
+          <div id="extPosterFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-orange-50/60 border border-orange-100 p-3">
+            <label class="text-[11px] font-bold text-slate-700 sm:col-span-2">Poster फोटो अपलोड करें (Crop + WebP ≤1 MB)<input id="extPosterFile" type="file" accept="image/*" class="mt-1 block w-full text-xs" /><div class="mt-2 flex items-center gap-2 flex-wrap"><img id="extPosterPreview" class="hidden h-14 w-28 rounded-lg border object-cover bg-white" alt="Poster preview" /><button id="extPosterUploadBtn" type="button" class="rounded-xl bg-orange-600 px-3 py-1.5 text-[11px] font-extrabold text-white">✂️ Crop, compress & upload</button><span id="extPosterState" class="text-[10px] text-slate-500">या नीचे बाहरी https image URL दें</span></div></label>
+            <label class="text-[11px] font-bold text-slate-700 sm:col-span-2">बाहरी Poster URL (वैकल्पिक — Cloudinary quota बचाएगा)<input id="extPosterUrl" maxlength="900" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="https://.../poster.jpg" /></label>
+          </div>
+          <div id="extYoutubeFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-rose-50/60 border border-rose-100 p-3">
+            <label class="text-[11px] font-bold text-slate-700 sm:col-span-2">YouTube वीडियो लिंक*<input id="extYoutubeUrl" maxlength="500" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="https://www.youtube.com/watch?v=... या youtu.be/..." /><span id="extYoutubeInfo" class="mt-1 block text-[10px] font-bold text-emerald-700">YouTube ID यहाँ verify होगा · वीडियो सर्वर पर कभी सेव नहीं होगा</span></label>
+            <label class="text-[11px] font-bold text-slate-700">Thumbnail मोड<select id="extThumbMode" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="YOUTUBE_HOTLINK">YouTube thumbnail (हल्का, ~30 KB)</option><option value="CUSTOM_CARD">Custom card (Google को क्लिक से पहले 0 request)</option></select></label>
+            <label class="text-[11px] font-bold text-slate-700">Card शीर्षक (वैकल्पिक)<input id="extCustomHeadline" maxlength="90" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" /></label>
+          </div>
+          <div id="extLinkFields" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3">
+            <label class="text-[11px] font-bold text-slate-700">Card विवरण<input id="extCustomDesc" maxlength="160" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="एक लाइन में जानकारी" /></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-100">
+            <label class="text-[11px] font-bold text-slate-700">क्लिक पर क्या हो?*<select id="extCtaType" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="WHATSAPP">💬 WhatsApp मैसेज</option><option value="CALL">📞 फ़ोन कॉल</option><option value="URL">🌐 वेबसाइट / Form / Map</option><option value="PLAY">▶️ सिर्फ़ वीडियो प्ले</option></select></label>
+            <label id="extCtaPhoneField" class="text-[11px] font-bold text-slate-700">मोबाइल नंबर (10 अंक)<input id="extCtaPhone" maxlength="20" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="9876543210" /></label>
+            <label id="extCtaMsgField" class="text-[11px] font-bold text-slate-700 sm:col-span-2">WhatsApp प्री-फ़िल मैसेज<input id="extCtaMessage" maxlength="300" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="नमस्ते, मुझे एडमिशन की जानकारी चाहिए" /></label>
+            <label id="extCtaUrlField" class="hidden text-[11px] font-bold text-slate-700 sm:col-span-2">https लिंक<input id="extCtaUrl" maxlength="1000" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="https://..." /></label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-100">
+            <div class="rounded-xl border border-slate-200 p-3 space-y-1.5"><div class="text-[11px] font-extrabold text-slate-800">📍 कहाँ दिखेगा?</div><label class="flex items-center gap-2 text-xs font-bold"><input id="extPlaceHome" type="checkbox" checked /> Home banner (पुराने स्टाइल में)</label><label class="flex items-center gap-2 text-xs font-bold"><input id="extPlaceFeed" type="checkbox" /> Feed में हर 10 आइटम बाद <span class="font-normal text-[10px] text-slate-500">(अंतराल Slots टैब में बदलें)</span></label></div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px] font-bold text-slate-700">शुरू<input id="extStartAt" type="datetime-local" required class="mt-1 w-full rounded-xl border border-slate-300 px-2 py-2 text-xs" /></label>
+              <label class="text-[11px] font-bold text-slate-700">समाप्त<input id="extEndAt" type="datetime-local" required class="mt-1 w-full rounded-xl border border-slate-300 px-2 py-2 text-xs" /></label>
+              <label class="text-[11px] font-bold text-slate-700">Weight (1–100)<input id="extWeight" type="number" min="1" max="100" value="50" class="mt-1 w-full rounded-xl border border-slate-300 px-2 py-2 text-xs" /></label>
+              <label class="text-[11px] font-bold text-slate-700">दिन में views cap (0=असीमित)<input id="extDailyCap" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border border-slate-300 px-2 py-2 text-xs" /></label>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-100">
+            <label class="text-[11px] font-bold text-slate-700">Campaign fee (₹)<input id="extAmount" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></label>
+            <label class="text-[11px] font-bold text-slate-700">भुगतान मोड<select id="extBillingMode" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="FLAT_UPI">📱 UPI</option><option value="FLAT_CASH">💵 Cash</option></select></label>
+            <label class="text-[11px] font-bold text-slate-700">PaymentStatus<select id="extPaymentStatus" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="UNPAID">UNPAID</option><option value="PARTIAL">PARTIAL</option><option value="PAID">PAID (Live)</option></select></label>
+            <label class="text-[11px] font-bold text-slate-700">UPI Ref / Cash नोट<input id="extUpiRef" maxlength="80" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="UPI ref या 'Cash received'" /></label>
+            <label class="text-[11px] font-bold text-slate-700">Invoice No. (वैकल्पिक)<input id="extInvoiceNo" maxlength="60" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="GR/AD/2027-28/0001" /></label>
+            <label class="text-[11px] font-bold text-slate-700">सेव करते समय Status<select id="extSaveStatus" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="APPROVED">✅ Approve & Live</option><option value="PENDING_APPROVAL">⏳ Pending Approval</option><option value="PAUSED">⏸️ Paused</option><option value="DRAFT">📝 Draft</option></select></label>
+            <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700"><input id="extGstApplicable" type="checkbox" /> GST 18% जोड़ें (CA से verify के बाद)</label>
+            <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700"><input id="extAllowUnpaid" type="checkbox" /> बिना Payment के भी Live करें (reason लिखें)</label>
+          </div>
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
+            <label class="flex items-start gap-2 text-[11px] font-bold text-slate-700"><input id="extCategoryDeclared" type="checkbox" class="mt-0.5" /> श्रेणी सही घोषित की है (जुआ/क्रिप्टो/तंबाकू/अवैध दावे प्रतिबंधित)</label>
+            <label class="flex items-start gap-2 text-[11px] font-bold text-slate-700"><input id="extUndertaking" type="checkbox" class="mt-0.5" /> मैं पुष्टि करता हूँ कि विज्ञापन सत्य है, ASCI/CCPA नियमों के अनुसार है और ग्राहक को भ्रमित नहीं करता *</label>
+            <input id="extUnpaidReason" maxlength="160" class="hidden w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs" placeholder="बिना payment Live करने का कारण" />
+          </div>
+          <div class="flex items-center justify-between gap-2 flex-wrap"><span class="text-[10px] text-slate-500">💾 Paid होने पर ही customer को दिखेगा · Expired स्वतः हटेगा</span><button id="extSaveBtn" type="submit" class="rounded-xl bg-orange-600 hover:bg-orange-500 px-5 py-2.5 text-sm font-extrabold text-white shadow">💾 Campaign सेव करें</button></div>
+        </form>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between"><h4 class="font-extrabold text-slate-900">सभी बाहरी Campaigns · Views / Clicks / Plays</h4><button id="extRefreshBtn" type="button" class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-bold">🔄 Refresh</button></div>
+          <div id="extCampaignsList" class="space-y-2"><div class="text-xs text-slate-500">लोड हो रहा है…</div></div>
+        </div>
+      </div>
+
+      <div data-ext-subpanel="slots" class="hidden space-y-4">
+        <div class="rounded-2xl bg-gradient-to-r from-slate-900 to-emerald-700 p-4 text-white shadow-sm"><h3 class="text-base font-black">📍 Slots & Rules</h3><p class="mt-1 text-[11px] text-emerald-100">Home banner + Feed हर N आइटम बाद · Kill Switch · सुरक्षा नियम</p></div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <h4 class="font-extrabold text-sm">Display सेटिंग</h4>
+            <label class="flex items-center gap-2 text-xs font-bold"><input id="extSetHomeEnabled" type="checkbox" checked /> Home banner चालू रखें</label>
+            <label class="flex items-center gap-2 text-xs font-bold"><input id="extSetFeedEnabled" type="checkbox" checked /> Feed विज्ञापन चालू रखें (हर N आइटम बाद)</label>
+            <label class="block text-[11px] font-bold text-slate-700">Feed में कितने आइटम बाद विज्ञापन दिखे?<select id="extSetFeedInterval" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="5">5 आइटम बाद</option><option value="10" selected>10 आइटम बाद (Recommended)</option><option value="15">15 आइटम बाद</option><option value="20">20 आइटम बाद</option></select></label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[11px] font-bold text-slate-700">Home banner ऊँचाई (px)<input id="extSetBannerHeight" type="number" min="60" max="400" value="130" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></label>
+              <label class="text-[11px] font-bold text-slate-700">Slide समय (सेकंड)<input id="extSetSlideSeconds" type="number" min="2" max="30" value="5" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></label>
+            </div>
+            <label class="flex items-center gap-2 text-xs font-bold"><input id="extSetHideLoggedIn" type="checkbox" /> लॉगिन ग्राहकों को विज्ञापन न दिखाएँ</label>
+            <label class="block text-[11px] font-bold text-slate-700">ब्लॉक श्रेणियाँ (अल्पविराम से अलग करें)<textarea id="extSetBlocklist" rows="2" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea></label>
+            <button id="extSaveSettingsBtn" type="button" class="w-full rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-extrabold text-white">💾 Slots सेटिंग सेव करें</button>
+          </div>
+          <div class="space-y-3">
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-900"><h4 class="font-extrabold text-sm">🛡️ सर्वर सुरक्षा गारंटी</h4><ul class="mt-2 space-y-1 text-[11px] font-semibold list-disc pl-4"><li>YouTube / बाहरी वीडियो का **स्रोत 0 byte** हमारे Render / MongoDB / Cloudinary पर सेव नहीं होता।</li><li>वीडियो लिंक केवल टेक्स्ट के रूप में DB में रहता है; क्लिक पर <code>youtube-nocookie.com</code> से directly play।</li><li>Autoplay हमेशा बंद — ग्राहक खुद play दबाएँ तभी iframe लोड।</li><li>App Download banner, Checkout, OTP, Login, Admin, Rider screens पर विज्ञापन **कभी नहीं**।</li><li>Feed में "और आइटम देखें" दबाने पर चल रहा वीडियो **restart नहीं** होगा (incremental append)।</li></ul></div>
+            <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm"><h4 class="font-extrabold text-sm">📦 Storage & Revenue</h4><div id="extStorageInfo" class="mt-2 text-xs text-slate-600"></div></div>
+            <div class="rounded-2xl bg-red-50 border border-red-200 p-4"><h4 class="font-extrabold text-sm text-red-800">🛑 Emergency Kill Switch</h4><p class="mt-1 text-[11px] text-red-700">एक क्लिक में सभी बाहरी विज्ञापन 60 सेकंड में छिप जाएँगे (redeploy की ज़रूरत नहीं)।</p><button id="extKillSwitchBtn2" type="button" class="mt-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-extrabold text-white">सभी विज्ञापन बंद / चालू टॉगल करें</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div data-ext-subpanel="billing" class="hidden space-y-4">
+        <div class="rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-base font-black">🧾 Advertisers · Cash / UPI Ledger</h3><p class="mt-1 text-[11px] text-emerald-50">मैनुअल भुगतान · Invoice No. · GST (CA verify के बाद) · CSV रिपोर्ट</p></div><button id="extExportCsvBtn" type="button" class="rounded-xl bg-white/20 px-3 py-1.5 text-[11px] font-extrabold">⬇️ CSV रिपोर्ट</button></div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap"><h4 class="font-extrabold text-sm">Campaign आँकड़े व भुगतान</h4><select id="extBillStatusFilter" class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold bg-white"><option value="ALL">सभी</option><option value="PAID">PAID</option><option value="UNPAID">UNPAID</option><option value="PARTIAL">PARTIAL</option></select></div>
+          <div id="extPaymentList" class="space-y-2"><div class="text-xs text-slate-500">लोड हो रहा है…</div></div>
+        </div>
+      </div>
       </section>
 
       <!-- TAB 6: CUSTOM COUPONS & PROMO OFFERS BUILDER -->
@@ -10142,8 +10331,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
 
       const visibleItems = items.slice(0, state.menuVisibleCount);
       const isHi = state.lang === "hi";
-      grid.innerHTML = visibleItems
-        .map((item) => {
+      const renderMenuCardHtml = (item) => {
           const hasVars = Array.isArray(item.variants) && item.variants.length > 0;
           const totalQty = getItemTotalCartQty(item._id);
           const directQty = Number(state.cart[item._id] || 0);
@@ -10272,31 +10460,77 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
               </div>
             </div>
           </div>`;
-        })
-        .join("");
+      };
+
+      // ---- External Ad Feed Interstitial (incremental append: live video never restarts) ----
+      const extFeedKey = [
+        state.selectedCategory || "", state.menuSearch || "", state.bazaarMode ? "B" : "S",
+        state.selectedShopId || "", state.visitSeed || "", items.length,
+        items.slice(0, 12).map((x) => String(x._id || "")).join(",")
+      ].join("|");
+      const extSettings = state.extAdSettings || {};
+      const extInterval = Number(extSettings.feedInterval || 10);
+      const extFeedAllowed = extSettings.feedEnabled !== false && !extSettings.killSwitch &&
+        !state.menuSearch.trim() && (state.selectedCategory === "All" || !state.selectedCategory);
+      if (state.extFeedKey !== extFeedKey || (state.extFeedRenderedCount || 0) > visibleItems.length || !Array.isArray(state.extFeedBlocks)) {
+        state.extFeedKey = extFeedKey;
+        state.extFeedRenderedCount = 0;
+        state.extFeedBlocks = [];
+        grid.innerHTML = "";
+      }
+      const prevRendered = state.extFeedRenderedCount || 0;
+      let bindScope = null;
+      if (prevRendered === 0) {
+        const parts = [];
+        for (let i = 0; i < visibleItems.length; i++) {
+          if (extFeedAllowed && (i + 1) % extInterval === 0) {
+            parts.push(`<div data-ext-feed-block="${Math.floor((i + 1) / extInterval)}" class="col-span-full sm:col-span-2"></div>`);
+          }
+          parts.push(renderMenuCardHtml(visibleItems[i]));
+        }
+        grid.innerHTML = parts.join("");
+        state.extFeedRenderedCount = visibleItems.length;
+        bindScope = grid;
+      } else if (visibleItems.length > prevRendered) {
+        const frag = document.createElement("div");
+        for (let i = prevRendered; i < visibleItems.length; i++) {
+          if (extFeedAllowed && (i + 1) % extInterval === 0) {
+            frag.insertAdjacentHTML("beforeend", `<div data-ext-feed-block="${Math.floor((i + 1) / extInterval)}" class="col-span-full sm:col-span-2"></div>`);
+          }
+          frag.insertAdjacentHTML("beforeend", renderMenuCardHtml(visibleItems[i]));
+        }
+        const newNodes = Array.from(frag.children);
+        for (const node of newNodes) grid.appendChild(node);
+        state.extFeedRenderedCount = visibleItems.length;
+        bindScope = frag;
+      }
 
       updateMenuScrollFooter(items.length, visibleItems.length);
 
-      grid.querySelectorAll("[data-choose-var]").forEach((btn) => {
+      if (bindScope) {
+      const __extQuery = (sel) => bindScope === grid
+        ? grid.querySelectorAll(sel)
+        : Array.from(bindScope.querySelectorAll(sel)).filter((el) => grid.contains(el));
+      __extQuery("[data-choose-var]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           openProductDetail(btn.dataset.chooseVar);
         });
       });
-      grid.querySelectorAll("[data-card-shop]").forEach((btn) => {
+      __extQuery("[data-card-shop]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           const sid = btn.dataset.cardShop;
           if (sid) enterSingleShopFromBazaar(sid);
         });
       });
-      grid.querySelectorAll("[data-add], [data-inc]").forEach((btn) => {
+      __extQuery("[data-add], [data-inc]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           updateCartQty(btn.dataset.add || btn.dataset.inc, 1);
         });
       });
-      grid.querySelectorAll("[data-dec]").forEach((btn) => {
+      __extQuery("[data-dec]").forEach((btn) => {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           updateCartQty(btn.dataset.dec, -1);
@@ -10313,7 +10547,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
           }
         }
       }, { threshold: [0.5] }) : null;
-      grid.querySelectorAll("[data-open-item]").forEach((card) => {
+      __extQuery("[data-open-item]").forEach((card) => {
         if (card.dataset.sponsoredCampaign && sponsoredViewObserver) sponsoredViewObserver.observe(card);
         card.addEventListener("click", () => {
           if (card.dataset.sponsoredCampaign) apiFetch(`/api/ads/${encodeURIComponent(card.dataset.sponsoredCampaign)}/event`, { method: "POST", body: JSON.stringify({ event: "click" }) }).catch(() => {});
@@ -10327,6 +10561,8 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
           }
         });
       });
+      }
+      if (typeof mountAllExtFeedBlocks === "function") mountAllExtFeedBlocks(grid);
     }
 
     async function updateCartQty(cartKeyOrItemId, delta) {
@@ -14220,6 +14456,7 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
         } catch (err) { showToast(err.message, true); } finally { btn.disabled = false; }
       });
       document.getElementById("adRefreshButton").addEventListener("click", () => loadAdminAds().catch(err => showToast(err.message, true)));
+      initExternalAdsAdmin();
       updateAdFormVisibility();
     }
     function resetAdForm() {
@@ -14232,6 +14469,612 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
       document.getElementById("adStartAt").value = adDateInputValue(); document.getElementById("adEndAt").value = adDateInputValue(Date.now() + 7 * 86400000);
       document.getElementById("adSaveButton").textContent = "💾 Campaign सेव करें"; document.getElementById("adCancelEdit").classList.add("hidden"); updateAdFormVisibility();
     }
+
+    // =========================================================================
+    // EXTERNAL ADVERTISEMENT ENGINE (Phase 1) — additive, shop ads untouched
+    // =========================================================================
+    state.extAdSettings = state.extAdSettings || {};
+    state.extAdCampaigns = state.extAdCampaigns || [];
+    state.extAdSubtab = state.extAdSubtab || "shop";
+    state.extFeedBlocks = state.extFeedBlocks || {};
+    state.extFeedBlockPending = state.extFeedBlockPending || {};
+    state.extFeedRenderedCount = state.extFeedRenderedCount || 0;
+    state.extFeedKey = state.extFeedKey || "";
+    state.extAdPosterUrl = state.extAdPosterUrl || "";
+    let extHomeSignature = "";
+    let extHomeTimer = null;
+    let extHomeIndex = 0;
+    let extHomeAds = [];
+    let extHomeObserver = null;
+    const extViewRecorded = new Set();
+
+    function extParseYoutubeId(raw) {
+      try {
+        const u = new URL(/^https?:\/\//i.test(String(raw || "").trim()) ? raw.trim() : "https://" + String(raw || "").trim());
+        const h = u.hostname.toLowerCase().replace(/^www\./, "");
+        let id = "";
+        if (h === "youtu.be") id = (u.pathname.split("/").filter(Boolean)[0] || "");
+        else if (["youtube.com", "m.youtube.com", "youtube-nocookie.com"].includes(h)) {
+          if (u.pathname === "/watch") id = u.searchParams.get("v") || "";
+          else { const m = u.pathname.match(/^\/(embed|shorts|v)\/([A-Za-z0-9_-]{11})/); if (m) id = m[2]; }
+        }
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return null;
+        const t = String(u.searchParams.get("t") || u.searchParams.get("start") || "").match(/^(\d+)s?$/);
+        return { id, start: t ? Math.min(86400, Number(t[1]) || 0) : 0 };
+      } catch { return null; }
+    }
+
+    function extAdApi(path, options = {}) {
+      return apiFetch(path, options, true);
+    }
+
+    function extAdStatusPill(c) {
+      const now = Date.now();
+      const start = new Date(c.startAt).getTime(), end = new Date(c.endAt).getTime();
+      let label = "LIVE", cls = "ext-live";
+      if (c.isArchived) { label = "Archived"; cls = "ext-draft"; }
+      else if (c.status === "PENDING_APPROVAL") { label = "Pending"; cls = "ext-paused"; }
+      else if (c.status === "DRAFT" || c.status === "PAUSED") { label = c.status === "DRAFT" ? "Draft" : "Paused"; cls = "ext-paused"; }
+      else if (!c.isActive || c.status === "EXPIRED" || now >= end) { label = "Expired"; cls = "ext-draft"; }
+      else if (now < start) { label = "Scheduled"; cls = "ext-paused"; }
+      else if (c.billing?.paymentStatus !== "PAID" && !(Number(c.billing?.amountInr || 0) === 0) && !c.billing?.allowUnpaidOverride) { label = "Unpaid · छिपा"; cls = "ext-unpaid"; }
+      return `<span class="ext-status-pill ${cls}">${label}</span>`;
+    }
+
+    function switchExtAdSubtab(key) {
+      const allowed = ["shop", "overview", "campaigns", "slots", "billing"];
+      if (!allowed.includes(key)) key = "shop";
+      state.extAdSubtab = key;
+      document.querySelectorAll("[data-ext-subtab]").forEach((btn) => {
+        const active = btn.dataset.extSubtab === key;
+        btn.dataset.active = String(active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+      document.querySelectorAll("[data-ext-subpanel]").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.dataset.extSubpanel !== key);
+      });
+      if (key !== "shop") loadExtAdminData().catch((err) => showToast(err.message || "लोड नहीं हुआ", true));
+    }
+
+    function extAdCreativeHtml(ad, context = "FEED") {
+      const badge = `<span class="ext-ad-badge">${escapeHtml(ad.badgeText || "विज्ञापन / Ad")}</span>`;
+      const ctaHref = ad.cta?.href || "";
+      const ctaLabel = ad.cta?.label || "🔗 और जानें";
+      const ctaHtml = ctaHref ? `<a class="ext-cta-btn" href="${escapeHtml(ctaHref)}" data-ext-cta="1" target="${ad.cta?.type === "CALL" ? "_self" : "_blank"}" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()">${escapeHtml(ctaLabel)}</a>` : "";
+      if (ad.format === "YOUTUBE_AD") {
+        const ytId = String(ad.creative?.youtubeId || "").replace(/[^A-Za-z0-9_-]/g, "");
+        const start = Number(ad.creative?.youtubeStart || 0);
+        const custom = ad.creative?.thumbnailMode === "CUSTOM_CARD";
+        const title = escapeHtml(ad.creative?.customHeadline || ad.title || "वीडियो विज्ञापन");
+        const inner = custom
+          ? `<div class="ext-custom-video-card" data-ext-yt="${escapeHtml(ytId)}" data-ext-start="${start}" data-ext-play="${escapeHtml(ad.playToken || "")}"><span class="ext-play-btn" style="position:relative;left:auto;top:auto;transform:none">▶</span><div class="mt-2 text-sm font-black">${title}</div><div class="mt-1 text-[10px] text-orange-200">वीडियो चलाने के लिए टैप करें</div></div>`
+          : `<div class="ext-yt-facade" data-ext-yt="${escapeHtml(ytId)}" data-ext-start="${start}" data-ext-play="${escapeHtml(ad.playToken || "")}" role="button" tabindex="0" aria-label="वीडियो विज्ञापन चलाएँ"><img src="https://i.ytimg.com/vi/${escapeHtml(ytId)}/hqdefault.jpg" alt="${escapeHtml(ad.creative?.altText || ad.title || "वीडियो")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ext-play-btn">▶</span></div>`;
+        if (context === "HOME") {
+          return `<div class="relative w-full h-full flex items-center justify-center bg-slate-900" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}<div class="w-full max-w-[560px] px-2">${inner}</div>${ctaHtml ? `<div class="absolute bottom-2 right-2 z-10">${ctaHtml}</div>` : ""}</div>`;
+        }
+        return `<div class="space-y-2 p-1" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3"><div class="sm:w-1/2">${inner}</div><div class="flex-1 px-2 sm:px-1 flex flex-col justify-center gap-2"><div class="text-sm sm:text-base font-black text-slate-900">${title}</div>${ad.creative?.customDesc ? `<div class="text-xs text-slate-600">${escapeHtml(ad.creative.customDesc)}</div>` : ""}<div>${ctaHtml}</div></div></div></div>`;
+      }
+      if (ad.format === "POSTER_IMAGE" && ad.creative?.imageUrl) {
+        const imgUrl = escapeHtml(ad.creative.imageUrl);
+        const target = ad.cta?.type === "CALL" ? "_self" : "_blank";
+        const rel = 'noopener noreferrer sponsored';
+        const imgTag = (cls) => `<img src="${imgUrl}" alt="${escapeHtml(ad.creative?.altText || ad.title || "विज्ञापन")}" class="${cls}" loading="lazy" decoding="async" />`;
+        if (context === "HOME") {
+          const body = ctaHref
+            ? `<a href="${escapeHtml(ctaHref)}" target="${target}" rel="${rel}" class="block w-full h-full" aria-label="${escapeHtml(ctaLabel)}">${imgTag("w-full h-full object-cover")}<span class="ext-cta-btn absolute bottom-2 right-2 z-10">${escapeHtml(ctaLabel)}</span></a>`
+            : imgTag("w-full h-full object-cover");
+          return `<div class="relative w-full h-full" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}${body}</div>`;
+        }
+        const body = ctaHref
+          ? `<a href="${escapeHtml(ctaHref)}" target="${target}" rel="${rel}" class="block" aria-label="${escapeHtml(ctaLabel)}">${imgTag("w-full max-h-[340px] object-contain rounded-xl bg-white")}</a><div class="mt-2 flex justify-end">${ctaHtml}</div>`
+          : imgTag("w-full max-h-[340px] object-contain rounded-xl bg-white");
+        return `<div class="relative" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}${body}</div>`;
+      }
+      // LINK_CARD
+      return `<div class="p-3 sm:p-4" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}<div class="flex flex-wrap items-center justify-between gap-3"><div><div class="text-sm sm:text-base font-black text-slate-900">${escapeHtml(ad.creative?.customHeadline || ad.title)}</div>${ad.creative?.customDesc ? `<div class="mt-1 text-xs text-slate-600">${escapeHtml(ad.creative.customDesc)}</div>` : ""}</div>${ctaHtml}</div></div>`;
+    }
+
+    function observeExtAdView(el, token) {
+      if (!el || !token || extViewRecorded.has(token)) return;
+      const fire = () => {
+        if (extViewRecorded.has(token)) return;
+        extViewRecorded.add(token);
+        apiFetch(`/api/ext-ads/e/${encodeURIComponent(token)}`, { method: "POST", body: JSON.stringify({ kind: "view" }) }).catch(() => {});
+      };
+      if (typeof IntersectionObserver !== "undefined") {
+        let visibleSince = 0;
+        const io = new IntersectionObserver((entries) => {
+          const visible = entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5);
+          if (visible && !document.hidden) {
+            if (!visibleSince) visibleSince = Date.now();
+            else if (Date.now() - visibleSince >= 800) { fire(); io.disconnect(); }
+          } else visibleSince = 0;
+        }, { threshold: [0.5] });
+        io.observe(el);
+      } else setTimeout(fire, 900);
+    }
+
+    function bindExtAdInteractions(root, ad) {
+      if (!root || !ad) return;
+      observeExtAdView(root, ad.viewToken);
+      const facades = root.querySelectorAll("[data-ext-yt]");
+      facades.forEach((facade) => {
+        const activate = () => {
+          if (facade.dataset.extActivated === "1") return;
+          facade.dataset.extActivated = "1";
+          if (ad.playToken) apiFetch(`/api/ext-ads/e/${encodeURIComponent(ad.playToken)}`, { method: "POST", body: JSON.stringify({ kind: "play" }) }).catch(() => {});
+          const id = String(facade.dataset.extYt || "").replace(/[^A-Za-z0-9_-]/g, "");
+          const start = Number(facade.dataset.extStart || 0);
+          if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ""}`;
+          iframe.title = "YouTube video player";
+          iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+          iframe.setAttribute("allowfullscreen", "");
+          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          facade.replaceChildren(iframe);
+        };
+        facade.addEventListener("click", (e) => { e.stopPropagation(); activate(); });
+        facade.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+      });
+    }
+
+    async function loadExtHomeBanners() {
+      try {
+        const section = document.getElementById("extHomeBannerSection");
+        const track = document.getElementById("extHomeBannerTrack");
+        const dots = document.getElementById("extHomeBannerDots");
+        if (!section || !track || !dots) return;
+        const loggedIn = (typeof getCustomerSessionToken === "function" && getCustomerSessionToken()) ? "1" : "0";
+        const data = await apiFetch(`/api/ext-ads/serve?slot=HOME_BANNER&loggedIn=${loggedIn}`);
+        state.extAdSettings = data.settings || state.extAdSettings || {};
+        const ads = Array.isArray(data.ads) ? data.ads : [];
+        if (!ads.length) {
+          clearInterval(extHomeTimer); extHomeTimer = null;
+          if (extHomeObserver) extHomeObserver.disconnect();
+          extHomeSignature = ""; extHomeAds = [];
+          section.classList.add("hidden"); track.innerHTML = ""; dots.innerHTML = "";
+          return;
+        }
+        const height = Math.max(60, Math.min(400, Number(data.settings?.bannerHeight || 130)));
+        const seconds = Math.max(2, Math.min(30, Number(data.settings?.slideSeconds || 5)));
+        const hasVideo = ads.some((a) => a.format === "YOUTUBE_AD");
+        const finalHeight = hasVideo ? Math.max(height, 240) : height;
+        const sig = JSON.stringify({ h: finalHeight, s: seconds, ads: ads.map((a) => [a._id, a.creative?.imageUrl, a.creative?.youtubeId, a.cta?.href, a.advertiserName]) });
+        if (sig === extHomeSignature && !section.classList.contains("hidden")) return;
+        extHomeSignature = sig;
+        extHomeAds = ads;
+        extHomeIndex = Math.min(extHomeIndex, ads.length - 1);
+        clearInterval(extHomeTimer); extHomeTimer = null;
+        if (extHomeObserver) extHomeObserver.disconnect();
+        section.style.height = `${finalHeight}px`;
+        section.classList.remove("hidden");
+        const renderHomeSlide = () => {
+          const ad = ads[extHomeIndex];
+          if (!ad) return;
+          track.innerHTML = extAdCreativeHtml(ad, "HOME");
+          dots.innerHTML = ads.length > 1 ? ads.map((_, i) => `<button type="button" data-ext-dot="${i}" data-active="${i === extHomeIndex}" aria-label="Slide ${i + 1}"></button>`).join("") : "";
+          dots.querySelectorAll("[data-ext-dot]").forEach((b) => b.addEventListener("click", () => {
+            extHomeIndex = Number(b.dataset.extDot); renderHomeSlide();
+          }));
+          bindExtAdInteractions(track, ad);
+        };
+        renderHomeSlide();
+        if (ads.length > 1) extHomeTimer = setInterval(() => {
+          if (!document.hidden) { extHomeIndex = (extHomeIndex + 1) % ads.length; renderHomeSlide(); }
+        }, seconds * 1000);
+      } catch (_) { /* ads are optional; never block storefront */ }
+    }
+
+    async function mountExtFeedAdBlock(block, host) {
+      if (!host || host.dataset.extMounted) return;
+      host.dataset.extMounted = "1";
+      try {
+        if (!state.extFeedBlockAds) state.extFeedBlockAds = {};
+        let data = state.extFeedBlockAds[block];
+        if (!data) {
+          if (state.extFeedBlockPending[block]) return;
+          state.extFeedBlockPending[block] = true;
+          try { data = await apiFetch(`/api/ext-ads/serve?slot=FEED&block=${block}`); }
+          finally { state.extFeedBlockPending[block] = false; }
+          state.extFeedBlockAds[block] = data;
+        }
+        const ad = Array.isArray(data?.ads) ? data.ads[0] : null;
+        if (!ad) { host.remove(); return; }
+        host.innerHTML = `<div class="ext-feed-ad">${extAdCreativeHtml(ad, "FEED")}</div>`;
+        bindExtAdInteractions(host, ad);
+      } catch (_) { host.remove(); }
+    }
+
+    function mountAllExtFeedBlocks(grid) {
+      if (!grid) return;
+      grid.querySelectorAll("[data-ext-feed-block]").forEach((host) => {
+        if (!host.dataset.extMounted) mountExtFeedAdBlock(Number(host.dataset.extFeedBlock), host);
+      });
+    }
+
+    // ---- SUPER ADMIN: EXTERNAL ADS PANEL -----------------------------------
+    function extUpdateFormVisibility() {
+      const fmt = document.getElementById("extFormat")?.value || "POSTER_IMAGE";
+      const cta = document.getElementById("extCtaType")?.value || "WHATSAPP";
+      document.getElementById("extPosterFields")?.classList.toggle("hidden", fmt !== "POSTER_IMAGE");
+      document.getElementById("extYoutubeFields")?.classList.toggle("hidden", fmt !== "YOUTUBE_AD");
+      document.getElementById("extLinkFields")?.classList.toggle("hidden", fmt !== "LINK_CARD");
+      document.getElementById("extCtaPhoneField")?.classList.toggle("hidden", !["CALL", "WHATSAPP"].includes(cta));
+      document.getElementById("extCtaMsgField")?.classList.toggle("hidden", cta !== "WHATSAPP");
+      document.getElementById("extCtaUrlField")?.classList.toggle("hidden", cta !== "URL");
+    }
+
+    function extFormPayload(isCreate) {
+      const get = (id) => document.getElementById(id);
+      const fmt = get("extFormat").value;
+      const ctaType = get("extCtaType").value;
+      return {
+        title: get("extTitle").value.trim(),
+        advertiser: {
+          name: get("extAdvertiserName").value.trim(),
+          phone: get("extAdvertiserPhone").value.trim(),
+          email: get("extAdvertiserEmail").value.trim(),
+          gstin: get("extAdvertiserGstin").value.trim(),
+          category: get("extAdvertiserCategory").value,
+        },
+        format: fmt,
+        creative: {
+          imageUrl: fmt === "POSTER_IMAGE" ? (state.extAdPosterUrl || get("extPosterUrl").value.trim()) : "",
+          youtubeUrl: fmt === "YOUTUBE_AD" ? get("extYoutubeUrl").value.trim() : "",
+          thumbnailMode: get("extThumbMode").value,
+          customHeadline: get("extCustomHeadline").value.trim(),
+          customDesc: get("extCustomDesc").value.trim(),
+          altText: get("extTitle").value.trim(),
+        },
+        cta: {
+          type: ctaType,
+          phone: get("extCtaPhone").value.trim(),
+          message: get("extCtaMessage").value.trim(),
+          url: get("extCtaUrl").value.trim(),
+        },
+        placements: { homeBanner: get("extPlaceHome").checked, feedInterstitial: get("extPlaceFeed").checked },
+        startAt: new Date(get("extStartAt").value).toISOString(),
+        endAt: new Date(get("extEndAt").value).toISOString(),
+        weight: Number(get("extWeight").value || 50),
+        dailyCap: Number(get("extDailyCap").value || 0),
+        billing: {
+          amountInr: Number(get("extAmount").value || 0),
+          model: get("extBillingMode").value,
+          paymentStatus: get("extPaymentStatus").value,
+          upiRef: get("extUpiRef").value.trim(),
+          invoiceNo: get("extInvoiceNo").value.trim(),
+          gstApplicable: get("extGstApplicable").checked,
+          allowUnpaidOverride: get("extAllowUnpaid").checked,
+          unpaidReason: get("extUnpaidReason").value.trim(),
+        },
+        status: get("extSaveStatus").value,
+        compliance: { categoryDeclared: get("extCategoryDeclared").checked, undertakingAccepted: get("extUndertaking").checked },
+        ...(isCreate ? { requestKey: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`) } : {}),
+      };
+    }
+
+    function extResetForm() {
+      const f = document.getElementById("extAdForm");
+      if (!f) return;
+      f.reset();
+      document.getElementById("extEditId").value = "";
+      state.extAdPosterUrl = "";
+      document.getElementById("extPosterPreview").classList.add("hidden");
+      document.getElementById("extPosterState").textContent = "पहले फोटो चुनें, फिर crop करें।";
+      document.getElementById("extStartAt").value = adDateInputValue();
+      document.getElementById("extEndAt").value = adDateInputValue(Date.now() + 15 * 86400000);
+      document.getElementById("extCancelEditBtn").classList.add("hidden");
+      document.getElementById("extSaveBtn").textContent = "💾 Campaign सेव करें";
+      document.getElementById("extUnpaidReason").classList.add("hidden");
+      extUpdateFormVisibility();
+    }
+
+    function extFillCtaFromHref(href, type) {
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      try {
+        if (type === "CALL" && /^tel:\+91\d{10}$/.test(href)) set("extCtaPhone", href.slice(6));
+        else if (type === "WHATSAPP" && href.startsWith("https://wa.me/")) {
+          const u = new URL(href);
+          set("extCtaPhone", u.pathname.replace(/\D/g, "").slice(-10));
+          set("extCtaMessage", u.searchParams.get("text") || "");
+        } else if (type === "URL" && href.startsWith("https://")) set("extCtaUrl", href);
+      } catch (_) {}
+    }
+
+    function extFillEditForm(c) {
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? "" : v; };
+      set("extEditId", c._id);
+      set("extAdvertiserName", c.advertiser?.name); set("extAdvertiserPhone", c.advertiser?.phone);
+      set("extAdvertiserEmail", c.advertiser?.email); set("extAdvertiserGstin", c.advertiser?.gstin);
+      set("extAdvertiserCategory", c.advertiser?.category || "OTHER"); set("extTitle", c.title);
+      set("extFormat", c.format);
+      state.extAdPosterUrl = c.creative?.imageUrl || "";
+      set("extPosterUrl", state.extAdPosterUrl);
+      set("extYoutubeUrl", c.creative?.youtubeUrl || "");
+      set("extThumbMode", c.creative?.thumbnailMode || "YOUTUBE_HOTLINK");
+      set("extCustomHeadline", c.creative?.customHeadline); set("extCustomDesc", c.creative?.customDesc);
+      set("extCtaType", c.cta?.type || "PLAY"); set("extCtaPhone", ""); set("extCtaMessage", ""); set("extCtaUrl", "");
+      extFillCtaFromHref(c.cta?.href || "", c.cta?.type || "PLAY");
+      set("extPlaceHome", !!c.placements?.homeBanner); set("extPlaceFeed", !!c.placements?.feedInterstitial);
+      set("extStartAt", adDateInputValue(c.startAt)); set("extEndAt", adDateInputValue(c.endAt));
+      set("extWeight", c.weight || 50); set("extDailyCap", c.dailyCap || 0);
+      set("extAmount", c.billing?.amountInr || 0); set("extBillingMode", c.billing?.model || "FLAT_UPI");
+      set("extPaymentStatus", c.billing?.paymentStatus || "UNPAID"); set("extUpiRef", c.billing?.upiRef || "");
+      set("extInvoiceNo", c.billing?.invoiceNo || ""); set("extSaveStatus", c.status === "APPROVED" ? "APPROVED" : "PENDING_APPROVAL");
+      document.getElementById("extGstApplicable").checked = !!c.billing?.gstApplicable;
+      document.getElementById("extAllowUnpaid").checked = !!c.billing?.allowUnpaidOverride;
+      document.getElementById("extCategoryDeclared").checked = !!c.compliance?.categoryDeclared;
+      document.getElementById("extUndertaking").checked = true;
+      const prev = document.getElementById("extPosterPreview");
+      if (state.extAdPosterUrl) { prev.src = state.extAdPosterUrl; prev.classList.remove("hidden"); }
+      else prev.classList.add("hidden");
+      document.getElementById("extCancelEditBtn").classList.remove("hidden");
+      document.getElementById("extSaveBtn").textContent = "💾 Campaign अपडेट करें";
+      extUpdateFormVisibility();
+      document.getElementById("extAdForm").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderExtAdminLists() {
+      const campaigns = state.extAdCampaigns || [];
+      const settings = state.extAdSettings || {};
+      const summary = state.extAdSummary || {};
+
+      // Overview KPIs
+      const statsEl = document.getElementById("extOverviewStats");
+      if (statsEl) {
+        const kpis = [
+          ["👁 Views", summary.totalViews || 0], ["👆 Clicks", summary.totalClicks || 0],
+          ["▶️ Plays", summary.totalPlays || 0], ["🔥 Live", `${summary.activeCampaigns || 0}/${summary.totalCampaigns || 0}`],
+          ["💰 Received ₹", `₹${summary.paidAmount || 0}`], ["⏳ Pending ₹", `₹${summary.unpaidAmount || 0}`],
+        ];
+        statsEl.innerHTML = kpis.map(([l, v]) => `<div class="ext-kpi"><div class="text-[10px] font-bold text-slate-500">${l}</div><div class="text-lg font-black text-slate-900">${v}</div></div>`).join("");
+      }
+      const chartEl = document.getElementById("extOverviewChart");
+      if (chartEl) {
+        chartEl.innerHTML = campaigns.length ? campaigns.slice(0, 12).map((c) => {
+          const v = Number(c.views || 0), cl = Number(c.clicks || 0), pl = Number(c.plays || 0);
+          const width = Math.max(3, Math.min(100, v ? Math.round((v / Math.max(1, ...campaigns.map((x) => Number(x.views || 0)))) * 100) : 3));
+          return `<div class="text-[11px]"><div class="flex justify-between gap-2 font-bold"><span class="truncate">${escapeHtml(c.title)} <span class="text-slate-400">· ${escapeHtml(c.advertiser?.name || "")}</span></span><span class="shrink-0 text-slate-600">👁${v} 👆${cl} ▶${pl}</span></div><div class="mt-1 h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full bg-orange-500" style="width:${width}%"></div></div></div>`;
+        }).join("") : '<div class="text-xs text-slate-500">अभी कोई बाहरी campaign नहीं है। 🎯 बाहरी Campaigns टैब से पहली campaign बनाएँ।</div>';
+      }
+
+      // Campaigns list
+      const listEl = document.getElementById("extCampaignsList");
+      if (listEl) {
+        listEl.innerHTML = campaigns.length ? campaigns.map((c) => {
+          const fmtIcon = c.format === "YOUTUBE_AD" ? "▶️ YouTube" : c.format === "POSTER_IMAGE" ? "🖼️ Poster" : "🔗 Link";
+          const thumbs = c.format === "POSTER_IMAGE" && c.creative?.imageUrl
+            ? `<img src="${escapeHtml(c.creative.imageUrl)}" class="w-20 h-12 rounded-lg object-cover bg-slate-100" alt=""/>`
+            : `<div class="w-20 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center text-lg">${c.format === "YOUTUBE_AD" ? "▶️" : "🔗"}</div>`;
+          const places = [c.placements?.homeBanner ? "Home" : "", c.placements?.feedInterstitial ? "Feed" : ""].filter(Boolean).join(" + ");
+          const paidCls = c.billing?.paymentStatus === "PAID" ? "ext-paid" : "ext-unpaid";
+          return `<article class="rounded-xl border border-slate-200 p-3 space-y-2">
+            <div class="flex items-start gap-3">
+              ${thumbs}
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap"><span class="font-extrabold text-xs">${escapeHtml(c.title)}</span>${extAdStatusPill(c)}<span class="ext-status-pill ${paidCls}">${escapeHtml(c.billing?.paymentStatus || "UNPAID")}</span></div>
+                <div class="text-[10px] text-slate-500">${escapeHtml(c.advertiser?.name || "")} · ${fmtIcon} · ${places} · ${new Date(c.startAt).toLocaleDateString("en-IN")} – ${new Date(c.endAt).toLocaleDateString("en-IN")}</div>
+                <div class="text-[10px] font-bold text-slate-700">₹${Number(c.billing?.amountInr || 0)} (${escapeHtml(c.billing?.paymentMode || "UPI")}) · 👁 ${Number(c.views || 0)} · 👆 ${Number(c.clicks || 0)} · ▶️ ${Number(c.plays || 0)} · ${c.billing?.invoiceNo ? `Invoice ${escapeHtml(c.billing.invoiceNo)}` : ""}</div>
+              </div>
+              <div class="flex gap-1.5 shrink-0 flex-wrap">
+                <button type="button" data-ext-edit="${escapeHtml(c._id)}" class="rounded-lg bg-orange-50 px-2.5 py-1.5 text-[11px] font-bold text-orange-800">Edit</button>
+                <button type="button" data-ext-pause="${escapeHtml(c._id)}" class="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-800">${c.isActive ? "Pause" : "Resume"}</button>
+                <button type="button" data-ext-pay="${escapeHtml(c._id)}" class="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800">💰 पेमेंट</button>
+                <button type="button" data-ext-archive="${escapeHtml(c._id)}" class="rounded-lg bg-red-50 px-2.5 py-1.5 text-[11px] font-bold text-red-700">Archive</button>
+              </div>
+            </div>
+          </article>`;
+        }).join("") : '<div class="rounded-xl bg-slate-50 p-4 text-center text-xs text-slate-500">अभी कोई बाहरी campaign नहीं है। ऊपर फ़ॉर्म भरकर बनाएँ।</div>';
+        listEl.querySelectorAll("[data-ext-edit]").forEach((b) => b.addEventListener("click", () => {
+          const c = campaigns.find((x) => String(x._id) === b.dataset.extEdit); if (c) extFillEditForm(c);
+        }));
+        listEl.querySelectorAll("[data-ext-pause]").forEach((b) => b.addEventListener("click", async () => {
+          const c = campaigns.find((x) => String(x._id) === b.dataset.extPause); if (!c) return;
+          try {
+            const nextStatus = c.isActive ? "PAUSED" : "APPROVED";
+            await extAdApi(`/api/ext-ads/${encodeURIComponent(c._id)}/status`, { method: "POST", body: JSON.stringify({ status: nextStatus }) });
+            showToast(nextStatus === "PAUSED" ? "Campaign रुकी।" : "Campaign फिर चालू हुई।");
+            await loadExtAdminData(); await loadExtHomeBanners();
+          } catch (e) { showToast(e.message, true); }
+        }));
+        listEl.querySelectorAll("[data-ext-archive]").forEach((b) => b.addEventListener("click", async () => {
+          const ok = await showConfirmDialog({ icon: "📢", title: "Campaign archive करें?", message: "यह customer site से तुरंत हट जाएगी; पेमेंट रिकॉर्ड सुरक्षित रहेगा।", confirmText: "Archive करें", tone: "warning" });
+          if (!ok) return;
+          try { await extAdApi(`/api/ext-ads/${encodeURIComponent(b.dataset.extArchive)}`, { method: "DELETE" }); showToast("Campaign archive हुआ।"); await loadExtAdminData(); }
+          catch (e) { showToast(e.message, true); }
+        }));
+        listEl.querySelectorAll("[data-ext-pay]").forEach((b) => b.addEventListener("click", () => {
+          const c = campaigns.find((x) => String(x._id) === b.dataset.extPay); if (!c) return;
+          const row = b.closest("article");
+          let box = row.querySelector(".ext-pay-box");
+          if (box) { box.remove(); return; }
+          box = document.createElement("div");
+          box.className = "ext-pay-box rounded-lg bg-emerald-50 border border-emerald-200 p-2.5 flex flex-wrap items-end gap-2";
+          box.innerHTML = `<label class="text-[10px] font-bold">राशि ₹<input data-p-amt type="number" min="1" value="${Math.max(1, Number(c.billing?.amountInr || 0) - (c.billing?.paymentEntries || []).reduce((s,e)=>s+Number(e.amountInr||0),0))}" class="ml-1 w-20 rounded-lg border px-2 py-1 text-xs"/></label>
+            <label class="text-[10px] font-bold">मोड<select data-p-mode class="ml-1 rounded-lg border px-2 py-1 text-xs bg-white"><option value="UPI">UPI</option><option value="CASH">Cash</option></select></label>
+            <label class="text-[10px] font-bold">UPI Ref / नोट<input data-p-ref placeholder="ref / नोट" class="ml-1 w-36 rounded-lg border px-2 py-1 text-xs"/></label>
+            <button type="button" data-p-save class="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white">सेव पेमेंट</button>`;
+          row.appendChild(box);
+          box.querySelector("[data-p-save]").addEventListener("click", async () => {
+            try {
+              await extAdApi(`/api/ext-ads/${encodeURIComponent(c._id)}/payment`, {
+                method: "POST",
+                body: JSON.stringify({ amountInr: Number(box.querySelector("[data-p-amt]").value), mode: box.querySelector("[data-p-mode]").value, reference: box.querySelector("[data-p-ref]").value.trim() }),
+              });
+              showToast("पेमेंट सेव हुआ; Campaign Live हो गई।");
+              await loadExtAdminData(); await loadExtHomeBanners();
+            } catch (e) { showToast(e.message, true); }
+          });
+        }));
+      }
+
+      // Slots panel
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? "" : v; };
+      const chk = (id, v) => { const el = document.getElementById(id); if (el) el.checked = !!v; };
+      chk("extSetHomeEnabled", settings.homeBannerEnabled !== false);
+      chk("extSetFeedEnabled", settings.feedEnabled !== false);
+      chk("extSetHideLoggedIn", !!settings.hideForLoggedIn);
+      set("extSetFeedInterval", String(settings.feedInterval || 10));
+      set("extSetBannerHeight", settings.bannerHeight || 130);
+      set("extSetSlideSeconds", settings.slideSeconds || 5);
+      set("extSetBlocklist", (settings.blocklistCategories || []).join(", "));
+      const killLabel = settings.killSwitch ? "✅ सभी विज्ञापन चालू करें" : "🛑 सभी विज्ञापन बंद करें";
+      ["extKillSwitchBtn", "extKillSwitchBtn2"].forEach((id) => { const el = document.getElementById(id); if (el) el.textContent = killLabel; });
+      const storageEl = document.getElementById("extStorageInfo");
+      if (storageEl) storageEl.innerHTML = `<div class="space-y-1"><div>📦 Video storage on Render/MongoDB/Cloudinary: <b class="text-emerald-700">0 B</b></div><div>📝 Campaign records: <b>${campaigns.length}</b> (~${Math.max(1, campaigns.length * 2)} KB)</div><div>🖼️ Cloudinary posters: <b>${campaigns.filter((c) => String(c.creative?.imageUrl || "").includes("gaonrasoi/external-ads")).length}</b> (≤1 MB each)</div><div>💰 Total received: <b>₹${summary.paidAmount || 0}</b> · Outstanding: <b>₹${summary.unpaidAmount || 0}</b></div></div>`;
+
+      // Billing panel
+      const billEl = document.getElementById("extPaymentList");
+      if (billEl) {
+        const filter = document.getElementById("extBillStatusFilter")?.value || "ALL";
+        const rows = campaigns.filter((c) => filter === "ALL" || (c.billing?.paymentStatus || "UNPAID") === filter);
+        billEl.innerHTML = rows.length ? rows.map((c) => {
+          const entries = Array.isArray(c.billing?.paymentEntries) ? c.billing.paymentEntries : [];
+          return `<div class="rounded-xl border border-slate-200 p-3 text-xs"><div class="flex justify-between flex-wrap gap-2 font-extrabold"><span>${escapeHtml(c.advertiser?.name || "")} · ${escapeHtml(c.title)}</span><span>₹${Number(c.billing?.amountInr || 0)} · ${escapeHtml(c.billing?.paymentStatus || "UNPAID")} (${escapeHtml(c.billing?.paymentMode || "UPI")})</span></div>
+            <div class="mt-1 text-[10px] text-slate-500">Invoice: ${escapeHtml(c.billing?.invoiceNo || "—")} · UPI/Note: ${escapeHtml(c.billing?.upiRef || "—")} · 👁${Number(c.views || 0)} 👆${Number(c.clicks || 0)} ▶️${Number(c.plays || 0)}</div>
+            ${entries.length ? `<div class="mt-1.5 text-[10px] text-emerald-700">Payments: ${entries.map((e) => `₹${e.amountInr} ${e.mode}${e.reference ? ` (${escapeHtml(e.reference)})` : ""}`).join(" · ")}</div>` : ""}</div>`;
+        }).join("") : '<div class="text-xs text-slate-500">कोई रिकॉर्ड नहीं।</div>';
+      }
+    }
+
+    async function loadExtAdminData() {
+      if (state.adminRole !== "SUPER_ADMIN") return;
+      const data = await extAdApi("/api/ext-ads");
+      state.extAdCampaigns = data.campaigns || [];
+      state.extAdSettings = data.settings || {};
+      state.extAdSummary = data.summary || {};
+      renderExtAdminLists();
+    }
+
+    async function toggleExtKillSwitch() {
+      const s = state.extAdSettings || {};
+      const msg = s.killSwitch ? "सभी विज्ञापन फिर से चालू करें?" : "सभी बाहरी विज्ञापन तुरंत बंद करें?";
+      const ok = await showConfirmDialog({ icon: "🛑", title: msg, message: "यह सभी Home banner और Feed विज्ञापनों को प्रभावित करेगा।", confirmText: "हाँ, करें", tone: "warning" });
+      if (!ok) return;
+      try {
+        await extAdApi("/api/ext-ads/settings", { method: "PUT", body: JSON.stringify({ ...s, killSwitch: !s.killSwitch }) });
+        showToast(s.killSwitch ? "विज्ञापन चालू हो गए।" : "🛑 सभी विज्ञापन बंद हो गए।");
+        await loadExtAdminData(); await loadExtHomeBanners();
+      } catch (e) { showToast(e.message, true); }
+    }
+
+    function initExternalAdsAdmin() {
+      const bar = document.getElementById("extAdSubtabBar");
+      if (bar && !bar.dataset.bound) {
+        bar.dataset.bound = "1";
+        bar.querySelectorAll("[data-ext-subtab]").forEach((btn) => btn.addEventListener("click", () => switchExtAdSubtab(btn.dataset.extSubtab)));
+      }
+      const form = document.getElementById("extAdForm");
+      if (form && !form.dataset.bound) {
+        form.dataset.bound = "1";
+        document.getElementById("extStartAt").value = adDateInputValue();
+        document.getElementById("extEndAt").value = adDateInputValue(Date.now() + 15 * 86400000);
+        document.getElementById("extFormat").addEventListener("change", extUpdateFormVisibility);
+        document.getElementById("extCtaType").addEventListener("change", extUpdateFormVisibility);
+        document.getElementById("extAllowUnpaid").addEventListener("change", (e) => document.getElementById("extUnpaidReason").classList.toggle("hidden", !e.target.checked));
+        document.getElementById("extYoutubeUrl").addEventListener("input", (e) => {
+          const info = document.getElementById("extYoutubeInfo");
+          const parsed = extParseYoutubeId(e.target.value);
+          info.textContent = parsed ? `✅ Video ID: ${parsed.id} · सर्वर पर 0 MB · क्लिक पर youtube-nocookie.com से play` : "YouTube ID यहाँ verify होगा · वीडियो सर्वर पर कभी सेव नहीं होगा";
+          info.className = "mt-1 block text-[10px] font-bold " + (parsed ? "text-emerald-700" : "text-slate-500");
+        });
+        let posterObjectUrl = "";
+        document.getElementById("extPosterFile").addEventListener("change", (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          if (!f.type.startsWith("image/")) { showToast("Image फ़ाइल चुनें।", true); e.target.value = ""; return; }
+          if (posterObjectUrl) URL.revokeObjectURL(posterObjectUrl);
+          posterObjectUrl = URL.createObjectURL(f);
+          document.getElementById("extPosterUploadBtn").dataset.objectUrl = posterObjectUrl;
+          document.getElementById("extPosterState").textContent = "फोटो चुनी गई — Crop, compress & upload दबाएँ।";
+        });
+        document.getElementById("extPosterUploadBtn").addEventListener("click", async (e) => {
+          const url = e.currentTarget.dataset.objectUrl;
+          if (!url) { showToast("पहले Poster फोटो चुनें।", true); return; }
+          const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Compress & upload…";
+          try {
+            const img = new Image();
+            await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+            const out = document.createElement("canvas");
+            out.width = 1200; out.height = Math.max(120, Math.round(1200 * (16 / 9)));
+            const ctx = out.getContext("2d");
+            const scale = Math.max(out.width / img.naturalWidth, out.height / img.naturalHeight);
+            const sw = out.width / scale, sh = out.height / scale;
+            ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, out.width, out.height);
+            let q = 0.82, dataUrl = out.toDataURL("image/webp", q);
+            if (!dataUrl.startsWith("data:image/webp")) dataUrl = out.toDataURL("image/jpeg", q);
+            while (dataUrl.length > 1380000 && q > 0.3) {
+              q -= 0.06;
+              dataUrl = out.toDataURL("image/webp", q);
+              if (!dataUrl.startsWith("data:image/webp")) dataUrl = out.toDataURL("image/jpeg", q);
+            }
+            const uploaded = await extAdApi("/api/ext-ads/upload", { method: "POST", body: JSON.stringify({ dataUrl }) });
+            state.extAdPosterUrl = uploaded.secure_url;
+            document.getElementById("extPosterUrl").value = uploaded.secure_url;
+            const prev = document.getElementById("extPosterPreview");
+            prev.src = uploaded.secure_url; prev.classList.remove("hidden");
+            document.getElementById("extPosterState").textContent = `Uploaded · ${(Number(uploaded.bytes || 0) / 1024).toFixed(0)} KB`;
+          } catch (err) { showToast(err.message || "Poster upload विफल हुआ।", true); }
+          finally { btn.disabled = false; btn.textContent = "✂️ Crop, compress & upload"; }
+        });
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById("extSaveBtn"); btn.disabled = true;
+          try {
+            const id = document.getElementById("extEditId").value;
+            const payload = extFormPayload(!id);
+            if (payload.format === "POSTER_IMAGE" && !payload.creative.imageUrl) throw new Error("Poster फोटो अपलोड करें या https URL दें।");
+            if (payload.format === "YOUTUBE_AD" && !extParseYoutubeId(payload.creative.youtubeUrl)) throw new Error("सही YouTube लिंक पेस्ट करें।");
+            await extAdApi(id ? `/api/ext-ads/${encodeURIComponent(id)}` : "/api/ext-ads", { method: id ? "PUT" : "POST", body: JSON.stringify(payload) });
+            showToast("बाहरी विज्ञापन campaign सेव हुआ।");
+            extResetForm(); await loadExtAdminData(); await loadExtHomeBanners();
+          } catch (err) { showToast(err.message || "Campaign सेव नहीं हुआ।", true); }
+          finally { btn.disabled = false; }
+        });
+        document.getElementById("extCancelEditBtn").addEventListener("click", extResetForm);
+        document.getElementById("extRefreshBtn").addEventListener("click", () => loadExtAdminData().catch((e) => showToast(e.message, true)));
+        document.getElementById("extOverviewRefresh").addEventListener("click", () => loadExtAdminData().catch((e) => showToast(e.message, true)));
+        document.getElementById("extKillSwitchBtn").addEventListener("click", toggleExtKillSwitch);
+        document.getElementById("extKillSwitchBtn2").addEventListener("click", toggleExtKillSwitch);
+        document.getElementById("extSaveSettingsBtn").addEventListener("click", async (e) => {
+          const btn = e.currentTarget; btn.disabled = true;
+          try {
+            await extAdApi("/api/ext-ads/settings", {
+              method: "PUT",
+              body: JSON.stringify({
+                killSwitch: !!state.extAdSettings?.killSwitch,
+                homeBannerEnabled: document.getElementById("extSetHomeEnabled").checked,
+                feedEnabled: document.getElementById("extSetFeedEnabled").checked,
+                feedInterval: Number(document.getElementById("extSetFeedInterval").value),
+                bannerHeight: Number(document.getElementById("extSetBannerHeight").value),
+                slideSeconds: Number(document.getElementById("extSetSlideSeconds").value),
+                hideForLoggedIn: document.getElementById("extSetHideLoggedIn").checked,
+                blocklistCategories: document.getElementById("extSetBlocklist").value.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean),
+              }),
+            });
+            state.extFeedBlockAds = {};
+            showToast("Slots सेटिंग सेव हुई।");
+            await loadExtAdminData(); await loadExtHomeBanners();
+          } catch (err) { showToast(err.message, true); }
+          finally { btn.disabled = false; }
+        });
+        document.getElementById("extExportCsvBtn").addEventListener("click", async () => {
+          try {
+            const data = await extAdApi("/api/ext-ads/report");
+            const rows = [["Campaign", "Advertiser", "Views", "Clicks", "Plays", "Amount(INR)", "Payment", "Invoice"]];
+            (data.rows || []).forEach((r) => rows.push([r.title, r.advertiser, r.views, r.clicks, r.plays, r.amountInr, r.paymentStatus, r.invoiceNo]));
+            const csv = rows.map((r) => r.map((x) => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+            a.download = `haatlo-external-ads-${data.dayKey}.csv`; a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+          } catch (e) { showToast(e.message, true); }
+        });
+        extUpdateFormVisibility();
+      }
+    }
+
     async function loadStoreAds() {
       try {
         const data = await apiFetch("/api/ads/active");
@@ -14375,7 +15218,10 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
 
     function switchAdminTab(tab) {
       if (["network", "customers", "ads"].includes(tab) && state.adminRole !== "SUPER_ADMIN") tab = "orders";
-      if (tab === "ads") loadAdminAds().catch((err) => showToast(err.message, true));
+      if (tab === "ads") {
+        loadAdminAds().catch((err) => showToast(err.message, true));
+        if (state.extAdSubtab && state.extAdSubtab !== "shop") loadExtAdminData().catch(() => {});
+      }
       if (tab !== "menu") closeMenuItemFormSafely();
       state.activeAdminTab = tab;
       document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
@@ -18221,7 +19067,9 @@ html:not([data-theme="dark"]):not([data-theme="warm"])[data-festival="bubbles"] 
     });
     initAdsManager();
     loadStoreAds();
+    loadExtHomeBanners();
     setInterval(() => { if (!document.hidden) loadStoreAds(); }, 60000);
+    setInterval(() => { if (!document.hidden) loadExtHomeBanners(); }, 60000);
     setInterval(() => {
       if (!document.hidden) {
         if (state.adminRole === "SUPER_ADMIN" && state.activeAdminTab === "ads" && !document.getElementById("adminDashboard")?.classList.contains("hidden")) loadAdminAds().catch(() => {});
