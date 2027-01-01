@@ -1308,6 +1308,9 @@ html[data-theme="dark"] .ext-feed-ad{ background:linear-gradient(135deg,#1e293b,
   transition:transform .15s, background .15s; white-space:nowrap;
 }
 .ext-cta-btn:hover{ background:#c2410c; transform:translateY(-1px); }
+.ext-pay-btn:disabled{ opacity:.45; cursor:not-allowed; }
+#extPaymentStatus:disabled{ opacity:.65; cursor:not-allowed; }
+.ext-pay-box button:disabled{ opacity:.55; cursor:wait; }
 .ext-yt-facade{ position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border-radius:14px; background:#0f172a; cursor:pointer; }
 .ext-yt-facade img{ width:100%; height:100%; object-fit:cover; display:block; }
 .ext-yt-facade .ext-play-btn{
@@ -1323,6 +1326,19 @@ html[data-theme="dark"] .ext-feed-ad{ background:linear-gradient(135deg,#1e293b,
   display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center;
   padding:18px; background:linear-gradient(135deg,#1e293b,#0f172a 60%,#7c2d12); color:#fff; cursor:pointer;
 }
+.ext-video-shell{ position:relative; width:100%; }
+.ext-video-actions{ position:absolute; right:8px; top:8px; z-index:20; display:flex; gap:6px; }
+.ext-video-control{ position:static; display:inline-flex; align-items:center; justify-content:center; min-width:42px; min-height:34px; padding:6px 10px; border-radius:9999px; background:rgba(15,23,42,.88); color:#fff; font-size:11px; font-weight:800; box-shadow:0 4px 14px rgba(0,0,0,.28); }
+.ext-video-control:hover{ background:#ea580c; }
+.ext-video-control[hidden]{ display:none; }
+.ext-video-note{ margin-top:5px; color:#64748b; font-size:10px; line-height:1.35; }
+#extCropModal{ z-index:140 !important; }
+.ext-crop-dialog{ max-height:94dvh; overflow-y:auto; }
+.ext-crop-viewport{ position:relative; margin:0 auto; max-width:100%; overflow:hidden; border-radius:14px; background:#0f172a; touch-action:none; user-select:none; cursor:grab; }
+.ext-crop-viewport:active{ cursor:grabbing; }
+.ext-crop-viewport img{ position:absolute; max-width:none; user-select:none; pointer-events:none; }
+.ext-crop-ratio{ border:1px solid #e2e8f0; border-radius:9999px; background:#fff; padding:6px 11px; color:#475569; font-size:11px; font-weight:800; }
+.ext-crop-ratio[data-active="true"]{ border-color:#ea580c; background:#ea580c; color:#fff; }
 .ext-subtab-btn{ flex:0 0 auto; border-radius:10px; padding:6px 12px; font-size:11px; font-weight:800; white-space:nowrap; }
 .ext-subtab-btn[data-active="true"]{ background:#ea580c; color:#fff; }
 .ext-subtab-btn[data-active="false"]{ background:#f1f5f9; color:#475569; }
@@ -3157,6 +3173,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
           <button type="button" data-ext-subtab="overview" data-active="false" aria-pressed="false" class="ext-subtab-btn">📊 Overview</button>
         </div>
         <div data-ext-subpanel="shop" class="space-y-4">
+        <p class="rounded-xl bg-orange-50 border border-orange-100 px-3 py-2 text-xs text-orange-900">Shop Ads (पुराना): Banner campaigns की एकमुश्त fee सेव/activate करते समय shop prepaid wallet से कटेगी। Schedule बाद में शुरू हो सकता है। Expired campaign स्वतः storefront से हटेगा। बाहरी विज्ञापनों का Cash/UPI ledger इससे अलग है।</p>
         <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-4">
           <form id="adminAdForm" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
             <input id="adEditId" type="hidden" value="" />
@@ -3187,6 +3204,24 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         <div id="adCropModal" class="hidden fixed inset-0 z-[130] bg-black/70 p-3 sm:p-6 flex items-center justify-center"><div class="w-full max-w-2xl rounded-2xl bg-white p-4 shadow-2xl space-y-3"><div class="flex items-center justify-between"><h4 class="font-extrabold">Banner crop & zoom</h4><button id="adCropClose" type="button" class="rounded-lg bg-slate-100 px-3 py-1 items-center justify-center shrink-0 text-slate-700 inline-flex"><svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><p id="adCropRatioHint" class="text-[11px] text-slate-500">Drag to position; use slider to zoom.</p><div id="adCropViewport" class="relative mx-auto w-full overflow-hidden rounded-xl bg-slate-900 touch-none" style="height:180px"><img id="adCropImage" draggable="false" class="absolute max-w-none select-none" alt="Crop image"/></div><label class="block text-xs font-bold">Zoom <input id="adCropZoom" type="range" min="1" max="3" step="0.01" value="1" class="w-full"/></label><div class="flex justify-end gap-2"><button id="adCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द</button><button id="adCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">Crop, compress & upload</button></div></div></div>
       </div>
 
+      <div id="extCropModal" class="hidden fixed inset-0 z-[140] bg-black/75 p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="extCropTitle">
+        <div class="ext-crop-dialog w-full max-w-3xl rounded-2xl bg-white p-4 shadow-2xl space-y-3">
+          <div class="flex items-center justify-between gap-3"><div><h4 id="extCropTitle" class="font-extrabold text-slate-900">✂️ Poster crop & compress</h4><p class="text-[11px] text-slate-500">Drag to position · zoom · ratio चुनें · WebP/JPEG ≤1 MB</p></div><button id="extCropClose" type="button" aria-label="Crop बंद करें" class="rounded-lg bg-slate-100 px-3 py-1.5 text-slate-700">✕</button></div>
+          <div id="extCropRatioBar" class="flex flex-wrap gap-2" role="group" aria-label="Crop aspect ratio">
+            <button type="button" class="ext-crop-ratio" data-ext-crop-ratio="free" data-active="true">Free / Original</button>
+            <button type="button" class="ext-crop-ratio" data-ext-crop-ratio="1" data-active="false">1:1 Square</button>
+            <button type="button" class="ext-crop-ratio" data-ext-crop-ratio="0.8" data-active="false">4:5 Portrait</button>
+            <button type="button" class="ext-crop-ratio" data-ext-crop-ratio="1.5" data-active="false">3:2 Photo</button>
+            <button type="button" class="ext-crop-ratio" data-ext-crop-ratio="1.7777777778" data-active="false">16:9 Wide</button>
+            <button type="button" class="ext-crop-ratio" data-ext-crop-ratio="0.5625" data-active="false">9:16 Story</button>
+          </div>
+          <div id="extCropViewport" class="ext-crop-viewport"><img id="extCropImage" draggable="false" alt="Poster crop preview" /></div>
+          <label class="block text-xs font-bold text-slate-700">Zoom <span id="extCropZoomValue" class="text-orange-700">1.00×</span><input id="extCropZoom" type="range" min="1" max="4" step="0.01" value="1" class="mt-1 w-full" /></label>
+          <div class="flex flex-wrap justify-between gap-2 text-[11px] text-slate-500"><span id="extCropHint">Image चुनें, फिर ratio और position adjust करें।</span><span id="extCropOutput" class="font-bold text-slate-700"></span></div>
+          <div class="flex justify-end gap-2"><button id="extCropCancel" type="button" class="rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold">रद्द करें</button><button id="extCropApply" type="button" class="rounded-xl bg-orange-600 px-4 py-2 text-xs font-extrabold text-white">✓ Crop, compress & upload</button></div>
+        </div>
+      </div>
+
       <!-- ================= EXTERNAL ADS SUBPANELS (Super Admin only) ================= -->
       <div data-ext-subpanel="overview" class="hidden space-y-4">
         <div class="rounded-2xl bg-gradient-to-r from-slate-900 to-orange-700 p-4 text-white shadow-sm flex flex-wrap items-center justify-between gap-3">
@@ -3206,7 +3241,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       <div data-ext-subpanel="campaigns" class="hidden space-y-4">
         <div class="rounded-2xl bg-gradient-to-r from-orange-600 to-rose-600 p-4 text-white shadow-sm">
           <h3 class="text-base font-black">🎯 बाहरी विज्ञापन Campaign बनाएँ</h3>
-          <p class="mt-1 text-xs text-orange-50">Poster, YouTube वीडियो लिंक या Text+Link · क्लिक पर Call / WhatsApp / Website · Home banner + हर 10 आइटम बाद · Cash/UPI</p>
+          <p class="mt-1 text-xs text-orange-50">Poster, YouTube वीडियो लिंक या Text+Link · Call / WhatsApp / Website CTA · video visible पर muted play · Home + हर 10 आइटम बाद · Cash/UPI</p>
         </div>
         <form id="extAdForm" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
           <input id="extEditId" type="hidden" />
@@ -3224,12 +3259,12 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
             <div class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[10px] font-bold text-emerald-800 flex items-center">🛡️ हर विज्ञापन पर <span class="mx-1 rounded bg-slate-900 text-white px-1.5 py-0.5">विज्ञापन / Ad</span> badge अपने आप लगेगा</div>
           </div>
           <div id="extPosterFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-orange-50/60 border border-orange-100 p-3">
-            <label class="text-[11px] font-bold text-slate-700 sm:col-span-2">Poster फोटो अपलोड करें (Crop + WebP ≤1 MB)<input id="extPosterFile" type="file" accept="image/*" class="mt-1 block w-full text-xs" /><div class="mt-2 flex items-center gap-2 flex-wrap"><img id="extPosterPreview" class="hidden h-14 w-28 rounded-lg border object-cover bg-white" alt="Poster preview" /><button id="extPosterUploadBtn" type="button" class="rounded-xl bg-orange-600 px-3 py-1.5 text-[11px] font-extrabold text-white">✂️ Crop, compress & upload</button><span id="extPosterState" class="text-[10px] text-slate-500">या नीचे बाहरी https image URL दें</span></div></label>
+            <label class="text-[11px] font-bold text-slate-700 sm:col-span-2">Poster फोटो अपलोड करें (Crop + WebP ≤1 MB)<input id="extPosterFile" type="file" accept="image/*" class="mt-1 block w-full text-xs" /><div class="mt-2 flex items-center gap-2 flex-wrap"><img id="extPosterPreview" class="hidden h-14 w-28 rounded-lg border object-cover bg-white" alt="Poster preview" /><button id="extPosterUploadBtn" type="button" class="rounded-xl bg-orange-600 px-3 py-1.5 text-[11px] font-extrabold text-white">✂️ Crop / Adjust & Upload</button><span id="extPosterState" class="text-[10px] text-slate-500">या नीचे बाहरी https image URL दें</span></div></label>
             <label class="text-[11px] font-bold text-slate-700 sm:col-span-2">बाहरी Poster URL (वैकल्पिक — Cloudinary quota बचाएगा)<input id="extPosterUrl" maxlength="900" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="https://.../poster.jpg" /></label>
           </div>
           <div id="extYoutubeFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2.5 rounded-xl bg-rose-50/60 border border-rose-100 p-3">
             <label class="text-[11px] font-bold text-slate-700 sm:col-span-2">YouTube वीडियो लिंक*<input id="extYoutubeUrl" maxlength="500" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="https://www.youtube.com/watch?v=... या youtu.be/..." /><span id="extYoutubeInfo" class="mt-1 block text-[10px] font-bold text-emerald-700">YouTube ID यहाँ verify होगा · वीडियो सर्वर पर कभी सेव नहीं होगा</span></label>
-            <label class="text-[11px] font-bold text-slate-700">Thumbnail मोड<select id="extThumbMode" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="YOUTUBE_HOTLINK">YouTube thumbnail (हल्का, ~30 KB)</option><option value="CUSTOM_CARD">Custom card (Google को क्लिक से पहले 0 request)</option></select></label>
+            <label class="text-[11px] font-bold text-slate-700">Thumbnail मोड<select id="extThumbMode" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="YOUTUBE_HOTLINK">YouTube thumbnail (हल्का, ~30 KB)</option><option value="CUSTOM_CARD">Custom card (visible से पहले 0 thumbnail request)</option></select></label>
             <label class="text-[11px] font-bold text-slate-700">Card शीर्षक (वैकल्पिक)<input id="extCustomHeadline" maxlength="90" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" /></label>
           </div>
           <div id="extLinkFields" class="hidden rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-2">
@@ -3237,7 +3272,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
             <label class="text-[11px] font-bold text-slate-700">Card विवरण<input id="extCustomDesc" maxlength="160" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" placeholder="एक लाइन में जानकारी" /></label>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-100">
-            <label class="text-[11px] font-bold text-slate-700">क्लिक पर क्या हो?*<select id="extCtaType" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="WHATSAPP">💬 WhatsApp मैसेज</option><option value="CALL">📞 फ़ोन कॉल</option><option value="URL">🌐 वेबसाइट / Form / Map</option><option value="PLAY">▶️ सिर्फ़ वीडियो प्ले</option></select></label>
+            <label class="text-[11px] font-bold text-slate-700">CTA / Video action*<select id="extCtaType" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="WHATSAPP">💬 WhatsApp मैसेज</option><option value="CALL">📞 फ़ोन कॉल</option><option value="URL">🌐 वेबसाइट / Form / Map</option><option value="PLAY">▶️ सिर्फ़ वीडियो प्ले</option></select></label>
             <label id="extCtaPhoneField" class="text-[11px] font-bold text-slate-700">मोबाइल नंबर (10 अंक)<input id="extCtaPhone" maxlength="20" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="9876543210" /></label>
             <label id="extCtaMsgField" class="text-[11px] font-bold text-slate-700 sm:col-span-2">WhatsApp प्री-फ़िल मैसेज<input id="extCtaMessage" maxlength="300" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="नमस्ते, मुझे एडमिशन की जानकारी चाहिए" /></label>
             <label id="extCtaUrlField" class="hidden text-[11px] font-bold text-slate-700 sm:col-span-2">https लिंक<input id="extCtaUrl" maxlength="1000" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="https://..." /></label>
@@ -3252,15 +3287,16 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 border-t border-slate-100">
-            <label class="text-[11px] font-bold text-slate-700">Campaign fee (₹)<input id="extAmount" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></label>
+            <label class="text-[11px] font-bold text-slate-700">Campaign fee (₹, GST से पहले)<input id="extAmount" type="number" min="0" value="0" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" /></label>
             <label class="text-[11px] font-bold text-slate-700">भुगतान मोड<select id="extBillingMode" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="FLAT_UPI">📱 UPI</option><option value="FLAT_CASH">💵 Cash</option></select></label>
-            <label class="text-[11px] font-bold text-slate-700">PaymentStatus<select id="extPaymentStatus" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="UNPAID">UNPAID</option><option value="PARTIAL">PARTIAL</option><option value="PAID">PAID (Live)</option></select></label>
+            <label class="text-[11px] font-bold text-slate-700">PaymentStatus <span class="font-normal text-slate-500">(Edit में ledger से)</span><select id="extPaymentStatus" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="UNPAID">UNPAID</option><option value="PARTIAL">PARTIAL</option><option value="PAID">PAID (Live)</option></select></label>
             <label class="text-[11px] font-bold text-slate-700">UPI Ref / Cash नोट<input id="extUpiRef" maxlength="80" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="UPI ref या 'Cash received'" /></label>
             <label class="text-[11px] font-bold text-slate-700">Invoice No. (वैकल्पिक)<input id="extInvoiceNo" maxlength="60" class="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" placeholder="GR/AD/2027-28/0001" /></label>
             <label class="text-[11px] font-bold text-slate-700">सेव करते समय Status<select id="extSaveStatus" class="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"><option value="APPROVED">✅ Approve & Live</option><option value="PENDING_APPROVAL">⏳ Pending Approval</option><option value="PAUSED">⏸️ Paused</option><option value="DRAFT">📝 Draft</option></select></label>
             <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700"><input id="extGstApplicable" type="checkbox" /> GST 18% जोड़ें (CA से verify के बाद)</label>
             <label class="flex items-center gap-2 text-[11px] font-bold text-slate-700"><input id="extAllowUnpaid" type="checkbox" /> बिना Payment के भी Live करें (reason लिखें)</label>
           </div>
+          <div id="extBillingTotalPreview" class="rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-xs font-extrabold text-emerald-800" aria-live="polite">Base ₹0 + GST ₹0 = Total ₹0</div>
           <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5">
             <label class="flex items-start gap-2 text-[11px] font-bold text-slate-700"><input id="extCategoryDeclared" type="checkbox" class="mt-0.5" /> श्रेणी सही घोषित की है (जुआ/क्रिप्टो/तंबाकू/अवैध दावे प्रतिबंधित)</label>
             <label class="flex items-start gap-2 text-[11px] font-bold text-slate-700"><input id="extUndertaking" type="checkbox" class="mt-0.5" /> मैं पुष्टि करता हूँ कि विज्ञापन सत्य है, ASCI/CCPA नियमों के अनुसार है और ग्राहक को भ्रमित नहीं करता *</label>
@@ -3291,7 +3327,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
             <button id="extSaveSettingsBtn" type="button" class="w-full rounded-xl bg-slate-900 px-3 py-2.5 text-xs font-extrabold text-white">💾 Slots सेटिंग सेव करें</button>
           </div>
           <div class="space-y-3">
-            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-900"><h4 class="font-extrabold text-sm">🛡️ सर्वर सुरक्षा गारंटी</h4><ul class="mt-2 space-y-1 text-[11px] font-semibold list-disc pl-4"><li>YouTube / बाहरी वीडियो का **स्रोत 0 byte** हमारे Render / MongoDB / Cloudinary पर सेव नहीं होता।</li><li>वीडियो लिंक केवल टेक्स्ट के रूप में DB में रहता है; क्लिक पर <code>youtube-nocookie.com</code> से directly play।</li><li>Autoplay हमेशा बंद — ग्राहक खुद play दबाएँ तभी iframe लोड।</li><li>App Download banner, Checkout, OTP, Login, Admin, Rider screens पर विज्ञापन **कभी नहीं**।</li><li>Feed में "और आइटम देखें" दबाने पर चल रहा वीडियो **restart नहीं** होगा (incremental append)।</li></ul></div>
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-emerald-900"><h4 class="font-extrabold text-sm">🛡️ सर्वर सुरक्षा गारंटी</h4><ul class="mt-2 space-y-1 text-[11px] font-semibold list-disc pl-4"><li>YouTube / बाहरी वीडियो का **स्रोत 0 byte** हमारे Render / MongoDB / Cloudinary पर सेव नहीं होता।</li><li>वीडियो लिंक केवल टेक्स्ट के रूप में DB में रहता है; visible होने पर <code>youtube-nocookie.com</code> से direct stream।</li><li>Scroll पर visible होने पर muted auto-play; बाहर pause, वापस resume; manual pause सुरक्षित।</li><li>App Download banner, Checkout, OTP, Login, Admin, Rider screens पर विज्ञापन **कभी नहीं**।</li><li>Feed में "और आइटम देखें" दबाने पर चल रहा वीडियो **restart नहीं** होगा (incremental append)।</li></ul></div>
             <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm"><h4 class="font-extrabold text-sm">📦 Storage & Revenue</h4><div id="extStorageInfo" class="mt-2 text-xs text-slate-600"></div></div>
             <div class="rounded-2xl bg-red-50 border border-red-200 p-4"><h4 class="font-extrabold text-sm text-red-800">🛑 Emergency Kill Switch</h4><p class="mt-1 text-[11px] text-red-700">एक क्लिक में सभी बाहरी विज्ञापन 60 सेकंड में छिप जाएँगे (redeploy की ज़रूरत नहीं)।</p><button id="extKillSwitchBtn2" type="button" class="mt-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-extrabold text-white">सभी विज्ञापन बंद / चालू टॉगल करें</button></div>
           </div>
@@ -10272,13 +10308,18 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       }
 
       if (items.length === 0) {
+        extDestroyVideoControllers(grid);
+        state.extFeedKey = ""; state.extFeedRenderedCount = 0; state.extFeedBlocks = [];
+        state.extCardHtml = []; state.extFeedBlockAds = {}; state.extFeedBlockPending = {};
         if (state.isInitialStoreLoading && (!state.menu || state.menu.length === 0)) {
+          extDestroyVideoControllers(grid); // full grid replacement only; incremental load-more never calls this
           grid.innerHTML = "";
           updateMenuScrollFooter(0, 0);
           return;
         }
         if (!state.menu || state.menu.length === 0) {
           const isHi = state.lang === "hi";
+          extDestroyVideoControllers(grid); // full grid replacement only; incremental load-more never calls this
           grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center border border-orange-100 shadow-sm space-y-3">
             <div class="text-4xl">🏪</div>
             <div class="text-sm font-extrabold text-slate-900">${isHi ? "इस दुकान का मेनू अभी तैयार हो रहा है" : "This shop's menu is being updated"}</div>
@@ -10297,6 +10338,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
               class="px-3 py-1 rounded-full bg-orange-50 hover:bg-orange-100 border border-orange-200 text-orange-800 text-xs font-bold transition">${escapeHtml(label)}</button>`;
           })
           .join("");
+        extDestroyVideoControllers(grid); // full grid replacement only; incremental load-more never calls this
         grid.innerHTML = `<div class="sm:col-span-2 bg-white rounded-2xl p-6 text-center space-y-3 border border-orange-100">
           <div class="text-sm font-bold text-slate-700">${escapeHtml(t("noMenuMatch"))}</div>
           <div class="text-xs font-semibold text-slate-500">${escapeHtml(t("noMatchTryPopular"))}</div>
@@ -10469,10 +10511,13 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       };
 
       // ---- External Ad Feed Interstitial (incremental append: live video never restarts) ----
+      // Cache the exact card HTML so cart/stock/language changes refresh only
+      // product cards, while unchanged load-more appends keep every old node.
+      const renderedCardHtml = visibleItems.map((item) => renderMenuCardHtml(item));
       const extFeedKey = [
         state.selectedCategory || "", state.menuSearch || "", state.bazaarMode ? "B" : "S",
         state.selectedShopId || "", state.visitSeed || "", items.length,
-        items.slice(0, 12).map((x) => String(x._id || "")).join(",")
+        items.map((x) => String(x._id || "")).join(",")
       ].join("|");
       const extSettings = state.extAdSettings || {};
       const extInterval = Number(extSettings.feedInterval || 10);
@@ -10482,26 +10527,38 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         state.extFeedKey = extFeedKey;
         state.extFeedRenderedCount = 0;
         state.extFeedBlocks = [];
+        extDestroyVideoControllers(grid); // full grid replacement only; incremental load-more never calls this
         grid.innerHTML = "";
       }
       const prevRendered = state.extFeedRenderedCount || 0;
+      const previousCardHtml = Array.isArray(state.extCardHtml) ? state.extCardHtml : [];
+      const refreshExisting = prevRendered > 0 && (previousCardHtml.length !== prevRendered ||
+        renderedCardHtml.slice(0, prevRendered).some((html, i) => html !== previousCardHtml[i]));
       let bindScope = null;
       let pendingAppend = null;
+      const pendingRefresh = [];
       if (prevRendered === 0) {
         const parts = [];
         for (let i = 0; i < visibleItems.length; i++) {
-          parts.push(renderMenuCardHtml(visibleItems[i]));
+          parts.push(renderedCardHtml[i]);
           if (extFeedAllowed && (i + 1) % extInterval === 0) {
             parts.push(`<div data-ext-feed-block="${Math.floor((i + 1) / extInterval)}" class="col-span-full sm:col-span-2"></div>`);
           }
         }
+        extDestroyVideoControllers(grid); // full grid replacement only; incremental load-more never calls this
         grid.innerHTML = parts.join("");
         state.extFeedRenderedCount = visibleItems.length;
         bindScope = grid;
-      } else if (visibleItems.length > prevRendered) {
+      } else if (visibleItems.length > prevRendered || refreshExisting) {
         const frag = document.createElement("div");
+        if (refreshExisting) {
+          for (let i = 0; i < prevRendered; i++) {
+            frag.insertAdjacentHTML("beforeend", renderedCardHtml[i]);
+            pendingRefresh.push(frag.lastElementChild);
+          }
+        }
         for (let i = prevRendered; i < visibleItems.length; i++) {
-          frag.insertAdjacentHTML("beforeend", renderMenuCardHtml(visibleItems[i]));
+          frag.insertAdjacentHTML("beforeend", renderedCardHtml[i]);
           if (extFeedAllowed && (i + 1) % extInterval === 0) {
             frag.insertAdjacentHTML("beforeend", `<div data-ext-feed-block="${Math.floor((i + 1) / extInterval)}" class="col-span-full sm:col-span-2"></div>`);
           }
@@ -10542,19 +10599,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
           updateCartQty(btn.dataset.dec, -1);
         });
       });
-      if (sponsoredViewObserver) sponsoredViewObserver.disconnect();
-      sponsoredViewObserver = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(entries => {
-        for (const entry of entries) {
-          const cid = entry.target.dataset.sponsoredCampaign;
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && cid && !sponsoredViewsRecorded.has(cid)) {
-            sponsoredViewsRecorded.add(cid);
-            apiFetch(`/api/ads/${encodeURIComponent(cid)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {});
-            sponsoredViewObserver.unobserve(entry.target);
-          }
-        }
-      }, { threshold: [0.5] }) : null;
       __extQuery("[data-open-item]").forEach((card) => {
-        if (card.dataset.sponsoredCampaign && sponsoredViewObserver) sponsoredViewObserver.observe(card);
         card.addEventListener("click", () => {
           if (card.dataset.sponsoredCampaign) apiFetch(`/api/ads/${encodeURIComponent(card.dataset.sponsoredCampaign)}/event`, { method: "POST", body: JSON.stringify({ event: "click" }) }).catch(() => {});
           openProductDetail(card.dataset.openItem);
@@ -10568,9 +10613,35 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         });
       });
       }
+      if (pendingRefresh.length) {
+        const oldCards = Array.from(grid.querySelectorAll("[data-open-item]"));
+        pendingRefresh.forEach((node, i) => { if (oldCards[i]) oldCards[i].replaceWith(node); });
+      }
       if (pendingAppend) {
+        // Refreshed nodes have moved out of the fragment; only genuinely new
+        // product/feed nodes remain here and are appended after existing ads.
         for (const node of Array.from(pendingAppend.children)) grid.appendChild(node);
       }
+      if (bindScope) {
+        // Reattach the original shop-sponsored observer to the whole grid,
+        // not just an append fragment, so old sponsored cards stay eligible.
+        if (sponsoredViewObserver) sponsoredViewObserver.disconnect();
+        const observer = typeof IntersectionObserver !== "undefined" ? new IntersectionObserver(entries => {
+          for (const entry of entries) {
+            const cid = entry.target.dataset.sponsoredCampaign;
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.5 && cid && !sponsoredViewsRecorded.has(cid)) {
+              sponsoredViewsRecorded.add(cid);
+              apiFetch(`/api/ads/${encodeURIComponent(cid)}/event`, { method: "POST", body: JSON.stringify({ event: "view" }) }).catch(() => {});
+              observer.unobserve(entry.target);
+            }
+          }
+        }, { threshold: [0.5] }) : null;
+        sponsoredViewObserver = observer;
+        if (observer) grid.querySelectorAll("[data-open-item][data-sponsored-campaign]").forEach((card) => {
+          if (!sponsoredViewsRecorded.has(card.dataset.sponsoredCampaign)) observer.observe(card);
+        });
+      }
+      state.extCardHtml = renderedCardHtml;
       if (typeof mountAllExtFeedBlocks === "function") mountAllExtFeedBlocks(grid);
     }
 
@@ -14489,6 +14560,9 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
     state.extFeedBlockPending = state.extFeedBlockPending || {};
     state.extFeedRenderedCount = state.extFeedRenderedCount || 0;
     state.extFeedKey = state.extFeedKey || "";
+    state.extFeedBlockAds = state.extFeedBlockAds || {};
+    state.extFeedSettingsSignature = state.extFeedSettingsSignature || "";
+    state.extPublicRevision = state.extPublicRevision || "";
     state.extAdPosterUrl = state.extAdPosterUrl || "";
     let extHomeSignature = "";
     let extHomeTimer = null;
@@ -14496,6 +14570,180 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
     let extHomeAds = [];
     let extHomeObserver = null;
     const extViewRecorded = new Set();
+    var extVideoControllers = typeof extVideoControllers !== "undefined" ? extVideoControllers : new Set();
+    var extVideoWidgetSeq = typeof extVideoWidgetSeq !== "undefined" ? extVideoWidgetSeq : 0;
+
+    state.extAdOriginalPosterUrl = state.extAdOriginalPosterUrl || "";
+    let extPosterObjectUrl = "";
+    let extCropState = null;
+    let extCropPointer = null;
+
+    function extBillingTotals(billing = {}) {
+      const subtotalInr = Math.max(0, Math.round(Number(billing.amountInr ?? billing.subtotalInr ?? 0) || 0));
+      const gstAmountInr = billing.gstApplicable ? Math.round(subtotalInr * 0.18) : 0;
+      return { subtotalInr, gstAmountInr, totalInr: subtotalInr + gstAmountInr };
+    }
+    function extPaidTotal(billing = {}) {
+      const entries = Array.isArray(billing.paymentEntries) ? billing.paymentEntries : [];
+      if (entries.length) return entries.reduce((sum, entry) => sum + Math.max(0, Number(entry.amountInr) || 0), 0);
+      return billing.paymentStatus === "PAID" ? extBillingTotals(billing).totalInr : 0;
+    }
+    function extUpdateBillingPreview() {
+      const el = document.getElementById("extBillingTotalPreview");
+      if (!el) return;
+      const totals = extBillingTotals({ amountInr: Number(document.getElementById("extAmount")?.value || 0), gstApplicable: document.getElementById("extGstApplicable")?.checked });
+      el.textContent = `Base ₹${totals.subtotalInr} + GST ₹${totals.gstAmountInr} = Total ₹${totals.totalInr}`;
+    }
+    async function extCleanupPoster(imageUrl) {
+      if (!imageUrl || !String(imageUrl).includes("/gaonrasoi/external-ads/")) return;
+      try { await extAdApi("/api/ext-ads/cleanup-orphan", { method: "POST", body: JSON.stringify({ imageUrl }) }); } catch (_) {}
+    }
+    function extCropRatio() {
+      if (!extCropState) return 1;
+      if (extCropState.ratio !== "free") return Number(extCropState.ratio) || 1;
+      return (extCropState.naturalWidth || 1) / (extCropState.naturalHeight || 1);
+    }
+    function extCropOutputSize(width, height, scale) {
+      const sourceW = Math.max(1, width / scale), sourceH = Math.max(1, height / scale);
+      let outW, outH;
+      if (width >= height) {
+        outW = Math.max(1, Math.min(1200, Math.round(sourceW)));
+        outH = Math.max(1, Math.round(outW * height / width));
+      } else {
+        outH = Math.max(1, Math.min(1600, Math.round(sourceH)));
+        outW = Math.max(1, Math.round(outH * width / height));
+      }
+      return { outW, outH };
+    }
+    function extPositionCrop() {
+      const s = extCropState;
+      const box = document.getElementById("extCropViewport");
+      const img = document.getElementById("extCropImage");
+      if (!s?.naturalWidth || !box || !img) return;
+      const parentStyle = box.parentElement ? window.getComputedStyle(box.parentElement) : null;
+      const parentWidth = Math.max(1, (box.parentElement?.clientWidth || 720) - (parseFloat(parentStyle?.paddingLeft) || 0) - (parseFloat(parentStyle?.paddingRight) || 0));
+      const maxW = Math.min(720, parentWidth);
+      const maxH = Math.max(220, Math.min(430, Math.round(window.innerHeight * 0.48)));
+      const ratio = extCropRatio();
+      let width = maxW, height = width / ratio;
+      if (height > maxH) { height = maxH; width = height * ratio; }
+      width = Math.max(1, Math.round(width)); height = Math.max(1, Math.round(height));
+      box.style.width = `${width}px`; box.style.height = `${height}px`;
+      const baseScale = Math.max(width / s.naturalWidth, height / s.naturalHeight);
+      const scale = baseScale * s.zoom;
+      const iw = s.naturalWidth * scale, ih = s.naturalHeight * scale;
+      const maxDx = Math.max(0, (iw - width) / 2), maxDy = Math.max(0, (ih - height) / 2);
+      s.dx = Math.max(-maxDx, Math.min(maxDx, s.dx)); s.dy = Math.max(-maxDy, Math.min(maxDy, s.dy));
+      const left = (width - iw) / 2 + s.dx, top = (height - ih) / 2 + s.dy;
+      img.style.width = `${iw}px`; img.style.height = `${ih}px`; img.style.left = `${left}px`; img.style.top = `${top}px`;
+      Object.assign(s, { scale, left, top, viewportWidth: width, viewportHeight: height });
+      const { outW, outH } = extCropOutputSize(width, height, scale);
+      s.outW = outW; s.outH = outH;
+      document.getElementById("extCropZoomValue").textContent = `${s.zoom.toFixed(2)}×`;
+      document.getElementById("extCropOutput").textContent = `Output ${outW}×${outH}px`;
+      document.getElementById("extCropHint").textContent = `${s.ratio === "free" ? "Original ratio" : document.querySelector(`[data-ext-crop-ratio="${s.ratio}"]`)?.textContent || s.ratio} · drag to reposition`;
+    }
+    function extOpenPosterCrop() {
+      const url = extPosterObjectUrl || state.extAdPosterUrl || document.getElementById("extPosterUrl")?.value.trim();
+      if (!url) { showToast("पहले Poster फोटो चुनें या https URL दें।", true); return; }
+      const modal = document.getElementById("extCropModal");
+      const img = document.getElementById("extCropImage");
+      extCropState = { url, naturalWidth: 0, naturalHeight: 0, ratio: "free", zoom: 1, dx: 0, dy: 0, scale: 1, left: 0, top: 0 };
+      document.getElementById("extCropZoom").value = "1";
+      document.querySelectorAll("[data-ext-crop-ratio]").forEach((btn) => btn.dataset.active = String(btn.dataset.extCropRatio === "free"));
+      modal.classList.remove("hidden");
+      document.getElementById("extCropHint").textContent = "Image लोड हो रही है…";
+      img.onload = () => {
+        if (!extCropState || extCropState.url !== url) return;
+        extCropState.naturalWidth = img.naturalWidth; extCropState.naturalHeight = img.naturalHeight;
+        requestAnimationFrame(extPositionCrop);
+      };
+      img.onerror = () => { modal.classList.add("hidden"); showToast("Poster image लोड नहीं हुई; कोई दूसरी फोटो चुनें।", true); };
+      if (/^https?:\/\//i.test(url)) img.crossOrigin = "anonymous"; else img.removeAttribute("crossorigin");
+      img.src = url;
+    }
+    function extClosePosterCrop() {
+      document.getElementById("extCropModal")?.classList.add("hidden");
+      extCropPointer = null;
+    }
+    function extDataUrlBytes(dataUrl) {
+      const base64 = String(dataUrl).split(",")[1] || "";
+      return Math.max(0, Math.floor(base64.length * 3 / 4) - (base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0));
+    }
+    function extCompressCropCanvas(canvas) {
+      let work = canvas;
+      for (let attempt = 0; attempt < 6; attempt++) {
+        let quality = 0.86, dataUrl = "";
+        while (quality >= 0.28) {
+          dataUrl = work.toDataURL("image/webp", quality);
+          if (!dataUrl.startsWith("data:image/webp")) dataUrl = work.toDataURL("image/jpeg", quality);
+          if (extDataUrlBytes(dataUrl) <= 1000000) return dataUrl;
+          quality -= 0.06;
+        }
+        const smaller = document.createElement("canvas");
+        smaller.width = Math.max(1, Math.round(work.width * 0.82)); smaller.height = Math.max(1, Math.round(work.height * 0.82));
+        smaller.getContext("2d").drawImage(work, 0, 0, smaller.width, smaller.height);
+        work = smaller;
+      }
+      throw new Error("Photo 1 MB से कम नहीं हो सकी; कम detailed image चुनें।");
+    }
+    async function extApplyPosterCrop() {
+      const s = extCropState;
+      const btn = document.getElementById("extCropApply");
+      if (!s?.naturalWidth || !s.scale) { showToast("पहले image लोड होने दें।", true); return; }
+      btn.disabled = true; btn.textContent = "Compress & upload…";
+      try {
+        const sourceW = s.viewportWidth / s.scale, sourceH = s.viewportHeight / s.scale;
+        const sx = Math.max(0, Math.min(s.naturalWidth - sourceW, -s.left / s.scale));
+        const sy = Math.max(0, Math.min(s.naturalHeight - sourceH, -s.top / s.scale));
+        const canvas = document.createElement("canvas"); canvas.width = s.outW; canvas.height = s.outH;
+        canvas.getContext("2d").drawImage(document.getElementById("extCropImage"), sx, sy, sourceW, sourceH, 0, 0, s.outW, s.outH);
+        const dataUrl = extCompressCropCanvas(canvas);
+        const uploaded = await extAdApi("/api/ext-ads/upload", { method: "POST", body: JSON.stringify({ dataUrl }) });
+        const previousUrl = state.extAdPosterUrl;
+        state.extAdPosterUrl = uploaded.secure_url;
+        document.getElementById("extPosterUrl").value = uploaded.secure_url;
+        const preview = document.getElementById("extPosterPreview"); preview.src = uploaded.secure_url; preview.classList.remove("hidden");
+        document.getElementById("extPosterState").textContent = `Uploaded · ${s.outW}×${s.outH} · ${(Number(uploaded.bytes || 0) / 1024).toFixed(0)} KB`;
+        if (previousUrl && previousUrl !== uploaded.secure_url && previousUrl !== state.extAdOriginalPosterUrl) extCleanupPoster(previousUrl);
+        extClosePosterCrop();
+        showToast("Poster crop होकर सुरक्षित upload हुआ।");
+      } catch (err) {
+        const message = err.message || "Poster upload विफल हुआ।";
+        document.getElementById("extCropHint").textContent = message;
+        showToast(message, true);
+      } finally { btn.disabled = false; btn.textContent = "✓ Crop, compress & upload"; }
+    }
+    function initExternalPosterCropper() {
+      const modal = document.getElementById("extCropModal");
+      if (!modal || modal.dataset.bound) return;
+      modal.dataset.bound = "1";
+      ["extCropClose", "extCropCancel"].forEach((id) => document.getElementById(id).addEventListener("click", extClosePosterCrop));
+      document.getElementById("extCropApply").addEventListener("click", extApplyPosterCrop);
+      document.getElementById("extCropZoom").addEventListener("input", (e) => { if (extCropState) { extCropState.zoom = Number(e.target.value) || 1; extPositionCrop(); } });
+      document.querySelectorAll("[data-ext-crop-ratio]").forEach((btn) => btn.addEventListener("click", () => {
+        if (!extCropState) return;
+        extCropState.ratio = btn.dataset.extCropRatio; extCropState.dx = 0; extCropState.dy = 0;
+        document.querySelectorAll("[data-ext-crop-ratio]").forEach((b) => b.dataset.active = String(b === btn));
+        extPositionCrop();
+      }));
+      const box = document.getElementById("extCropViewport");
+      box.addEventListener("pointerdown", (e) => {
+        if (!extCropState || e.button !== 0) return;
+        extCropPointer = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: extCropState.dx, dy: extCropState.dy };
+        box.setPointerCapture(e.pointerId); e.preventDefault();
+      });
+      box.addEventListener("pointermove", (e) => {
+        if (!extCropPointer || extCropPointer.id !== e.pointerId || !extCropState) return;
+        extCropState.dx = extCropPointer.dx + e.clientX - extCropPointer.x; extCropState.dy = extCropPointer.dy + e.clientY - extCropPointer.y;
+        extPositionCrop();
+      });
+      const endPointer = (e) => { if (extCropPointer?.id === e.pointerId) extCropPointer = null; };
+      box.addEventListener("pointerup", endPointer); box.addEventListener("pointercancel", endPointer);
+      modal.addEventListener("click", (e) => { if (e.target === modal) extClosePosterCrop(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("hidden")) extClosePosterCrop(); });
+      window.addEventListener("resize", () => { if (!modal.classList.contains("hidden")) extPositionCrop(); });
+    }
 
     function extParseYoutubeId(raw) {
       try {
@@ -14526,7 +14774,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       else if (c.status === "DRAFT" || c.status === "PAUSED") { label = c.status === "DRAFT" ? "Draft" : "Paused"; cls = "ext-paused"; }
       else if (!c.isActive || c.status === "EXPIRED" || now >= end) { label = "Expired"; cls = "ext-draft"; }
       else if (now < start) { label = "Scheduled"; cls = "ext-paused"; }
-      else if (c.billing?.paymentStatus !== "PAID" && !(Number(c.billing?.amountInr || 0) === 0) && !c.billing?.allowUnpaidOverride) { label = "Unpaid · छिपा"; cls = "ext-unpaid"; }
+      else if (!(extBillingTotals(c.billing).totalInr === 0 || extPaidTotal(c.billing) >= extBillingTotals(c.billing).totalInr || c.billing?.allowUnpaidOverride)) { label = extPaidTotal(c.billing) > 0 ? "Partial · छिपा" : "Unpaid · छिपा"; cls = "ext-unpaid"; }
       return `<span class="ext-status-pill ${cls}">${label}</span>`;
     }
 
@@ -14545,19 +14793,28 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       if (key !== "shop") loadExtAdminData().catch((err) => showToast(err.message || "लोड नहीं हुआ", true));
     }
 
+    function extAdCtaHref(rawHref) {
+      const href = String(rawHref || "").trim();
+      if (href.startsWith("/api/ext-ads/r/") && typeof API_BASE_URL === "string" && API_BASE_URL) return API_BASE_URL.replace(/\/$/, "") + href;
+      // Defense in depth even if a compromised/malformed API response is received.
+      if (/^https:\/\/[^\s]+$/i.test(href) || /^tel:\+\d{8,15}$/.test(href)) return href;
+      return "";
+    }
     function extAdCreativeHtml(ad, context = "FEED") {
       const badge = `<span class="ext-ad-badge">${escapeHtml(ad.badgeText || "विज्ञापन / Ad")}</span>`;
-      const ctaHref = ad.cta?.href || "";
+      const ctaHref = extAdCtaHref(ad.cta?.href);
       const ctaLabel = ad.cta?.label || "🔗 और जानें";
-      const ctaHtml = ctaHref ? `<a class="ext-cta-btn" href="${escapeHtml(ctaHref)}" data-ext-cta="1" target="${ad.cta?.type === "CALL" ? "_self" : "_blank"}" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()">${escapeHtml(ctaLabel)}</a>` : "";
+      const ctaHtml = ctaHref ? `<a class="ext-cta-btn" href="${escapeHtml(ctaHref)}" data-ext-cta="1" data-ext-cta-link="1" target="${ad.cta?.type === "CALL" ? "_self" : "_blank"}" rel="noopener noreferrer sponsored" onclick="event.stopPropagation()">${escapeHtml(ctaLabel)}</a>` : "";
       if (ad.format === "YOUTUBE_AD") {
         const ytId = String(ad.creative?.youtubeId || "").replace(/[^A-Za-z0-9_-]/g, "");
         const start = Number(ad.creative?.youtubeStart || 0);
         const custom = ad.creative?.thumbnailMode === "CUSTOM_CARD";
         const title = escapeHtml(ad.creative?.customHeadline || ad.title || "वीडियो विज्ञापन");
+        const videoControl = `<div class="ext-video-actions"><button type="button" class="ext-video-control" data-ext-video-control hidden aria-label="वीडियो pause करें">⏸ Pause</button><button type="button" class="ext-video-control" data-ext-sound-control hidden aria-label="वीडियो की आवाज़ चालू करें" aria-pressed="false">🔇 Sound</button></div>`;
+        const videoNote = context === "HOME" ? "" : `<div class="ext-video-note">Screen पर muted auto-play · बाहर pause · वापस resume · manual pause सुरक्षित</div>`;
         const inner = custom
-          ? `<div class="ext-custom-video-card" role="button" tabindex="0" aria-label="वीडियो विज्ञापन चलाएँ" data-ext-yt="${escapeHtml(ytId)}" data-ext-start="${start}" data-ext-play="${escapeHtml(ad.playToken || "")}"><span class="ext-play-btn" style="position:relative;left:auto;top:auto;transform:none">▶</span><div class="mt-2 text-sm font-black">${title}</div><div class="mt-1 text-[10px] text-orange-200">वीडियो चलाने के लिए टैप करें</div></div>`
-          : `<div class="ext-yt-facade" data-ext-yt="${escapeHtml(ytId)}" data-ext-start="${start}" data-ext-play="${escapeHtml(ad.playToken || "")}" role="button" tabindex="0" aria-label="वीडियो विज्ञापन चलाएँ"><img src="https://i.ytimg.com/vi/${escapeHtml(ytId)}/hqdefault.jpg" alt="${escapeHtml(ad.creative?.altText || ad.title || "वीडियो")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ext-play-btn">▶</span></div>`;
+          ? `<div class="ext-video-shell" data-ext-video-shell><div class="ext-custom-video-card" role="button" tabindex="0" aria-label="वीडियो विज्ञापन चलाएँ" data-ext-yt="${escapeHtml(ytId)}" data-ext-start="${start}" data-ext-play="${escapeHtml(ad.playToken || "")}"><span class="ext-play-btn" style="position:relative;left:auto;top:auto;transform:none">▶</span><div class="mt-2 text-sm font-black">${title}</div><div class="mt-1 text-[10px] text-orange-200">Screen पर muted play · Sound button से आवाज़</div></div>${videoControl}</div>${videoNote}`
+          : `<div class="ext-video-shell" data-ext-video-shell><div class="ext-yt-facade" data-ext-yt="${escapeHtml(ytId)}" data-ext-start="${start}" data-ext-play="${escapeHtml(ad.playToken || "")}" role="button" tabindex="0" aria-label="वीडियो विज्ञापन चलाएँ"><img src="https://i.ytimg.com/vi/${escapeHtml(ytId)}/hqdefault.jpg" alt="${escapeHtml(ad.creative?.altText || ad.title || "वीडियो")}" loading="lazy" decoding="async" referrerpolicy="no-referrer" /><span class="ext-play-btn">▶</span></div>${videoControl}</div>${videoNote}`;
         if (context === "HOME") {
           return `<div class="relative w-full h-full flex items-center justify-center bg-slate-900" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}<div class="ext-home-video-wrap w-full px-2">${inner}</div>${ctaHtml ? `<div class="absolute bottom-2 right-2 z-10">${ctaHtml}</div>` : ""}</div>`;
         }
@@ -14567,15 +14824,15 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         const imgUrl = escapeHtml(ad.creative.imageUrl);
         const target = ad.cta?.type === "CALL" ? "_self" : "_blank";
         const rel = 'noopener noreferrer sponsored';
-        const imgTag = (cls) => `<img src="${imgUrl}" alt="${escapeHtml(ad.creative?.altText || ad.title || "विज्ञापन")}" class="${cls}" loading="lazy" decoding="async" />`;
+        const imgTag = (cls) => `<img src="${imgUrl}" alt="${escapeHtml(ad.creative?.altText || ad.title || "विज्ञापन")}" class="${cls}" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`;
         if (context === "HOME") {
           const body = ctaHref
-            ? `<a href="${escapeHtml(ctaHref)}" target="${target}" rel="${rel}" class="block w-full h-full" aria-label="${escapeHtml(ctaLabel)}">${imgTag("w-full h-full object-cover")}<span class="ext-cta-btn absolute bottom-2 right-2 z-10">${escapeHtml(ctaLabel)}</span></a>`
+            ? `<a href="${escapeHtml(ctaHref)}" target="${target}" rel="${rel}" data-ext-cta-link="1" class="block w-full h-full" aria-label="${escapeHtml(ctaLabel)}">${imgTag("w-full h-full object-cover")}<span class="ext-cta-btn absolute bottom-2 right-2 z-10">${escapeHtml(ctaLabel)}</span></a>`
             : imgTag("w-full h-full object-cover");
           return `<div class="relative w-full h-full" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}${body}</div>`;
         }
         const body = ctaHref
-          ? `<a href="${escapeHtml(ctaHref)}" target="${target}" rel="${rel}" class="block" aria-label="${escapeHtml(ctaLabel)}">${imgTag("ext-poster-image")}</a><div class="mt-2 flex justify-end">${ctaHtml}</div>`
+          ? `<a href="${escapeHtml(ctaHref)}" target="${target}" rel="${rel}" data-ext-cta-link="1" class="block" aria-label="${escapeHtml(ctaLabel)}">${imgTag("ext-poster-image")}</a><div class="mt-2 flex justify-end">${ctaHtml}</div>`
           : imgTag("ext-poster-image");
         return `<div class="relative" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}${body}</div>`;
       }
@@ -14583,13 +14840,36 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       return `<div class="p-3 sm:p-4" data-ext-ad-card="${escapeHtml(ad._id)}">${badge}<div class="flex flex-wrap items-center justify-between gap-3"><div><div class="text-sm sm:text-base font-black text-slate-900">${escapeHtml(ad.creative?.customHeadline || ad.title)}</div>${ad.creative?.customDesc ? `<div class="mt-1 text-xs text-slate-600">${escapeHtml(ad.creative.customDesc)}</div>` : ""}</div>${ctaHtml}</div></div>`;
     }
 
+    function extAdContentSignature(ad) {
+      if (!ad) return "";
+      // Revision/timestamps and signed tokens deliberately do not define creative
+      // identity. Payment/status/analytics writes must not restart a playing video.
+      return JSON.stringify([ad._id, ad.format, ad.title, ad.advertiserName || "", ad.badgeText || "", ad.creative?.imageUrl || "", ad.creative?.altText || "", ad.creative?.youtubeId || "", ad.creative?.youtubeStart || 0, ad.creative?.thumbnailMode || "", ad.creative?.customHeadline || "", ad.creative?.customDesc || "", ad.cta?.type || "", ad.cta?.label || ""]);
+    }
+    function extRefreshAdTokens(root, ad) {
+      if (!root || !ad) return;
+      root.__extAd = ad;
+      root.querySelectorAll("[data-ext-cta-link]").forEach((anchor) => {
+        const safeHref = extAdCtaHref(ad.cta?.href);
+        if (safeHref) { anchor.href = safeHref; anchor.classList.remove("hidden"); anchor.removeAttribute("aria-disabled"); }
+        else { anchor.removeAttribute("href"); anchor.classList.add("hidden"); anchor.setAttribute("aria-disabled", "true"); }
+      });
+    }
+    function extDestroyVideoControllers(root) {
+      if (!extVideoControllers) return;
+      for (const controller of Array.from(extVideoControllers)) {
+        if (!root || controller.root === root || controller.facade === root || root.contains?.(controller.facade)) controller.destroy();
+      }
+    }
     function observeExtAdView(el, token) {
-      if (!el || !token || extViewRecorded.has(token)) return;
+      if (!el) return;
       const fire = () => {
-        if (extViewRecorded.has(token)) return;
-        extViewRecorded.add(token);
-        apiFetch(`/api/ext-ads/e/${encodeURIComponent(token)}`, { method: "POST", body: JSON.stringify({ kind: "view" }) }).catch(() => {});
+        const currentToken = el.__extAd?.viewToken || token;
+        if (!currentToken || extViewRecorded.has(currentToken)) return;
+        extViewRecorded.add(currentToken);
+        apiFetch(`/api/ext-ads/e/${encodeURIComponent(currentToken)}`, { method: "POST", body: JSON.stringify({ kind: "view" }) }).catch(() => {});
       };
+      if (!(el.__extAd?.viewToken || token) || extViewRecorded.has(el.__extAd?.viewToken || token)) return;
       if (typeof IntersectionObserver !== "undefined") {
         let visibleSince = 0;
         let visibleTimer = null;
@@ -14615,33 +14895,253 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       } else setTimeout(fire, 900);
     }
 
+    function extCreateVideoController(root, facade, ad) {
+      const shell = facade.closest?.("[data-ext-video-shell]");
+      const control = shell?.querySelector("[data-ext-video-control]");
+      const soundControl = shell?.querySelector("[data-ext-sound-control]");
+      const controller = {
+        root, facade, ad, iframe: null, control, soundControl,
+        userPaused: false, offscreen: true, ended: false, activated: false,
+        muted: true, playRecorded: false, lastCommand: "", lastToggle: 0,
+        observer: null, destroyed: false, widgetId: ++extVideoWidgetSeq,
+        handshake: false, handshakeTimer: null, lastPlayerState: null,
+      };
+      controller.updateControl = () => {
+        if (control) {
+          control.hidden = !controller.activated;
+          control.textContent = controller.ended ? "↻ Replay" : controller.userPaused ? "▶ Resume" : "⏸ Pause";
+          control.setAttribute("aria-label", controller.ended ? "वीडियो फिर चलाएँ" : controller.userPaused ? "वीडियो resume करें" : "वीडियो pause करें");
+        }
+        if (soundControl) {
+          soundControl.hidden = !controller.activated;
+          soundControl.textContent = controller.muted ? "🔇 Sound" : "🔊 Sound";
+          soundControl.setAttribute("aria-label", controller.muted ? "वीडियो की आवाज़ चालू करें" : "वीडियो की आवाज़ बंद करें");
+          soundControl.setAttribute("aria-pressed", String(!controller.muted));
+        }
+      };
+      controller.post = (payload) => {
+        if (!controller.iframe?.contentWindow) return;
+        const packet = { ...payload, id: payload.id ?? controller.widgetId, channel: payload.channel || "widget" };
+        try { controller.iframe.contentWindow.postMessage(JSON.stringify(packet), new URL(controller.iframe.src).origin); } catch (_) {}
+      };
+      controller.listen = () => controller.post({ event: "listening" });
+      controller.command = (func, force = false, args = []) => {
+        if (controller.destroyed || !controller.activated || (!force && controller.lastCommand === func)) return;
+        if (!controller.handshake) controller.listen();
+        controller.lastCommand = func;
+        controller.post({ event: "command", func, args });
+      };
+      controller.recordPlay = () => {
+        if (controller.playRecorded) return;
+        const token = root.__extAd?.playToken || ad?.playToken;
+        if (!token) return;
+        controller.playRecorded = true;
+        apiFetch(`/api/ext-ads/e/${encodeURIComponent(token)}`, { method: "POST", body: JSON.stringify({ kind: "play" }) }).catch(() => { controller.playRecorded = false; });
+      };
+      controller.sync = (force = false) => {
+        if (controller.destroyed) return;
+        if (!controller.activated && !controller.offscreen && !document.hidden && !controller.userPaused) controller.activate(false);
+        const shouldPlay = controller.activated && !controller.userPaused && !controller.offscreen && !controller.ended && !document.hidden;
+        if (controller.activated) controller.command(shouldPlay ? "playVideo" : "pauseVideo", force);
+        facade.dataset.extVideoState = !controller.activated ? (controller.offscreen ? "waiting" : "ready") : shouldPlay ? "playing" : controller.userPaused ? "paused-user" : controller.ended ? "ended" : "paused-visibility";
+        controller.updateControl();
+      };
+      controller.activate = (userInitiated = false) => {
+        if (controller.destroyed || controller.activated) return;
+        if (!userInitiated && (controller.offscreen || document.hidden)) return;
+        const id = String(facade.dataset.extYt || "").replace(/[^A-Za-z0-9_-]/g, "");
+        const start = Math.max(0, Number(facade.dataset.extStart || 0));
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { facade.dataset.extVideoState = "error"; return; }
+        controller.activated = true;
+        controller.muted = !userInitiated; // scroll autoplay is muted; an explicit click may start with sound
+        // Never rotate away from a video that has started.
+        if (root.closest?.("#extHomeBannerSection")) { clearInterval(extHomeTimer); extHomeTimer = null; }
+        const iframe = document.createElement("iframe");
+        controller.iframe = iframe;
+        const originParam = window.location?.origin ? `&origin=${encodeURIComponent(window.location.origin)}` : "";
+        iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=${userInitiated ? 1 : 0}&mute=${userInitiated ? 0 : 1}&rel=0&playsinline=1&enablejsapi=1&widgetid=${controller.widgetId}${originParam}${start ? `&start=${Math.floor(start)}` : ""}`;
+        iframe.title = `${ad?.title || "YouTube"} video player`;
+        iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        iframe.addEventListener("load", () => {
+          if (controller.destroyed || controller.iframe !== iframe) return;
+          controller.lastCommand = "";
+          controller.listen();
+          clearInterval(controller.handshakeTimer);
+          // YouTube may not have installed its widget listener on the first load event.
+          controller.handshakeTimer = setInterval(() => {
+            if (controller.destroyed || controller.handshake) { clearInterval(controller.handshakeTimer); return; }
+            controller.listen();
+          }, 500);
+          setTimeout(() => clearInterval(controller.handshakeTimer), 15000);
+          controller.sync(true);
+        }, { once: true });
+        facade.replaceChildren(iframe);
+        facade.removeAttribute("role"); facade.removeAttribute("tabindex");
+        facade.setAttribute("aria-label", "वीडियो player; pause और sound buttons उपलब्ध हैं");
+        controller.sync(true);
+      };
+      controller.toggle = () => {
+        if (!controller.activated) { controller.activate(true); return; }
+        controller.lastToggle = Date.now();
+        if (controller.ended) { controller.ended = false; controller.userPaused = false; controller.command("seekTo", true, [0, true]); controller.lastCommand = ""; }
+        else controller.userPaused = !controller.userPaused;
+        controller.sync(true);
+      };
+      controller.toggleSound = () => {
+        if (!controller.activated) return;
+        controller.muted = !controller.muted;
+        controller.command(controller.muted ? "mute" : "unMute", true);
+        controller.updateControl();
+      };
+      controller.destroy = () => {
+        if (controller.destroyed) return;
+        controller.command("pauseVideo", true); controller.destroyed = true;
+        clearInterval(controller.handshakeTimer);
+        controller.observer?.disconnect();
+        document.removeEventListener("visibilitychange", controller.onVisibility);
+        window.removeEventListener("message", controller.onMessage);
+        facade.removeEventListener("click", controller.onFacadeClick);
+        facade.removeEventListener("keydown", controller.onFacadeKeydown);
+        control?.removeEventListener("click", controller.onControlClick);
+        soundControl?.removeEventListener("click", controller.onSoundClick);
+        extVideoControllers.delete(controller);
+      };
+      controller.onVisibility = () => controller.sync();
+      controller.onFacadeClick = (event) => { event.stopPropagation(); if (!controller.activated) controller.activate(true); };
+      controller.onFacadeKeydown = (event) => {
+        if (!controller.activated && (event.key === "Enter" || event.key === " ")) { event.preventDefault(); controller.activate(true); }
+      };
+      controller.onControlClick = (event) => { event.preventDefault(); event.stopPropagation(); controller.toggle(); };
+      controller.onSoundClick = (event) => { event.preventDefault(); event.stopPropagation(); controller.toggleSound(); };
+      controller.handleState = (info) => {
+        if (![0, 1, 2, 3, 5].includes(info) || controller.lastPlayerState === info) return;
+        controller.lastPlayerState = info;
+        if (info === 0) { controller.ended = true; controller.sync(); }
+        else if (info === 1) {
+          controller.ended = false;
+          if (controller.userPaused && Date.now() - controller.lastToggle > 700) controller.userPaused = false;
+          controller.recordPlay(); controller.sync();
+        } else if (info === 2 && !controller.offscreen && !document.hidden && controller.lastCommand !== "pauseVideo") {
+          controller.userPaused = true; controller.sync();
+        } else controller.updateControl();
+      };
+      controller.onMessage = (event) => {
+        if (!controller.iframe || event.source !== controller.iframe.contentWindow || !["https://www.youtube-nocookie.com", "https://www.youtube.com"].includes(event.origin)) return;
+        let data = event.data;
+        try { if (typeof data === "string") data = JSON.parse(data); } catch { return; }
+        if (!data?.event) return;
+        controller.handshake = true;
+        clearInterval(controller.handshakeTimer);
+        if (data.event === "onReady") { controller.lastCommand = ""; controller.sync(true); return; }
+        if ((data.event === "onVolumeChange" || data.event === "infoDelivery") && typeof data.info?.muted === "boolean") {
+          controller.muted = data.info.muted; controller.updateControl();
+        }
+        if (data.event === "onStateChange") controller.handleState(Number(data.info));
+        else if ((data.event === "infoDelivery" || data.event === "initialDelivery") && data.info?.playerState !== undefined) controller.handleState(Number(data.info.playerState));
+      };
+      facade.addEventListener("click", controller.onFacadeClick);
+      facade.addEventListener("keydown", controller.onFacadeKeydown);
+      control?.addEventListener("click", controller.onControlClick);
+      soundControl?.addEventListener("click", controller.onSoundClick);
+      document.addEventListener("visibilitychange", controller.onVisibility);
+      window.addEventListener("message", controller.onMessage);
+      if (typeof IntersectionObserver !== "undefined") {
+        controller.observer = new IntersectionObserver((entries) => {
+          const entry = entries[entries.length - 1];
+          if (!entry || controller.destroyed) return;
+          const ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+          // Pause once at least half the player is out of view. Require 60%
+          // on return so a player sitting on a viewport edge cannot flicker.
+          if (ratio <= 0.5) controller.offscreen = true;
+          else if (ratio >= 0.6) controller.offscreen = false;
+          controller.sync();
+        }, { threshold: [0, 0.2, 0.5, 0.6, 0.85] });
+        controller.observer.observe(facade);
+      } else {
+        // Older browsers: explicit click remains available; no unexpected network request.
+        controller.offscreen = false;
+      }
+      extVideoControllers.add(controller);
+      facade.__extVideoController = controller;
+      controller.updateControl();
+      return controller;
+    }
     function bindExtAdInteractions(root, ad) {
       if (!root || !ad) return;
+      extRefreshAdTokens(root, ad);
       observeExtAdView(root, ad.viewToken);
-      const facades = root.querySelectorAll("[data-ext-yt]");
-      facades.forEach((facade) => {
-        const activate = () => {
-          if (facade.dataset.extActivated === "1") return;
-          facade.dataset.extActivated = "1";
-          // Never rotate away from a video the customer explicitly started.
-          if (root.closest?.("#extHomeBannerSection")) { clearInterval(extHomeTimer); extHomeTimer = null; }
-          if (ad.playToken) apiFetch(`/api/ext-ads/e/${encodeURIComponent(ad.playToken)}`, { method: "POST", body: JSON.stringify({ kind: "play" }) }).catch(() => {});
-          const id = String(facade.dataset.extYt || "").replace(/[^A-Za-z0-9_-]/g, "");
-          const start = Number(facade.dataset.extStart || 0);
-          if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
-          const iframe = document.createElement("iframe");
-          iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ""}`;
-          iframe.title = "YouTube video player";
-          iframe.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture; fullscreen");
-          iframe.setAttribute("allowfullscreen", "");
-          iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-          facade.replaceChildren(iframe);
-        };
-        facade.addEventListener("click", (e) => { e.stopPropagation(); activate(); });
-        facade.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); activate(); } });
+      root.querySelectorAll("[data-ext-yt]").forEach((facade) => {
+        if (!facade.__extVideoController) extCreateVideoController(root, facade, ad);
       });
     }
 
+    function syncExtFeedSettings(settings) {
+      const signature = JSON.stringify([settings?.feedEnabled !== false, !settings?.killSwitch, Number(settings?.feedInterval || 10)]);
+      if (signature === state.extFeedSettingsSignature) return;
+      state.extFeedSettingsSignature = signature;
+      const grid = document.getElementById("menuGrid");
+      if (!grid || !state.menu?.length) return;
+      extDestroyVideoControllers(grid);
+      state.extFeedKey = ""; state.extFeedRenderedCount = 0; state.extFeedBlocks = [];
+      state.extFeedBlockAds = {}; state.extFeedBlockPending = {};
+      renderMenuGrid();
+    }
+    function renderExtFeedHost(host, data) {
+      const block = Number(host.dataset.extFeedBlock);
+      const ad = Array.isArray(data?.ads) ? data.ads[0] : null;
+      if (!state.extFeedBlockAds) state.extFeedBlockAds = {};
+      state.extFeedBlockAds[block] = data;
+      if (!ad) {
+        extDestroyVideoControllers(host); host.innerHTML = ""; host.__extAd = null; host.style.display = "none"; host.dataset.extMounted = "1";
+        return;
+      }
+      const changed = extAdContentSignature(host.__extAd) !== extAdContentSignature(ad);
+      host.style.display = "";
+      if (!changed && host.__extAd && host.querySelector("[data-ext-ad-card]")) { host.dataset.extMounted = "1"; extRefreshAdTokens(host, ad); return; }
+      extDestroyVideoControllers(host);
+      host.dataset.extMounted = "1";
+      host.innerHTML = `<div class="ext-feed-ad">${extAdCreativeHtml(ad, "FEED")}</div>`;
+      bindExtAdInteractions(host, ad);
+    }
+    async function mountExtFeedAdBlock(block, host) {
+      if (!host || host.dataset.extMounted === "1" || state.extFeedBlockPending?.[block]) return;
+      host.dataset.extMounted = "1";
+      try {
+        if (!state.extFeedBlockAds) state.extFeedBlockAds = {};
+        let data = state.extFeedBlockAds[block];
+        if (!data) {
+          state.extFeedBlockPending[block] = true;
+          const interval = Number(state.extAdSettings?.feedInterval || 10);
+          try { data = await apiFetch(`/api/ext-ads/serve?slot=FEED&block=${block * interval}`); }
+          finally { state.extFeedBlockPending[block] = false; }
+        }
+        renderExtFeedHost(host, data);
+      } catch (_) { host.style.display = "none"; host.dataset.extMounted = ""; }
+    }
+    async function refreshExtFeedCreatives() {
+      const grid = document.getElementById("menuGrid");
+      if (!grid || state.extAdSettings?.killSwitch || state.extAdSettings?.feedEnabled === false) return;
+      const interval = Number(state.extAdSettings?.feedInterval || 10);
+      const hosts = Array.from(grid.querySelectorAll("[data-ext-feed-block]")).slice(0, 30);
+      await Promise.all(hosts.map(async (host) => {
+        const block = Number(host.dataset.extFeedBlock);
+        if (!block || state.extFeedBlockPending?.[block]) return;
+        state.extFeedBlockPending[block] = true;
+        try {
+          const data = await apiFetch(`/api/ext-ads/serve?slot=FEED&block=${block * interval}`);
+          renderExtFeedHost(host, data);
+        } catch (_) { /* Keep the current creative on a transient network error. */ }
+        finally { state.extFeedBlockPending[block] = false; }
+      }));
+    }
+    function mountAllExtFeedBlocks(grid) {
+      if (!grid) return;
+      grid.querySelectorAll("[data-ext-feed-block]").forEach((host) => {
+        if (host.dataset.extMounted !== "1") mountExtFeedAdBlock(Number(host.dataset.extFeedBlock), host);
+      });
+    }
     async function loadExtHomeBanners() {
       try {
         const section = document.getElementById("extHomeBannerSection");
@@ -14651,78 +15151,66 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         const loggedIn = (typeof getCustomerSessionToken === "function" && getCustomerSessionToken()) ? "1" : "0";
         const data = await apiFetch(`/api/ext-ads/serve?slot=HOME_BANNER&loggedIn=${loggedIn}`);
         state.extAdSettings = data.settings || state.extAdSettings || {};
+        syncExtFeedSettings(state.extAdSettings);
         const ads = Array.isArray(data.ads) ? data.ads : [];
         if (!ads.length) {
           clearInterval(extHomeTimer); extHomeTimer = null;
           if (extHomeObserver) extHomeObserver.disconnect();
+          extDestroyVideoControllers(track);
           extHomeSignature = ""; extHomeAds = [];
           section.classList.add("hidden"); track.innerHTML = ""; dots.innerHTML = "";
-          return;
+        } else {
+          const height = Math.max(60, Math.min(400, Number(data.settings?.bannerHeight || 130)));
+          const seconds = Math.max(2, Math.min(30, Number(data.settings?.slideSeconds || 5)));
+          const hasVideo = ads.some((a) => a.format === "YOUTUBE_AD");
+          const availableWidth = Math.max(280, Math.min(560, Number(section.parentElement?.clientWidth || 560) - 2));
+          const videoHeight = Math.min(400, Math.max(240, Math.round(availableWidth * 9 / 16)));
+          const finalHeight = hasVideo ? Math.max(height, videoHeight) : height;
+          const sig = JSON.stringify({ h: finalHeight, s: seconds, ads: ads.map(extAdContentSignature) });
+          extHomeAds = ads;
+          if (sig === extHomeSignature && !section.classList.contains("hidden")) {
+            extRefreshAdTokens(track, extHomeAds[extHomeIndex]);
+          } else {
+            extHomeSignature = sig;
+            extHomeIndex = Math.min(extHomeIndex, ads.length - 1);
+            clearInterval(extHomeTimer); extHomeTimer = null;
+            if (extHomeObserver) extHomeObserver.disconnect();
+            section.style.height = `${finalHeight}px`;
+            section.classList.remove("hidden");
+            const renderHomeSlide = () => {
+              const ad = extHomeAds[extHomeIndex];
+              if (!ad) return;
+              extDestroyVideoControllers(track);
+              track.innerHTML = extAdCreativeHtml(ad, "HOME");
+              dots.innerHTML = extHomeAds.length > 1 ? extHomeAds.map((_, i) => `<button type="button" data-ext-dot="${i}" data-active="${i === extHomeIndex}" aria-label="Slide ${i + 1}"></button>`).join("") : "";
+              dots.querySelectorAll("[data-ext-dot]").forEach((b) => b.addEventListener("click", () => {
+                if (extHomeIndex === Number(b.dataset.extDot)) return;
+                extHomeIndex = Number(b.dataset.extDot); renderHomeSlide();
+              }));
+              bindExtAdInteractions(track, ad);
+            };
+            renderHomeSlide();
+            if (extHomeAds.length > 1) extHomeTimer = setInterval(() => {
+              if (!document.hidden && !track.querySelector("iframe")) { extHomeIndex = (extHomeIndex + 1) % extHomeAds.length; renderHomeSlide(); }
+            }, seconds * 1000);
+          }
         }
-        const height = Math.max(60, Math.min(400, Number(data.settings?.bannerHeight || 130)));
-        const seconds = Math.max(2, Math.min(30, Number(data.settings?.slideSeconds || 5)));
-        const hasVideo = ads.some((a) => a.format === "YOUTUBE_AD");
-        const availableWidth = Math.max(280, Math.min(560, Number(section.parentElement?.clientWidth || 560) - 2));
-        const videoHeight = Math.min(400, Math.max(240, Math.round(availableWidth * 9 / 16)));
-        const finalHeight = hasVideo ? Math.max(height, videoHeight) : height;
-        const sig = JSON.stringify({ h: finalHeight, s: seconds, ads: ads.map((a) => [a._id, a.creative?.imageUrl, a.creative?.youtubeId, a.cta?.href, a.advertiserName]) });
-        if (sig === extHomeSignature && !section.classList.contains("hidden")) return;
-        extHomeSignature = sig;
-        extHomeAds = ads;
-        extHomeIndex = Math.min(extHomeIndex, ads.length - 1);
-        clearInterval(extHomeTimer); extHomeTimer = null;
-        if (extHomeObserver) extHomeObserver.disconnect();
-        section.style.height = `${finalHeight}px`;
-        section.classList.remove("hidden");
-        const renderHomeSlide = () => {
-          const ad = ads[extHomeIndex];
-          if (!ad) return;
-          track.innerHTML = extAdCreativeHtml(ad, "HOME");
-          dots.innerHTML = ads.length > 1 ? ads.map((_, i) => `<button type="button" data-ext-dot="${i}" data-active="${i === extHomeIndex}" aria-label="Slide ${i + 1}"></button>`).join("") : "";
-          dots.querySelectorAll("[data-ext-dot]").forEach((b) => b.addEventListener("click", () => {
-            extHomeIndex = Number(b.dataset.extDot); renderHomeSlide();
-          }));
-          bindExtAdInteractions(track, ad);
-        };
-        renderHomeSlide();
-        if (ads.length > 1) extHomeTimer = setInterval(() => {
-          if (!document.hidden) { extHomeIndex = (extHomeIndex + 1) % ads.length; renderHomeSlide(); }
-        }, seconds * 1000);
-      } catch (_) { /* ads are optional; never block storefront */ }
-    }
-
-    async function mountExtFeedAdBlock(block, host) {
-      if (!host || host.dataset.extMounted) return;
-      host.dataset.extMounted = "1";
-      try {
-        if (!state.extFeedBlockAds) state.extFeedBlockAds = {};
-        let data = state.extFeedBlockAds[block];
-        if (!data) {
-          if (state.extFeedBlockPending[block]) return;
-          state.extFeedBlockPending[block] = true;
-          const interval = Number(state.extAdSettings?.feedInterval || 10);
-          try { data = await apiFetch(`/api/ext-ads/serve?slot=FEED&block=${block * interval}`); }
-          finally { state.extFeedBlockPending[block] = false; }
-          state.extFeedBlockAds[block] = data;
-        }
-        const ad = Array.isArray(data?.ads) ? data.ads[0] : null;
-        if (!ad) { host.remove(); return; }
-        host.innerHTML = `<div class="ext-feed-ad">${extAdCreativeHtml(ad, "FEED")}</div>`;
-        bindExtAdInteractions(host, ad);
-      } catch (_) { host.remove(); }
-    }
-
-    function mountAllExtFeedBlocks(grid) {
-      if (!grid) return;
-      grid.querySelectorAll("[data-ext-feed-block]").forEach((host) => {
-        if (!host.dataset.extMounted) mountExtFeedAdBlock(Number(host.dataset.extFeedBlock), host);
-      });
+        const revision = String(data.revision || "");
+        const revisionChanged = revision && revision !== state.extPublicRevision;
+        if (revision) state.extPublicRevision = revision;
+        if (revisionChanged) await refreshExtFeedCreatives();
+        else mountAllExtFeedBlocks(document.getElementById("menuGrid")); // retry only hosts whose initial request failed
+      } catch (_) { /* Ads are optional; never block the storefront. */ }
     }
 
     // ---- SUPER ADMIN: EXTERNAL ADS PANEL -----------------------------------
     function extUpdateFormVisibility() {
       const fmt = document.getElementById("extFormat")?.value || "POSTER_IMAGE";
-      const cta = document.getElementById("extCtaType")?.value || "WHATSAPP";
+      const ctaSelect = document.getElementById("extCtaType");
+      const playOption = ctaSelect?.querySelector('option[value="PLAY"]');
+      if (playOption) { playOption.hidden = fmt !== "YOUTUBE_AD"; playOption.disabled = fmt !== "YOUTUBE_AD"; }
+      if (fmt !== "YOUTUBE_AD" && ctaSelect?.value === "PLAY") ctaSelect.value = "URL";
+      const cta = ctaSelect?.value || "WHATSAPP";
       document.getElementById("extPosterFields")?.classList.toggle("hidden", fmt !== "POSTER_IMAGE");
       document.getElementById("extYoutubeFields")?.classList.toggle("hidden", fmt !== "YOUTUBE_AD");
       document.getElementById("extLinkFields")?.classList.toggle("hidden", fmt !== "LINK_CARD");
@@ -14735,6 +15223,19 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       const get = (id) => document.getElementById(id);
       const fmt = get("extFormat").value;
       const ctaType = get("extCtaType").value;
+      const startDate = new Date(get("extStartAt").value), endDate = new Date(get("extEndAt").value);
+      if (Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime())) throw new Error("शुरुआत और समाप्ति की सही तारीख/समय चुनें।");
+      if (endDate <= startDate) throw new Error("समाप्ति समय शुरुआत के बाद होना चाहिए।");
+      if (fmt === "LINK_CARD" && !get("extLinkHeadline").value.trim()) throw new Error("Link Card का शीर्षक लिखें।");
+      if (fmt !== "YOUTUBE_AD" && ctaType === "PLAY") throw new Error("Play action केवल YouTube video ad के लिए है।");
+      const editId = get("extEditId").value;
+      const editCampaign = editId ? (state.extAdCampaigns || []).find((c) => String(c._id) === String(editId)) : null;
+      const formTotals = extBillingTotals({ amountInr: Number(get("extAmount").value || 0), gstApplicable: get("extGstApplicable").checked });
+      const received = editCampaign ? extPaidTotal(editCampaign.billing) : 0;
+      const previousTotal = editCampaign ? extBillingTotals(editCampaign.billing).totalInr : 0;
+      const previousStatus = editCampaign?.billing?.paymentStatus || "UNPAID";
+      const effectiveStatus = received > 0 ? (received >= formTotals.totalInr ? "PAID" : "PARTIAL") : editCampaign ? (previousStatus === "PAID" && previousTotal === 0 && formTotals.totalInr === 0 ? "PAID" : previousStatus === "PARTIAL" ? "PARTIAL" : "UNPAID") : get("extPaymentStatus").value;
+      if (get("extAllowUnpaid").checked && formTotals.totalInr > 0 && effectiveStatus !== "PAID" && !get("extUnpaidReason").value.trim()) throw new Error("बिना payment Live करने का कारण लिखें।");
       return {
         title: get("extTitle").value.trim(),
         advertiser: {
@@ -14746,7 +15247,7 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         },
         format: fmt,
         creative: {
-          imageUrl: fmt === "POSTER_IMAGE" ? (state.extAdPosterUrl || get("extPosterUrl").value.trim()) : "",
+          imageUrl: fmt === "POSTER_IMAGE" ? (get("extPosterUrl").value.trim() || state.extAdPosterUrl) : "",
           youtubeUrl: fmt === "YOUTUBE_AD" ? get("extYoutubeUrl").value.trim() : "",
           thumbnailMode: get("extThumbMode").value,
           customHeadline: (fmt === "LINK_CARD" ? get("extLinkHeadline") : get("extCustomHeadline")).value.trim(),
@@ -14760,8 +15261,8 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
           url: get("extCtaUrl").value.trim(),
         },
         placements: { homeBanner: get("extPlaceHome").checked, feedInterstitial: get("extPlaceFeed").checked },
-        startAt: new Date(get("extStartAt").value).toISOString(),
-        endAt: new Date(get("extEndAt").value).toISOString(),
+        startAt: startDate.toISOString(),
+        endAt: endDate.toISOString(),
         weight: Number(get("extWeight").value || 50),
         dailyCap: Number(get("extDailyCap").value || 0),
         billing: {
@@ -14776,24 +15277,35 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         },
         status: get("extSaveStatus").value,
         compliance: { categoryDeclared: get("extCategoryDeclared").checked, undertakingAccepted: get("extUndertaking").checked },
-        ...(isCreate ? { requestKey: (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}_${Math.random().toString(36).slice(2)}`) } : {}),
+        ...(isCreate ? { requestKey: (window.crypto?.randomUUID?.() || `${Date.now()}_${Math.random().toString(36).slice(2)}`) } : {}),
       };
     }
 
-    function extResetForm() {
+    function extResetForm(options = {}) {
       const f = document.getElementById("extAdForm");
       if (!f) return;
+      const unsavedUrl = state.extAdPosterUrl && state.extAdPosterUrl !== state.extAdOriginalPosterUrl ? state.extAdPosterUrl : "";
+      if (options.cleanupUnsaved !== false && unsavedUrl) extCleanupPoster(unsavedUrl);
+      if (extPosterObjectUrl) { URL.revokeObjectURL(extPosterObjectUrl); extPosterObjectUrl = ""; }
+      extClosePosterCrop();
       f.reset();
       document.getElementById("extEditId").value = "";
+      document.getElementById("extPaymentStatus").disabled = false;
+      document.getElementById("extPaymentStatus").removeAttribute("title");
+      document.getElementById("extPosterFile").value = "";
+      document.getElementById("extPosterUrl").value = "";
       state.extAdPosterUrl = "";
+      state.extAdOriginalPosterUrl = "";
+      document.getElementById("extPosterPreview").removeAttribute("src");
       document.getElementById("extPosterPreview").classList.add("hidden");
-      document.getElementById("extPosterState").textContent = "पहले फोटो चुनें, फिर crop करें।";
+      document.getElementById("extPosterState").textContent = "फोटो चुनें → Crop / Adjust → ratio और zoom सेट करें।";
       document.getElementById("extStartAt").value = adDateInputValue();
       document.getElementById("extEndAt").value = adDateInputValue(Date.now() + 15 * 86400000);
       document.getElementById("extCancelEditBtn").classList.add("hidden");
       document.getElementById("extSaveBtn").textContent = "💾 Campaign सेव करें";
       document.getElementById("extUnpaidReason").classList.add("hidden");
       extUpdateFormVisibility();
+      extUpdateBillingPreview();
     }
 
     function extFillCtaFromHref(href, type) {
@@ -14810,6 +15322,12 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
 
     function extFillEditForm(c) {
       const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v == null ? "" : v; };
+      const previousUnsavedUrl = state.extAdPosterUrl && state.extAdPosterUrl !== state.extAdOriginalPosterUrl ? state.extAdPosterUrl : "";
+      if (previousUnsavedUrl && previousUnsavedUrl !== c.creative?.imageUrl) extCleanupPoster(previousUnsavedUrl);
+      if (extPosterObjectUrl) { URL.revokeObjectURL(extPosterObjectUrl); extPosterObjectUrl = ""; }
+      extClosePosterCrop();
+      document.getElementById("extPosterFile").value = "";
+      state.extAdOriginalPosterUrl = c.creative?.imageUrl || "";
       set("extEditId", c._id);
       set("extAdvertiserName", c.advertiser?.name); set("extAdvertiserPhone", c.advertiser?.phone);
       set("extAdvertiserEmail", c.advertiser?.email); set("extAdvertiserGstin", c.advertiser?.gstin);
@@ -14827,19 +15345,26 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
       set("extStartAt", adDateInputValue(c.startAt)); set("extEndAt", adDateInputValue(c.endAt));
       set("extWeight", c.weight || 50); set("extDailyCap", c.dailyCap || 0);
       set("extAmount", c.billing?.amountInr || 0); set("extBillingMode", c.billing?.model || "FLAT_UPI");
-      set("extPaymentStatus", c.billing?.paymentStatus || "UNPAID"); set("extUpiRef", c.billing?.upiRef || "");
+      set("extPaymentStatus", c.billing?.paymentStatus || "UNPAID");
+      document.getElementById("extPaymentStatus").disabled = true;
+      document.getElementById("extPaymentStatus").title = "Payment ledger से managed · राशि बदलने या payment record करने के लिए 💰 पेमेंट button इस्तेमाल करें";
+      set("extUpiRef", c.billing?.upiRef || "");
       set("extInvoiceNo", c.billing?.invoiceNo || "");
       set("extSaveStatus", ["APPROVED", "PAUSED", "DRAFT", "PENDING_APPROVAL"].includes(c.status) ? c.status : "PENDING_APPROVAL");
       document.getElementById("extGstApplicable").checked = !!c.billing?.gstApplicable;
       document.getElementById("extAllowUnpaid").checked = !!c.billing?.allowUnpaidOverride;
+      set("extUnpaidReason", c.billing?.unpaidReason || "");
+      document.getElementById("extUnpaidReason").classList.toggle("hidden", !c.billing?.allowUnpaidOverride);
       document.getElementById("extCategoryDeclared").checked = !!c.compliance?.categoryDeclared;
       document.getElementById("extUndertaking").checked = true;
       const prev = document.getElementById("extPosterPreview");
       if (state.extAdPosterUrl) { prev.src = state.extAdPosterUrl; prev.classList.remove("hidden"); }
-      else prev.classList.add("hidden");
+      else { prev.removeAttribute("src"); prev.classList.add("hidden"); }
+      document.getElementById("extPosterState").textContent = state.extAdPosterUrl ? "Saved poster · replace के लिए नई फोटो crop करके upload करें" : "फोटो चुनें → Crop / Adjust → ratio और zoom सेट करें।";
       document.getElementById("extCancelEditBtn").classList.remove("hidden");
       document.getElementById("extSaveBtn").textContent = "💾 Campaign अपडेट करें";
       extUpdateFormVisibility();
+      extUpdateBillingPreview();
       document.getElementById("extAdForm").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
@@ -14877,18 +15402,21 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
             : `<div class="w-20 h-12 rounded-lg bg-slate-900 text-white flex items-center justify-center text-lg">${c.format === "YOUTUBE_AD" ? "▶️" : "🔗"}</div>`;
           const places = [c.placements?.homeBanner ? "Home" : "", c.placements?.feedInterstitial ? "Feed" : ""].filter(Boolean).join(" + ");
           const paidCls = c.billing?.paymentStatus === "PAID" ? "ext-paid" : "ext-unpaid";
+          const totals = extBillingTotals(c.billing), received = extPaidTotal(c.billing);
+          const outstanding = Math.max(0, totals.totalInr - received);
           return `<article class="rounded-xl border border-slate-200 p-3 space-y-2">
             <div class="flex items-start gap-3">
               ${thumbs}
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2 flex-wrap"><span class="font-extrabold text-xs">${escapeHtml(c.title)}</span>${extAdStatusPill(c)}<span class="ext-status-pill ${paidCls}">${escapeHtml(c.billing?.paymentStatus || "UNPAID")}</span></div>
                 <div class="text-[10px] text-slate-500">${escapeHtml(c.advertiser?.name || "")} · ${fmtIcon} · ${places} · ${new Date(c.startAt).toLocaleDateString("en-IN")} – ${new Date(c.endAt).toLocaleDateString("en-IN")}</div>
-                <div class="text-[10px] font-bold text-slate-700">₹${Number(c.billing?.amountInr || 0)} (${escapeHtml(c.billing?.paymentMode || "UPI")}) · 👁 ${Number(c.views || 0)} · 👆 ${Number(c.clicks || 0)} · ▶️ ${Number(c.plays || 0)} · ${c.billing?.invoiceNo ? `Invoice ${escapeHtml(c.billing.invoiceNo)}` : ""}</div>
+                <div class="text-[10px] font-bold text-slate-700">Total ₹${totals.totalInr}${totals.gstAmountInr ? ` (Base ₹${totals.subtotalInr} + GST ₹${totals.gstAmountInr})` : ""} · Received ₹${received} · Due ₹${outstanding} · ${escapeHtml(c.billing?.paymentMode || "UPI")}</div>
+                <div class="text-[10px] font-bold text-slate-700">👁 ${Number(c.views || 0)} · 👆 ${Number(c.clicks || 0)} · ▶️ ${Number(c.plays || 0)} · ${c.billing?.invoiceNo ? `Invoice ${escapeHtml(c.billing.invoiceNo)}` : ""}</div>
               </div>
               <div class="flex gap-1.5 shrink-0 flex-wrap">
                 <button type="button" data-ext-edit="${escapeHtml(c._id)}" class="rounded-lg bg-orange-50 px-2.5 py-1.5 text-[11px] font-bold text-orange-800">Edit</button>
                 <button type="button" data-ext-pause="${escapeHtml(c._id)}" class="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] font-bold text-amber-800">${c.isActive ? "Pause" : "Resume"}</button>
-                <button type="button" data-ext-pay="${escapeHtml(c._id)}" class="rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800">💰 पेमेंट</button>
+                <button type="button" data-ext-pay="${escapeHtml(c._id)}" class="ext-pay-btn rounded-lg bg-emerald-50 px-2.5 py-1.5 text-[11px] font-bold text-emerald-800" ${outstanding <= 0 ? "disabled" : ""} title="${outstanding <= 0 ? (totals.totalInr === 0 ? "Free campaign" : "Payment complete") : `Remaining ₹${outstanding}`}">💰 पेमेंट</button>
                 <button type="button" data-ext-archive="${escapeHtml(c._id)}" class="rounded-lg bg-red-50 px-2.5 py-1.5 text-[11px] font-bold text-red-700">Archive</button>
               </div>
             </div>
@@ -14914,25 +15442,35 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         }));
         listEl.querySelectorAll("[data-ext-pay]").forEach((b) => b.addEventListener("click", () => {
           const c = campaigns.find((x) => String(x._id) === b.dataset.extPay); if (!c) return;
+          const totals = extBillingTotals(c.billing), received = extPaidTotal(c.billing);
+          const outstanding = Math.max(0, totals.totalInr - received);
+          if (outstanding <= 0) { showToast(totals.totalInr === 0 ? "यह free campaign है; payment की ज़रूरत नहीं।" : "Campaign का payment पहले ही पूरा है।", true); return; }
           const row = b.closest("article");
           let box = row.querySelector(".ext-pay-box");
           if (box) { box.remove(); return; }
           box = document.createElement("div");
           box.className = "ext-pay-box rounded-lg bg-emerald-50 border border-emerald-200 p-2.5 flex flex-wrap items-end gap-2";
-          box.innerHTML = `<label class="text-[10px] font-bold">राशि ₹<input data-p-amt type="number" min="1" value="${Math.max(1, Number(c.billing?.amountInr || 0) - (c.billing?.paymentEntries || []).reduce((s,e)=>s+Number(e.amountInr||0),0))}" class="ml-1 w-20 rounded-lg border px-2 py-1 text-xs"/></label>
+          box.innerHTML = `<label class="text-[10px] font-bold">राशि ₹<input data-p-amt type="number" min="1" value="${Math.max(1, outstanding)}" max="${Math.max(1, outstanding)}" class="ml-1 w-20 rounded-lg border px-2 py-1 text-xs"/></label>
             <label class="text-[10px] font-bold">मोड<select data-p-mode class="ml-1 rounded-lg border px-2 py-1 text-xs bg-white"><option value="UPI">UPI</option><option value="CASH">Cash</option></select></label>
             <label class="text-[10px] font-bold">UPI Ref / नोट<input data-p-ref placeholder="ref / नोट" class="ml-1 w-36 rounded-lg border px-2 py-1 text-xs"/></label>
+            <span class="text-[10px] font-bold text-emerald-800">Remaining ₹${outstanding} / Total ₹${totals.totalInr}</span>
             <button type="button" data-p-save class="rounded-lg bg-emerald-600 px-3 py-1.5 text-[11px] font-extrabold text-white">सेव पेमेंट</button>`;
           row.appendChild(box);
-          box.querySelector("[data-p-save]").addEventListener("click", async () => {
+          const paymentSave = box.querySelector("[data-p-save]");
+          paymentSave.addEventListener("click", async () => {
+            paymentSave.disabled = true;
             try {
-              await extAdApi(`/api/ext-ads/${encodeURIComponent(c._id)}/payment`, {
+              const amountInr = Number(box.querySelector("[data-p-amt]").value);
+              if (!Number.isInteger(amountInr) || amountInr < 1 || amountInr > outstanding) throw new Error(`राशि ₹1 से ₹${outstanding} के बीच रखें।`);
+              const result = await extAdApi(`/api/ext-ads/${encodeURIComponent(c._id)}/payment`, {
                 method: "POST",
-                body: JSON.stringify({ amountInr: Number(box.querySelector("[data-p-amt]").value), mode: box.querySelector("[data-p-mode]").value, reference: box.querySelector("[data-p-ref]").value.trim() }),
+                body: JSON.stringify({ amountInr, mode: box.querySelector("[data-p-mode]").value, reference: box.querySelector("[data-p-ref]").value.trim() }),
               });
-              showToast("पेमेंट सेव हुआ; Campaign Live हो गई।");
+              const saved = result.campaign;
+              showToast(saved.billing.paymentStatus === "PAID" ? (saved.isActive && saved.status === "APPROVED" ? "Payment complete; campaign की payment eligibility पूरी है। Date/status/settings rules अलग से लागू होंगे।" : "Payment complete; campaign का current date/status/settings rules बरकरार हैं।") : saved.billing.allowUnpaidOverride ? "Partial payment सुरक्षित हुआ; approved unpaid override और बाकी rules के अनुसार visibility रहेगी।" : "Partial payment सुरक्षित हुआ; balance पूरा होने तक ad payment rule से छिपा रहेगा।");
               await loadExtAdminData(); await loadExtHomeBanners();
             } catch (e) { showToast(e.message, true); }
+            finally { paymentSave.disabled = false; }
           });
         }));
       }
@@ -14959,7 +15497,9 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         const rows = campaigns.filter((c) => filter === "ALL" || (c.billing?.paymentStatus || "UNPAID") === filter);
         billEl.innerHTML = rows.length ? rows.map((c) => {
           const entries = Array.isArray(c.billing?.paymentEntries) ? c.billing.paymentEntries : [];
-          return `<div class="rounded-xl border border-slate-200 p-3 text-xs"><div class="flex justify-between flex-wrap gap-2 font-extrabold"><span>${escapeHtml(c.advertiser?.name || "")} · ${escapeHtml(c.title)}</span><span>₹${Number(c.billing?.amountInr || 0)} · ${escapeHtml(c.billing?.paymentStatus || "UNPAID")} (${escapeHtml(c.billing?.paymentMode || "UPI")})</span></div>
+          const totals = extBillingTotals(c.billing), received = extPaidTotal(c.billing), outstanding = Math.max(0, totals.totalInr - received);
+          return `<div class="rounded-xl border border-slate-200 p-3 text-xs"><div class="flex justify-between flex-wrap gap-2 font-extrabold"><span>${escapeHtml(c.advertiser?.name || "")} · ${escapeHtml(c.title)}</span><span>Total ₹${totals.totalInr} · ${escapeHtml(c.billing?.paymentStatus || "UNPAID")} (${escapeHtml(c.billing?.paymentMode || "UPI")})</span></div>
+            <div class="mt-1 text-[10px] font-bold text-slate-600">Base ₹${totals.subtotalInr} + GST ₹${totals.gstAmountInr} · Received ₹${received} · Outstanding ₹${outstanding}</div>
             <div class="mt-1 text-[10px] text-slate-500">Invoice: ${escapeHtml(c.billing?.invoiceNo || "—")} · UPI/Note: ${escapeHtml(c.billing?.upiRef || "—")} · 👁${Number(c.views || 0)} 👆${Number(c.clicks || 0)} ▶️${Number(c.plays || 0)}</div>
             ${entries.length ? `<div class="mt-1.5 text-[10px] text-emerald-700">Payments: ${entries.map((e) => `₹${e.amountInr} ${e.mode}${e.reference ? ` (${escapeHtml(e.reference)})` : ""}`).join(" · ")}</div>` : ""}</div>`;
         }).join("") : '<div class="text-xs text-slate-500">कोई रिकॉर्ड नहीं।</div>';
@@ -15001,66 +15541,55 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         document.getElementById("extFormat").addEventListener("change", extUpdateFormVisibility);
         document.getElementById("extCtaType").addEventListener("change", extUpdateFormVisibility);
         document.getElementById("extAllowUnpaid").addEventListener("change", (e) => document.getElementById("extUnpaidReason").classList.toggle("hidden", !e.target.checked));
+        document.getElementById("extAmount").addEventListener("input", extUpdateBillingPreview);
+        document.getElementById("extGstApplicable").addEventListener("change", extUpdateBillingPreview);
+        document.getElementById("extBillStatusFilter").addEventListener("change", renderExtAdminLists);
         document.getElementById("extYoutubeUrl").addEventListener("input", (e) => {
           const info = document.getElementById("extYoutubeInfo");
           const parsed = extParseYoutubeId(e.target.value);
-          info.textContent = parsed ? `✅ Video ID: ${parsed.id} · सर्वर पर 0 MB · क्लिक पर youtube-nocookie.com से play` : "YouTube ID यहाँ verify होगा · वीडियो सर्वर पर कभी सेव नहीं होगा";
+          info.textContent = parsed ? `✅ Video ID: ${parsed.id} · सर्वर पर 0 MB · visible पर youtube-nocookie.com से muted auto-play` : "YouTube ID यहाँ verify होगा · वीडियो सर्वर पर कभी सेव नहीं होगा";
           info.className = "mt-1 block text-[10px] font-bold " + (parsed ? "text-emerald-700" : "text-slate-500");
         });
-        let posterObjectUrl = "";
         document.getElementById("extPosterFile").addEventListener("change", (e) => {
           const f = e.target.files?.[0];
           if (!f) return;
           if (!f.type.startsWith("image/")) { showToast("Image फ़ाइल चुनें।", true); e.target.value = ""; return; }
-          if (posterObjectUrl) URL.revokeObjectURL(posterObjectUrl);
-          posterObjectUrl = URL.createObjectURL(f);
-          document.getElementById("extPosterUploadBtn").dataset.objectUrl = posterObjectUrl;
-          document.getElementById("extPosterState").textContent = "फोटो चुनी गई — Crop, compress & upload दबाएँ।";
+          if (f.size > 15 * 1024 * 1024) { showToast("Original photo अधिकतम 15 MB हो सकती है।", true); e.target.value = ""; return; }
+          if (extPosterObjectUrl) URL.revokeObjectURL(extPosterObjectUrl);
+          extPosterObjectUrl = URL.createObjectURL(f);
+          const preview = document.getElementById("extPosterPreview"); preview.src = extPosterObjectUrl; preview.classList.remove("hidden");
+          document.getElementById("extPosterState").textContent = "फोटो चुनी गई — ratio, drag और zoom के लिए Crop / Adjust दबाएँ।";
         });
-        document.getElementById("extPosterUploadBtn").addEventListener("click", async (e) => {
-          const url = e.currentTarget.dataset.objectUrl;
-          if (!url) { showToast("पहले Poster फोटो चुनें।", true); return; }
-          const btn = e.currentTarget; btn.disabled = true; btn.textContent = "Compress & upload…";
-          try {
-            const img = new Image();
-            await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
-            const out = document.createElement("canvas");
-            out.width = 1200; out.height = Math.max(120, Math.round(1200 * (16 / 9)));
-            const ctx = out.getContext("2d");
-            const scale = Math.max(out.width / img.naturalWidth, out.height / img.naturalHeight);
-            const sw = out.width / scale, sh = out.height / scale;
-            ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, 0, 0, out.width, out.height);
-            let q = 0.82, dataUrl = out.toDataURL("image/webp", q);
-            if (!dataUrl.startsWith("data:image/webp")) dataUrl = out.toDataURL("image/jpeg", q);
-            while (dataUrl.length > 1380000 && q > 0.3) {
-              q -= 0.06;
-              dataUrl = out.toDataURL("image/webp", q);
-              if (!dataUrl.startsWith("data:image/webp")) dataUrl = out.toDataURL("image/jpeg", q);
-            }
-            const uploaded = await extAdApi("/api/ext-ads/upload", { method: "POST", body: JSON.stringify({ dataUrl }) });
-            state.extAdPosterUrl = uploaded.secure_url;
-            document.getElementById("extPosterUrl").value = uploaded.secure_url;
-            const prev = document.getElementById("extPosterPreview");
-            prev.src = uploaded.secure_url; prev.classList.remove("hidden");
-            document.getElementById("extPosterState").textContent = `Uploaded · ${(Number(uploaded.bytes || 0) / 1024).toFixed(0)} KB`;
-          } catch (err) { showToast(err.message || "Poster upload विफल हुआ।", true); }
-          finally { btn.disabled = false; btn.textContent = "✂️ Crop, compress & upload"; }
+        document.getElementById("extPosterUploadBtn").addEventListener("click", extOpenPosterCrop);
+        document.getElementById("extPosterUrl").addEventListener("change", (e) => {
+          const nextUrl = e.target.value.trim();
+          const previousUrl = state.extAdPosterUrl;
+          state.extAdPosterUrl = nextUrl;
+          if (previousUrl && previousUrl !== nextUrl && previousUrl !== state.extAdOriginalPosterUrl) extCleanupPoster(previousUrl);
+          const preview = document.getElementById("extPosterPreview");
+          if (/^https:\/\//i.test(nextUrl)) { preview.src = nextUrl; preview.classList.remove("hidden"); }
+          else { preview.removeAttribute("src"); preview.classList.add("hidden"); }
+          document.getElementById("extPosterState").textContent = nextUrl ? "External poster URL सेट है; campaign save करें।" : "फोटो चुनें या https poster URL दें।";
         });
+        initExternalPosterCropper();
         form.addEventListener("submit", async (e) => {
           e.preventDefault();
           const btn = document.getElementById("extSaveBtn"); btn.disabled = true;
           try {
             const id = document.getElementById("extEditId").value;
+            const previousPosterUrl = state.extAdOriginalPosterUrl;
             const payload = extFormPayload(!id);
             if (payload.format === "POSTER_IMAGE" && !payload.creative.imageUrl) throw new Error("Poster फोटो अपलोड करें या https URL दें।");
             if (payload.format === "YOUTUBE_AD" && !extParseYoutubeId(payload.creative.youtubeUrl)) throw new Error("सही YouTube लिंक पेस्ट करें।");
             await extAdApi(id ? `/api/ext-ads/${encodeURIComponent(id)}` : "/api/ext-ads", { method: id ? "PUT" : "POST", body: JSON.stringify(payload) });
+            if (id && previousPosterUrl && previousPosterUrl !== payload.creative.imageUrl) extCleanupPoster(previousPosterUrl);
             showToast("बाहरी विज्ञापन campaign सेव हुआ।");
-            extResetForm(); await loadExtAdminData(); await loadExtHomeBanners();
+            state.extAdPosterUrl = ""; state.extAdOriginalPosterUrl = "";
+            extResetForm({ cleanupUnsaved: false }); await loadExtAdminData(); await loadExtHomeBanners();
           } catch (err) { showToast(err.message || "Campaign सेव नहीं हुआ।", true); }
           finally { btn.disabled = false; }
         });
-        document.getElementById("extCancelEditBtn").addEventListener("click", extResetForm);
+        document.getElementById("extCancelEditBtn").addEventListener("click", () => extResetForm());
         document.getElementById("extRefreshBtn").addEventListener("click", () => loadExtAdminData().catch((e) => showToast(e.message, true)));
         document.getElementById("extOverviewRefresh").addEventListener("click", () => loadExtAdminData().catch((e) => showToast(e.message, true)));
         document.getElementById("extKillSwitchBtn").addEventListener("click", toggleExtKillSwitch);
@@ -15090,11 +15619,12 @@ html[data-theme="dark"] .ext-kpi{ background:#0f172a; border-color:#334155; }
         document.getElementById("extExportCsvBtn").addEventListener("click", async () => {
           try {
             const data = await extAdApi("/api/ext-ads/report");
-            const rows = [["Campaign", "Advertiser", "Views", "Clicks", "Plays", "Amount(INR)", "Payment", "Invoice"]];
-            (data.rows || []).forEach((r) => rows.push([r.title, r.advertiser, r.views, r.clicks, r.plays, r.amountInr, r.paymentStatus, r.invoiceNo]));
-            const csv = rows.map((r) => r.map((x) => `"${String(x ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
+            const rows = [["Campaign", "Advertiser", "Views", "Clicks", "Plays", "Base(INR)", "GST(INR)", "Total(INR)", "Received(INR)", "Outstanding(INR)", "Payment", "Invoice"]];
+            (data.rows || []).forEach((r) => rows.push([r.title, r.advertiser, r.views, r.clicks, r.plays, r.amountInr, r.gstAmountInr, r.totalInr, r.receivedInr, r.outstandingInr, r.paymentStatus, r.invoiceNo]));
+            const csvCell = (value) => { let text = String(value ?? ""); if (/^[=+\-@]/.test(text)) text = `'${text}`; return `"${text.replace(/"/g, '""')}"`; };
+            const csv = rows.map((r) => r.map(csvCell).join(",")).join("\n");
             const a = document.createElement("a");
-            a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+            a.href = URL.createObjectURL(new Blob(["\ufeff", csv], { type: "text/csv;charset=utf-8" }));
             a.download = `haatlo-external-ads-${data.dayKey}.csv`; a.click();
             setTimeout(() => URL.revokeObjectURL(a.href), 1000);
           } catch (e) { showToast(e.message, true); }
